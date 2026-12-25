@@ -1,0 +1,9 @@
+id: docs-group-by-columnar
+kind: docs
+title: "SQL, facets, GROUP BY acceleration"
+verifies: "That a plain GROUP BY can use a columnar index"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-facets.adoc
+lines: "288-289"
+contains: "is answered from the projection"

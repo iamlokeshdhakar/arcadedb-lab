@@ -1,0 +1,6 @@
+id: a-damaged-log-is-set-aside
+statement: "If the log is damaged in the middle, the recovery stops there. The log files get the ending `.corrupt`, and the database opens without the transactions after that point."
+evidence:
+  - { level: source-verified, source: code-corrupt-ending, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-recovery-messages, checkedOn: 2026-12-23 }
+docsDisagree: false

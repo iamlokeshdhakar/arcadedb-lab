@@ -1,0 +1,6 @@
+id: if-not-exists-creates-an-edge-once
+statement: "`IF NOT EXISTS` creates the edge only if there is none of this type in this direction yet."
+evidence:
+  - { level: tested, run: an-edge-only-if-missing, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-edge-if-not-exists, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,6 @@
+id: an-error-ends-the-whole-transaction
+statement: "Over HTTP, a statement that fails on `/command` undoes everything the transaction has written so far."
+evidence:
+  - { level: tested, run: an-error-in-the-middle, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-error-ends-the-session, checkedOn: 2026-12-23 }
+docsDisagree: false

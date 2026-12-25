@@ -1,0 +1,41 @@
+## Look at the first step.
+
+The first step says where the records come from. It matters more than all others. Here is a search by name:
+
+<Example id="a-plan-that-reads-everything" />
+
+`FETCH FROM TYPE` with a `SCAN` means: read every city and check each one. With four cities that is fine. With four million it isn’t.
+
+Now the same query, after an index on the name was created:
+
+<Example id="a-plan-with-an-index" />
+
+`FETCH FROM INDEX` means: go straight to Goa. The next step gets the record that belongs to it.
+
+<Claim id="the-first-step-tells-the-most" />
+
+## What the index can’t answer.
+
+Now with a second condition:
+
+<Example id="a-plan-with-a-leftover" />
+
+The index finds the names. `FILTER ITEMS WHERE` checks the country afterwards, for every record that the index found. That is good if the index leaves few records over, and slow if it leaves many.
+
+## The words you will meet.
+
+| In the plan               | Means                                       |
+| ------------------------- | ------------------------------------------- |
+| `FETCH FROM TYPE`, `SCAN` | Every record of the type is read            |
+| `FETCH FROM INDEX`        | An index finds the records                  |
+| `FILTER ITEMS WHERE`      | The rest of the conditions is checked       |
+| `CALCULATE PROJECTIONS`   | What you wrote after `SELECT` is worked out |
+| `ORDER BY`                | The records are collected and sorted        |
+
+In SQL, `EXPLAIN` is safe with any statement:
+
+<Claim id="explain-does-not-run" />
+
+<Insight>
+  Read the first step first. `INDEX` is good news. `SCAN` over many records is where the time goes.
+</Insight>

@@ -1,0 +1,9 @@
+id: docs-links-one-way
+kind: docs
+title: "Basic concepts, inverse relationships"
+verifies: "That links go one way and edges both ways"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "753"
+contains: "This differs from the document model, where relationships are always unidirectional"

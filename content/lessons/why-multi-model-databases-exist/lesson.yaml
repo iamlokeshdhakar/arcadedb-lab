@@ -1,0 +1,54 @@
+id: why-multi-model-databases-exist
+title: "Why multi-model databases exist"
+audience: beginner
+status: published
+prerequisites: [relational-document-graph-and-key-value-models]
+outcomes:
+  - "State what one engine for several models gains and what it costs"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: true
+claims:
+  [
+    one-rollback-undoes-two-models,
+    a-time-series-sample-outlives-a-rollback,
+    simple-redis-values-live-in-memory,
+  ]
+examples: [undo-two-models, a-sample-outlives-a-rollback]
+question: Why would one database offer several models?
+limits:
+  - The table at the end is general reasoning. It isn’t a measurement, and it doesn’t compare ArcadeDB with another product.
+furtherReading: [article-polyglot-persistence, article-multi-model-survey]
+selfCheck:
+  - question: An app saves a trip in a document database and the travellers in a graph database. The second save fails. Who puts things right?
+    options:
+      - text: The transaction of the first database
+        explanation: It knows nothing of the second database.
+      - text: The app itself
+        correct: true
+        explanation: No transaction covers both, so the app has to notice and clean up.
+      - text: Nobody has to, both are saved or none
+        explanation: That promise only holds inside one transaction, and here there are two databases.
+  - question: You insert a document and a time-series sample in one ArcadeDB transaction and roll it back. What is left?
+    options:
+      - text: Nothing
+        explanation: That would hold for a document and a vertex. Time series is the exception.
+      - text: The document
+        explanation: Documents follow the transaction, so the rollback removes it.
+      - text: The sample
+        correct: true
+        explanation: The sample is stored at once and doesn’t follow the transaction. The document is gone.
+  - question: When is a specialist database the better choice?
+    options:
+      - text: When one model does nearly all the work
+        correct: true
+        explanation: Then you gain little from the other models, and the specialist may offer more depth.
+      - text: When two models share the same data
+        explanation: That is where one engine helps most, because nothing has to be copied.
+      - text: Always, because specialists are faster
+        explanation: Nobody can say that in general. It depends on the data and the questions, and it has to be measured.
+revision: 3
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,5 @@
+id: an-old-edge-is-far-back
+statement: "To delete an edge, ArcadeDB looks for it in the lists of both vertices, starting with the newest. In a list without stripes, an old edge takes longer to find."
+evidence:
+  - { level: source-verified, source: code-remove-walks, checkedOn: 2026-12-23 }
+docsDisagree: false

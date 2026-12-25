@@ -1,0 +1,49 @@
+id: regular-and-lightweight-edges
+title: "Regular and lightweight edges"
+audience: advanced
+status: published
+prerequisites: [how-a-vertex-stores-its-edges-and-how-the-lists-grow]
+outcomes:
+  - "Choose an edge kind and state what is lost"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: [GR-5]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-lightweight-edge-has-no-record,
+    walking-is-not-faster,
+    lightweight-saves-the-records,
+    no-properties-on-lightweight-edges,
+    select-finds-lightweight-edges,
+  ]
+examples:
+  [one-edge-of-each-kind, walk-over-both-kinds, light-edges-save-space, a-lightweight-edge-holds-nothing]
+question: "When can an edge do without a record of its own?"
+limits:
+  - "We compared the size on the disk, not the time to write. The docs report quicker writing for lightweight edges."
+  - "Two lightweight edges of the same type between the same vertices can’t be told apart in SQL. `LIGHTWEIGHT UNIQUE` allows only one."
+furtherReading: []
+selfCheck:
+  - question: "You want to know since when Asha follows Ben. Which kind?"
+    options:
+      - text: "Lightweight, with the date on Asha"
+        explanation: "Asha follows many people, so one date on her can’t tell them apart."
+      - text: "Regular, with the date on the edge"
+        correct: true
+        explanation: "The date is a property, and only a record can hold it."
+      - text: "Lightweight, with the date on the edge"
+        explanation: "ArcadeDB refuses to set a property on a lightweight edge."
+  - question: "A graph is too slow to walk through. Do lightweight edges help?"
+    options:
+      - text: "Yes, there are no edge records to load"
+        explanation: "out() doesn’t load them with regular edges either."
+      - text: "Yes, the lists of the vertices get shorter"
+        explanation: "They are about as large with both kinds."
+      - text: "No, walking stays the same"
+        correct: true
+        explanation: "Both kinds are followed in the same way, through the list of the vertex."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

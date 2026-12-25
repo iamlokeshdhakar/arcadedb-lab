@@ -1,0 +1,12 @@
+id: find-the-references
+title: "Who points at this record?"
+language: sql
+after: who-links-here
+database: Travel
+statement: |
+  FIND REFERENCES #2:0;
+expected: |
+  [
+    { "rid": "#2:0", "referredBy": "#3:0", "fields": ["hotel."] },
+    { "rid": "#2:0", "referredBy": "#3:1", "fields": ["hotel."] }
+  ]

@@ -1,0 +1,6 @@
+id: write-skew-is-possible
+statement: "Two transactions can each read what the other one changes, and both commits succeed. This is possible at both levels."
+evidence:
+  - { level: tested, run: two-doctors, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-isolation-contract, checkedOn: 2026-12-23 }
+docsDisagree: false

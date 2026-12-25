@@ -1,0 +1,5 @@
+id: a-command-can-read-too
+statement: "`/command` accepts statements that read as well."
+evidence:
+  - { level: tested, run: a-command-can-read, checkedOn: 2026-12-23 }
+docsDisagree: false

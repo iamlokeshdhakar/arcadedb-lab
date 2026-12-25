@@ -1,0 +1,9 @@
+id: read-by-id
+title: "Read one record by its id"
+language: sql
+after: only-the-new-id
+database: Travel
+statement: |
+  SELECT FROM #1:1;
+expected: |
+  [{ "@rid": "#1:1", "@type": "City", "@cat": "d", "name": "Goa", "visits": 5 }]

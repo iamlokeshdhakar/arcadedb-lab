@@ -1,0 +1,12 @@
+id: three-ways-to-stop
+title: "Stop it in four ways"
+language: steps
+script: three-ways-to-stop
+statement: |
+  Start a server and write a record. Then end it with Ctrl+C, kill, the command shutdown and kill -9.
+  After each one, look for the file that marks an open database.
+expected: |
+  Ctrl+C: closed in order
+  kill: closed in order
+  shutdown: closed in order
+  kill -9: database.lck is still there

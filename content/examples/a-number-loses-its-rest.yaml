@@ -1,0 +1,10 @@
+id: a-number-loses-its-rest
+title: "Twelve and a half seats"
+language: sql
+after: a-word-is-no-number
+database: Travel
+statement: |
+  INSERT INTO Trip SET title = 'Pune', seats = 12.9;
+  SELECT seats FROM Trip WHERE title = 'Pune';
+expected: |
+  [{ "seats": 12 }]

@@ -1,0 +1,9 @@
+id: code-cypher-creates-types
+kind: source-code
+title: "CreateStep.java, a missing type"
+verifies: "That openCypher creates a missing type by itself"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/opencypher/executor/steps/CreateStep.java
+lines: "536-541"
+contains: "Cypher auto-creates types"

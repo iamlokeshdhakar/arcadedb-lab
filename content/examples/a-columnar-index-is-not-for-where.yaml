@@ -1,0 +1,15 @@
+id: a-columnar-index-is-not-for-where
+title: "A condition on a property with a columnar index"
+language: sql
+database: Cars
+setup: |
+  CREATE DOCUMENT TYPE Car;
+  CREATE PROPERTY Car.brand STRING;
+  CREATE INDEX ON Car (brand) COLUMNAR;
+  INSERT INTO Car (brand) VALUES ('Tata'), ('Tata'), ('Ola')
+statement: |
+  EXPLAIN SELECT FROM Car WHERE brand = 'Tata'
+expected: |
+  + FETCH FROM TYPE Car WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (Car_0) ()
+      brand = 'Tata'

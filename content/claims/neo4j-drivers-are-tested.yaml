@@ -1,0 +1,5 @@
+id: neo4j-drivers-are-tested
+statement: "The project tests the official Neo4j drivers for Java, JavaScript, Python, .NET and Go against ArcadeDB."
+evidence:
+  - { level: documented, source: docs-bolt-certified, checkedOn: 2026-12-23 }
+docsDisagree: false

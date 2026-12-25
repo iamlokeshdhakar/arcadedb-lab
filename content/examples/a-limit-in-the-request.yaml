@@ -1,0 +1,8 @@
+id: a-limit-in-the-request
+title: "Two rows at most"
+language: bash
+after: a-short-way-to-ask
+statement: |
+  ask query/Cafe '{ "language": "sql", "command": "SELECT nr, cups FROM Purchase", "limit": 2 }'
+expected: |
+  {"user":"root","result":[{"nr":1,"cups":2},{"nr":2,"cups":1}],"limit":2,"returned":2,"truncated":true}

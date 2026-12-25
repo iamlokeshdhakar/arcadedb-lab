@@ -1,0 +1,6 @@
+id: equals-needs-the-exact-text
+statement: "`=` on a property with a `FULL_TEXT` index doesn’t use that index. It returns only records with exactly this value."
+evidence:
+  - { level: tested, run: equals-on-a-text-index, checkedOn: 2026-12-23 }
+  - { level: tested, run: delete-by-a-title, checkedOn: 2026-12-23 }
+docsDisagree: false

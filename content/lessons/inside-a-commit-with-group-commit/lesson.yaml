@@ -1,0 +1,44 @@
+id: inside-a-commit-with-group-commit
+title: "Inside a commit, with group commit"
+audience: advanced
+status: published
+prerequisites:
+  [locks-and-unique-keys-under-concurrency, the-wal-and-why-it-has-no-checkpoint-record, durability-levels]
+outcomes:
+  - "Order the steps and name the point of no return"
+  - "Explain what group commit gains and exposes"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-5, ST-6, TX-9]
+  needsResearch: false
+  generalTheory: false
+claims: [the-log-is-the-point-of-no-return, flushes-per-commit, group-commit-shows-early]
+examples: [count-the-flushes]
+question: "What happens between COMMIT and the answer?"
+limits:
+  - "The numbers for 16 clients change from run to run, and with your disk. They show that trips are shared, not how much faster it gets."
+  - "If a shared trip to the disk fails, the commits that waited for it fail, and the database has to be opened again."
+  - "In a cluster, more happens before the answer. The level on high availability covers it."
+furtherReading: []
+selfCheck:
+  - question: "A commit was refused with 503. Can part of it be in the data files?"
+    options:
+      - text: "Yes, some pages may be written"
+        explanation: "The check comes before the log, and the log before the pages."
+      - text: "No"
+        correct: true
+        explanation: "It failed at the check, before anything was written."
+      - text: "Yes, until the next restart"
+        explanation: "There is nothing to clean up. The log and the pages come only after the check."
+  - question: "One client imports data with txWalFlush 1. Does group commit help it?"
+    options:
+      - text: "No"
+        correct: true
+        explanation: "It commits alone, so there is nobody to share with. Larger transactions help."
+      - text: "Only with txWalFlush 2"
+        explanation: "In the example, 100 commits of one client made 100 trips at that level too."
+      - text: "Yes"
+        explanation: "Only commits at the same moment can share."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

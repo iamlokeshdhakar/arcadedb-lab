@@ -1,0 +1,43 @@
+## Keep walking.
+
+How many people can Asha reach in all? You don’t know how many steps that takes. `TRAVERSE` walks on until there is nothing new:
+
+<Example id="everyone-you-can-reach" />
+
+`$depth` says how many steps were taken. Asha herself is step 0.
+
+## Say when to stop.
+
+In a large graph, a few steps can reach almost everybody. So set a limit:
+
+<Example id="at-most-two-steps" />
+
+<Claim id="maxdepth-limits-the-steps" />
+
+## Which way does it go?
+
+Look at the order in the first answer. It went to Ben, on to Dita and Eli, and only then back to Chen. It follows one path to its end, and then the next. That is called **depth first**.
+
+You can also visit all close people first. That is **breadth first**:
+
+<Example id="nearest-first" />
+
+## Circles and shortcuts.
+
+Now Eli gets to know Asha. The graph has a circle. Does it run forever?
+
+<Example id="a-circle-ends-by-itself" />
+
+<Claim id="traverse-visits-each-record-once" />
+
+And Chen gets to know Eli. Now there is a short way to Eli with two steps, over Chen. Look at Eli’s number:
+
+<Example id="the-way-it-took" />
+
+3 is the long way over Ben and Dita, because that is how it came to Eli first. With breadth first, the number is the real distance:
+
+<Example id="the-shortest-way-counts" />
+
+<Claim id="depth-is-the-way-it-took" />
+
+<Insight>Always set `MAXDEPTH`. And if the number of steps matters, use `BREADTH_FIRST`.</Insight>

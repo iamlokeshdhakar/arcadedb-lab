@@ -1,0 +1,56 @@
+## Say what there is.
+
+Without rules, a graph takes everything. A city can live in a person, and nobody notices until an answer looks strange. So describe your graph before you fill it.
+
+Each kind of thing gets a vertex type. Each kind of connection gets an edge type:
+
+```sql
+CREATE VERTEX TYPE Person;
+CREATE VERTEX TYPE City;
+CREATE EDGE TYPE LivesIn;
+```
+
+That is enough to start. Properties, rules and defaults work as in <LessonLink id="constraints-defaults-and-null" />, for edges too.
+
+A good edge name reads like a sentence: _Person LivesIn City_. Then you never have to ask which way the arrow goes.
+
+## Say what may be connected.
+
+So far, `LivesIn` accepts any two vertices. Two more lines fix where it starts, `@out`, and where it ends, `@in`:
+
+```sql
+CREATE PROPERTY LivesIn.`@out` LINK OF Person;
+CREATE PROPERTY LivesIn.`@in` LINK OF City;
+```
+
+Asha may live in Goa:
+
+<Example id="an-edge-with-fixed-ends" />
+
+Now try it the wrong way round:
+
+<Example id="the-wrong-way-round" />
+
+The error names the rule: `@out` has to be a person, and here it is a city.
+
+<Claim id="an-edge-type-can-fix-its-ends" />
+
+## Only one for each pair.
+
+Asha lives in Goa once, not twice. An index on both ends keeps it that way:
+
+```sql
+CREATE INDEX ON LivesIn (`@out`, `@in`) UNIQUE;
+```
+
+Create the same edge a second time, and it is refused:
+
+<Example id="only-one-edge-for-a-pair" />
+
+<Claim id="a-unique-index-allows-one-edge-for-a-pair" />
+
+Don’t add it where a second edge makes sense. Asha can visit Goa many times.
+
+<Insight>
+  Give each connection a type with a verb for a name. Fix its ends, and the graph can’t say nonsense.
+</Insight>

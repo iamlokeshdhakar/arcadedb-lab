@@ -1,0 +1,23 @@
+id: a-callback-that-came-too-early
+title: "Three good records and one duplicate"
+language: java
+setup: |
+  CREATE DOCUMENT TYPE Seat;
+  CREATE PROPERTY Seat.number INTEGER;
+  CREATE INDEX ON Seat (number) UNIQUE;
+statement: |
+  AtomicInteger called = new AtomicInteger();
+  db.async().onError(e -> System.out.println("Batch failed: " + e.getClass().getSimpleName()));
+  db.async().setParallelLevel(1);
+
+  for (int number : new int[] { 1, 2, 3, 3 })
+    db.async().createRecord(db.newDocument("Seat").set("number", number),
+        record -> called.incrementAndGet());
+  db.async().waitCompletion();
+
+  System.out.println("Callbacks: " + called);
+  System.out.println("Stored: " + db.countType("Seat", false));
+expected: |
+  Batch failed: DuplicatedKeyException
+  Callbacks: 3
+  Stored: 0

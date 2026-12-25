@@ -1,0 +1,9 @@
+id: docs-sparse-vectors
+kind: docs
+title: "Vector search, sparse vectors"
+verifies: "How a sparse search skips records that can’t win"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/vector-search.adoc
+lines: "758"
+contains: "Retrieval uses document-at-a-time Block-Max MaxScore"

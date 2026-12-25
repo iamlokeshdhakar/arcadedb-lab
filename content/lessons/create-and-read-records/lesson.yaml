@@ -1,0 +1,49 @@
+id: create-and-read-records
+title: "Create and read records"
+audience: beginner
+status: published
+prerequisites: [databases-types-and-records]
+outcomes:
+  - "Insert and select with SQL"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [SV-3]
+  needsResearch: false
+  generalTheory: false
+claims: [three-ways-to-write-an-insert, a-missing-property-is-null-in-a-query]
+examples:
+  [
+    two-cities-in-one-insert,
+    insert-a-json-record,
+    only-the-new-id,
+    read-by-id,
+    calculate-while-reading,
+    a-missing-property-reads-as-null,
+  ]
+question: "How do you store several records at once, and get back only what you need?"
+limits:
+  - "For large imports, see [Write speed, batches and bulk loading](/learn/performance/write-speed-batches-and-bulk-loading)."
+  - "Long answers are cut at a limit. [Connect over HTTP](/learn/fundamentals/connect-over-http) explains it."
+furtherReading: []
+selfCheck:
+  - question: "A column of your answer is null in every row. What do you check first?"
+    options:
+      - text: "Whether the server is running"
+        explanation: "If it weren’t, you would get no answer at all."
+      - text: "Whether the records are gone"
+        explanation: "If they were, you would get no rows. Here only one column is empty."
+      - text: "The spelling of the property"
+        correct: true
+        explanation: "Asking for a property that no record has is no error. You get null."
+  - question: "You have a JSON list with 50 cities. Which form is the shortest way?"
+    options:
+      - text: "SET, fifty times"
+        explanation: "It works, but you would have to rewrite the data."
+      - text: "CONTENT"
+        correct: true
+        explanation: "It takes JSON, one record or a list of them."
+      - text: "VALUES, one row for each city"
+        explanation: "It works, but you would have to turn the JSON into rows first."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

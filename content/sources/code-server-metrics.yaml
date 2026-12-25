@@ -1,0 +1,9 @@
+id: code-server-metrics
+kind: source-code
+title: "GetServerHandler.java, exportMetrics"
+verifies: "That the server hands out what it has counted"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/http/handler/GetServerHandler.java
+lines: "221-226"
+contains: "Profiler.INSTANCE.toJSON()"

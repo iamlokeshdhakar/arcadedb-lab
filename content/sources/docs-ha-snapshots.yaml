@@ -1,0 +1,9 @@
+id: docs-ha-snapshots
+kind: docs
+title: "High Availability, snapshots and catch-up"
+verifies: "That old parts of the log are dropped, and that a node far behind gets a whole copy"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/high-availability.adoc
+lines: "127-131"
+contains: "automatically transfers a fresh snapshot"

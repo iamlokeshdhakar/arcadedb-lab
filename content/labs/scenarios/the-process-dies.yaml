@@ -1,0 +1,51 @@
+id: the-process-dies
+lab: storage-explorer
+order: 3
+group: After a crash
+title: The process dies
+goal: ArcadeDB is killed in the middle of its work. Which of your notes are there afterwards?
+seed:
+  - statement: CREATE DOCUMENT TYPE Note BUCKETS 1
+  - statement: INSERT INTO Note SET title = 'Milk'
+steps:
+  - title: Store one
+    text: This statement is a transaction of its own. When the answer comes, it is committed.
+    statement: INSERT INTO Note SET title = 'Bread'
+    look: { bucket: Note_0 }
+    note: Bread is on the page, beside Milk.
+    expect: { rows: 1 }
+  - title: Begin
+    text: Client A opens a transaction. What A does now counts only after a commit.
+    client: A
+    action: { do: begin }
+    expect: {}
+  - title: Change more
+    text: A stores a note about eggs, and doesn’t commit it.
+    client: A
+    statement: INSERT INTO Note SET title = 'Eggs'
+    look: { bucket: Note_0 }
+    note: The answer shows Eggs with an id, but the page doesn’t hold it. Until the commit, it is only in the memory of the server.
+    expect: { rows: 1 }
+  - title: End the process
+    text: "`kill -9` ends ArcadeDB at once. It can’t save or close anything."
+    action: { do: kill }
+    look: { bucket: Note_0 }
+    note: The files stay. The computer still runs, so it keeps whatever ArcadeDB had handed over. That is the difference to a power failure, which you can try out further down.
+    expect: {}
+  - title: Start again
+    text: ArcadeDB notices that nobody closed the database. So it does the changes in its log again.
+    action: { do: start }
+    look: { bucket: Note_0 }
+    note: You had to do nothing for it. “What the server wrote at the start” tells you about it. The log file is gone, because its changes are safe in the other files.
+    expect: {}
+  - title: Count
+    text: Milk was there from the start. What about the other two?
+    statement: SELECT title FROM Note
+    predict:
+      question: Which notes are left?
+      options: [Only Milk, Milk and Bread, All three]
+      answer: Milk and Bread
+    note: Bread was committed, so it is there. Eggs wasn’t, so nothing of it is left. When a process dies, you keep what was committed, and never half of a transaction.
+    expect: { rows: 2, contains: [Milk, Bread], absent: [Eggs] }
+lessons: [crash-recovery-step-by-step, the-wal-and-why-it-has-no-checkpoint-record]
+basis: [ST-6, ST-8]

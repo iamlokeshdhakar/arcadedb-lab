@@ -1,0 +1,6 @@
+id: two-questions-two-addresses
+statement: "`/api/v1/health` asks: is it alive? `/api/v1/ready` asks: may it get work? If the first one fails, Kubernetes restarts the server, so it must not be the stricter one."
+evidence:
+  - { level: documented, source: docs-k8s-probes, checkedOn: 2026-12-23 }
+  - { level: documented, source: chart-probes, checkedOn: 2026-12-23 }
+docsDisagree: false

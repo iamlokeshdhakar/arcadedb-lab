@@ -1,0 +1,7 @@
+id: a-super-type-reads-its-sub-types
+statement: "A query on a type also reads all of its sub types."
+evidence:
+  - { level: tested, run: places-of-every-kind, checkedOn: 2026-12-23 }
+  - { level: tested, run: only-the-beaches, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-inheritance-query, checkedOn: 2026-12-23 }
+docsDisagree: false

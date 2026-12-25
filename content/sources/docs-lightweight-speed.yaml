@@ -1,0 +1,9 @@
+id: docs-lightweight-speed
+kind: docs
+title: "Lightweight edges, speed"
+verifies: "That walking over them is not faster"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/lightweight-edges.adoc
+lines: "31"
+contains: "*Lightweight edges do not make traversal faster.*"

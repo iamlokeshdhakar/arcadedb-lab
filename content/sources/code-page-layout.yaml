@@ -1,0 +1,9 @@
+id: code-page-layout
+kind: source-code
+title: "LocalBucket.java, the number of places on a page"
+verifies: "That an ordinary bucket has 2,048 places on each page, and what marks the pieces of a large record"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/LocalBucket.java
+lines: "101-133"
+contains: "public static final    long                      FIRST_CHUNK  "

@@ -1,0 +1,9 @@
+id: code-studio-asks-the-api
+kind: source-code
+title: "studio-database.js, a command"
+verifies: "That Studio sends its statements to the HTTP API"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: studio/src/main/resources/static/js/studio-database.js
+lines: "886-891"
+contains: 'url: "api/v1/command/"'

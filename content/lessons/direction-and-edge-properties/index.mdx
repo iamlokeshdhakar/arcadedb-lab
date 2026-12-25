@@ -1,0 +1,60 @@
+## Follow the arrow, or go against it.
+
+These are the friends we use from now on. Each arrow means “knows”, with the year it began:
+
+<Diagram
+  title="Who knows whom"
+  kind="simplified"
+  description="Asha knows Ben since 2019 and Chen since 2021. Ben knows Dita since 2020. Chen knows Dita since 2022. Dita knows Eli since 2023."
+>
+  <Network
+    height={300}
+    nodes={[
+      { id: "asha", text: "Asha", x: 160, y: 25, tone: "strong" },
+      { id: "ben", text: "Ben", x: 65, y: 105 },
+      { id: "chen", text: "Chen", x: 255, y: 105 },
+      { id: "dita", text: "Dita", x: 160, y: 185 },
+      { id: "eli", text: "Eli", x: 160, y: 275 },
+    ]}
+    edges={[
+      { from: "asha", to: "ben", text: "2019" },
+      { from: "asha", to: "chen", text: "2021" },
+      { from: "ben", to: "dita", text: "2020" },
+      { from: "chen", to: "dita", text: "2022" },
+      { from: "dita", to: "eli", text: "2023" },
+    ]}
+  />
+</Diagram>
+
+Stand on Ben. One arrow leaves him, and one arrives:
+
+<Example id="three-directions" />
+
+<Claim id="out-in-and-both" />
+
+Use `both` when the direction means nothing to you, as in “who has anything to do with Ben?”.
+
+## Ask the connection.
+
+`out` jumps straight to the next person. If you care about the year, stop at the edge. `outE` with an E gives you the edges:
+
+<Example id="only-the-newer-friends" />
+
+Read it from left to right: Asha’s outgoing edges, only those since 2020, then the vertex where they arrive.
+
+<Claim id="an-edge-property-can-filter" />
+
+There is an E for each direction: `outE`, `inE`, `bothE`.
+
+## Start with the edges.
+
+An edge type can be asked like any other type:
+
+<Example id="read-the-edges-themselves" />
+
+That is the right way if your question is about all connections and not about one person.
+
+<Insight>
+  `out` follows the arrow, `in` goes against it, `both` doesn’t care. Add an E when you need what is written
+  on the arrow.
+</Insight>

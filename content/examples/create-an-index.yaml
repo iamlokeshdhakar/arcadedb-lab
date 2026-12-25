@@ -1,0 +1,23 @@
+id: create-an-index
+title: "Create an index"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+  CREATE PROPERTY City.name STRING;
+  CREATE PROPERTY City.country STRING;
+  CREATE PROPERTY City.people INTEGER;
+  INSERT INTO City (name, country, people)
+    VALUES ('Goa', 'IN', 1), ('Pune', 'IN', 7), ('Oslo', 'NO', 1), ('Rome', 'IT', 3);
+statement: |
+  CREATE INDEX ON City (country) NOTUNIQUE;
+expected: |
+  [
+    {
+      "operation": "create index",
+      "name": "City[country]",
+      "type": "LSM_TREE",
+      "created": true,
+      "totalIndexed": 4
+    }
+  ]

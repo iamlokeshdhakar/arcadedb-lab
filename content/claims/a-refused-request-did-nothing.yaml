@@ -1,0 +1,5 @@
+id: a-refused-request-did-nothing
+statement: "Nothing of a request that is refused this way has run. You can simply send it again after a moment."
+evidence:
+  - { level: documented, source: docs-gate, checkedOn: 2026-12-23 }
+docsDisagree: false

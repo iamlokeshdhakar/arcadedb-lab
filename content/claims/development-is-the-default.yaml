@@ -1,0 +1,6 @@
+id: development-is-the-default
+statement: "If you say nothing, the server runs in development mode. That suits your desk, not the internet."
+evidence:
+  - { level: tested, run: the-production-checklist, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-production-defaults, checkedOn: 2026-12-23 }
+docsDisagree: false

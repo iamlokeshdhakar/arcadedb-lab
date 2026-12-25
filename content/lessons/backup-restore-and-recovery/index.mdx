@@ -1,0 +1,75 @@
+## What the log can’t save.
+
+The log repairs a crash. But a `DELETE` with a mistake is in the log too, and a broken disk takes the log with it. Then you need a **backup**, a copy of the whole database in one file:
+
+<Example id="make-a-backup" />
+
+<Claim id="a-backup-holds-finished-work" />
+
+Never copy the folder of a running database instead. You would catch the files at different moments, and they wouldn’t fit together.
+
+## A backup that nobody has restored is a hope.
+
+Restore it, look into it, and throw the copy away:
+
+<Example id="restore-it-beside-the-old-one" />
+
+`Shop` is refused, because it is still there. `ShopTest` has all 3 purchases and no errors.
+
+<Claim id="restore-under-a-new-name" />
+
+Ask your copy the questions that you know the answer to: how many orders are there, what was the last one? `CHECK DATABASE` looks at the files.
+
+And a damaged file? We cut one off:
+
+<Example id="a-broken-backup" />
+
+<Claim id="a-broken-backup-is-refused" />
+
+## Let the server do it every night.
+
+Write this into `config/backup.json`:
+
+```json
+{
+  "version": 1,
+  "enabled": true,
+  "defaults": {
+    "schedule": { "type": "cron", "expression": "0 0 2 * * ?" },
+    "retention": { "maxFiles": 14 }
+  }
+}
+```
+
+That is a backup of every database each night at two, and the last 14 are kept. We tried it with one minute and one file:
+
+<Example id="a-backup-by-itself" />
+
+<Claim id="a-file-switches-the-schedule-on" />
+
+## Keep a copy somewhere else.
+
+<Claim id="backups-lie-beside-the-data" />
+
+If the computer burns, both burn. So let a job of your own copy the newest file to another computer or to a storage service each night. Then two questions are left:
+
+- **How much may you lose?** With one backup a day, up to a day. If that is too much, make them more often.
+- **How long may it take?** Restore your real backup once and look at the clock.
+
+There is no way to go to an exact moment between two backups.
+
+## Which way back?
+
+| What happened                    | What you do                                                                        |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| The server crashed               | Start it. It repairs itself, as in <LessonLink id="crash-recovery-step-by-step" /> |
+| A node of a cluster is broken    | A new node fetches the data from the others                                        |
+| Somebody deleted or spoiled data | Restore beside the old one and copy the missing part back                          |
+| `CHECK DATABASE` finds errors    | Stop writing. Restore the last good backup and compare                             |
+| The computer is gone             | A new server, and the backup from the other place                                  |
+
+Users, groups and tokens aren’t in a backup. They are in the folder `config`, so copy that too.
+
+<Insight>
+  Put a day for a test restore into the calendar. Only then do you know that you have a backup.
+</Insight>

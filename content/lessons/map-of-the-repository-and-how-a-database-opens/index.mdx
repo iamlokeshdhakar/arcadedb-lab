@@ -1,0 +1,48 @@
+## How to read this track.
+
+These lessons go through the code of ArcadeDB itself. Each blue name leads to one line of it on GitHub, so you can read along.
+
+You don’t need to understand everything on a page. Look for the one thing that the lesson names.
+
+## Where is what?
+
+| Folder in the repository                  | What it does                                                   |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| `engine`                                  | The database: files, transactions, indexes, graph, SQL, Cypher |
+| `server`                                  | HTTP, users, settings, plugins                                 |
+| `studio`                                  | The web page                                                   |
+| `bolt`, `postgresw`, `mongodbw`, `redisw` | The languages of other databases on the network                |
+| `gremlin`, `graphql`, `grpcw`             | More query languages and one more way in                       |
+| `ha-raft`                                 | Several servers that stay the same                             |
+
+<Claim id="the-server-is-built-on-the-engine" />
+
+Within `engine`, start in `com.arcadedb`. The folder `engine` has pages and the log, `database` has transactions, `index` and `graph` are what they say, and `query` has the languages.
+
+One file is worth a look even if you never read code: <SourceLink id="code-settings">GlobalConfiguration</SourceLink>. It has every setting, with its default and a description.
+
+## Follow one path: a database opens.
+
+1. <SourceLink id="code-open-internal">openInternal</SourceLink> is the whole story on one page.
+2. It creates a file manager, and that one reads the folder: <SourceLink id="code-scan-the-folder">scanDirectoryForComponentFiles</SourceLink>.
+3. <SourceLink id="code-prepare-recovery">prepareRecovery</SourceLink> looks for `database.lck`. If it is
+   there, something went wrong last time.
+4. <SourceLink id="code-load-schema">load</SourceLink> reads `schema.json` and connects types, buckets and
+   indexes with the files.
+5. <SourceLink id="code-perform-recovery">performRecovery</SourceLink> replays the log, but only if step 3
+   found something.
+
+<Claim id="files-are-found-by-their-endings" />
+
+<Claim id="the-schema-comes-before-the-replay" />
+
+The way back is `closeInternal`. Its main part is <SourceLink id="code-close-internal">closeUnderWriteLock</SourceLink>: write the last pages, force the files to the disk, delete the log and the lock file.
+
+## Try it.
+
+Open `openInternal` and find the call to `prepareRecovery`. A comment near it says why it has to come before the schema. That is typical for this code: the reasons are in the comments.
+
+<Insight>
+  Don’t start with the largest file. Start with a question, find the one method that answers it, and stop
+  there.
+</Insight>

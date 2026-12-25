@@ -1,0 +1,38 @@
+id: first-type-and-record
+lab: arcadedb-playground
+order: 1
+group: First steps
+title: Your first type and record
+goal: How does something get into ArcadeDB, and how do you change it or remove it again? Follow one city from the first statement to the last.
+steps:
+  - title: Create a type
+    text: Records of one kind live together in a type. So the type comes first. This one is called City.
+    statement: CREATE DOCUMENT TYPE City
+    note: "The answer says that City was created. It is still empty. It got a bucket: the file where its records will go."
+    expect: { rows: 1, contains: [City] }
+  - title: Store a record
+    text: Now the first city. You never told the type that a city has a name and beaches.
+    statement: INSERT INTO City SET name = 'Goa', beaches = 40
+    predict:
+      question: Will City take them all the same?
+      options: ["Yes", "No, it has to know them first"]
+      answer: "Yes"
+    note: "`@rid` is the record id, RID for short: `#1:0` means bucket 1, place 0. Places count from 0."
+    expect: { rows: 1, contains: [Goa, "@rid"] }
+  - title: Read it
+    text: "SELECT reads. WHERE says which records you want: the ones with this name."
+    statement: SELECT FROM City WHERE name = 'Goa'
+    note: One row, the record that you stored. In a live lab, you can select its RID to open the record alone.
+    expect: { rows: 1, contains: [Goa] }
+  - title: Change it
+    text: UPDATE changes every record that fits. Goa gets one more beach.
+    statement: UPDATE City SET beaches = 41 WHERE name = 'Goa'
+    note: "`count` is 1: one record was changed. The answer is this number, and not the record."
+    expect: { rows: 1, contains: ['"count":1'] }
+  - title: Delete it
+    text: DELETE removes every record that fits. Without WHERE, that would be every city.
+    statement: DELETE FROM City WHERE name = 'Goa'
+    note: "One record is gone. The type and its bucket stay, ready for the next city. Most work with records is one of these four: INSERT, SELECT, UPDATE, DELETE."
+    expect: { rows: 1, contains: ['"count":1'] }
+lessons: [databases-types-and-records, create-and-read-records]
+basis: [ST-1, SV-3]

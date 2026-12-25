@@ -1,0 +1,13 @@
+id: the-fewest-kilometers
+title: "The fewest kilometers"
+language: sql
+after: the-fewest-roads
+database: Travel
+statement: |
+  SELECT dijkstra(
+    (SELECT FROM Town WHERE name = 'Mumbai'),
+    (SELECT FROM Town WHERE name = 'Goa'),
+    'km'
+  ).name AS way;
+expected: |
+  [{ "way": ["Mumbai", "Pune", "Kolhapur", "Goa"] }]

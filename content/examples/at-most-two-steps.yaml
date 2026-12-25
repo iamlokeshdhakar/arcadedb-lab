@@ -1,0 +1,16 @@
+id: at-most-two-steps
+title: "At most two steps"
+language: sql
+after: everyone-you-can-reach
+database: Travel
+statement: |
+  SELECT name, $depth AS steps FROM (
+    TRAVERSE out('Knows') FROM (SELECT FROM Person WHERE name = 'Asha') MAXDEPTH 2
+  );
+expected: |
+  [
+    { "name": "Asha", "steps": 0 },
+    { "name": "Ben", "steps": 1 },
+    { "name": "Dita", "steps": 2 },
+    { "name": "Chen", "steps": 1 }
+  ]

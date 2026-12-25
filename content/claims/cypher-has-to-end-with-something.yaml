@@ -1,0 +1,6 @@
+id: cypher-has-to-end-with-something
+statement: "A Cypher query can’t end with `MATCH`. It usually needs a `RETURN`, or something that writes."
+evidence:
+  - { level: tested, run: a-match-without-a-return-new, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-cypher-ends, checkedOn: 2026-12-23 }
+docsDisagree: false

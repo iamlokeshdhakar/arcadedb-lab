@@ -1,0 +1,9 @@
+id: code-apply-changes
+kind: source-code
+title: "TransactionManager.java, applyChanges"
+verifies: "How one entry is put on its pages"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/TransactionManager.java
+lines: "1870"
+contains: "public boolean applyChanges(final WALFile.WALTransaction tx"

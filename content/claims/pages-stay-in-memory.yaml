@@ -1,0 +1,5 @@
+id: pages-stay-in-memory
+statement: "A page that was read once stays in memory. Reading it again doesn’t touch the file."
+evidence:
+  - { level: tested, run: first-from-the-disk, checkedOn: 2026-12-23 }
+docsDisagree: false

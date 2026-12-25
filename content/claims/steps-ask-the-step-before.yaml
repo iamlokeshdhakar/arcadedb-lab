@@ -1,0 +1,7 @@
+id: steps-ask-the-step-before
+statement: "A plan is a chain of steps. The last one is asked for rows, and each step asks the one before it."
+evidence:
+  - { level: source-verified, source: code-sql-chain, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-sql-pull, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-sql-index-step, checkedOn: 2026-12-23 }
+docsDisagree: false

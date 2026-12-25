@@ -1,0 +1,9 @@
+id: docs-null-is-unknown
+kind: docs
+title: "SQL, where, NULL and unknown"
+verifies: "That a comparison with NULL is neither true nor false"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-where.adoc
+lines: "145-149"
+contains: "====== NULL and unknown"

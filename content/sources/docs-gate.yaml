@@ -1,0 +1,9 @@
+id: docs-gate
+kind: docs
+title: "Performance tuning, concurrent requests"
+verifies: "How requests wait, and that a refused one did nothing"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/performance-tuning.adoc
+lines: "188"
+contains: "* A request that waits longer than `arcadedb.queryQueueTimeout`"

@@ -1,0 +1,5 @@
+id: it-breaks-suddenly
+statement: "Answers stay quick for a long time while more and more visitors come. Above the limit, they all get slow at once."
+evidence:
+  - { level: tested, run: as-many-as-you-expect, checkedOn: 2026-12-23 }
+docsDisagree: false

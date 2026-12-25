@@ -1,0 +1,40 @@
+id: the-commit-in-transactioncontext
+title: "The commit in `TransactionContext`"
+audience: advanced
+status: published
+prerequisites: [pages-in-localbucket-and-pagemanager, inside-a-commit-with-group-commit]
+outcomes:
+  - "Trace both commit phases"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-2, TX-3]
+  needsResearch: false
+  generalTheory: false
+claims: [updates-wait-for-the-commit, a-commit-compares-page-versions]
+examples: []
+question: "Where in the code does a commit succeed or fail?"
+limits:
+  - "In a cluster, another class decides between the two phases whether enough servers agree."
+furtherReading: []
+selfCheck:
+  - question: "A commit answers 409, a duplicate key. In which phase did it stop?"
+    options:
+      - text: "Phase 1"
+        correct: true
+        explanation: "The keys are checked before anything is written."
+      - text: "Phase 2"
+        explanation: "Then the log would already have the transaction."
+      - text: "Between the two, at the log"
+        explanation: "The log is written in phase 2. The keys were checked long before."
+  - question: "Why does ArcadeDB lock the files before it compares the versions?"
+    options:
+      - text: "To make the comparison quicker"
+        explanation: "It has nothing to do with speed."
+      - text: "So that nobody can read them"
+        explanation: "Readers aren’t the problem. Another commit that changes the same page is."
+      - text: "So that no page changes in between"
+        correct: true
+        explanation: "Without the lock, the answer could be out of date at once."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

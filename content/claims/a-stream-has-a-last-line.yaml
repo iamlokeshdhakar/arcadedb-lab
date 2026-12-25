@@ -1,0 +1,6 @@
+id: a-stream-has-a-last-line
+statement: "With the header `Accept: application/x-ndjson`, each row is a line of its own. The last line is `stats`, or `error` if something went wrong on the way."
+evidence:
+  - { level: tested, run: rows-as-a-stream, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-http-stream, checkedOn: 2026-12-23 }
+docsDisagree: false

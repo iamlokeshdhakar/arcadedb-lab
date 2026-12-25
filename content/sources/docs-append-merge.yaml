@@ -1,0 +1,9 @@
+id: docs-append-merge
+kind: docs
+title: "Super-nodes, commutative edge-append merge"
+verifies: "That new edges on one vertex are put together"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/supernodes.adoc
+lines: "17"
+contains: "Two transactions that only _append_ edges to the same chunk do not really conflict"

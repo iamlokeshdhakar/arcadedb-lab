@@ -1,0 +1,42 @@
+id: what-an-index-costs-and-which-one-to-choose
+title: "What an index costs, and which one to choose"
+audience: intermediate
+status: published
+prerequisites: [create-inspect-and-drop-an-index, equality-and-range-lookups]
+outcomes:
+  - "Measure the write and space cost of an index"
+  - "Defend an index choice for a workload"
+labs: [{ lab: index-visualizer }, { lab: performance-playground }]
+basis:
+  findings: [IX-2, IX-1]
+  needsResearch: false
+  generalTheory: false
+claims: [each-index-is-written-too]
+examples: [what-indexes-cost]
+question: "What does an index cost, and which one fits which question?"
+limits:
+  - "The sizes depend on the data. Short values give small indexes, and long texts give large ones."
+  - "We measured size, not time. For the time, measure with your own data and your own machine. Level 9 shows how."
+furtherReading: []
+selfCheck:
+  - question: "You have indexes on `(city, price)` and on `city`. Which one can go?"
+    options:
+      - text: "`(city, price)`"
+        explanation: "Then a question about both would have to filter by price itself."
+      - text: "Neither of them"
+        explanation: "A search by city alone doesn’t need an index of its own here."
+      - text: "`city`"
+        correct: true
+        explanation: "The composite index begins with city, so it answers this question as well."
+  - question: "A property `active` is true for half of the records. Is an index on it a good idea?"
+    options:
+      - text: "Rarely"
+        correct: true
+        explanation: "It leaves half of the records. Reading them one by one through an index isn’t less work."
+      - text: "Yes, with two values it is very quick"
+        explanation: "What counts is how many records it leaves, and that is still half of them."
+      - text: "Yes, every condition needs an index"
+        explanation: "An index helps when it leaves few records."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

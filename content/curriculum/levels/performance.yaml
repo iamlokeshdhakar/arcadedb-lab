@@ -1,0 +1,18 @@
+id: performance
+title: "Memory, CPU and performance"
+tagline: "Measure, then tune"
+outcome: "Measure honestly, find the limiting resource and tune it."
+buildsOn: [data-organization, graph, sql-and-query-execution, indexing, storage-engine, transactions]
+completionCheck: "Publish a benchmark that another learner can repeat."
+modules:
+  - id: method
+    title: "Method"
+    lessons:
+      - measure-honestly
+      - find-and-fix-a-bottleneck
+  - id: memory-and-workloads
+    title: "Memory and workloads"
+    lessons:
+      - heap-page-cache-and-garbage-collection
+      - read-speed-under-concurrent-load
+      - write-speed-batches-and-bulk-loading

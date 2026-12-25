@@ -1,0 +1,9 @@
+id: docs-async-over-http
+kind: docs
+title: "HTTP API, asynchronous commands"
+verifies: "That 202 means accepted, not committed"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1736-1739"
+contains: "The `202` means the command was accepted, not that it is committed"

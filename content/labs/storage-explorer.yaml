@@ -1,0 +1,11 @@
+id: storage-explorer
+letter: E
+title: Storage Explorer
+tagline: From a record id to its page
+teaches: "Files, pages, WAL, recovery"
+learn: "What files exist, how a record id leads to its page and what makes a commit survive"
+mode: hybrid
+modeNote: Files, pages and the log are read from the database. The power failure is a simulation.
+phase: 4
+status: available
+limits: The lab ends the database process for real, but it can’t cut the power. So a power failure is only simulated here, and the simulation says so. You can open the files with records. Of the others you see the name and the size.

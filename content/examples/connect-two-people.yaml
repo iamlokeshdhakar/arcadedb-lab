@@ -1,0 +1,19 @@
+id: connect-two-people
+title: "Connect them"
+language: sql
+after: two-people
+database: Travel
+statement: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Ben') SET since = 2019;
+expected: |
+  [
+    {
+      "@rid": "#4:0",
+      "@type": "Knows",
+      "@cat": "e",
+      "@in": "#1:1",
+      "@out": "#1:0",
+      "since": 2019
+    }
+  ]

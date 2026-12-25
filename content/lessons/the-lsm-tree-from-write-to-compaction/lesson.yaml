@@ -1,0 +1,50 @@
+id: the-lsm-tree-from-write-to-compaction
+title: "The LSM tree, from write to compaction"
+audience: advanced
+status: published
+prerequisites: [equality-and-range-lookups, the-life-of-a-record]
+outcomes:
+  - "Explain where a new key goes at commit"
+  - "Explain why reads slow down before compaction"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: [IX-2, IX-3]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    new-keys-go-to-the-last-page,
+    a-deletion-is-a-note,
+    many-pages-slow-a-lookup-down,
+    ten-pages-start-a-compaction,
+    a-filter-says-not-here,
+  ]
+examples: [an-index-grows]
+question: "How can an index be sorted and still take thousands of new keys per second?"
+limits:
+  - "The counts are pages, not time. A page that is already in memory costs little."
+  - "A compaction uses memory and the disk while it runs. `arcadedb.indexCompactionRAM` limits the memory."
+  - "Notes about deletions stay until a larger compaction. Until then, a range with many deleted keys reads more than it returns."
+furtherReading: []
+selfCheck:
+  - question: "You deleted half of the records. Is the index file smaller?"
+    options:
+      - text: "No, but new keys fill the gaps"
+        explanation: "There are no gaps. The old entries stay for now, and new keys go into the last page."
+      - text: "No, each deletion is one more entry"
+        correct: true
+        explanation: "So the file can even grow a little."
+      - text: "Yes, the keys are gone"
+        explanation: "A deletion only adds a note. The space comes back much later, when the tidy parts are merged into one."
+  - question: "A lookup by key got slower during a huge import. What should you do first?"
+    options:
+      - text: "Create the index a second time"
+        explanation: "It would have the same new pages to work through."
+      - text: "Drop the index until the import is over"
+        explanation: "Then each lookup reads every record, and that is slower still."
+      - text: "Wait for the compaction"
+        correct: true
+        explanation: "By default, it starts by itself once ten pages are waiting."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

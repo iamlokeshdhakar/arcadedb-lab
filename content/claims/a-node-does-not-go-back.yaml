@@ -1,0 +1,5 @@
+id: a-node-does-not-go-back
+statement: "A node of a cluster must not simply start with the older version again. It has to come back empty and get a fresh copy."
+evidence:
+  - { level: documented, source: docs-downgrade-a-node, checkedOn: 2026-12-23 }
+docsDisagree: false

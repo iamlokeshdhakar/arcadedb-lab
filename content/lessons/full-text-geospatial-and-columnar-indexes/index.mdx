@@ -1,0 +1,60 @@
+## Look inside, and the rules explain themselves.
+
+A full-text index finds “temple”, but it can’t answer `=`. Why? Because of what it holds. We stored a text and a place, and read the files of their indexes:
+
+<Example id="words-in-an-index" />
+
+Neither the sentence nor the point is in there, only something made from it.
+
+## Text becomes words.
+
+“Walking to the old temples” became `walk`, `templ` and `old`. We had chosen the analyzer for English. It threw out “to” and “the” and cut the others down to their stem. Without that choice, the words stay as they are.
+
+<Claim id="a-text-index-holds-word-stems" />
+
+The same happens to the words of your question. That is why “temple” finds “temples” here. <LessonLink id="full-text-search" /> shows how to search.
+
+The original text isn’t in the index, so the index can’t answer `=`. You still get the right record, but ArcadeDB finds it without the index:
+
+<Example id="equals-on-a-text-index" />
+
+<Claim id="equals-needs-the-exact-text" />
+
+## A place becomes a cell.
+
+The point near Pune became `tek92e7gcjp`. Imagine the map cut into 32 large cells, each with a letter or a digit. `t` is one of them. It is cut into 32 smaller ones, and `te` is one of those. After 11 steps, the cell is smaller than a meter.
+
+<Claim id="a-geo-index-holds-cells" />
+
+So “inside this area” becomes “begins with one of these names”, and an ordinary sorted index can answer that. `geo.within` works this way. `geo.dWithin`, the search by distance, doesn’t use the index and reads every record.
+
+Cells are rectangles, and most areas aren’t:
+
+<Claim id="the-index-returns-candidates" />
+
+You don’t notice this step. You only pay for it: a rough area gives many candidates.
+
+## A column for counting.
+
+Shops show it next to the results: _Tata (2), Mahindra (1)_. Such counts are called **facets**. To count, you would have to read every car that matches, only for its brand.
+
+A **columnar index** keeps just that property, packed side by side. Here, `brand` has one:
+
+<Example id="count-with-facets" />
+
+<Claim id="facets-count-all-matches" />
+
+The last line says that the counts came from the index. It is made for that, and for little else:
+
+<Claim id="a-columnar-index-counts" />
+
+Ask for the cars of one brand, and all of them are read:
+
+<Example id="a-columnar-index-is-not-for-where" />
+
+The index is filled a moment after each commit. ArcadeDB also looks at what is still missing, so the counts are exact all the same.
+
+<Insight>
+  Ask what an index holds, and you know what it can answer: words, cells or a column. None of these three
+  replaces an ordinary index for `=`.
+</Insight>

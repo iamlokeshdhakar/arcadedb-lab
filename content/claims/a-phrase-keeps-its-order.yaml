@@ -1,0 +1,6 @@
+id: a-phrase-keeps-its-order
+statement: "A phrase in quotation marks finds only texts that hold its words next to each other, in this order."
+evidence:
+  - { level: tested, run: a-phrase-in-order, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-phrase-order, checkedOn: 2026-12-23 }
+docsDisagree: false

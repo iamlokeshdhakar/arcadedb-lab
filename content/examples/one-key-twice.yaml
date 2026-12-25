@@ -1,0 +1,14 @@
+id: one-key-twice
+title: "Two people take the same key"
+language: steps
+script: one-key-twice
+statement: |
+  A UNIQUE index keeps two guests from having the same mail address.
+  Asha and Ben each begin a transaction.
+  Both insert a guest with the address team@example.com.
+  Asha commits. Then Ben commits.
+expected: |
+  Both inserts: 200 and 200
+  Asha’s commit: 204
+  Ben’s commit: 409, DuplicatedKeyException
+  Stored guests: 1

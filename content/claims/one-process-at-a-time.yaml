@@ -1,0 +1,5 @@
+id: one-process-at-a-time
+statement: "Only one process at a time can open a database for writing. A second one is told that it is locked."
+evidence:
+  - { level: source-verified, source: code-one-process, checkedOn: 2026-12-23 }
+docsDisagree: false

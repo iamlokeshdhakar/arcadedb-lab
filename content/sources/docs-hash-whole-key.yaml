@@ -1,0 +1,9 @@
+id: docs-hash-whole-key
+kind: docs
+title: "Indexes, hash index"
+verifies: "That a hash index on two properties needs both of them"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/indexes.adoc
+lines: "167"
+contains: "A hash index answers an equality on its whole key only."

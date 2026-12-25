@@ -1,0 +1,6 @@
+id: article-postgresql-transactions
+kind: article
+title: "PostgreSQL 19 documentation, 3.4 Transactions"
+verifies: "What a transaction is, explained with two bank accounts"
+url: https://www.postgresql.org/docs/current/tutorial-transactions.html
+readOn: 2026-12-23

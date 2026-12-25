@@ -1,0 +1,5 @@
+id: an-index-can-spare-sorting
+statement: "If the index already has the right order, there is no `ORDER BY` step in the plan. Nothing has to be sorted."
+evidence:
+  - { level: tested, run: an-index-for-the-order, checkedOn: 2026-12-23 }
+docsDisagree: false

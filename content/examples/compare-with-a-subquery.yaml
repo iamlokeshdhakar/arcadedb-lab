@@ -1,0 +1,9 @@
+id: compare-with-a-subquery
+title: "The most expensive trip, as in other databases"
+language: sql
+after: upper-and-lower-case-count
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE price = (SELECT max(price) FROM Trip);
+expected: |
+  []

@@ -1,0 +1,298 @@
+{
+  "scenario": "two-ways-to-keep-keys",
+  "hash": "15757765f9e7e0dac6de08f03097e3a2c87e64802ec74cfa74a56de9f93100a8",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Part[code] (234μs)\n  code = 1234\n+ EXTRACT VALUE FROM INDEX ENTRY (303μs)\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE (4μs) \n  Part",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Part[code] (234μs)\ncode = 1234",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY (303μs)\nfiltering buckets [1]",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE (4μs)\nPart",
+            "children": []
+          }
+        ]
+      },
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Part[code]",
+            "kind": "LSM_TREE",
+            "unique": true,
+            "properties": ["code"],
+            "file": 2,
+            "bytes": 262144
+          },
+          "pageBytes": 262144,
+          "hash": null,
+          "lsm": {
+            "open": [
+              {
+                "page": 0,
+                "entries": 3000,
+                "first": "1",
+                "last": "3000"
+              }
+            ],
+            "merged": []
+          },
+          "walk": {
+            "key": "1234",
+            "looks": [
+              {
+                "where": "open",
+                "at": 0,
+                "found": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Part[serial] (872μs)\n  serial = 1234\n+ EXTRACT VALUE FROM INDEX ENTRY (969μs)\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE (4μs) \n  Part",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Part[serial] (872μs)\nserial = 1234",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY (969μs)\nfiltering buckets [1]",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE (4μs)\nPart",
+            "children": []
+          }
+        ]
+      },
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Part[serial]",
+            "kind": "HASH",
+            "unique": true,
+            "properties": ["serial"],
+            "file": 3,
+            "bytes": 53248
+          },
+          "pageBytes": 4096,
+          "lsm": null,
+          "hash": {
+            "buckets": [
+              {
+                "page": 2,
+                "entries": 391
+              },
+              {
+                "page": 10,
+                "entries": 378
+              },
+              {
+                "page": 7,
+                "entries": 369
+              },
+              {
+                "page": 11,
+                "entries": 359
+              },
+              {
+                "page": 4,
+                "entries": 343
+              },
+              {
+                "page": 12,
+                "entries": 392
+              },
+              {
+                "page": 6,
+                "entries": 386
+              },
+              {
+                "page": 9,
+                "entries": 382
+              }
+            ]
+          },
+          "walk": {
+            "key": "1234",
+            "looks": [
+              {
+                "where": "bucket",
+                "at": 7,
+                "found": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Part[code] (5,118μs)\n  code > 1230 and code <= 1240\n+ EXTRACT VALUE FROM INDEX ENTRY (5,677μs)\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE (13μs) \n  Part\n+ CALCULATE PROJECTIONS (121μs)\n  code",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Part[code] (5,118μs)\ncode > 1230 and code <= 1240",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY (5,677μs)\nfiltering buckets [1]",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE (13μs)\nPart",
+            "children": []
+          },
+          {
+            "text": "+ CALCULATE PROJECTIONS (121μs)\ncode",
+            "children": []
+          }
+        ]
+      },
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Part[code]",
+            "kind": "LSM_TREE",
+            "unique": true,
+            "properties": ["code"],
+            "file": 2,
+            "bytes": 262144
+          },
+          "pageBytes": 262144,
+          "hash": null,
+          "lsm": {
+            "open": [
+              {
+                "page": 0,
+                "entries": 3000,
+                "first": "1",
+                "last": "3000"
+              }
+            ],
+            "merged": []
+          },
+          "walk": {
+            "key": "1231",
+            "looks": [
+              {
+                "where": "open",
+                "at": 0,
+                "found": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM TYPE Part WITH FILTER (5,864μs)\n  + SCAN WITH FILTER BUCKET 1 (Part_0) (5,864μs)\n    serial > 1230 AND serial <= 1240\n+ CALCULATE PROJECTIONS (99μs)\n  serial",
+        "steps": [
+          {
+            "text": "+ FETCH FROM TYPE Part WITH FILTER (5,864μs)",
+            "children": [
+              {
+                "text": "+ SCAN WITH FILTER BUCKET 1 (Part_0) (5,864μs)\nserial > 1230 AND serial <= 1240",
+                "children": []
+              }
+            ]
+          },
+          {
+            "text": "+ CALCULATE PROJECTIONS (99μs)\nserial",
+            "children": []
+          }
+        ]
+      },
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Part[serial]",
+            "kind": "HASH",
+            "unique": true,
+            "properties": ["serial"],
+            "file": 3,
+            "bytes": 53248
+          },
+          "pageBytes": 4096,
+          "lsm": null,
+          "hash": {
+            "buckets": [
+              {
+                "page": 2,
+                "entries": 391
+              },
+              {
+                "page": 10,
+                "entries": 378
+              },
+              {
+                "page": 7,
+                "entries": 369
+              },
+              {
+                "page": 11,
+                "entries": 359
+              },
+              {
+                "page": 4,
+                "entries": 343
+              },
+              {
+                "page": 12,
+                "entries": 392
+              },
+              {
+                "page": 6,
+                "entries": 386
+              },
+              {
+                "page": 9,
+                "entries": 382
+              }
+            ]
+          },
+          "walk": {
+            "key": "1231",
+            "looks": [
+              {
+                "where": "bucket",
+                "at": 10,
+                "found": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "graph": null
+}

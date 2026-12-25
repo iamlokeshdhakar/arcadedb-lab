@@ -1,0 +1,40 @@
+id: buckets
+title: "Buckets"
+audience: beginner
+status: published
+prerequisites: [databases-types-and-records]
+outcomes:
+  - "Explain what a bucket holds and why a type can have several"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [ST-1, ST-3]
+  needsResearch: false
+  generalTheory: false
+claims: [a-type-reads-all-its-buckets, a-bucket-belongs-to-one-type, one-bucket-can-be-read-alone]
+examples: [a-type-with-three-buckets, the-buckets-of-a-type, read-one-bucket]
+question: "Where does ArcadeDB put the records of a type?"
+limits:
+  - "The numbers of the buckets depend on what was created before. In your database they can be different."
+furtherReading: []
+selfCheck:
+  - question: "City has 3 buckets. You run SELECT FROM City. How many buckets are read?"
+    options:
+      - text: "All three"
+        correct: true
+        explanation: "The type stands for all of its buckets."
+      - text: "One, the default bucket"
+        explanation: "A query on a type reads all of its buckets."
+      - text: "One, and the next query reads the next one"
+        explanation: "Only new records are dealt out in turn. A query reads them all."
+  - question: "City has 3 buckets and Person has 2. How many bucket files are there?"
+    options:
+      - text: "3"
+        explanation: "Then Person would lie in files of City. A bucket belongs to one type only."
+      - text: "5"
+        correct: true
+        explanation: "Each bucket is one file, and the two types share none."
+      - text: "2"
+        explanation: "That would be one file for each type. But a type can have several buckets."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

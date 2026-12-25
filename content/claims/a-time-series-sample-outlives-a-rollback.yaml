@@ -1,0 +1,9 @@
+id: a-time-series-sample-outlives-a-rollback
+statement: "A time-series sample that was inserted inside a transaction stays after the rollback."
+evidence:
+  - { level: tested, run: a-sample-outlives-a-rollback, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-samples-and-rollback, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: The overview says that all models share the same transaction. The SQL page names time series as the one exception.
+  codeShows: The sample was still there after the rollback.

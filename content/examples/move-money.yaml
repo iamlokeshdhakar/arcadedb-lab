@@ -1,0 +1,18 @@
+id: move-money
+title: "Move 30 from Asha to Ben"
+language: sqlscript
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Account;
+  CREATE PROPERTY Account.owner STRING;
+  CREATE PROPERTY Account.money INTEGER (min 0);
+  CREATE INDEX ON Account (owner) UNIQUE;
+  INSERT INTO Account SET owner = 'Asha', money = 100;
+  INSERT INTO Account SET owner = 'Ben', money = 20;
+statement: |
+  BEGIN;
+  UPDATE Account SET money = money - 30 WHERE owner = 'Asha';
+  UPDATE Account SET money = money + 30 WHERE owner = 'Ben';
+  COMMIT;
+expected: |
+  [{ "operation": "commit" }]

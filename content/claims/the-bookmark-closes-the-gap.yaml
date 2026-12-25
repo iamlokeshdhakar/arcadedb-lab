@@ -1,0 +1,8 @@
+id: the-bookmark-closes-the-gap
+statement: "Every answer carries a bookmark in the header `X-ArcadeDB-Commit-Index`. Send it with your next read as `X-ArcadeDB-Read-After`, and the node waits for that write, by default for up to 10 seconds."
+evidence:
+  - { level: tested, run: read-after-a-write, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-ha-bookmark-wait, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-read-levels, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-quorum-timeout, checkedOn: 2026-12-23 }
+docsDisagree: false

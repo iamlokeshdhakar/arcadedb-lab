@@ -1,0 +1,5 @@
+id: graphql-is-a-subset
+statement: "ArcadeDB supports only a part of GraphQL."
+evidence:
+  - { level: documented, source: docs-graphql-subset, checkedOn: 2026-12-23 }
+docsDisagree: false

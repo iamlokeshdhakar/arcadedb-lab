@@ -1,0 +1,67 @@
+{
+  "scenario": "reviews-by-word",
+  "hash": "d190b1125a274a007ffa2bf3b7d2f81593d634e44cb6a7a96b1275ae0cc99cbf",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "place": "Palm Beach",
+          "text": "A quiet beach with a small hotel"
+        },
+        {
+          "place": "Rocky Bay",
+          "text": "The beach is loud, the music is loud"
+        },
+        {
+          "place": "Sea View",
+          "text": "Quiet nights, quiet mornings, and the quiet beach below"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "place": "Hill House",
+          "text": "Quiet rooms and a long walk to the station"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "place": "Sea View",
+          "score": 1.3160549
+        },
+        {
+          "place": "Palm Beach",
+          "score": 1.1139705
+        },
+        {
+          "place": "Rocky Bay",
+          "score": 0.52763593
+        },
+        {
+          "place": "Hill House",
+          "score": 0.50122476
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

@@ -1,0 +1,10 @@
+id: a-type-name-is-taken-once
+title: "Create the same type again"
+language: sql
+after: a-record-knows-its-type
+database: Travel
+statement: |
+  CREATE DOCUMENT TYPE Booking;
+outcome: error
+expected: |
+  Type Booking already exists

@@ -1,0 +1,15 @@
+id: a-record-is-born
+title: "Two records, side by side"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+  INSERT INTO City SET name = 'Goa';
+  INSERT INTO City SET name = 'Pune';
+statement: |
+  SELECT @rid, name FROM City;
+expected: |
+  [
+    { "@rid": "#1:0", "name": "Goa" },
+    { "@rid": "#1:1", "name": "Pune" }
+  ]

@@ -1,0 +1,7 @@
+id: sub-types-inherit-the-rules
+statement: "A sub type inherits the properties, rules and indexes. A unique index on the super type holds across all sub types."
+evidence:
+  - { level: tested, run: a-rule-is-inherited, checkedOn: 2026-12-23 }
+  - { level: tested, run: one-name-for-all-places, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-inheritance-inherits, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,5 @@
+id: merge-finds-or-creates
+statement: "`MERGE` finds the pattern, or creates it if it isn’t there."
+evidence:
+  - { level: tested, run: merge-in-cypher, checkedOn: 2026-12-23 }
+docsDisagree: false

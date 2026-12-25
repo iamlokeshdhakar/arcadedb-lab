@@ -1,0 +1,9 @@
+id: docs-files-do-not-shrink
+kind: docs
+title: "SQL, disk space of deleted records"
+verifies: "That files keep their size, and what makes them smaller"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-database-admin.adoc
+lines: "443-449"
+contains: "The space of a deleted record is reused"

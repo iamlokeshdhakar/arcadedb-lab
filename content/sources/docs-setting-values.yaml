@@ -1,0 +1,9 @@
+id: docs-setting-values
+kind: docs
+title: "Settings, values"
+verifies: "That a value that can’t be read is refused with a warning"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "51-53"
+contains: "A setting of type `Boolean` accepts only `true` or `false`"

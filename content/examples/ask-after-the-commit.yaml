@@ -1,0 +1,9 @@
+id: ask-after-the-commit
+title: "Ask again without the number"
+language: bash
+after: commit-over-http
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hall \
+    -d '{ "language": "sql", "command": "SELECT count(*) AS seats FROM Seat" }'
+expected: |
+  …"seats":2…

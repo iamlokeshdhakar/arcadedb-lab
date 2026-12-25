@@ -1,0 +1,11 @@
+id: redis-values-and-a-restart
+title: A Redis value and a restart
+language: steps
+script: redis-values-and-a-restart
+statement: |
+  Set a value with the Redis language and read it back.
+  Stop the server and start it again.
+  Read the value once more.
+expected: |
+  Before the restart: v
+  After the restart: nothing

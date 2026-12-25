@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-sort-that-is-too-large
+writtenBy: example-harness
+example: a-sort-that-is-too-large
+exampleHash: 0faea311ad5601d8a637252ef132b953be9b8739e2f93ae3a4379576396f24a7
+scriptHash: 6d1a476a3d9c7a435a3f6faeb98fafeb7fd0998a8443e428e9d1043dd08337f4
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:59:46.010Z
+endedAt: 2026-12-23T11:59:48.800Z
+result: pass
+output: >-
+  SELECT nr, note FROM Purchase ORDER BY price
+    500 Cannot execute command. Query heap budget exceeded: the in-heap ORDER BY needs 8.45KB more, and its query would hold more than the whole budget of 16.00MB the buffers of all the running queries share. Reduce what the query buffers in heap (a LIMIT, a more selective filter, an index on the ORDER BY) or set arcadedb.queryMaxHeapRAM to increase the budget
+  SELECT nr, note FROM Purchase ORDER BY price LIMIT 10
+    200 10 rows

@@ -1,0 +1,67 @@
+{
+  "scenario": "photos-by-likeness",
+  "hash": "405cbfd66b5e634805ab4ca13f0416a8af0681f76ab462b73c90d7e753676e41",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "title": "Sunset at the beach",
+          "features": [0.9, 0.1, 0]
+        },
+        {
+          "title": "Waves at noon",
+          "features": [0.8, 0.3, 0.1]
+        },
+        {
+          "title": "Snow on the pass",
+          "features": [0, 0.2, 0.9]
+        },
+        {
+          "title": "Mountain hut",
+          "features": [0.1, 0.4, 0.8]
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "title": "Sunset at the beach",
+          "distance": 0.008866787
+        },
+        {
+          "title": "Waves at noon",
+          "distance": 0.009830236
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "title": "Snow on the pass",
+          "distance": 0.0070722103
+        },
+        {
+          "title": "Mountain hut",
+          "distance": 0.0712986
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

@@ -1,0 +1,65 @@
+id: from-step-to-step
+lab: query-playground
+order: 2
+group: Plans
+title: From step to step
+goal: What happens between your question and the answer? Follow 5,000 members through the steps of a plan.
+seed:
+  - statement: CREATE VERTEX TYPE Member BUCKETS 1
+  - statement: CREATE PROPERTY Member.age INTEGER
+  - language: sqlscript
+    statement: |-
+      LET $i = 0;
+      WHILE ($i < 5000) {
+        INSERT INTO Member SET name = 'M' + $i, age = 18 + ($i % 70), city = 'City ' + ($i % 7);
+        LET $i = $i + 1;
+      }
+steps:
+  - title: Three cities
+    text: Which three cities have the most members over 80? PROFILE runs the question and shows its steps, with their times.
+    statement: |-
+      SELECT city, count(*) AS members
+      FROM Member
+      WHERE age > 80
+      GROUP BY city
+      ORDER BY members DESC
+      LIMIT 3
+    mode: profile
+    predict:
+      question: 497 members are over 80. How many does the first step read?
+      options: ["497", "5,000"]
+      answer: "5,000"
+    note: Without an index, it has to look at every member. The later steps count, sort and work only with what is left. In SQL, PROFILE shows the plan in place of the answer. Press “Keep for comparison” to have it beside the next one.
+    expect: { contains: [SCAN WITH FILTER BUCKET, CALCULATE AGGREGATE PROJECTIONS, ORDER BY] }
+  - title: Add an index
+    text: The question asks for the age, so this index covers the age.
+    statement: CREATE INDEX ON Member (age) NOTUNIQUE
+    note: All 5,000 members have an entry now.
+    expect: { rows: 1 }
+  - title: Run it again
+    text: The same question again. What changes in the plan, and what stays?
+    statement: |-
+      SELECT city, count(*) AS members
+      FROM Member
+      WHERE age > 80
+      GROUP BY city
+      ORDER BY members DESC
+      LIMIT 3
+    mode: profile
+    note: "Only the beginning is new: it finds 497 entries in the index and reads only those members, one in ten. The later steps do the same as before. Times jump from run to run, so don’t trust a single one."
+    expect:
+      { contains: [FETCH FROM INDEX, CALCULATE AGGREGATE PROJECTIONS], absent: [SCAN WITH FILTER BUCKET] }
+  - title: In Cypher
+    text: The same question in the other language. Here, PROFILE shows the answer too.
+    language: opencypher
+    statement: |-
+      MATCH (m:Member)
+      WHERE m.age > 80
+      RETURN m.city AS city, count(*) AS members
+      ORDER BY members DESC
+      LIMIT 3
+    mode: profile
+    note: "Cypher has a planner of its own. It guesses how many rows each step will find, and picks the plan with the lowest cost. A guess can be wrong: it expected 1,500 members, and 497 came."
+    expect: { contains: ["Cost-Based Optimizer"] }
+lessons: [read-an-explain-plan, use-profile-safely, two-planners-compared]
+basis: [QL-7, IX-5, IX-6]

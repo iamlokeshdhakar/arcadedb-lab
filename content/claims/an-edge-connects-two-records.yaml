@@ -1,0 +1,5 @@
+id: an-edge-connects-two-records
+statement: "In a graph, an edge connects two vertices, and by default a query can follow it in both directions."
+evidence:
+  - { level: tested, run: who-was-in-the-same-city, checkedOn: 2026-12-23 }
+docsDisagree: false

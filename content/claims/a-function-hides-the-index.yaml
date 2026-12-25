@@ -1,0 +1,6 @@
+id: a-function-hides-the-index
+statement: "A function around a property keeps an ordinary index from being used."
+evidence:
+  - { level: tested, run: a-slow-search, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-same-search-with-the-index, checkedOn: 2026-12-23 }
+docsDisagree: false

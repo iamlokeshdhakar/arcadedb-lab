@@ -1,0 +1,6 @@
+id: rights-come-from-groups
+statement: "A user gets rights through a group, for each database on its own. A new server has the groups `admin`, `crud` and `readonly`."
+evidence:
+  - { level: tested, run: what-the-reader-may-do, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-first-groups, checkedOn: 2026-12-23 }
+docsDisagree: false

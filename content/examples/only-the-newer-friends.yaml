@@ -1,0 +1,9 @@
+id: only-the-newer-friends
+title: "Only friends since 2020 or later"
+language: sql
+after: three-directions
+database: Travel
+statement: |
+  SELECT name, outE('Knows')[since >= 2020].inV().name AS newer FROM Person WHERE name = 'Asha';
+expected: |
+  [{ "name": "Asha", "newer": ["Chen"] }]

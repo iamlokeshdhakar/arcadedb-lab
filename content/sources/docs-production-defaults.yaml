@@ -1,0 +1,9 @@
+id: docs-production-defaults
+kind: docs
+title: "Server, production mode"
+verifies: "What the mode changes by itself"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/server.adoc
+lines: "173-177"
+contains: "When the server starts in `production` mode, ArcadeDB automatically applies"

@@ -1,0 +1,13 @@
+id: only-close-photos
+title: "Nothing farther than 0.1"
+language: sql
+after: a-search-always-finds-something
+database: Travel
+statement: |
+  SELECT title, distance.format('%.4f') AS distance
+  FROM (SELECT expand(vector.neighbors('Photo[features]', [0.85, 0.2, 0.05], 5, { maxDistance: 0.1 })));
+expected: |
+  [
+    { "title": "Sunset at the beach", "distance": "0.0089" },
+    { "title": "Waves at noon", "distance": "0.0098" }
+  ]

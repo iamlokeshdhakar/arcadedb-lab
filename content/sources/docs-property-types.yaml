@@ -1,0 +1,9 @@
+id: docs-property-types
+kind: docs
+title: "SQL, create property, supported types"
+verifies: "Which data types a property can have"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-properties.adoc
+lines: "203-219"
+contains: "ArcadeDB supports the following data types for standard properties"

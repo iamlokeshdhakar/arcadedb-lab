@@ -1,0 +1,9 @@
+id: docs-close-database
+kind: docs
+title: "HTTP API, databases on demand"
+verifies: "That a closed database stays closed until open database or a restart"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "716-719"
+contains: "A database closed with the `close database` server command is the exception"

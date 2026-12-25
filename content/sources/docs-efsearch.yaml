@@ -1,0 +1,9 @@
+id: docs-efsearch
+kind: docs
+title: "Vector search, efSearch"
+verifies: "What the width of a search changes"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/vector-search.adoc
+lines: "446"
+contains: "The `efSearch` parameter"

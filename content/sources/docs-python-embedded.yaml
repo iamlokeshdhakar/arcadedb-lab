@@ -1,0 +1,9 @@
+id: docs-python-embedded
+kind: docs
+title: "Python, the embedded package"
+verifies: "That a Python program can open a database without a server"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/python-embedded.adoc
+lines: "4"
+contains: "The embedded bindings run the ArcadeDB engine inside your Python process"

@@ -1,0 +1,9 @@
+id: code-retry-attempts
+kind: source-code
+title: "RetryStep.java"
+verifies: "That the number counts all attempts"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/RetryStep.java
+lines: "85"
+contains: "for (int attempt = 0; attempt < retries; attempt++)"

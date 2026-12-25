@@ -1,0 +1,16 @@
+id: a-container-that-keeps-its-data
+title: "Start it with volumes and a limit"
+language: bash
+needs: nothing
+statement: |
+  docker run -d --name shop-db --restart unless-stopped \
+    -p 127.0.0.1:2480:2480 \
+    --memory 4g --stop-timeout 60 \
+    -v shop-databases:/home/arcadedb/databases \
+    -v shop-config:/home/arcadedb/config \
+    -v shop-backups:/home/arcadedb/backups \
+    -v shop-log:/home/arcadedb/log \
+    -v "$PWD/root-password:/run/secrets/root-password:ro" \
+    -e ARCADEDB_SETTINGS="-Darcadedb.server.mode=production -Darcadedb.server.rootPasswordPath=/run/secrets/root-password" \
+    arcadedata/arcadedb:{{version}}
+notRun: "The machine that records the runs can’t reach Docker Hub, so nothing here was run. The commands follow the official docs and the Dockerfile of the release."

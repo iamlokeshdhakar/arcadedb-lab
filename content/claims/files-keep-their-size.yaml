@@ -1,0 +1,7 @@
+id: files-keep-their-size
+statement: "Deleting records doesn’t make a file smaller. New records of the same type can use the free space."
+evidence:
+  - { level: tested, run: space-is-used-again, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-reuse-mode, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-files-do-not-shrink, checkedOn: 2026-12-23 }
+docsDisagree: false

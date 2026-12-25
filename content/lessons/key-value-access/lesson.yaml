@@ -1,0 +1,55 @@
+id: key-value-access
+title: "Key-value access"
+audience: beginner
+status: published
+prerequisites: [the-document-model]
+outcomes:
+  - "Explain why key-value here is a RID or an indexed lookup, and what Redis commands keep in memory"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [QL-4, QL-5]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-key-is-an-indexed-property,
+    upsert-stores-under-a-key,
+    redis-hash-commands-read-records,
+    simple-redis-values-live-in-memory,
+  ]
+examples: [a-cart-by-its-key, a-key-is-taken-once, store-under-a-key, ask-for-the-content, a-cart-with-redis]
+question: "What if you only ever ask for one thing by its name?"
+limits:
+  - "An `UPSERT` needs the unique index on its key. Without it, ArcadeDB refuses the statement, because two programs could create the same key at the same moment."
+furtherReading: []
+selfCheck:
+  - question: "Where does ArcadeDB keep the carts of this lesson?"
+    options:
+      - text: "In a type, like any other record"
+        correct: true
+        explanation: "The unique index makes the lookup by key fast."
+      - text: "In the memory of the server"
+        explanation: "That is where `SET` and `GET` of Redis work. A cart is a stored record."
+      - text: "In a separate key-value store"
+        explanation: "There is none. The docs describe key-value as a way to use ordinary records."
+  - question: "A program stores a login code with the Redis command SET. The server restarts. What happens to the code?"
+    options:
+      - text: "It is still there"
+        explanation: "Only the commands that work on records store something."
+      - text: "It is gone"
+        correct: true
+        explanation: "`SET` keeps values in memory only."
+      - text: "It is saved as a record before the stop"
+        explanation: "`SET` doesn’t touch the database. The commands that work on records name a type, such as `HSET`."
+  - question: "Why does UPDATE … UPSERT need a condition on the key?"
+    options:
+      - text: "It has to know which record to change or to create"
+        correct: true
+        explanation: "If a record has that key, it is changed. If none has it, a new one is created with it."
+      - text: "To make the update faster"
+        explanation: "It decides what happens, not only how fast."
+      - text: "To check whether the new value is allowed"
+        explanation: "The condition doesn’t look at the new value. It says which record is meant."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

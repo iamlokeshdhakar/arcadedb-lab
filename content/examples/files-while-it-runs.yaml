@@ -1,0 +1,26 @@
+id: files-while-it-runs
+title: "The folder of a database, running and stopped"
+language: steps
+script: files-while-it-runs
+statement: |
+  Create a type with an index, two graph types and one record.
+  List the files. Stop the server and list them again.
+expected: |
+  While the server runs
+    City_0.1.65536.v0.bucket
+    City_0_….2.262144.v1.umtidx
+    Knows_0.6.65536.v0.bucket
+    Person_0.3.65536.v0.bucket
+    Person_0_in_edges.5.65536.v0.bucket
+    Person_0_out_edges.4.65536.v0.bucket
+    configuration.json
+    database.lck
+    dictionary.0.65536.v2.dict
+    schema.json
+    schema.prev.json
+    txlog_….wal
+  After a normal stop
+    gone: database.lck
+    gone: txlog_….wal
+    new:  last-tx-id.bin
+    new:  statistics.json

@@ -1,0 +1,40 @@
+id: why-indexes-exist
+title: "Why indexes exist"
+audience: beginner
+status: published
+prerequisites: [filter-sort-and-page]
+outcomes:
+  - "Compare a scan with a lookup"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: [IX-5]
+  needsResearch: false
+  generalTheory: false
+claims: [an-index-spares-reading, an-index-costs-at-every-write, some-indexes-are-not-worth-it]
+examples: [find-without-an-index, find-with-an-index]
+question: "Why does a search get slow, and what does an index do about it?"
+limits:
+  - "There are special indexes for words, places and meanings. You met them in [Full-text search](/learn/data-models/full-text-search), [Geospatial data](/learn/data-models/geospatial-data) and [Vector search](/learn/data-models/vector-search)."
+furtherReading: []
+selfCheck:
+  - question: "A type has 200 records and you search it twice a day. Do you need an index?"
+    options:
+      - text: "Only if the records change often"
+        explanation: "That speaks against it. Each change has to update the index."
+      - text: "No"
+        correct: true
+        explanation: "Reading 200 records is quick."
+      - text: "Yes, always"
+        explanation: "The gain would be too small to notice."
+  - question: "You have an index on each of 8 properties. What do you pay for that?"
+    options:
+      - text: "Each search reads all 8 indexes"
+        explanation: "A search goes to the index that fits. It is the writing that touches all eight."
+      - text: "Nothing, unused indexes sleep"
+        explanation: "They are updated, whether you use them or not."
+      - text: "Each new record updates 8 indexes"
+        correct: true
+        explanation: "Writing gets slower with every index."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

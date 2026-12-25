@@ -1,0 +1,5 @@
+id: a-text-index-holds-word-stems
+statement: "A full-text index holds the words that the analyzer made of the text, not the text itself."
+evidence:
+  - { level: tested, run: words-in-an-index, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,76 @@
+## One trip, four shapes.
+
+Asha travels to Pune and then to Goa. That is one small fact, and you can write it down in more than one shape.
+
+A **data model** is the shape in which a database keeps your data. Four of them are common:
+
+<Diagram
+  title="The same trip in four models"
+  kind="simplified"
+  description="Relational: one table for trips and one for stops, joined by the trip number. Document: one record that holds its stops. Graph: Asha connected to Pune and to Goa. Key-value: one key that leads to one value."
+>
+  <FourModels />
+</Diagram>
+
+None of them is the right one for everything. Each makes some questions easy and others hard.
+
+## Relational: tables that refer to each other.
+
+Each kind of thing gets its own table: one for trips, one for stops. A row in the second table names the trip it belongs to. When you need both, the database puts them together again. SQL calls that a `JOIN`.
+
+- **It fits** when the data is regular and you will ask many different questions.
+- **It costs** you that one thing is spread over several tables.
+
+PostgreSQL and MySQL are relational databases. ArcadeDB is not one, even though it speaks a form of SQL. You will see the difference later in this lesson.
+
+## Document: everything about one thing together.
+
+A **document** is a record that can hold lists and smaller records. The trip and its stops stay in one piece.
+
+<Example id="a-trip-as-one-document" />
+
+<Claim id="a-document-holds-lists-and-records" />
+
+- **It fits** when you mostly read or write the whole thing at once, such as an order, a profile or an article.
+- **It costs** you extra work when the same fact stands in many documents. If a city changes its name, every trip has to change.
+
+## Graph: the connections matter most.
+
+A **graph** has two kinds of records. A **vertex** is a thing, such as a person or a city. An **edge** connects two of them and says how.
+
+Who else was in a city that Asha visited? In a graph, you follow the edges from Asha to Goa and from Goa to everyone else who was there. The query even looks a little like that path. It is written in Cypher, a language for graphs.
+
+<Example id="who-was-in-the-same-city" />
+
+<Claim id="an-edge-connects-two-records" />
+
+- **It fits** when you ask how things are connected, and even more when the path has many steps.
+- **It costs** you little when connections don’t matter, but then it gains you nothing either.
+
+In ArcadeDB, links and edges also take the place of the `JOIN` that relational databases use:
+
+<Example id="no-join-in-sql" />
+
+<Claim id="sql-here-has-no-join" />
+
+## Key-value: one key, one value.
+
+This is the simplest model. You hand in a key and get back what is stored under it, like a coat check with a ticket.
+
+- **It fits** when you always know the key, for example the number of a session or a shopping cart.
+- **It costs** you every other question. “Which carts hold a tent?” has no key.
+
+In ArcadeDB, you use a property with an index for this. <LessonLink id="key-value-access" /> shows how.
+
+## Choose by the question you ask most.
+
+Start from the questions. The data itself fits into any of the four.
+
+| You mostly ask…                                       | A good first choice |
+| ----------------------------------------------------- | ------------------- |
+| “Show me this order with everything in it.”           | Document            |
+| “Who knows someone who knows Asha?”                   | Graph               |
+| “What is stored under this session number?”           | Key-value           |
+| “Sales by month, by region, by product, by whatever.” | Relational          |
+
+<Insight>Don’t ask which model your data has. Ask which question has to be easy.</Insight>

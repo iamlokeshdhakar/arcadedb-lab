@@ -1,0 +1,9 @@
+id: code-users-file
+kind: source-code
+title: "SecurityUserFileRepository.java, FILE_NAME"
+verifies: "The name of the file with the users"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/security/SecurityUserFileRepository.java
+lines: "45"
+contains: '"server-users.jsonl"'

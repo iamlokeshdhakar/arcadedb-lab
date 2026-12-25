@@ -1,0 +1,48 @@
+id: unique-and-composite-indexes
+title: "Unique and composite indexes"
+audience: intermediate
+status: published
+prerequisites: [create-inspect-and-drop-an-index]
+outcomes:
+  - "Order the properties of a composite index"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: [IX-1]
+  needsResearch: false
+  generalTheory: false
+claims: [a-unique-index-refuses-a-second, a-unique-index-ignores-missing-values, the-first-property-decides]
+examples:
+  [
+    a-second-goa,
+    a-unique-index-too-late,
+    two-cities-without-a-name,
+    both-properties,
+    only-the-first-property,
+    only-the-second-property,
+  ]
+question: "How do you forbid duplicates, and how do you index two things at once?"
+limits:
+  - "`UNIQUE` on two properties means that the pair is unique. Each value alone may come back. If only one of the two is missing, the pair still counts, so a second record with the same value and the same gap is refused."
+furtherReading: []
+selfCheck:
+  - question: "There is an index on (city, street). Which search can’t use it?"
+    options:
+      - text: "city = 'Goa'"
+        explanation: "The first property is enough."
+      - text: "city = 'Goa' AND street = 'Main'"
+        explanation: "Both together are what this index is made for."
+      - text: "street = 'Main'"
+        correct: true
+        explanation: "The street alone is scattered over all cities."
+  - question: "mail has a UNIQUE index. Can two people have no mail address?"
+    options:
+      - text: "Yes"
+        correct: true
+        explanation: "Records without a value aren’t in the index."
+      - text: "No, that would be a duplicate"
+        explanation: "A missing value doesn’t count as a value."
+      - text: "Only if the index is NOTUNIQUE"
+        explanation: "That isn’t needed. A UNIQUE index allows many records without a value."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

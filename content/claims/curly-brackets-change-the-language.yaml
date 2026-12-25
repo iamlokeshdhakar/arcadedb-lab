@@ -1,0 +1,6 @@
+id: curly-brackets-change-the-language
+statement: "`{cypher}` in front of a statement sends it as Cypher."
+evidence:
+  - { level: tested, run: psql-in-cypher, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-pg-other-languages, checkedOn: 2026-12-23 }
+docsDisagree: false

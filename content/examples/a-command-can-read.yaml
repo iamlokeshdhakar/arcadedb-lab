@@ -1,0 +1,9 @@
+id: a-command-can-read
+title: Send a read to the command address
+language: bash
+after: the-write-did-not-happen
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hello \
+    -d '{ "language": "sql", "command": "SELECT visits FROM City" }'
+expected: |
+  {"user":"root","result":[{"visits":3}],"limit":20000,"returned":1,"truncated":false}

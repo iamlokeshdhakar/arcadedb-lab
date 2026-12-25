@@ -1,0 +1,9 @@
+id: docs-pg-max-rows
+kind: docs
+title: "Settings, postgres.queryMaxRows"
+verifies: "That an answer has a size limit"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "371"
+contains: "|`postgres.queryMaxRows`|"

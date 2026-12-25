@@ -1,0 +1,9 @@
+id: code-command-handler
+kind: source-code
+title: "PostCommandHandler.java, executeCommand"
+verifies: "That `/command` calls the write side of the engine"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/http/handler/PostCommandHandler.java
+lines: "575-580"
+contains: "protected ResultSet executeCommand("

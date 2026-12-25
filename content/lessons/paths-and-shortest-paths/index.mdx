@@ -1,0 +1,67 @@
+## Short in what way?
+
+You want to go from Mumbai to Goa. The shortest way can be the one with the fewest roads, or the one with the fewest kilometers. ArcadeDB has a function for each.
+
+This time, the vertices are towns and the edges are roads with their length:
+
+<Diagram
+  title="Roads between four towns"
+  kind="simplified"
+  description="Mumbai to Pune, 150 kilometers. Pune to Goa, 450. Pune to Kolhapur, 230. Kolhapur to Goa, 210."
+>
+  <Network
+    nodes={[
+      { id: "mumbai", text: "Mumbai", x: 55, y: 30, tone: "strong" },
+      { id: "pune", text: "Pune", x: 265, y: 30 },
+      { id: "kolhapur", text: "Kolhapur", x: 55, y: 165 },
+      { id: "goa", text: "Goa", x: 265, y: 165, tone: "strong" },
+    ]}
+    edges={[
+      { from: "mumbai", to: "pune", text: "150" },
+      { from: "pune", to: "goa", text: "450" },
+      { from: "pune", to: "kolhapur", text: "230" },
+      { from: "kolhapur", to: "goa", text: "210" },
+    ]}
+  />
+</Diagram>
+
+The kilometers are made up to keep the sums easy.
+
+## The fewest roads, or the fewest kilometers.
+
+`shortestPath` finds the way with the **fewest roads**. Tell it the start, the end, the direction and the edge type:
+
+<Example id="the-fewest-roads" />
+
+That is 2 roads and 600 kilometers. `dijkstra` finds the way with the **fewest kilometers**. After the start and the end, you name the property to add up:
+
+<Example id="the-fewest-kilometers" />
+
+3 roads, but 590 kilometers. Both answers are right. They answer different questions.
+
+<Claim id="shortest-path-counts-edges" />
+
+## When there is no way.
+
+The edges point towards Goa. Try the way back:
+
+<Example id="no-way-back" />
+
+<Claim id="no-path-is-an-empty-list" />
+
+For roads that go both ways, say so:
+
+<Example id="both-directions-for-the-way-back" />
+
+## Always write the direction.
+
+If you leave it out, the two functions behave differently. `dijkstra` found no way back. `shortestPath` does, without being told to:
+
+<Example id="no-direction-given" />
+
+<Claim id="the-default-directions-differ" />
+
+<Insight>
+  Decide first what “short” means. `shortestPath` counts steps, `dijkstra` adds up a property. And always
+  write the direction.
+</Insight>

@@ -1,0 +1,5 @@
+id: a-backup-holds-finished-work
+statement: "A backup runs while others read and write. It holds every transaction that was finished before it began."
+evidence:
+  - { level: documented, source: docs-backup-non-stop, checkedOn: 2026-12-23 }
+docsDisagree: false

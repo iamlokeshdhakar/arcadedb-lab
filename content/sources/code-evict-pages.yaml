@@ -1,0 +1,9 @@
+id: code-evict-pages
+kind: source-code
+title: "PageManager.java, evictOldestPages"
+verifies: "That the pages that were not used for the longest time leave first"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/PageManager.java
+lines: "3353"
+contains: "private synchronized void evictOldestPages("

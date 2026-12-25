@@ -1,0 +1,51 @@
+## Four steps, always in this order.
+
+A search in your shop takes seconds. It is tempting to add an index and hope. This is quicker:
+
+1. **Is it really this query?** Run it alone, a few times.
+2. **`EXPLAIN` it.** Look at the first step.
+3. **Find the reason** in the list below, and change one thing.
+4. **`EXPLAIN` again**, then measure with `PROFILE`.
+
+## The index is there, but it isn’t used.
+
+The shop looks up purchases by e-mail address. There is an index on `mail`, and still it is slow:
+
+<Example id="a-slow-search" />
+
+`SCAN`: every purchase is read. The index holds each address as it was stored. It doesn’t know what `toLowerCase()` would make of it.
+
+Store the address in small letters from the start. Then you can leave the function out:
+
+<Example id="the-same-search-with-the-index" />
+
+<Claim id="a-function-hides-the-index" />
+
+## One half of an OR has no index.
+
+Now somebody searches by mail or by number. `nr` has no index:
+
+<Example id="an-or-without-an-index" />
+
+`SCAN` again. The index finds the mail, but purchase 2 could be anywhere, so all of them are read.
+
+<Claim id="an-or-needs-both-indexes" />
+
+So an index on `nr` helps.
+
+## What to look for.
+
+Find your plan on the left:
+
+| You see                                                 | Likely reason                | Try                                                  |
+| ------------------------------------------------------- | ---------------------------- | ---------------------------------------------------- |
+| `SCAN`, no index on the property                        | There is none                | <LessonLink id="create-inspect-and-drop-an-index" /> |
+| `SCAN`, though there is an index                        | A function, `<>`, or an `OR` | <LessonLink id="equality-and-range-lookups" />       |
+| `FETCH FROM INDEX`, then a filter that throws much away | The index leaves too many    | <LessonLink id="unique-and-composite-indexes" />     |
+| A small query in `LET` for each record                  | It runs once for each record | <LessonLink id="combine-data-without-join" />        |
+| Everything is fast, but the answer is huge              | You ask for too much         | Fewer properties, and `LIMIT`                        |
+
+<Insight>
+  Don’t guess. The plan names the step, the step names the reason. Change one thing at a time, or you won’t
+  know what helped.
+</Insight>

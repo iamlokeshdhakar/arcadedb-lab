@@ -1,0 +1,6 @@
+id: a-swap-works
+statement: "`SET a = b, b = a` swaps the two values."
+evidence:
+  - { level: tested, run: swap-two-values, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-update-swap, checkedOn: 2026-12-23 }
+docsDisagree: false

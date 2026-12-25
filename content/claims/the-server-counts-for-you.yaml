@@ -1,0 +1,6 @@
+id: the-server-counts-for-you
+statement: "The server counts pages, conflicts, waiting requests and more. You find the numbers at `/api/v1/server?mode=default` and in Studio."
+evidence:
+  - { level: tested, run: signs-of-a-limit, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-server-info, checkedOn: 2026-12-23 }
+docsDisagree: false

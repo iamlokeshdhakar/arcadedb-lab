@@ -1,0 +1,9 @@
+id: docs-server-info
+kind: docs
+title: "HTTP API, server information"
+verifies: "That the server reports its metrics"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "615-619"
+contains: "===== Get server information (GET)"

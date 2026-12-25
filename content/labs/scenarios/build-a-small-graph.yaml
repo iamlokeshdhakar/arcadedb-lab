@@ -1,0 +1,41 @@
+id: build-a-small-graph
+lab: graph-visualizer
+order: 1
+group: Walk
+title: Build a small graph
+goal: How do two people become a graph, and does it matter which way a connection points?
+seed:
+  - statement: CREATE VERTEX TYPE Person
+  - statement: CREATE EDGE TYPE Knows
+  - statement: INSERT INTO Person SET name = 'Ana'
+steps:
+  - title: Add Ben
+    text: In a graph, each person is a vertex. A vertex is a record too, so INSERT stores it.
+    statement: INSERT INTO Person SET name = 'Ben'
+    note: "Ben is stored, with the RID `#1:1`. Nothing connects Ben and Ana yet."
+    expect: { rows: 1, contains: [Ben] }
+  - title: Connect Ana to Ben
+    text: An edge connects two vertices. It has a direction, and it can hold data of its own, here a year.
+    statement: |-
+      CREATE EDGE Knows
+      FROM (SELECT FROM Person WHERE name = 'Ana')
+      TO (SELECT FROM Person WHERE name = 'Ben')
+      SET since = 2020
+    note: "`@out` says where the edge begins: `#1:0` is Ana. `@in` says where it ends: `#1:1` is Ben."
+    expect: { rows: 1, contains: ["@out", "@in", "2020"] }
+  - title: Walk from Ana
+    text: Start at Ana and follow every edge that leaves Ana, one step far.
+    walk: { from: { type: Person, name: Ana }, direction: out, edge: Knows, depth: 1 }
+    note: "Two rows. `depth` counts the steps: 0 for Ana, where you started, and 1 for Ben."
+    expect: { rows: 2, contains: [Ana, Ben] }
+  - title: Walk from Ben
+    text: The edge points from Ana to Ben. Now start at Ben, and again follow only the edges that leave.
+    walk: { from: { type: Person, name: Ben }, direction: out, edge: Knows, depth: 1 }
+    predict:
+      question: Will Ana be reached?
+      options: ["Yes", "No"]
+      answer: "No"
+    note: "Only Ben is there, because no edge leaves Ben. You don’t need a second edge for the way back: follow this one against its direction, or both ways, and you reach Ana."
+    expect: { rows: 1, contains: [Ben], absent: [Ana] }
+lessons: [create-vertices-and-edges, direction-and-edge-properties]
+basis: [GR-1, GR-2]

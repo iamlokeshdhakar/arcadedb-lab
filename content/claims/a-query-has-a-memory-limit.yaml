@@ -1,0 +1,6 @@
+id: a-query-has-a-memory-limit
+statement: "A query that needs more memory than all queries may have is refused with `500`. If only the others hold too much right now, the answer is `503`, and it can work a moment later."
+evidence:
+  - { level: tested, run: a-sort-that-is-too-large, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-query-budget, checkedOn: 2026-12-23 }
+docsDisagree: false

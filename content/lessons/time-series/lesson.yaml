@@ -1,0 +1,63 @@
+id: time-series
+title: "Time series"
+audience: intermediate
+status: published
+prerequisites: [the-document-model]
+outcomes:
+  - "Store samples and explain why they do not follow the caller’s transaction"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-6]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-sample-has-three-parts,
+    buckets-of-time,
+    samples-can-be-deleted,
+    a-sample-is-stored-at-once,
+    samples-cannot-be-changed,
+  ]
+examples:
+  [
+    a-morning-of-samples,
+    the-average-of-each-hour,
+    a-part-of-the-morning,
+    correct-a-sample-now-refused,
+    delete-a-sample,
+  ]
+question: "How do you store values that never stop coming?"
+limits:
+  - "The times are shown in UTC, because the test server ran in UTC. Yours may use another time zone."
+furtherReading: []
+selfCheck:
+  - question: "A sensor sent a wrong value, and you want to change it. What do you do?"
+    options:
+      - text: "Delete the sample and insert it again"
+        correct: true
+        explanation: "The error message says so too."
+      - text: "Send it inside a transaction and roll back"
+        explanation: "A rollback doesn’t reach samples. They are stored at once."
+      - text: "Use UPDATE"
+        explanation: "It is refused. A sample can’t be changed."
+  - question: "Your program inserts a sample inside a transaction and then rolls back. Is the sample gone?"
+    options:
+      - text: "Yes, unless somebody has already read it"
+        explanation: "Reading makes no difference. The sample was stored the moment it was sent."
+      - text: "Yes, a rollback undoes everything"
+        explanation: "That holds for ordinary records. A sample doesn’t follow the transaction around it."
+      - text: "No, it is still there"
+        correct: true
+        explanation: "It was stored at once, in a small transaction of its own."
+  - question: "The station now measures the wind as well. How do you store its speed?"
+    options:
+      - text: "As a second tag"
+        explanation: "A tag says where a value comes from. The speed is the value itself."
+      - text: "As a second field"
+        correct: true
+        explanation: "It is one more measured value, and a sample can have several fields."
+      - text: "As an edge to the sample"
+        explanation: "A sample isn’t an ordinary record, so no edge can point at it."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

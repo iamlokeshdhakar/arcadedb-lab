@@ -1,0 +1,14 @@
+id: one-row-for-each-stop
+title: "One row for each stop"
+language: sql
+after: two-conditions-on-one-stop
+database: Travel
+statement: |
+  SELECT title, stop.city AS city, stop.nights AS nights
+  FROM (SELECT title, stops AS stop FROM Trip UNWIND stop);
+expected: |
+  [
+    { "title": "Two cities", "city": "Pune", "nights": 2 },
+    { "title": "Two cities", "city": "Goa", "nights": 3 },
+    { "title": "Hills", "city": "Manali", "nights": 4 }
+  ]

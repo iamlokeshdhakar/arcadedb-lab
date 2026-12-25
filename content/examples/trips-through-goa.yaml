@@ -1,0 +1,9 @@
+id: trips-through-goa
+title: "Which trips go through Goa?"
+language: sql
+after: reach-into-a-trip
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE stops.city CONTAINS 'Goa';
+expected: |
+  [{ "title": "Two cities" }]

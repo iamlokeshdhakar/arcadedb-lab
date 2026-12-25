@@ -1,0 +1,9 @@
+id: docs-check-database
+kind: docs
+title: "SQL, CHECK DATABASE"
+verifies: "What the check looks at, and what FIX does"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-database-admin.adoc
+lines: "164-168"
+contains: "Executes an integrity check"

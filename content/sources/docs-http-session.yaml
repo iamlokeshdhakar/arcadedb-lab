@@ -1,0 +1,9 @@
+id: docs-http-session
+kind: docs
+title: "HTTP API, server-side transactions"
+verifies: "How a session is begun, used and ended"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "162-163"
+contains: "A session is created with the <<http-begin,/begin>> request"

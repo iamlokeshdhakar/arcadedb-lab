@@ -1,0 +1,8 @@
+id: from-both-sides
+title: "Start on the right side"
+language: steps
+script: from-both-sides
+statement: |
+  Let 100,000 people follow one artist, and Mia follow three. Ask for the concerts in Oslo of the artists that Mia follows.
+  Begin the query at Mia. Then begin at the concerts and go through all the followers.
+measured: true

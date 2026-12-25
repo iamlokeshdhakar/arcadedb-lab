@@ -1,0 +1,6 @@
+id: a-statement-finds-the-links
+statement: "`FIND REFERENCES` lists the records that hold a link to a record. It reads through the types to find them."
+evidence:
+  - { level: tested, run: find-the-references, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-find-references, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: code-request-id-minute
+kind: source-code
+title: "GlobalConfiguration.java, idempotencyCacheTtlMs"
+verifies: "That an answer is kept for 60 seconds"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "3423-3425"
+contains: "HA_IDEMPOTENCY_CACHE_TTL_MS("

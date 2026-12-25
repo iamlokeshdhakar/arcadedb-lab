@@ -1,0 +1,5 @@
+id: decimals-are-cut-without-a-word
+statement: "A decimal number in an `INTEGER` property loses everything after the point, without an error."
+evidence:
+  - { level: tested, run: a-number-loses-its-rest, checkedOn: 2026-12-23 }
+docsDisagree: false

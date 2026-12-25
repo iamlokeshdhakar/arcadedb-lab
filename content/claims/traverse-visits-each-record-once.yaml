@@ -1,0 +1,6 @@
+id: traverse-visits-each-record-once
+statement: "`TRAVERSE` returns each record once, also when the graph has a circle."
+evidence:
+  - { level: tested, run: everyone-you-can-reach, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-circle-ends-by-itself, checkedOn: 2026-12-23 }
+docsDisagree: false

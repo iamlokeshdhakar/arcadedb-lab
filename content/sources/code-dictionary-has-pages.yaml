@@ -1,0 +1,9 @@
+id: code-dictionary-has-pages
+kind: source-code
+title: "Dictionary.java, the class"
+verifies: "That the dictionary is a file of pages too"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/Dictionary.java
+lines: "73"
+contains: "extends PaginatedComponent"

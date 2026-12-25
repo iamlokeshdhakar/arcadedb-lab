@@ -1,0 +1,9 @@
+id: code-dictionary-names
+kind: source-code
+title: "Dictionary.java, what it holds"
+verifies: "That the dictionary holds the names of types and properties"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/Dictionary.java
+lines: "43-49"
+contains: "type names and property names"

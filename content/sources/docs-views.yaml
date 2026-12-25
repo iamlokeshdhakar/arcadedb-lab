@@ -1,0 +1,9 @@
+id: docs-views
+kind: docs
+title: "Graph analytical views"
+verifies: "What a view is, and what it is for"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/graph-olap.adoc
+lines: "22"
+contains: "A Graph Analytical View is a named, schema-persisted OLAP snapshot"

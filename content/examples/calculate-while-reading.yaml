@@ -1,0 +1,15 @@
+id: calculate-while-reading
+title: "Calculate while you read"
+language: sql
+after: read-by-id
+database: Travel
+statement: |
+  SELECT name, visits * 100 AS points FROM City
+  WHERE visits BETWEEN 2 AND 5
+  ORDER BY points DESC;
+expected: |
+  [
+    { "name": "Goa", "points": 500 },
+    { "name": "Pune", "points": 300 },
+    { "name": "Delhi", "points": 200 }
+  ]

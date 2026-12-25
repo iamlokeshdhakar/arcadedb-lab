@@ -1,0 +1,127 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: start-a-server
+writtenBy: example-harness
+example: start-a-server
+exampleHash: 9552addb2e31bbb273ed789abcc6c05e778591f067dda4ad5a7c521d73bed0d4
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:44.672Z
+endedAt: 2026-12-23T07:07:45.819Z
+result: pass
+output: >-
+  █████╗ ██████╗  ██████╗ █████╗ ██████╗ ███████╗██████╗ ██████╗
+
+  ██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔══██╗
+
+  ███████║██████╔╝██║     ███████║██║  ██║█████╗  ██║  ██║██████╔╝
+
+  ██╔══██║██╔══██╗██║     ██╔══██║██║  ██║██╔══╝  ██║  ██║██╔══██╗
+
+  ██║  ██║██║  ██║╚██████╗██║  ██║██████╔╝███████╗██████╔╝██████╔╝
+
+  ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚═════╝ ╚══════╝╚═════╝ ╚═════╝
+
+  PLAY WITH DATA                                    arcadedb.com
+
+
+  WARNING: Using incubator modules: jdk.incubator.vector
+
+
+  2026-12-23 07:07:44.919 INFO  [ArcadeDBServer] <ArcadeDB_0> ArcadeDB Server v26.12.1 (build
+  137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN) is starting up...
+
+  2026-12-23 07:07:44.925 INFO  [ArcadeDBServer] <ArcadeDB_0> Running on Linux 6.18.44-fc-v5705 - OpenJDK
+  64-Bit Server VM 21.0.13.1
+
+  2026-12-23 07:07:44.943 INFO  [PluginManager] <ArcadeDB_0> Discovered plugin on main class loader: MCPPlugin
+  (auto-discovered)
+
+  2026-12-23 07:07:44.951 INFO  [PluginManager] <ArcadeDB_0> Discovered plugin on main class loader:
+  AutoBackupSchedulerPlugin
+
+  2026-12-23 07:07:44.957 INFO  [PluginManager] <ArcadeDB_0> Plugins directory not found: ./lib/plugins
+
+  2026-12-23 07:07:44.957 INFO  [ArcadeDBServer] <ArcadeDB_0> Starting ArcadeDB Server in development mode
+  with plugins [MCPPlugin, AutoBackupSchedulerPlugin] ...
+
+  2026-12-23 07:07:45.083 INFO  [ArcadeDBServer] <ArcadeDB_0> Metrics Collection Started
+
+  2026-12-23 07:07:45.138 INFO  [ArcadeDBServer] <ArcadeDB_0> Paths - server root: . - config: ./config -
+  databases: ./databases - backups: ./backups
+
+  2026-12-23 07:07:45.144 INFO  [ArcadeDBServer] <ArcadeDB_0> Instance id:
+  adb-678832e0-19a4-47f1-85b4-6d4daa7a33b5
+
+
+  +--------------------------------------------------------------------+
+
+  |                WARNING: FIRST RUN CONFIGURATION                    |
+
+  +--------------------------------------------------------------------+
+
+  | This is the first time the server is running. Please type a        |
+
+  | password of your choice for the 'root' user or leave it blank      |
+
+  | to auto-generate it.                                               |
+
+  |                                                                    |
+
+  | To avoid this message set the environment variable or JVM          |
+
+  | setting `arcadedb.server.rootPassword` to the root password to use.|
+
+  +--------------------------------------------------------------------+
+
+
+  Root password [BLANK=auto generate it]:  *<password>
+
+  Please type the root password for confirmation (copy and paste will not work):  *<password>
+
+
+  2026-12-23 07:07:45.475 INFO  [PluginManager] <ArcadeDB_0> - MCPPlugin plugin started
+
+  2026-12-23 07:07:45.475 INFO  [HttpServer] <ArcadeDB_0> - Starting HTTP Server (host=127.0.0.1 port=[2480,
+  2489] httpsPort=[2490, 2499])...
+
+  2026-12-23 07:07:45.563 INFO  [MCPPlugin] <ArcadeDB_0> MCP server endpoint registered at /api/v1/mcp
+
+  2026-12-23 07:07:45.570 INFO  [undertow] starting server: Undertow - 2.4.4.Final
+
+  2026-12-23 07:07:45.575 INFO  [xnio] XNIO version 3.8.16.Final
+
+  2026-12-23 07:07:45.581 INFO  [nio] XNIO NIO Implementation Version 3.8.16.Final
+
+  2026-12-23 07:07:45.686 INFO  [HttpServer] <ArcadeDB_0> - HTTP Server started (host=127.0.0.1 port=2480
+  httpsPort=2490)
+
+  2026-12-23 07:07:45.687 INFO  [AutoBackupSchedulerPlugin] <ArcadeDB_0> Auto-backup scheduler disabled:
+  ./config/backup.json not found
+
+  2026-12-23 07:07:45.688 INFO  [PluginManager] <ArcadeDB_0> - AutoBackupSchedulerPlugin plugin configured but
+  not active
+
+  2026-12-23 07:07:45.781 INFO  [ArcadeDBServer] <ArcadeDB_0> Available query languages: [java, sql,
+  sqlscript, opencypher, mongo, graphql, redis, cypher, gremlin, js]
+
+  2026-12-23 07:07:45.782 INFO  [ArcadeDBServer] <ArcadeDB_0> ArcadeDB Server started in 'development' mode
+  (CPUs=4 MAXRAM=1024.00MB)
+
+  2026-12-23 07:07:45.783 INFO  [ArcadeDBServer] <ArcadeDB_0> ? ArcadeDB is free and open source, sustained by
+  its community. If it helps you, please consider sponsoring: https://github.com/sponsors/ArcadeData
+
+  2026-12-23 07:07:45.784 INFO  [Arc
+
+  [cut]

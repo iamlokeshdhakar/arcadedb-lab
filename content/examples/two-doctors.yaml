@@ -1,0 +1,12 @@
+id: two-doctors
+title: "Two doctors go home"
+language: steps
+script: two-doctors
+statement: |
+  Asha and Ben are on call. At least one of them has to stay.
+  Both begin a transaction, and both count two doctors on call.
+  Asha takes herself off the list. Ben takes himself off the list.
+  Both commit.
+expected: |
+  READ_COMMITTED: they counted 2 and 2, their commits answered 204 and 204, on call now: 0
+  REPEATABLE_READ: they counted 2 and 2, their commits answered 204 and 204, on call now: 0

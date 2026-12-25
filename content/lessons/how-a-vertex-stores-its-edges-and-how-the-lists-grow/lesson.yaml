@@ -1,0 +1,42 @@
+id: how-a-vertex-stores-its-edges-and-how-the-lists-grow
+title: "How a vertex stores its edges, and how the lists grow"
+audience: advanced
+status: published
+prerequisites: [walking-the-graph-with-sql, the-life-of-a-record]
+outcomes:
+  - "Explain the two list pointers of a vertex"
+  - "Trace the growth of an edge list"
+labs: [{ lab: graph-visualizer }, { lab: storage-explorer }]
+basis:
+  findings: [GR-1, GR-2, GR-3]
+  needsResearch: false
+  generalTheory: false
+claims: [a-vertex-has-two-pointers, lists-grow-in-pieces, the-newest-edge-comes-first]
+examples: [edge-lists-grow]
+question: "Where does ArcadeDB keep the edges of a vertex, and how do these lists grow?"
+limits:
+  - "Lists that were filled by a bulk import can have another order."
+  - "With very many edges, a list is split up. [Supernodes](/learn/graph/supernodes-striping-and-deleting-edges) is about that."
+furtherReading: []
+selfCheck:
+  - question: "A database has 10 million edges. Of these, 5 start at Asha and 7 end at her. How many does ArcadeDB look at for out() on Asha?"
+    options:
+      - text: "All 10 million, unless there is an index"
+        explanation: "No index is needed. The list belongs to the vertex."
+      - text: "5"
+        correct: true
+        explanation: "The address in her record leads straight to the list of outgoing edges."
+      - text: "12"
+        explanation: "Incoming edges are in a list of their own, and out() doesn’t need it."
+  - question: "You want the friends in the order in which they were added. Is out() enough?"
+    options:
+      - text: "No, store a date and use ORDER BY"
+        correct: true
+        explanation: "Only then the order is something you can rely on."
+      - text: "Yes, the oldest comes first"
+        explanation: "It is usually the newest that comes first, and nothing guarantees it."
+      - text: "Yes, if you turn the list around"
+        explanation: "It is usually newest first, but a bulk import can change that."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

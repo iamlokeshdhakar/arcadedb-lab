@@ -1,0 +1,5 @@
+id: a-column-outside-the-group-is-null
+statement: "A property that is neither grouped nor summed up comes back as `null`."
+evidence:
+  - { level: tested, run: a-column-outside-the-group, checkedOn: 2026-12-23 }
+docsDisagree: false

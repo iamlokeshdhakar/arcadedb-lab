@@ -1,0 +1,45 @@
+## Leave a gap.
+
+Your website has a search box. The guest types a name, and you look for the booking. Don’t put the name into the statement. Leave a gap with a colon, and send the value next to it:
+
+<Example id="ask-with-a-parameter" />
+
+`:name` is the gap. `params` says what goes there. The answer is Asha’s booking.
+
+## Why not just glue the text together?
+
+Because you don’t know what people type. Somebody types this instead of a name:
+
+```text
+x" OR "a" = "a
+```
+
+Your program puts it between the quotes:
+
+<Example id="a-name-with-a-trick" />
+
+The text became a part of the question. `"a" = "a"` is always true, and every booking is shown. This attack is called **SQL injection**. In the same way, others can change or delete data.
+
+Now the same text as a parameter:
+
+<Example id="the-trick-as-a-parameter" />
+
+<Claim id="a-parameter-is-only-a-value" />
+
+ArcadeDB looked for a guest with this strange name and found none. As it should be.
+
+## Lists and several values.
+
+<Example id="a-list-as-a-parameter" />
+
+<Claim id="a-parameter-can-be-a-list" />
+
+You can also write `?` for each gap and send the values as a list, in the same order.
+
+## If you forget one.
+
+<Example id="a-forgotten-parameter-new" />
+
+<Claim id="a-forgotten-parameter" />
+
+<Insight>Every value from outside goes into a parameter. Always, even if it looks harmless.</Insight>

@@ -1,0 +1,10 @@
+id: is-it-healthy
+title: "Ask how it is"
+language: bash
+after: a-password-for-the-metrics
+statement: |
+  curl -s -o /dev/null -w "alive: %{http_code}\n" http://localhost:2480/api/v1/health
+  curl -s -o /dev/null -w "ready: %{http_code}\n" http://localhost:2480/api/v1/ready
+expected: |
+  alive: 204
+  ready: 204

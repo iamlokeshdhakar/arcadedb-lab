@@ -1,0 +1,6 @@
+id: a-session-ends-with-an-error
+statement: "After an error, the server refuses everything else in that session, the commit too."
+evidence:
+  - { level: tested, run: an-error-in-the-middle, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-error-ends-the-session, checkedOn: 2026-12-23 }
+docsDisagree: false

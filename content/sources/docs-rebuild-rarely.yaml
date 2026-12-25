@@ -1,0 +1,9 @@
+id: docs-rebuild-rarely
+kind: docs
+title: "SQL, REBUILD INDEX"
+verifies: "That an index needs no rebuild in normal operation"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-indexes.adoc
+lines: "622"
+contains: "During normal operations an index rebuild is not necessary."

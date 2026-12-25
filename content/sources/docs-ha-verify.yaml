@@ -1,0 +1,9 @@
+id: docs-ha-verify
+kind: docs
+title: "HA, verify"
+verifies: "What the three results of a comparison mean"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "1224-1231"
+contains: "`POST /api/v1/cluster/verify/{database}` reports one `status` per peer"

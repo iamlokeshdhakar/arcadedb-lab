@@ -1,0 +1,7 @@
+id: a-normal-stop-closes-in-order
+statement: "Ctrl+C, a plain `kill` and the command `shutdown` all let the server finish and close its databases. `kill -9` doesn’t."
+evidence:
+  - { level: tested, run: three-ways-to-stop, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-shutdown-hook, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-server-stop, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,346 @@
+{
+  "scenario": "the-update-that-got-lost",
+  "hash": "4055dc51b0028926ee421f1f7ef21a8c45e1a2803d056d880672929cd233c7f6",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 10
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "left": 10
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 10
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 7
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 7
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 9
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": []
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 9
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "left": 9
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 9
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 6
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 6
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": false,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": {
+        "kind": "conflict",
+        "message": "Slot rebase not possible on page PageId(lab/1/0) slot 0 (concurrent change to the same record). Please retry the operation"
+      },
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 6
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Lamp",
+            "left": 5
+          }
+        ],
+        "open": []
+      }
+    }
+  ],
+  "graph": null
+}

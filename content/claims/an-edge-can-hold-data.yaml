@@ -1,0 +1,5 @@
+id: an-edge-can-hold-data
+statement: "An edge can have properties of its own, such as the number of nights."
+evidence:
+  - { level: tested, run: what-an-edge-knows, checkedOn: 2026-12-23 }
+docsDisagree: false

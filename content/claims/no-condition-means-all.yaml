@@ -1,0 +1,6 @@
+id: no-condition-means-all
+statement: "An `UPDATE` or `DELETE` without `WHERE` changes every record of the type."
+evidence:
+  - { level: tested, run: an-update-without-a-condition, checkedOn: 2026-12-23 }
+  - { level: tested, run: delete-without-a-condition, checkedOn: 2026-12-23 }
+docsDisagree: false

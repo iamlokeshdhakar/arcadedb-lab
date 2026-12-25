@@ -1,0 +1,9 @@
+id: code-flush-thread
+kind: source-code
+title: "PageManagerFlushThread.java"
+verifies: "That one thread in the background writes the changed pages"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/PageManagerFlushThread.java
+lines: "394"
+contains: 'super("ArcadeDB AsyncFlush")'

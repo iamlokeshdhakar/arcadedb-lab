@@ -1,0 +1,6 @@
+id: more-clients-help-until-the-cores-are-busy
+statement: "More clients bring more answers until the cores are busy. After that, the number of answers stays the same, and everybody waits longer."
+kind: measurement
+evidence:
+  - { level: tested, run: more-clients, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,20 @@
+id: psql-reads
+title: "A table that is a type"
+language: bash
+after: a-server-with-postgresql
+statement: |
+  ask() {
+    curl -s -u "root:$ARCADEDB_PASSWORD" "http://localhost:2480/api/v1/$1" -d "$2"; echo
+  }
+  ask server '{ "command": "create database Travel" }'
+  ask command/Travel '{ "language": "sqlscript", "command": "CREATE VERTEX TYPE City; INSERT INTO City (name, visits) VALUES (\"Pune\", 3), (\"Goa\", 1);" }'
+  export PGPASSWORD=$ARCADEDB_PASSWORD
+  psql -h localhost -U root -d Travel -c "SELECT name, visits FROM City ORDER BY name"
+expected: |
+  {"result":"ok"}
+  {…"returned":2,"truncated":false}
+   name | visits
+  ------+--------
+   Goa  |      1
+   Pune |      3
+  (2 rows)

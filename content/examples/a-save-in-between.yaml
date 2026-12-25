@@ -1,0 +1,13 @@
+id: a-save-in-between
+title: Read first, write later
+language: steps
+script: a-save-in-between
+statement: |
+  Store one booking with seat 1.
+  Asha begins a transaction and reads the booking.
+  Ben changes the seat to 2 and commits.
+  Asha changes it to 3 and commits.
+  Do the same again with the level REPEATABLE_READ.
+expected: |
+  Normal level: Asha’s commit answers 204, and the seat is now 3
+  REPEATABLE_READ: Asha’s commit answers 503, and the seat is now 2

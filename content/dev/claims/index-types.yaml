@@ -1,0 +1,7 @@
+id: index-types
+statement: "ArcadeDB has seven index types."
+evidence:
+  - level: source-verified
+    source: index-types
+    checkedOn: 2026-12-23
+docsDisagree: false

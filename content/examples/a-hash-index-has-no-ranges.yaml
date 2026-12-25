@@ -1,0 +1,11 @@
+id: a-hash-index-has-no-ranges
+title: "A range"
+language: sql
+after: a-hash-index-finds-one-value
+database: Shop
+statement: |
+  EXPLAIN SELECT FROM Item WHERE code > 7
+expected: |
+  + FETCH FROM TYPE Item WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (Item_0) ()
+      code > 7

@@ -1,0 +1,9 @@
+id: a-cart-with-redis
+title: "The same cart with a Redis command"
+language: redis
+after: ask-for-the-content
+database: Travel
+statement: |
+  HGET Cart[id] asha
+expected: |
+  [{ "@rid": "#1:0", "@type": "Cart", "@cat": "d", "id": "asha", "items": ["tent"] }]

@@ -1,0 +1,60 @@
+# A path is a filtered view of the same lessons, never a copy.
+- id: foundations
+  title: Foundations
+  tagline: From nothing to a first query
+  audience: Beginners
+  summary: Start a server, model data and query it.
+  route:
+    - level: fundamentals
+    - level: data-models
+    - level: data-organization
+    - module: graph/graph-basics
+    - module: sql-and-query-execution/arcadedb-sql
+    - module: indexing/index-basics
+- id: application-developer
+  title: Application developer
+  tagline: Build it, then debug it
+  audience: Intermediate developers
+  summary: Build and debug an application on ArcadeDB.
+  route:
+    - level: fundamentals
+    - level: data-models
+    - level: data-organization
+    - module: graph/graph-basics
+    - module: sql-and-query-execution/arcadedb-sql
+    - module: indexing/index-basics
+    - module: graph/traversal
+    - module: sql-and-query-execution/execution
+    - module: sql-and-query-execution/other-languages
+    - lesson: what-an-index-costs-and-which-one-to-choose
+    - module: transactions/transactions
+    - module: server-and-interfaces/interfaces
+    - module: server-and-interfaces/access
+- id: engine-internals
+  title: Engine internals
+  tagline: All the way down
+  audience: Advanced engineers
+  summary: Follow the data down to pages, logs and code.
+  route:
+    - level: data-organization
+    - level: graph
+    - level: sql-and-query-execution
+    - level: indexing
+    - level: storage-engine
+    - level: transactions
+    - level: performance
+    - level: source-code
+- id: operations
+  title: Operations
+  tagline: Keep it running
+  audience: Operators
+  summary: Deploy, watch, protect and recover ArcadeDB.
+  route:
+    - level: fundamentals
+    - level: data-organization
+    - module: storage-engine/wal-and-recovery
+    - module: transactions/transactions
+    - level: performance
+    - level: server-and-interfaces
+    - level: high-availability
+    - level: production

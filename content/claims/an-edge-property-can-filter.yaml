@@ -1,0 +1,6 @@
+id: an-edge-property-can-filter
+statement: "`outE` gives you the edges themselves. You can filter them by their properties and go on with `inV`."
+evidence:
+  - { level: tested, run: only-the-newer-friends, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-oute, checkedOn: 2026-12-23 }
+docsDisagree: false

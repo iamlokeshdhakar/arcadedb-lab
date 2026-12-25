@@ -1,0 +1,5 @@
+id: locks-come-at-the-commit
+statement: "ArcadeDB locks nothing while you read or change records. A commit locks the files that it writes, always in the order of their numbers, so two commits can’t block each other for good."
+evidence:
+  - { level: source-verified, source: code-lock-order, checkedOn: 2026-12-23 }
+docsDisagree: false

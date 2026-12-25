@@ -1,0 +1,22 @@
+id: the-club-as-a-graph
+title: "Who visited what?"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE VERTEX TYPE City;
+  CREATE EDGE TYPE Visited;
+  CREATE VERTEX Person SET name = 'Asha';
+  CREATE VERTEX Person SET name = 'Ben';
+  CREATE VERTEX City SET name = 'Pune';
+  CREATE VERTEX City SET name = 'Goa';
+  CREATE EDGE Visited FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM City WHERE name = 'Pune') SET nights = 2;
+  CREATE EDGE Visited FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM City WHERE name = 'Goa') SET nights = 3;
+  CREATE EDGE Visited FROM (SELECT FROM Person WHERE name = 'Ben') TO (SELECT FROM City WHERE name = 'Goa') SET nights = 1;
+statement: |
+  SELECT name, out('Visited').name AS cities FROM Person ORDER BY name;
+expected: |
+  [
+    { "name": "Asha", "cities": ["Goa", "Pune"] },
+    { "name": "Ben", "cities": ["Goa"] }
+  ]

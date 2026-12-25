@@ -1,0 +1,6 @@
+id: a-program-can-hold-a-server
+statement: "A Java program can start a server inside itself. Then it works on the data directly, and other programs reach the same databases over the network."
+evidence:
+  - { level: documented, source: docs-embedded-box, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-get-database-from-server, checkedOn: 2026-12-23 }
+docsDisagree: false

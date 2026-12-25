@@ -1,0 +1,36 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: one-record-on-its-page
+writtenBy: example-harness
+example: one-record-on-its-page
+exampleHash: 888adb2c0789f3b379c97c4b717ca70c40d93dac2d0f44a185ba37f5ada40dc9
+scriptHash: 98eddd67a066896b3b46c779e779fad175e07eb727721d27b429d5df402ec328
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T13:01:59.866Z
+endedAt: 2026-12-23T13:02:08.026Z
+result: pass
+output: |-
+  INSERT INTO City SET name = 'Goa'
+    log: 20 bytes of the page
+    file: version 2, place 1: byte 8210, 13 bytes
+  UPDATE City SET name = 'Leh' WHERE name = 'Goa'
+    log: 3 bytes of the page
+    file: version 3, place 1: byte 8210, 13 bytes
+  UPDATE City SET name = 'Thiruvananthapuram' WHERE name = 'Leh'
+    log: 29 bytes of the page
+    file: version 4, place 1: byte 8210, 28 bytes
+  DELETE FROM City WHERE name = 'Thiruvananthapuram'
+    log: 32 bytes of the page
+    file: version 5, place 1: free

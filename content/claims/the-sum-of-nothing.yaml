@@ -1,0 +1,6 @@
+id: the-sum-of-nothing
+statement: "The sum of no records is `NULL`."
+evidence:
+  - { level: tested, run: the-sum-of-nothing, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-sum-of-nothing, checkedOn: 2026-12-23 }
+docsDisagree: false

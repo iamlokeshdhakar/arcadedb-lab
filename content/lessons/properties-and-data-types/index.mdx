@@ -1,0 +1,73 @@
+## Tell ArcadeDB what a value is.
+
+Is `12` a number or a text? Is `2026-01-15` a day or just some characters? You know it. ArcadeDB only knows it if you say so. You say it by **declaring** a property with a **data type**.
+
+<Example id="properties-with-a-type" />
+
+We wrote the seats and the day as text, in quotation marks. Look at what was stored:
+
+<Example id="text-became-a-number" />
+
+`seats` is an `INTEGER` now, and `day` is a real date that can be written in another way.
+
+<Claim id="a-value-is-converted-to-the-declared-type" />
+
+## What doesn’t fit is refused. Mostly.
+
+A word can’t become a number:
+
+<Example id="a-word-is-no-number" />
+
+<Claim id="a-value-that-cannot-be-converted-is-refused" />
+
+An empty field in a form often arrives as an empty text. It is refused too:
+
+<Example id="an-empty-text-new" />
+
+<Claim id="an-empty-text-is-no-number" />
+
+But this one goes through:
+
+<Example id="a-number-loses-its-rest" />
+
+<Claim id="decimals-are-cut-without-a-word" />
+
+If the part after the point matters to you, don’t use `INTEGER`.
+
+## Dates want one form.
+
+By default, a date is written year first: `2026-01-15`. Many people write the day first. Try it:
+
+<Example id="a-date-in-another-form" />
+
+<Claim id="a-bad-date-is-refused" />
+
+## Money wants DECIMAL.
+
+Add ten cents and twenty cents. One column is a `DECIMAL`, the other a `DOUBLE`:
+
+<Example id="a-tenth-and-two-tenths" />
+
+<Claim id="decimal-is-exact" />
+
+A `DOUBLE` stores the nearest number it can hold, and 0.1 isn’t one of them. For a temperature that is fine. For money it isn’t.
+
+One detail: the setup writes the exact values as text, `'0.1'`. Written as a bare number, the value may already have been rounded before it reaches the property.
+
+## The types you will need.
+
+| For                       | Use                               |
+| ------------------------- | --------------------------------- |
+| Text                      | `STRING`                          |
+| Whole numbers             | `INTEGER`, or `LONG` for big ones |
+| Measurements              | `DOUBLE`                          |
+| Money                     | `DECIMAL`                         |
+| Yes or no                 | `BOOLEAN`                         |
+| A day, or a day with time | `DATE`, `DATETIME`                |
+| Several values            | `LIST`, `MAP`                     |
+| A record inside, a link   | `EMBEDDED`, `LINK`                |
+
+<Insight>
+  A declared property turns the input into the right type or refuses it. Be careful with decimals: an INTEGER
+  cuts them off without an error.
+</Insight>

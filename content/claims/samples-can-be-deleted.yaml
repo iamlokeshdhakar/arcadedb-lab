@@ -1,0 +1,6 @@
+id: samples-can-be-deleted
+statement: "`DELETE` and `TRUNCATE TYPE` remove time-series samples."
+evidence:
+  - { level: tested, run: delete-a-sample, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-samples-stay, checkedOn: 2026-12-23 }
+docsDisagree: false

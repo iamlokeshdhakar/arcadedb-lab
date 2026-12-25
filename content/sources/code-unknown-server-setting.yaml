@@ -1,0 +1,9 @@
+id: code-unknown-server-setting
+kind: source-code
+title: "ServerControlPlane.java, setServerSetting"
+verifies: "That a name that doesn’t exist is stored without an error"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/ServerControlPlane.java
+lines: "1400-1409"
+contains: "public void setServerSetting(final String key, final String value) {"

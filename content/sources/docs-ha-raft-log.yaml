@@ -1,0 +1,9 @@
+id: docs-ha-raft-log
+kind: docs
+title: "High Availability, the Raft log"
+verifies: "That every node keeps its own copy of the log of the cluster"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/high-availability.adoc
+lines: "46-47"
+contains: "Each server maintains its own local copy of the Raft log"

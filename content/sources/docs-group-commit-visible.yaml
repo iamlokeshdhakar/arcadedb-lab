@@ -1,0 +1,9 @@
+id: docs-group-commit-visible
+kind: docs
+title: "Transactions, group commit"
+verifies: "That others can see a commit shortly before it is on the disk"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "410-414"
+contains: "* A committed transaction becomes visible to other transactions a few milliseconds before"

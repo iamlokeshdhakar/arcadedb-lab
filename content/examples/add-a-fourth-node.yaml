@@ -1,0 +1,18 @@
+id: add-a-fourth-node
+title: "Add a node, and take it out again"
+language: bash
+after: away-and-back
+statement: |
+  NODES="$NODES,node4@127.0.0.1:2437:2484"
+  start 4
+  until ask 2481 server '{ "command": "connect cluster node4@127.0.0.1:2437:2484" }' | grep -v error; do sleep 1; done
+  ready 4
+  ask 2484 query/Shop '{ "language": "sql", "command": "SELECT product FROM Purchase" }'
+
+  curl -s -X DELETE -u "root:$ARCADEDB_PASSWORD" http://localhost:2481/api/v1/cluster/peer/127.0.0.1_2437; echo
+  kill "$(cat cluster/node4/pid)"
+expected: |
+  {"result":"ok"}
+  node4 is ready
+  {…"result":[{"product":"Lamp"},{"product":"Chair"}]…}
+  {"result":"Peer 127.0.0.1_2437 removed"}

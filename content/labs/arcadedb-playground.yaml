@@ -1,0 +1,11 @@
+id: arcadedb-playground
+letter: A
+title: ArcadeDB Playground
+tagline: Create a record, then change it
+teaches: "Databases, types, records, basic queries"
+learn: "How a database, its types and its records belong together, and what each basic statement changes"
+mode: real
+modeNote: null
+phase: 3
+status: available
+limits: This is one small ArcadeDB in a container. Nothing here says how fast ArcadeDB is on a server.

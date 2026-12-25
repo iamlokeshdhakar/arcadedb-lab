@@ -1,0 +1,44 @@
+## Where is the JOIN?
+
+In many databases, a trip holds the key of its hotel, and a `JOIN` looks up the hotel for each trip. ArcadeDB’s SQL has no `JOIN`. The connection is stored in the data, and you follow it.
+
+With a link, a dot is enough:
+
+<Example id="a-join-by-link" />
+
+<Claim id="a-link-replaces-a-join" />
+
+If you also ask from the other side, “who works in this hotel?”, make both of them vertices and store an edge. It knows both ends, so one row shows the person and the hotel:
+
+<Example id="who-works-where" />
+
+For several steps in a row, draw them with `MATCH`.
+
+## But my data has keys.
+
+Data from another database comes with keys, like `H1`. You can look them up while you read:
+
+<Example id="a-join-by-a-key" />
+
+`LET` runs a small query for each trip and keeps what it finds in `$hotel`. That is a list, and `[0]` takes its first record. `$parent.$current` is the trip it runs for. This is fine once. For many trips it is slow. An index on `code` helps.
+
+Better: turn the keys into links, once and for all. In the setup, a new trip arrives that has only a key:
+
+<Example id="make-links-from-keys" />
+
+<Claim id="keys-can-become-links" />
+
+From now on, the dot works, and for grouping too. This counts trips by the city of their hotel:
+
+<Example id="group-across-a-link" />
+
+## Which way for you?
+
+| Your question                                    | Use                                                     |
+| ------------------------------------------------ | ------------------------------------------------------- |
+| One thing belongs to another, and you go one way | A link and a dot                                        |
+| You ask from both sides                          | An edge with `out` and `in`                             |
+| You go over several steps                        | <LessonLink id="patterns-with-match">MATCH</LessonLink> |
+| You have a key and need it once                  | `LET` with a small query                                |
+
+<Insight>Don’t look for a join. Store the connection, and then follow it.</Insight>

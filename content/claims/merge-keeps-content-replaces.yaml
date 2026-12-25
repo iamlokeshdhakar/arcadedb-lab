@@ -1,0 +1,6 @@
+id: merge-keeps-content-replaces
+statement: "`MERGE` changes only the properties you name. If one of them is a record inside, it is replaced whole. `CONTENT` replaces the whole record, and everything you leave out is gone."
+evidence:
+  - { level: tested, run: merge-or-replace, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-merge-and-content, checkedOn: 2026-12-23 }
+docsDisagree: false

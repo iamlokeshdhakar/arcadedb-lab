@@ -1,0 +1,9 @@
+id: code-only-changed-pages
+kind: source-code
+title: "TransactionContext.java, first phase of a commit"
+verifies: "That only changed pages are compared, and that a page is merged if others changed other records on it"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionContext.java
+lines: "5093-5118"
+contains: "// PAGE NOT MODIFIED, REMOVE IT"

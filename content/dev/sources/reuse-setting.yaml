@@ -1,0 +1,9 @@
+id: reuse-setting
+kind: source-code
+title: "GlobalConfiguration.java, BUCKET_REUSE_SPACE_MODE"
+verifies: "The default value high"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "357-359"
+contains: "arcadedb.bucketReuseSpaceMode"

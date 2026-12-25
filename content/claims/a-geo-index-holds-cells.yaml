@@ -1,0 +1,6 @@
+id: a-geo-index-holds-cells
+statement: "For a point, a geospatial index holds the name of the cell on the map that it lies in. An area can take up several cells. Cells whose names begin alike lie in the same area."
+evidence:
+  - { level: tested, run: words-in-an-index, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-geo-superset, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,5 @@
+id: two-signs-mean-something-else
+statement: "`+` joins two texts, and `||` makes a list of them. `7 / 2` is 3.5."
+evidence:
+  - { level: tested, run: two-signs-that-differ, checkedOn: 2026-12-23 }
+docsDisagree: false

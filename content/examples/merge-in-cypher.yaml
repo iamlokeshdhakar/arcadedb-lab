@@ -1,0 +1,10 @@
+id: merge-in-cypher
+title: "Create Fay again"
+language: cypher
+after: write-in-cypher
+database: Travel
+statement: |
+  MERGE (f:Person {name: 'Fay'}) SET f.age = 23
+  RETURN f.age AS age;
+expected: |
+  [{ "age": 23 }]

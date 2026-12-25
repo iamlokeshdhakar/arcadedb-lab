@@ -1,0 +1,5 @@
+id: opening-changes-the-files
+statement: "A newer version brings the files up to date when it opens the database. You don’t have to do anything for it."
+evidence:
+  - { level: documented, source: docs-upgrade-by-opening, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,10 @@
+id: a-point-with-a-comma
+title: "Write a point with a comma"
+language: sql
+after: north-and-east-swapped
+database: Travel
+statement: |
+  INSERT INTO Place SET name = 'Comma', coords = 'POINT(73.8567, 18.5204)';
+outcome: error
+expected: |
+  Geospatial index '…' cannot index [#1:5]: Cannot parse geometry from: POINT(73.8567, 18.5204) …

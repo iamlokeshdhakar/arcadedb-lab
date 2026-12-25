@@ -1,0 +1,40 @@
+id: gremlin
+title: "Gremlin"
+audience: intermediate
+status: published
+prerequisites: [depth-and-traverse]
+outcomes:
+  - "Run a Gremlin traversal and know which package includes it"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-1]
+  needsResearch: false
+  generalTheory: false
+claims: [gremlin-is-not-in-every-package, groovy-is-dangerous]
+examples: [friends-in-gremlin, two-steps-in-gremlin, an-edge-in-gremlin]
+question: "What is Gremlin, and can your server run it?"
+limits:
+  - "ArcadeDB uses version 3.8 of the Gremlin language. Keep that in mind when you bring queries from another database."
+furtherReading: []
+selfCheck:
+  - question: "Your query works on your laptop, but the server says that the query engine gremlin was not found. Why?"
+    options:
+      - text: "The data on the server is different"
+        explanation: "Then you would get another answer, but not this error."
+      - text: "The server runs a smaller package"
+        correct: true
+        explanation: "minimal, headless and base don’t contain Gremlin."
+      - text: "The server uses the groovy engine"
+        explanation: "That is another engine for the same language. Here, the language itself is missing."
+  - question: "Someone suggests setting arcadedb.gremlin.engine to groovy, because an old script needs it. What do you say?"
+    options:
+      - text: "Fine, it is an official setting"
+        explanation: "It exists for old scripts, and the docs warn against it in clear words."
+      - text: "Fine, if all users have a password"
+        explanation: "Each of them could still run commands on your server."
+      - text: "No, rewrite the script"
+        correct: true
+        explanation: "With groovy, whoever can send a query could run commands on your server."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

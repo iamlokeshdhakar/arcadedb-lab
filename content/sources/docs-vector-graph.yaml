@@ -1,0 +1,9 @@
+id: docs-vector-graph
+kind: docs
+title: "Vector search, how it works"
+verifies: "That the index is a graph and the search is approximate"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/vector-search.adoc
+lines: "25"
+contains: "The index stores vectors as a navigable graph where each node connects"

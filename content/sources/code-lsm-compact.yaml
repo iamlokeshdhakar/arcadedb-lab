@@ -1,0 +1,9 @@
+id: code-lsm-compact
+kind: source-code
+title: "LSMTreeIndexCompactor.java, compact"
+verifies: "How full pages are merged"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndexCompactor.java
+lines: "59"
+contains: "public boolean compact(final LSMTreeIndex mainIndex)"

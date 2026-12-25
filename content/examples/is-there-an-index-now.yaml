@@ -1,0 +1,9 @@
+id: is-there-an-index-now
+title: "Is there an index now?"
+language: sql
+after: explain-that-creates-an-index
+database: Travel
+statement: |
+  SELECT count(*) AS indexes FROM schema:indexes WHERE name = 'Person[name]';
+expected: |
+  [{ "indexes": 0 }]

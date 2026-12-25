@@ -1,0 +1,6 @@
+id: a-database-is-a-directory
+statement: "A database is one directory. It holds a bucket file for the records, a dictionary, the schema and the log."
+evidence:
+  - { level: tested, run: look-at-the-files, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-a-database-is-a-directory, checkedOn: 2026-12-23 }
+docsDisagree: false

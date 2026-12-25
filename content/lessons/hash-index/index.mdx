@@ -1,0 +1,59 @@
+## You know exactly what you want.
+
+A guest types the booking number `G-201`. You never look for “all from 200 to 300”. An ordinary index keeps its keys in order, which is no use to you here, and a lookup may go through several pages.
+
+A **hash index** goes straight to the page that has the key. You create it with `UNIQUE_HASH` or `NOTUNIQUE_HASH`.
+
+A **hash** is a number computed from the key, and the same key always gives the same number. The **directory** is a list that says which page belongs to which beginning of that number:
+
+<Diagram
+  title="From a key to its page"
+  kind="simplified"
+  description="The key G-201 is turned into a number, whose first bits are 10. The directory has one line for each beginning: 00, 01, 10 and 11. The line for 10 leads to page 3, and the entry is there."
+>
+  <Layers
+    rows={[
+      { label: "The key", boxes: ["G-201"] },
+      { label: "Its number begins with", boxes: [{ text: "10", tone: "strong" }] },
+      { label: "The directory", boxes: ["00", "01", { text: "10", tone: "strong" }, "11"] },
+      { label: "One page", boxes: [{ text: "The entry for G-201", tone: "strong" }] },
+    ]}
+  />
+</Diagram>
+
+<Claim id="a-hash-index-goes-straight" />
+
+We stored the same numbers in both kinds of index. `.umtidx` is the ordinary one, `.uhashidx` the hash index:
+
+<Example id="two-kinds-of-index" />
+
+Look at the last two lines. One lookup read 5 pages of 256 KB in the ordinary index, and 2 pages of 4 KB in the hash index: one of the directory, and the one with the entry.
+
+## When a page is full.
+
+<Claim id="a-full-page-is-split" />
+
+Why does it double? Each line takes one more bit, so `10` becomes `100` and `101`. Two lines can lead to the same page, so the pages that weren’t full stay as they are. Nothing has to be compacted later.
+
+## What it can’t do.
+
+Two neighbors such as 7 and 8 get completely different numbers. All order is lost. Here, `code` has a `UNIQUE_HASH` index. We ask for a range, and the plan says `SCAN`:
+
+<Example id="a-hash-index-has-no-ranges" />
+
+<Claim id="no-ranges-in-a-hash-index" />
+
+On two properties, it needs both of them. An LSM index on `(city, name)` also helps if you know only the city. A hash index doesn’t.
+
+## Which one?
+
+| You need                                        | Take                    |
+| ----------------------------------------------- | ----------------------- |
+| Exactly this booking number, always             | `UNIQUE_HASH`           |
+| Ranges, sorting, or the first of two properties | `UNIQUE` or `NOTUNIQUE` |
+| You don’t know yet                              | `UNIQUE` or `NOTUNIQUE` |
+
+<Insight>
+  A hash index answers one question very directly: is this key there, and where? For every other question,
+  take the ordinary index.
+</Insight>

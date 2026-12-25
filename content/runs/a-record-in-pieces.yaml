@@ -1,0 +1,29 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-record-in-pieces
+writtenBy: example-harness
+example: a-record-in-pieces
+exampleHash: cb95d038a871c3be49b122c7eeb9e0c451263820aa7724ce6248ca6603f9e811
+scriptHash: 93e0a174d146ec3aef731b0c3116f02bda2c4c525ba265cc962d0ce053ec578b
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:34:28.501Z
+endedAt: 2026-12-23T09:34:29.361Z
+result: pass
+output: |-
+  The large record is #1:0, the small one #1:4097
+  Page 0, place 0: first piece, 57321 bytes
+  Page 1, place 0: next piece, 57321 bytes
+  Page 2, place 0: next piece, 35370 bytes
+  Page 2, place 1: a whole record, 15 bytes

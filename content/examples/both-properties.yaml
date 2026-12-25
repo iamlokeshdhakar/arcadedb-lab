@@ -1,0 +1,24 @@
+id: both-properties
+title: "Country and people"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+  CREATE PROPERTY City.name STRING;
+  CREATE PROPERTY City.country STRING;
+  CREATE PROPERTY City.people INTEGER;
+  INSERT INTO City (name, country, people)
+    VALUES ('Goa', 'IN', 1), ('Pune', 'IN', 7), ('Oslo', 'NO', 1), ('Rome', 'IT', 3);
+  CREATE INDEX ON City (country, people) NOTUNIQUE;
+statement: |
+  EXPLAIN SELECT name FROM City WHERE country = 'IN' AND people > 3;
+expected: |
+  + FETCH FROM INDEX City[country,people] ()
+    country = 'IN' AND people > 3
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + DISTINCT ()
+  + FILTER ITEMS BY TYPE () 
+    City
+  + CALCULATE PROJECTIONS ()
+    name

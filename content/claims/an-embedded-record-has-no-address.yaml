@@ -1,0 +1,6 @@
+id: an-embedded-record-has-no-address
+statement: "A record that is stored inside another one has no record id of its own. You reach it only through its owner."
+evidence:
+  - { level: tested, run: two-trips-as-documents, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-embedded-records, checkedOn: 2026-12-23 }
+docsDisagree: false

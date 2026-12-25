@@ -1,0 +1,17 @@
+id: an-index-only-once
+title: "Only if it isn’t there"
+language: sql
+after: list-the-indexes
+database: Travel
+statement: |
+  CREATE INDEX IF NOT EXISTS ON City (country) NOTUNIQUE;
+expected: |
+  [
+    {
+      "operation": "create index",
+      "name": "City[country]",
+      "type": "LSM_TREE",
+      "created": false,
+      "totalIndexed": 0
+    }
+  ]

@@ -1,0 +1,9 @@
+id: drop-the-database-travel
+title: Remove the database and everything in it
+language: bash
+after: after-a-restart
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server \
+    -d '{ "command": "drop database Travel" }'
+expected: |
+  {"result":"ok"}

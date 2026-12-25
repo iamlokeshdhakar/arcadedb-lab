@@ -1,0 +1,8 @@
+id: as-many-as-you-expect
+title: "More and more visitors"
+language: steps
+script: as-many-as-you-expect
+statement: |
+  Take 200,000 purchases with an index on the customer. Four of five visitors look at their last purchases, one buys something.
+  Send a fixed number of requests each second, for 6 seconds. Then send more.
+measured: true

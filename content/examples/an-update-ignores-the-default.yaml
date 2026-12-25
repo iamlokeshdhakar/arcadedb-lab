@@ -1,0 +1,10 @@
+id: an-update-ignores-the-default
+title: "Now with an update"
+language: sql
+after: null-meets-a-default
+database: Travel
+statement: |
+  UPDATE Booking SET seats = NULL WHERE guest = 'Ben';
+  SELECT guest, seats FROM Booking WHERE guest = 'Ben';
+expected: |
+  [{ "guest": "Ben", "seats": null }]

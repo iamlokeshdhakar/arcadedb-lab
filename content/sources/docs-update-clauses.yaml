@@ -1,0 +1,9 @@
+id: docs-update-clauses
+kind: docs
+title: "SQL, update"
+verifies: "What `SET`, `REMOVE` and `UPSERT` do"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-update.adoc
+lines: "47-49"
+contains: "* *`UPSERT`* Updates a record if it exists"

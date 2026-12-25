@@ -1,0 +1,9 @@
+id: docs-names-are-case-sensitive
+kind: docs
+title: "SQL introduction"
+verifies: "That the names of types and properties are case sensitive"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-introduction.adoc
+lines: "53-54"
+contains: "Many SQL commands share the <<filtering,WHERE condition>>"

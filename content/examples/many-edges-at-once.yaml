@@ -1,0 +1,13 @@
+id: many-edges-at-once
+title: "Several edges with one statement"
+language: sql
+after: an-edge-only-if-missing
+database: Travel
+setup: |
+  INSERT INTO Person (name, age) VALUES ('Chen', 35), ('Dita', 29);
+statement: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name IN ['Chen', 'Dita']);
+  SELECT out('Knows').size() AS friends FROM Person WHERE name = 'Asha';
+expected: |
+  [{ "friends": 3 }]

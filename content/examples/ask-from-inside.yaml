@@ -1,0 +1,10 @@
+id: ask-from-inside
+title: "Ask with the number"
+language: bash
+after: ask-from-outside
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" -H "arcadedb-session-id: $SESSION" \
+    http://localhost:2480/api/v1/query/Hall \
+    -d '{ "language": "sql", "command": "SELECT count(*) AS seats FROM Seat" }'
+expected: |
+  …"seats":2…

@@ -1,0 +1,43 @@
+{
+  "scenario": "one-question-two-languages",
+  "hash": "8c5e30b96004e226267b16a68dfe9a9e3645517ee191738a93cde9d4bb05ea1e",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "friend": "Ben",
+          "further": "Chen"
+        },
+        {
+          "friend": "Ben",
+          "further": "Dia"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "friend": "Ben",
+          "further": "Chen"
+        },
+        {
+          "friend": "Ben",
+          "further": "Dia"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

@@ -1,0 +1,9 @@
+id: code-query-on-database
+kind: source-code
+title: "PostQueryHandler.java, executeCommand"
+verifies: "That the server hands the statement and its language to the open database"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/http/handler/PostQueryHandler.java
+lines: "90-95"
+contains: "return database.query(language, command"

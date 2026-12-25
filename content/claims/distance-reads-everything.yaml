@@ -1,0 +1,5 @@
+id: distance-reads-everything
+statement: "`geo.dWithin` can’t use the index. It looks at every record. Its distance is in degrees, not in kilometers."
+evidence:
+  - { level: documented, source: docs-geo-full-scan, checkedOn: 2026-12-23 }
+docsDisagree: false

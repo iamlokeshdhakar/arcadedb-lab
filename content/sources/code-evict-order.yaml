@@ -1,0 +1,9 @@
+id: code-evict-order
+kind: source-code
+title: "PageManager.java, which page leaves first"
+verifies: "That pages of a large scan leave first, and then those that were not used for the longest time"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/PageManager.java
+lines: "3335-3343"
+contains: "PAGES ONLY A BULK SCAN READ GO FIRST"

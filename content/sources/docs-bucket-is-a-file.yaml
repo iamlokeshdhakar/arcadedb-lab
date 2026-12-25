@@ -1,0 +1,9 @@
+id: docs-bucket-is-a-file
+kind: docs
+title: "Basic concepts, buckets"
+verifies: "That a bucket is one file, belongs to one type, and how it is named"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "118-127"
+contains: "Each bucket is one file at file system level"

@@ -1,0 +1,13 @@
+id: swap-two-values
+title: "Swap two values"
+language: sql
+after: merge-or-replace
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Seat;
+  INSERT INTO Seat SET a = 'Asha', b = 'Ben';
+statement: |
+  UPDATE Seat SET a = b, b = a;
+  SELECT a, b FROM Seat;
+expected: |
+  [{ "a": "Ben", "b": "Asha" }]

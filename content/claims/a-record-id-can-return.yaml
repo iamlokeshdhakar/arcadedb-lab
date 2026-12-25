@@ -1,0 +1,10 @@
+id: a-record-id-can-return
+statement: "The id of a deleted record can be given to a new record of the same type. This is the default."
+evidence:
+  - { level: tested, run: an-old-id-with-a-new-record, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-reuse-space, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-reuse-setting, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "One page of the docs says that the RID of a deleted record “is not recycled”."
+  codeShows: "The next record got the id of the deleted one."

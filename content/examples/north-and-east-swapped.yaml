@@ -1,0 +1,11 @@
+id: north-and-east-swapped
+title: "Swap the two numbers"
+language: sql
+after: a-triangle-and-its-box
+database: Travel
+statement: |
+  INSERT INTO Place SET name = 'Swapped', coords = 'POINT(18.5204 73.8567)';
+  SELECT name, geo.distance(coords, geo.point(73.8567, 18.5204), 'km').format('%.0f') AS km
+  FROM Place WHERE name = 'Swapped';
+expected: |
+  [{ "name": "Swapped", "km": "6998" }]

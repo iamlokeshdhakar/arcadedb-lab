@@ -1,0 +1,8 @@
+id: scores-compare-only-within-one-graph
+statement: "A score has no meaning on its own. It compares the vertices of one graph."
+evidence:
+  - { level: tested, run: who-is-important, checkedOn: 2026-12-23 }
+  - { level: tested, run: who-is-a-bridge, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-pagerank, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-betweenness, checkedOn: 2026-12-23 }
+docsDisagree: false

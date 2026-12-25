@@ -1,0 +1,44 @@
+## Weigh a sample.
+
+How large a disk do you need? You can’t look it up, but you can weigh it. Take records that look like yours, with real lengths, and all the indexes:
+
+<Example id="weigh-a-sample" />
+
+<Claim id="weigh-instead-of-guessing" />
+
+Then multiply. For a shop with 20,000 purchases a day, kept for three years:
+
+| Step                                     | Result     |
+| ---------------------------------------- | ---------- |
+| 20,000 × 365 × 3 purchases               | 22 million |
+| × 300 bytes, with both indexes           | about 7 GB |
+| × 2, for growth and for tidying up       | 14 GB      |
+| + the backups that you keep on this disk | their size |
+
+Why twice as much? Indexes are written anew from time to time and need room for both versions. Deleted records leave gaps, as in <LessonLink id="reuse-space-check-and-repair" />.
+
+<Claim id="a-full-disk-stops-writes" />
+
+## The memory.
+
+You don’t need memory for all the data, only for what is used all the time: the last months, the popular articles, the upper parts of the indexes. Give the page cache that much, then look whether `pagesRead` still grows, as in <LessonLink id="heap-page-cache-and-garbage-collection" />.
+
+## The load.
+
+How many requests come in the busiest second? A shop with 20,000 purchases a day has perhaps 400,000 page views. Most come in the evening, so count a tenth of the day in the busiest hour: 40,000 in 3,600 seconds, about 11 a second. Take ten times that as your goal, for the day when everybody comes.
+
+Then test exactly that: **your** requests, in **your** mix, at a **fixed rate**.
+
+<Example id="as-many-as-you-expect" />
+
+<Claim id="it-breaks-suddenly" />
+
+So don’t plan for the edge. Stay at half of what you have measured.
+
+The fixed rate is important. Many test tools send the next request only after the last answer. When the server gets slow, such a tool sends less, and the result looks better than what your visitors see. In <LessonLink id="measure-honestly" /> you have the rest of the rules.
+
+## Repeat it.
+
+Numbers age. Do both again when the data has doubled, when you change the model, and before each big day.
+
+<Insight>Weigh a sample, count the busiest second, test at that rate and keep half in reserve.</Insight>

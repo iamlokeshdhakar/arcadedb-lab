@@ -1,0 +1,11 @@
+id: try-it-on-a-copy
+title: "A second installation with your data"
+language: steps
+script: try-it-on-a-copy
+statement: |
+  Ask the running server two questions and write the answers down. Make a backup.
+  Unpack the release into a new folder, start it there, and restore the backup. Ask the same questions.
+expected: |
+  Before: [{"n":3}] [{"name":"Ben"}]
+  After:  [{"n":3}] [{"name":"Ben"}]
+  Errors found by CHECK DATABASE: 0

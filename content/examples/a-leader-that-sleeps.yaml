@@ -1,0 +1,12 @@
+id: a-leader-that-sleeps
+title: "A leader that is cut off"
+language: steps
+needs: nothing
+script: a-leader-that-sleeps
+statement: |
+  Freeze the leader, so that the others hear nothing from it. Write through another node.
+  Then wake it up and compare all copies.
+expected: |
+  While it sleeps: another node leads and takes writes
+  Awake again: it follows the new leader
+  All copies compared: ALL_CONSISTENT

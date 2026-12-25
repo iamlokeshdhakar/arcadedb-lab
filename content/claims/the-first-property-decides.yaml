@@ -1,0 +1,7 @@
+id: the-first-property-decides
+statement: "An index on two properties helps if you search by the first one, or by both. It doesn’t help if you search only by the second."
+evidence:
+  - { level: tested, run: both-properties, checkedOn: 2026-12-23 }
+  - { level: tested, run: only-the-first-property, checkedOn: 2026-12-23 }
+  - { level: tested, run: only-the-second-property, checkedOn: 2026-12-23 }
+docsDisagree: false

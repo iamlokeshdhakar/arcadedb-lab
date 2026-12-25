@@ -1,0 +1,13 @@
+id: a-record-in-pieces
+title: "A record that is larger than a page"
+language: steps
+script: a-record-in-pieces
+statement: |
+  Insert a note with 150,000 characters, and then a short one.
+  Stop the server and read the places of Note_0 from the file.
+expected: |
+  The large record is #1:0, the small one #1:4097
+  Page 0, place 0: first piece, 57321 bytes
+  Page 1, place 0: next piece, 57321 bytes
+  Page 2, place 0: next piece, 35370 bytes
+  Page 2, place 1: a whole record, 15 bytes

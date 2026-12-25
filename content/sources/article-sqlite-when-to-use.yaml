@@ -1,0 +1,6 @@
+id: article-sqlite-when-to-use
+kind: article
+title: "SQLite, Appropriate Uses For SQLite"
+verifies: "When a file or a small library is enough and when a database server is the better choice"
+url: https://www.sqlite.org/whentouse.html
+readOn: 2026-12-23

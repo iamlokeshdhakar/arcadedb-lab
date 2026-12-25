@@ -1,0 +1,5 @@
+id: batch-has-no-log-by-default
+statement: "`/batch` leaves out the log unless you add `wal=true`. If the server is killed while it loads without the log, the database can be damaged."
+evidence:
+  - { level: documented, source: docs-batch-wal, checkedOn: 2026-12-23 }
+docsDisagree: false

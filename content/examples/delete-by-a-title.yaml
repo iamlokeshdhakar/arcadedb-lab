@@ -1,0 +1,13 @@
+id: delete-by-a-title
+title: "Delete exactly one title"
+language: sql
+database: Places
+setup: |
+  CREATE DOCUMENT TYPE Place;
+  CREATE PROPERTY Place.title STRING;
+  CREATE INDEX ON Place (title) FULL_TEXT;
+  INSERT INTO Place (title) VALUES ('Old temples'), ('Old markets'), ('New temples')
+statement: |
+  DELETE FROM Place WHERE title = 'Old temples'
+expected: |
+  [{ "count": 1 }]

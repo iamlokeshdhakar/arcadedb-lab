@@ -1,0 +1,5 @@
+id: neighbors-come-with-a-distance
+statement: "A vector search returns the nearest records with their `distance`. The smaller it is, the closer they are."
+evidence:
+  - { level: tested, run: photos-like-this-one, checkedOn: 2026-12-23 }
+docsDisagree: false

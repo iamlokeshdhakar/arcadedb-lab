@@ -1,0 +1,49 @@
+id: read-your-own-order
+lab: cluster-simulator
+order: 5
+group: Reads
+title: Read your own order
+goal: You store an order on one server and read from another. Is your order there?
+steps:
+  - title: Write to A
+    text: "This is order 2. The answer carries a number for this write, in the header `X-ArcadeDB-Commit-Index`."
+    cluster: { do: write, at: A }
+    expect: { answer: { status: 200 } }
+  - title: Read from B
+    text: The client asks B right after it, and doesn’t mention that number.
+    cluster: { do: read, at: B }
+    predict:
+      question: Does B show order 2?
+      options: ["Always", "Not always"]
+      answer: "Not always"
+    note: B has order 2 in its log, but not in its database yet. On real servers this lasts a few milliseconds, so you’d see it only now and then.
+    expect: { answer: { status: 200, orders: [1], sometimes: true } }
+  - title: Hand back the number
+    text: "Now the client sends the number along, as `X-ArcadeDB-Read-After`."
+    cluster: { do: read, at: B, level: after }
+    note: B waits until it has caught up to that number, and then answers. Now order 2 is there.
+    expect: { answer: { status: 200, orders: [1, 2] } }
+  - title: Cut off B
+    text: B loses its network. It gets no news from now on.
+    cluster: { do: cut, at: B }
+    expect: {}
+  - title: Write to A again
+    text: This is order 3. A and C confirm it.
+    cluster: { do: write, at: A }
+    expect: { answer: { status: 200 } }
+  - title: Hand back the new number
+    text: The client sends the number of order 3 along. But B can’t catch up now.
+    cluster: { do: read, at: B, level: after }
+    predict:
+      question: What does B do?
+      options: [It refuses, It answers with old data]
+      answer: It answers with old data
+    note: "After 10 seconds it answers anyway, with a normal 200 and without order 3. When old data would do harm, ask with `linearizable`."
+    expect: { answer: { status: 200, orders: [1, 2] } }
+  - title: Ask B to be sure
+    text: "The same read with `linearizable`. B has to check with a majority first."
+    cluster: { do: read, at: B, level: linearizable }
+    note: B can’t be sure, and says so with a 503. No answer is better here than an old one, and the client can ask another server.
+    expect: { answer: { status: 503 } }
+lessons: [read-consistency-and-where-a-query-runs]
+basis: [HA-5]

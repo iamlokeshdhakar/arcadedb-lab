@@ -1,0 +1,41 @@
+id: how-match-is-planned
+title: "How `MATCH` is planned"
+audience: advanced
+status: published
+prerequisites: [read-an-explain-plan, patterns-with-match]
+outcomes:
+  - "Predict the starting point of a pattern"
+labs: [{ lab: query-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [sql-match-starts-at-a-typed-vertex]
+examples: [a-pattern-from-the-left, a-pattern-from-the-right, the-answer-is-the-same]
+question: "Where does a pattern search begin, and how do you influence it?"
+limits:
+  - "This is about `MATCH` in SQL. Cypher plans in another way. [Two planners compared](/learn/sql-and-query-execution/two-planners-compared) compares them."
+  - "Which way is better depends on your data. Compare the plans on a database of realistic size."
+furtherReading: []
+selfCheck:
+  - question: "In {type: Person, as: a} -Bought-> {as: b, where: (sku = 7)}, where does the search begin?"
+    options:
+      - text: "At a, with every person"
+        correct: true
+        explanation: "a has a type and b doesn’t, so a goes first."
+      - text: "At b, because it has a condition"
+        explanation: "Without a type, ArcadeDB doesn’t know where to look for it."
+      - text: "At the edges of the type Bought"
+        explanation: "The search starts at a vertex and follows the edges from there."
+  - question: "What does <---- in the plan tell you?"
+    options:
+      - text: "The pattern was written the wrong way round"
+        explanation: "The pattern is fine, and the answer is the same in both directions."
+      - text: "The edges are stored in the wrong direction"
+        explanation: "The plan says how the edges are followed, not how they are stored."
+      - text: "The edge is followed backwards"
+        correct: true
+        explanation: "The search starts at the right side of the pattern."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

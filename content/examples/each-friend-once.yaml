@@ -1,0 +1,9 @@
+id: each-friend-once
+title: "Each name once"
+language: sql
+after: friends-of-friends
+database: Travel
+statement: |
+  SELECT out('Knows').out('Knows').asSet().name AS names FROM Person WHERE name = 'Asha';
+expected: |
+  [{ "names": ["Dita"] }]

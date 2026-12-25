@@ -1,0 +1,47 @@
+id: edge-lists-and-stripes
+title: "Edge lists and stripes"
+audience: advanced
+status: published
+prerequisites: [pages-in-localbucket-and-pagemanager, supernodes-striping-and-deleting-edges]
+outcomes:
+  - "Trace an edge insert on a hot vertex"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: [GR-3, GR-4]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-vertex-has-two-pointers,
+    lists-grow-in-pieces,
+    the-neighbor-decides-the-stripe,
+    new-edges-are-put-together,
+  ]
+examples: []
+question: "What does the code do when a vertex gets one more edge?"
+limits:
+  - "A bulk import with `GraphBatch` goes another way and writes whole pieces at once."
+  - "Lightweight edges skip the record in step 1. The lists work the same way."
+furtherReading: []
+selfCheck:
+  - question: "Why is the stripe computed from the neighbor and not chosen at random?"
+    options:
+      - text: "So that the edge can be found again"
+        correct: true
+        explanation: "Given the neighbor, ArcadeDB knows which stripe to look into."
+      - text: "Because random numbers are slow"
+        explanation: "Speed isn’t the reason. A random stripe would mean searching all of them."
+      - text: "So that edges of a type stay together"
+        explanation: "The type plays no part. Only the record id of the neighbor counts."
+  - question: "Two transactions each add an edge to the same vertex. Why can both succeed?"
+    options:
+      - text: "Because each of them gets a list of its own"
+        explanation: "Both write into the same list."
+      - text: "Because the second one waits"
+        explanation: "Waiting isn’t enough. Its page is out of date, so its line has to be added again."
+      - text: "Because both lines fit together"
+        correct: true
+        explanation: "The second transaction adds its line again on the newer page."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

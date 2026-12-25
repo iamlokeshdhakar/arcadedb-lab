@@ -1,0 +1,21 @@
+id: unpack-the-release
+title: Unpack it and look inside
+language: bash
+needs: nothing
+after: check-the-download
+statement: |
+  tar -xzf arcadedb-{{version}}.tar.gz
+  cd arcadedb-{{version}}
+  ls
+expected: |
+  ATTRIBUTIONS.md
+  LICENSE
+  NOTICE
+  README.md
+  backups
+  bin
+  config
+  databases
+  lib
+  log
+  replication

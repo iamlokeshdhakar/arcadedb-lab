@@ -1,0 +1,9 @@
+id: code-page-size
+kind: source-code
+title: "GlobalConfiguration.java, BUCKET_DEFAULT_PAGE_SIZE"
+verifies: "The default page size of 65,536 bytes"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "286-288"
+contains: ' BUCKET_DEFAULT_PAGE_SIZE("arcadedb.bucketDefaultPageSize"'

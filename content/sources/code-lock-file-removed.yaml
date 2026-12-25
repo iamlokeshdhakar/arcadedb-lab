@@ -1,0 +1,9 @@
+id: code-lock-file-removed
+kind: source-code
+title: "LocalDatabase.java, the message at the start of a recovery"
+verifies: "That such a database is reported as not closed properly"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "5247"
+contains: "Database '%s' was not closed properly last time"

@@ -1,0 +1,9 @@
+id: docs-redis-hget
+kind: docs
+title: "Redis, persistent commands"
+verifies: "That `HGET` reads a stored record by an indexed key"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/redis-ql/redis.adoc
+lines: "172-176"
+contains: "To retrieve the document inserted above by `id`"

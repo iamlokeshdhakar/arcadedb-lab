@@ -1,0 +1,9 @@
+id: docs-bolt-certified
+kind: docs
+title: "Bolt, drivers"
+verifies: "That the project tests the five official Neo4j drivers"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/bolt.adoc
+lines: "7"
+contains: "The BOLT implementation is certified against all five official Neo4j drivers"

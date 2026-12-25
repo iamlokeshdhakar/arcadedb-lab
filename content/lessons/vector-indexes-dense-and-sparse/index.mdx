@@ -1,0 +1,51 @@
+## Two kinds of lists of numbers.
+
+You know vectors from <LessonLink id="vector-search" />. A model turns a text or a picture into a list of numbers, and similar things get similar lists.
+
+- A **dense** vector has some hundred numbers, and nearly all of them say something.
+- A **sparse** vector has thousands of possible places, one for each word for example, and nearly all of them are empty. You store only the ones that aren’t.
+
+Each kind has its own index.
+
+## Dense: walk toward the goal.
+
+There is no order in which “similar” stands side by side. So `LSM_VECTOR` builds a graph: each vector is connected to some of its neighbors. A search starts somewhere, goes to the neighbor that is closest to the goal, and repeats that.
+
+On the way it keeps a list of good candidates. How long this list is, that is the most important setting: `efSearch`.
+
+<Example id="close-enough" />
+
+<Claim id="a-wider-search-finds-more" />
+
+If you don’t set it, ArcadeDB chooses a value itself:
+
+<Claim id="the-chosen-width" />
+
+If you miss results that you know are there, raise it for that search, as in the example.
+
+## Sparse: add up what they share.
+
+Say word 10 is “tea” and word 3000 is “train”. Each note has the numbers of its words and a weight for each:
+
+<Example id="two-sparse-notes" />
+
+<Example id="search-with-sparse-vectors" />
+
+The night train shares both words with the question: 0.1 × 0.2 + 0.8 × 1.0 = 0.82. The tea shares only word 10.
+
+<Claim id="sparse-counts-only-shared-entries" />
+
+This isn’t a walk through a graph. The index has a list of records for each word, and the search goes through the lists of the words in the question.
+
+## Which one?
+
+| You want                                           | Take                                                        |
+| -------------------------------------------------- | ----------------------------------------------------------- |
+| “Something like this”, in other words too          | Dense                                                       |
+| Exact terms count, such as product codes and names | Sparse, or [full text](/learn/data-models/full-text-search) |
+| Both                                               | Both, and combine the two results                           |
+
+<Insight>
+  A dense search is a walk and can miss something, and `efSearch` decides how careful it is. A sparse search
+  adds up what the question and the record have in common.
+</Insight>

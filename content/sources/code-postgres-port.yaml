@@ -1,0 +1,9 @@
+id: code-postgres-port
+kind: source-code
+title: "GlobalConfiguration.java, the port for PostgreSQL"
+verifies: "The default port 5432"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "3575-3577"
+contains: '"5432"'

@@ -1,0 +1,54 @@
+id: two-of-three
+lab: cluster-simulator
+order: 1
+group: Servers that stop
+title: Two of three
+goal: How many of three servers can fail before a cluster takes no more orders?
+steps:
+  - title: Write
+    text: All three servers have order 1. Now A, the leader, copies a new one to the others. It answers when two of the three have it.
+    cluster: { do: write, at: A }
+    note: "200 means that order 2 is stored. No single server can lose it now."
+    expect: { answer: { status: 200 } }
+  - title: Stop C
+    text: C fails. Two servers are left.
+    cluster: { do: stop, at: C }
+    expect: {}
+  - title: Write again
+    text: The next order, sent to A as before.
+    cluster: { do: write, at: A }
+    predict:
+      question: Does it still work?
+      options: ["Yes", "No"]
+      answer: "Yes"
+    note: Order 3 is stored, because A and B are two of three, a majority. That’s why a cluster of three survives the loss of one server.
+    expect: { answer: { status: 200 } }
+  - title: Stop B
+    text: B fails too. Now A is alone.
+    cluster: { do: stop, at: B }
+    expect: {}
+  - title: Write alone
+    text: A still runs, and it was the leader until now. This is order 4.
+    cluster: { do: write, at: A }
+    note: "504 means that nobody knows. A has order 4 in its log, but no other server confirmed it. Don’t send it again yet."
+    expect: { answer: { status: 504 } }
+  - title: Once more
+    text: By now A has noticed that it is alone, and leads no longer.
+    cluster: { do: write, at: A }
+    note: "503 is a clear no. This order was written nowhere, so you can send it again later."
+    expect: { answer: { status: 503 } }
+  - title: Start B
+    text: Two servers can agree again.
+    cluster: { do: start, at: B }
+    expect: {}
+  - title: Look
+    text: Ask B for all orders.
+    cluster: { do: read, at: B, level: linearizable }
+    predict:
+      question: "Is order 4 there, the one with 504?"
+      options: ["Yes", "No"]
+      answer: "Yes"
+    note: When B came back, it got order 4 from A’s log. So two servers had it, and it counted after all. If the client had simply sent it again, it would be there twice. So after a 504, look first.
+    expect: { answer: { status: 200, orders: [1, 2, 3, 4] } }
+lessons: [a-replicated-write-its-quorum-and-its-outcomes]
+basis: [HA-2, HA-4, HA-6]

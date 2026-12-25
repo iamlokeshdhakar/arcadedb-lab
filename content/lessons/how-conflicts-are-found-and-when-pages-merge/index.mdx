@@ -1,0 +1,64 @@
+## Work first, check at the end.
+
+ArcadeDB doesn’t stop you while you change a record. It lets everybody work and compares at the commit. This is called **optimistic**: most of the time, nobody gets in the way.
+
+What does it compare? Records live on pages, as you know from <LessonLink id="inside-a-page-records-encoding-and-overflow" />. Each page carries a version number.
+
+<Claim id="a-commit-compares-page-versions" />
+
+<Diagram
+  title="Two commits, one page"
+  kind="simplified"
+  description="Asha and Ben both start from version 5 of a page. Asha commits first, and the page gets version 6. When Ben commits, his copy says 5 and the page says 6. If they changed different records, his change is put on top and the page becomes version 7. If it was the same record, he gets 503."
+>
+  <Layers
+    rows={[
+      { label: "Both start from", boxes: ["Page, version 5"] },
+      { label: "Asha commits", boxes: [{ text: "Page, version 6", tone: "strong" }] },
+      {
+        label: "Ben’s copy is from version 5",
+        boxes: [
+          { text: "Another record", note: "merged, version 7", tone: "strong" },
+          { text: "The same record", note: "503", tone: "gone" },
+        ],
+      },
+    ]}
+  />
+</Diagram>
+
+## Neighbors don’t disturb each other.
+
+A page can hold up to 2,048 records. If every change to a neighbor were a conflict, busy databases would come to a halt. So ArcadeDB looks closer:
+
+<Example id="two-records-on-one-page" />
+
+<Claim id="changes-on-one-page-are-merged" />
+
+The same record is another matter. You saw it in <LessonLink id="what-a-database-does" />: the second commit gets `503`.
+
+## Unless you have looked.
+
+There is one case in which a neighbor does matter. Asha writes one record, and then reads another one on the same page:
+
+<Example id="a-read-after-a-write" />
+
+She read 10, but the price was already 99. Whatever she decided was based on an old value.
+
+<Claim id="a-stale-neighbor-is-refused" />
+
+If your decision depends on a record that you only read, don’t rely on this check. Take a lock, as in <LessonLink id="the-two-isolation-levels-and-what-can-still-go-wrong" />.
+
+## What this means for you.
+
+| Situation                                              | What to expect       |
+| ------------------------------------------------------ | -------------------- |
+| Many clients insert into one type                      | They rarely conflict |
+| Many clients change different records                  | They rarely conflict |
+| Many clients change the same record, such as a counter | Many conflicts       |
+
+If one record is that popular, give each client a record of its own and add them up when you read.
+
+<Insight>
+  A conflict means that somebody else changed the same thing. It isn’t a fault of the database, and trying
+  again is the normal answer.
+</Insight>

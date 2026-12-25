@@ -1,0 +1,5 @@
+id: a-vertex-has-two-pointers
+statement: "A vertex holds two pointers: one to the list of its outgoing edges, and one to the list of its incoming edges."
+evidence:
+  - { level: source-verified, source: code-vertex-heads, checkedOn: 2026-12-23 }
+docsDisagree: false

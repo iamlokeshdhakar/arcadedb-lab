@@ -1,0 +1,9 @@
+id: docs-mcp-config
+kind: docs
+title: "MCP server, configuration"
+verifies: "Which switches there are, and that MCP and every kind of write are off at first"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/mcp/mcp.adoc
+lines: "61-70"
+contains: "| `enabled` | `false`"

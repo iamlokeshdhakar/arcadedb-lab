@@ -1,0 +1,9 @@
+id: docs-backup-on-leader
+kind: docs
+title: "Automatic backups in a cluster"
+verifies: "Where the backups of a cluster are"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/auto-backup.adoc
+lines: "373"
+contains: "On an HA cluster the backup directory is local to each node"

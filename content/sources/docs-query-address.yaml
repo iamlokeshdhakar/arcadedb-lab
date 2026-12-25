@@ -1,0 +1,9 @@
+id: docs-query-address
+kind: docs
+title: "HTTP API, execute a query"
+verifies: "That `/query` takes only statements that read"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1567-1587"
+contains: "This command allows executing idempotent commands"

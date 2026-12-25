@@ -1,0 +1,32 @@
+id: a-record-id-returns
+lab: arcadedb-playground
+order: 2
+group: First steps
+title: Is a record id used again?
+goal: You delete a record and store another one. Does the new one get the old id?
+seed:
+  - statement: CREATE DOCUMENT TYPE City
+  - statement: INSERT INTO City SET name = 'Pune'
+  - statement: INSERT INTO City SET name = 'Goa'
+steps:
+  - title: Look at the ids
+    text: "A RID says where a record stands: first the bucket, then the place in it. Which RID has Goa?"
+    statement: SELECT @rid, name FROM City
+    note: "Goa has `#1:1`: bucket 1, place 1. Pune stands before it, in place 0."
+    expect: { rows: 2, contains: ["#1:1"] }
+  - title: Delete Goa
+    text: "Goa goes. Remember its RID, `#1:1`."
+    statement: DELETE FROM City WHERE name = 'Goa'
+    note: One record is deleted. Only Pune is left.
+    expect: { rows: 1, contains: ['"count":1'] }
+  - title: Store Mumbai
+    text: "A new city comes in. Look at its `@rid` in the answer."
+    statement: INSERT INTO City SET name = 'Mumbai'
+    predict:
+      question: Which RID will Mumbai get?
+      options: [The one that Goa had, A new one]
+      answer: The one that Goa had
+    note: "Mumbai now has `#1:1`, as Goa had. ArcadeDB fills free places again. So don’t keep a RID outside the database, for example in a bookmark. One day it can lead to another record."
+    expect: { rows: 1, contains: ["#1:1", Mumbai] }
+lessons: [record-identifiers]
+basis: [ST-2, ST-4]

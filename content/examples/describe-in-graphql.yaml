@@ -1,0 +1,11 @@
+id: describe-in-graphql
+title: "Describe the types"
+language: graphql
+after: ask-in-mongo
+database: Travel
+statement: |
+  type Query { bookByTitle(title: String): Book }
+  type Book { title: String  pages: Int  authors: [Author] @relationship(type: "Wrote", direction: IN) }
+  type Author { name: String }
+expected: |
+  []

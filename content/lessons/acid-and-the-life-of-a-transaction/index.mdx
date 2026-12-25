@@ -1,0 +1,50 @@
+## Four letters, four promises.
+
+ACID is the short name for what a transaction promises. Each promise has a limit, and the limits are what you need to know:
+
+| Letter         | The promise                               | Where it ends in ArcadeDB                                        |
+| -------------- | ----------------------------------------- | ---------------------------------------------------------------- |
+| **A**tomic     | All of it, or nothing                     | Changes to types and indexes stay, and so do time-series samples |
+| **C**onsistent | No commit breaks a rule that you declared | Rules that only your program knows aren’t checked                |
+| **I**solated   | Others don’t see half-finished work       | There are two levels, and both leave gaps                        |
+| **D**urable    | What is committed survives a crash        | By default, a power failure can still cost data                  |
+
+Two of them get lessons of their own: <LessonLink id="the-two-isolation-levels-and-what-can-still-go-wrong" /> and <LessonLink id="durability-levels" />.
+
+## Every request has a transaction.
+
+Seat 1 is taken. This one statement wants to store two seats, and the second one breaks the rule:
+
+<Example id="two-rows-or-none" />
+
+What about seat 2, which was free?
+
+<Example id="seat-two-is-free" />
+
+<Claim id="a-statement-is-a-transaction" />
+
+You wrote no `BEGIN`. The server did it for you, and the rollback too. The exceptions ask for it: `BATCH` on an `UPDATE`, `DELETE` or `MOVE VERTEX`, and `CALL { … } IN TRANSACTIONS` in Cypher. They commit after each part.
+
+## Who begins, who ends?
+
+| You use                              | It begins                | It ends                               |
+| ------------------------------------ | ------------------------ | ------------------------------------- |
+| One statement over HTTP or in Studio | By itself                | By itself, after the statement        |
+| A SQL script                         | By itself, or at `BEGIN` | At the end of the script, or `COMMIT` |
+| Several HTTP requests                | When you send `/begin`   | When you send `/commit`               |
+| Java, inside your program            | With `db.transaction(…)` | At the end of the block               |
+
+In Java, a write without a transaction is refused. The third row is the one that needs care, and <LessonLink id="transactions-over-http">the next lesson</LessonLink> is about it.
+
+## Keep it short.
+
+A transaction keeps everything it changes in memory until the commit. A long one costs memory, and the longer it takes, the more likely it is that somebody else changes the same records.
+
+- Get your data ready first, then begin.
+- Never wait for a person or for another service while a transaction is open.
+- Split a very large load into several transactions.
+
+<Insight>
+  Every write runs in a transaction. Over HTTP, you get one even if you don’t ask. You only choose how much
+  goes into it.
+</Insight>

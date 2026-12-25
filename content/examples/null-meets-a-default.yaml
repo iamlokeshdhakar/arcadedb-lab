@@ -1,0 +1,13 @@
+id: null-meets-a-default
+title: "NULL, although there is a default"
+language: sql
+after: a-status-that-is-not-allowed
+database: Travel
+statement: |
+  INSERT INTO Booking SET guest = 'Ben', seats = NULL;
+  SELECT guest, seats FROM Booking ORDER BY guest;
+expected: |
+  [
+    { "guest": "Asha", "seats": 1 },
+    { "guest": "Ben", "seats": null }
+  ]

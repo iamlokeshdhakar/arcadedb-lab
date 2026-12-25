@@ -1,0 +1,6 @@
+id: stripes-help-writers
+statement: "Stripes help when many clients add edges to the same vertex at once, because they write into different files. Reading all edges still takes as long."
+evidence:
+  - { level: source-verified, source: code-stripes-count, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-supernodes, checkedOn: 2026-12-23 }
+docsDisagree: false

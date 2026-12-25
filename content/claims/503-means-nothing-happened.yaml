@@ -1,0 +1,6 @@
+id: 503-means-nothing-happened
+statement: "For a single write, `503` means that nothing was written, for example because there is no leader at the moment. Wait a little and send it again."
+evidence:
+  - { level: tested, run: the-leader-goes, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-504, checkedOn: 2026-12-23 }
+docsDisagree: false

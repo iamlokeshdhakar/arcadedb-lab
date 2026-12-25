@@ -1,0 +1,9 @@
+id: docs-oute
+kind: docs
+title: "SQL, outE()"
+verifies: "That outE() gives the outgoing edges"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-functions.adoc
+lines: "1018"
+contains: "Get the adjacent outgoing edges starting from the current record as vertex."

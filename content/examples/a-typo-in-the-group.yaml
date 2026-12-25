@@ -1,0 +1,10 @@
+id: a-typo-in-the-group
+title: "A spelling mistake in the group"
+language: bash
+after: what-the-reader-may-do
+statement: |
+  ask server/users '{ "name": "guest", "password": "'"$REPORT_PASSWORD"'", "databases": { "Cafe": ["readonyl"] } }'
+  ask query/Cafe '{ "language": "sql", "command": "SELECT FROM Purchase" }' -u "guest:$REPORT_PASSWORD"
+expected: |
+  {"result":"User 'guest' created"}
+  {"error":"Security error",…"detail":"User 'guest' is not allowed to read records on type 'Purchase'"}

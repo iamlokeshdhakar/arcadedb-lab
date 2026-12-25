@@ -1,0 +1,5 @@
+id: a-database-keeps-its-level
+statement: "`ALTER DATABASE` sets the level for one database, and it stays after a restart."
+evidence:
+  - { level: tested, run: which-level-is-on, checkedOn: 2026-12-23 }
+docsDisagree: false

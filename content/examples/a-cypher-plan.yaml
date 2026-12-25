@@ -1,0 +1,23 @@
+id: a-cypher-plan
+title: "In Cypher"
+language: cypher
+after: a-sql-plan-of-eli
+database: Travel
+statement: |
+  EXPLAIN MATCH (a:Person)-[:Knows]->(b:Person {name: 'Eli'}) RETURN a.name AS name;
+expected: |
+  OpenCypher Native Execution Plan
+  =================================
+
+  Using Cost-Based Query Optimizer
+
+  Physical Plan:
+  + ExpandAll(b)-[:Knows]-<(a:Person) [cost=25.10, rows=10]
+    + NodeIndexSeek(b:Person) [index=Person[name], name=Eli, filter: b.name = Eli, cost=5.10, rows=1]
+
+  Total Estimated Cost: 25.10
+  Total Estimated Rows: 10
+
+  Steps After the Optimized Match:
+  + PROJECT RETURN name
+  + FINAL PROJECTION [name]

@@ -1,0 +1,44 @@
+id: how-conflicts-are-found-and-when-pages-merge
+title: "How conflicts are found, and when pages merge"
+audience: advanced
+status: published
+prerequisites:
+  [the-two-isolation-levels-and-what-can-still-go-wrong, inside-a-page-records-encoding-and-overflow]
+outcomes:
+  - "Predict which commits conflict"
+  - "Explain why two writers on one page can both succeed"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-3]
+  needsResearch: false
+  generalTheory: false
+claims: [a-commit-compares-page-versions, changes-on-one-page-are-merged, a-stale-neighbor-is-refused]
+examples: [two-records-on-one-page, a-read-after-a-write]
+question: "Two people save at the same moment. How does ArcadeDB decide whether that is a problem?"
+limits:
+  - "The merging has limits. A very large transaction, or a record that has to move to another page, can still get a `503` although nobody touched the same record."
+  - "The check for a neighbor exists only with `READ_COMMITTED`, and only for reads after the write."
+  - "Edges of the same vertex have a merging of their own. [Supernodes](/learn/graph/supernodes-striping-and-deleting-edges) is about it."
+furtherReading: []
+selfCheck:
+  - question: "Asha changes #1:4 and Ben changes #1:5, at the same time. Both commit. What happens?"
+    options:
+      - text: "The second one fails, it is the same page"
+        explanation: "The page is only the first thing that is compared."
+      - text: "Both succeed"
+        correct: true
+        explanation: "The records differ, so the second change is put on top of the first."
+      - text: "Both succeed, but Asha’s change is lost"
+        explanation: "The second change doesn’t replace the page. It is put on top of the first."
+  - question: "800 clients count visits in one single record. What do you change?"
+    options:
+      - text: "Count in several records and add them up"
+        correct: true
+        explanation: "Then the clients rarely meet."
+      - text: "Use REPEATABLE_READ"
+        explanation: "The conflicts stay, because all of them write the same record."
+      - text: "Add more buckets to the type"
+        explanation: "It is still one record, and all clients still meet there."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

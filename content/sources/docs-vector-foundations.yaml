@@ -1,0 +1,9 @@
+id: docs-vector-foundations
+kind: docs
+title: "Vector Search, what the index is built on"
+verifies: "That a vector index stores its data in an LSM tree and searches a graph of neighbors"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/vector-search.adoc
+lines: "22-25"
+contains: "navigable graph"

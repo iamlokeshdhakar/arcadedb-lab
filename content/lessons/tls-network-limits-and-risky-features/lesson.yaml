@@ -1,0 +1,50 @@
+id: tls-network-limits-and-risky-features
+title: "TLS, network limits and risky features"
+audience: advanced
+status: published
+prerequisites: [configuration-and-its-scopes, the-http-api-in-depth, users-permissions-secrets-and-tokens]
+outcomes:
+  - "Encrypt the connection and close what you don’t need"
+  - "Name the features that reach files, networks or code"
+labs: []
+basis:
+  findings: [SV-5, SV-6, SV-7]
+  needsResearch: false
+  generalTheory: false
+claims: [tls-is-off-at-first, the-plain-port-stays-open, each-door-has-its-own-lock, no-time-limit-by-default]
+examples: [a-server-with-a-certificate, ask-it-in-secret, stop-what-takes-too-long]
+question: "Who can reach your database, and what could they do there?"
+limits:
+  - "The certificate was made here, for this computer. A real one, a firewall and a web server in front were not tested."
+  - "That the features in the last table are closed was tested only for the files of LOAD CSV."
+furtherReading:
+  [
+    docs-body-limit,
+    docs-row-ceiling,
+    docs-local-restore,
+    docs-csv-remote,
+    docs-polyglot-off,
+    docs-gremlin-groovy,
+  ]
+selfCheck:
+  - question: "HTTPS works. Is the connection safe now?"
+    options:
+      - text: "Yes, plain HTTP is off now"
+        explanation: "Both ports are open. You have to close one."
+      - text: "Not while the plain port is open"
+        correct: true
+        explanation: "It stays open beside the encrypted one, and you have to close it for others."
+      - text: "Yes, also for PostgreSQL and Bolt"
+        explanation: "They have switches of their own. HTTPS changes nothing for them."
+  - question: "curl says that it doesn’t know the certificate. What do you do?"
+    options:
+      - text: "Give it the right certificate"
+        correct: true
+        explanation: "With --cacert, it can check that it talks to your server."
+      - text: "Use -k"
+        explanation: "That switches the check off, and anybody could pretend to be your server."
+      - text: "Ask over plain HTTP instead"
+        explanation: "Then everybody on the way can read the password and the data."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

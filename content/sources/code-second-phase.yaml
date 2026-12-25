@@ -1,0 +1,9 @@
+id: code-second-phase
+kind: source-code
+title: "TransactionContext.java, commit2ndPhase"
+verifies: "What happens from the log on"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionContext.java
+lines: "5202"
+contains: "public void commit2ndPhase(final TransactionPhase1 changes) {"

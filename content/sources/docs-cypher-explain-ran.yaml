@@ -1,0 +1,9 @@
+id: docs-cypher-explain-ran
+kind: docs
+title: "Cypher, EXPLAIN and commands"
+verifies: "That `EXPLAIN` only describes such commands"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/cypher/cypher-clauses.adoc
+lines: "1722"
+contains: "states that it is described, not executed, and changes nothing"

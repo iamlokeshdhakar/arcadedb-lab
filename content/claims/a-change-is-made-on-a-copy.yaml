@@ -1,0 +1,5 @@
+id: a-change-is-made-on-a-copy
+statement: "A transaction changes its own copy of a page. The page in the cache stays as it is until the commit."
+evidence:
+  - { level: source-verified, source: code-own-copy, checkedOn: 2026-12-23 }
+docsDisagree: false

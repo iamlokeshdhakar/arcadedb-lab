@@ -1,0 +1,7 @@
+id: a-parameter-is-only-a-value
+statement: "A parameter is a value and never a part of the statement. A trick inside it does nothing."
+evidence:
+  - { level: tested, run: a-name-with-a-trick, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-trick-as-a-parameter, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-params, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,11 @@
+id: locked-out-for-a-while
+title: "Too many wrong passwords"
+language: steps
+script: locked-out-for-a-while
+statement: |
+  Send ten requests as report with a wrong password.
+  Then send one with the right password.
+expected: |
+  Wrong password: 401
+  Right password, right after that: 401
+  Too many failed authentication attempts. Try again later.

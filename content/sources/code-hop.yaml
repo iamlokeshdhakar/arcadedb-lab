@@ -1,0 +1,9 @@
+id: code-hop
+kind: source-code
+title: "VertexIterator.java, next"
+verifies: "That a hop reads the id of the neighbor from the list, not from the edge"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/VertexIterator.java
+lines: "60"
+contains: "public Vertex next() {"

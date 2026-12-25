@@ -1,0 +1,65 @@
+id: full-text-search
+title: "Full-text search"
+audience: intermediate
+status: published
+prerequisites: [the-document-model]
+outcomes:
+  - "Create a full-text index and rank results"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [IX-8]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-score-orders-the-matches,
+    words-not-letters,
+    an-analyzer-decides-what-a-word-is,
+    a-phrase-keeps-its-order,
+  ]
+examples:
+  [
+    reviews-with-a-word,
+    the-best-review-first,
+    both-words-wanted,
+    one-word-but-not-the-other,
+    walk-is-not-walking,
+    words-that-start-with-walk,
+    an-analyzer-for-english,
+    a-phrase-in-order,
+  ]
+question: "How do you find a text when you only know some of its words?"
+limits:
+  - "Texts that mean the same with other words aren’t found. That is a case for [vector search](/learn/data-models/vector-search)."
+furtherReading: [docs-analyzers]
+selfCheck:
+  - question: "You search for “quiet beach” without any signs. Which reviews come back?"
+    options:
+      - text: "Only those with the exact phrase"
+        explanation: "For that you need quotation marks around the two words."
+      - text: "Only those with both words"
+        explanation: "For that you need `+quiet +beach`."
+      - text: "All with at least one of the words, the best first"
+        correct: true
+        explanation: "One word is enough. A second word adds to the score."
+  - question: "A search for “walk” doesn’t find “Walking tours”. What is the reason?"
+    options:
+      - text: "For the standard analyzer these are two different words"
+        correct: true
+        explanation: "The analyzer for English brings both to the same form."
+      - text: "The capital W"
+        explanation: "Capital letters don’t matter here. The index stores lower case."
+      - text: "The word stands at the start of the text"
+        explanation: "The place doesn’t matter. A search finds a whole word wherever it stands."
+  - question: "One search gives a score of 1.32, another gives 0.8. What do you learn?"
+    options:
+      - text: "The first text holds more of your words"
+        explanation: "Rare words and short texts raise a score too. Between two searches you can’t compare it."
+      - text: "You can’t say which text fits better"
+        correct: true
+        explanation: "A score only orders the results of one search."
+      - text: "The first result is better"
+        explanation: "Scores of different searches can’t be compared."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

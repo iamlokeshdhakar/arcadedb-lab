@@ -1,0 +1,9 @@
+id: read-in-cypher
+title: Read the same city with Cypher
+language: cypher
+after: written-in-sql
+database: Travel
+statement: |
+  MATCH (c:City) RETURN c.name AS name
+expected: |
+  [{ "name": "Pune" }]

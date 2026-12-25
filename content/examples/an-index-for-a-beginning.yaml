@@ -1,0 +1,18 @@
+id: an-index-for-a-beginning
+title: "The beginning of a text"
+language: sql
+after: an-index-for-a-list
+database: Travel
+statement: |
+  EXPLAIN SELECT people FROM City WHERE name LIKE 'G%';
+expected: |
+  + FETCH FROM INDEX City[name] ()
+    name >= G and name < H
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + FILTER ITEMS WHERE  ()
+    name LIKE 'G%'
+  + FILTER ITEMS BY TYPE () 
+    City
+  + CALCULATE PROJECTIONS ()
+    people

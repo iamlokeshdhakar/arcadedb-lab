@@ -1,0 +1,9 @@
+id: friends-of-friends
+title: "Two steps"
+language: sql
+after: friends-as-rows
+database: Travel
+statement: |
+  SELECT out('Knows').out('Knows').name AS names FROM Person WHERE name = 'Asha';
+expected: |
+  [{ "names": ["Dita", "Dita"] }]

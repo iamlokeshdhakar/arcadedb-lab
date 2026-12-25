@@ -1,0 +1,7 @@
+id: a-type-reads-all-its-buckets
+statement: "A type has one bucket unless you ask for more. A query on the type reads all of its buckets."
+evidence:
+  - { level: tested, run: a-type-with-three-buckets, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-type-reads-all-buckets, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-types-own-buckets, checkedOn: 2026-12-23 }
+docsDisagree: false

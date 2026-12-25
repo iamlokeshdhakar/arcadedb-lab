@@ -1,0 +1,9 @@
+id: two-addresses-two-sides
+statement: "The address `/query` calls the reading side of the engine, and `/command` calls the writing side."
+evidence:
+  - { level: source-verified, source: code-routes, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-query-handler, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-command-handler, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-query-address, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-command-address, checkedOn: 2026-12-23 }
+docsDisagree: false

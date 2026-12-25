@@ -1,0 +1,5 @@
+id: a-page-is-64-kilobytes
+statement: "A bucket file is read and written in pages. A page has 65,536 bytes unless you choose another size."
+evidence:
+  - { level: source-verified, source: code-page-size, checkedOn: 2026-12-23 }
+docsDisagree: false

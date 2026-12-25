@@ -1,0 +1,7 @@
+id: the-planner-can-use-a-view
+statement: "If a ready view fits the question, Cypher and SQL can use it without a change to your query."
+evidence:
+  - { level: tested, run: a-view-and-the-same-question, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-views, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-view-and-sql, checkedOn: 2026-12-23 }
+docsDisagree: false

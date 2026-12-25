@@ -1,0 +1,10 @@
+id: insert-in-the-session
+title: "Insert, with the number of the session"
+language: bash
+after: begin-over-http
+statement: |
+  curl -s -o /dev/null -w 'HTTP %{http_code}\n' -u "root:$ARCADEDB_PASSWORD" -H "arcadedb-session-id: $SESSION" \
+    http://localhost:2480/api/v1/command/Hall \
+    -d '{ "language": "sql", "command": "INSERT INTO Seat SET number = 2" }'
+expected: |
+  HTTP 200

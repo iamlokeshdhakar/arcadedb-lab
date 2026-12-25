@@ -1,0 +1,45 @@
+## Several steps, sent together.
+
+Someone new signs up. You store them and connect them with a friend. Step by step, your program would have to carry each result to the next request. A **script**, which you know from <LessonLink id="transactions-in-brief" />, does it all in one. Send it as `sqlscript`, not as `sql`.
+
+## Remember a result.
+
+<Example id="remember-in-a-script" />
+
+`LET` keeps a result under a name that starts with `$`. So you can connect two new people without searching for them again. `RETURN` says what the answer is, here Ben’s name.
+
+## Do something only if it is needed.
+
+The lines in the curly brackets run only if the condition is true. Asha has a friend, so the log gets a line:
+
+<Example id="decide-in-a-script" />
+
+There is no `RETURN` here:
+
+<Claim id="a-script-answers-with-the-last-result" />
+
+## Try again by itself.
+
+If somebody else changes the same record at the same time, a transaction fails. With `RETRY`, it starts again:
+
+<Example id="try-again-by-itself" />
+
+<Claim id="commit-can-retry" />
+
+## Take it back.
+
+`ROLLBACK` takes back what happened since `BEGIN`. The first line should go away, the second should stay:
+
+<Example id="a-script-that-rolls-back" />
+
+<Example id="what-the-rollback-left" />
+
+“taken back” is gone. And if you forget the `COMMIT`, ArcadeDB refuses the script:
+
+<Example id="a-forgotten-commit-new" />
+
+<Claim id="a-begin-needs-its-commit" />
+
+<Insight>
+  One script, one job. Every `BEGIN` needs its `COMMIT` or `ROLLBACK`. `RETURN` comes after the `COMMIT`.
+</Insight>

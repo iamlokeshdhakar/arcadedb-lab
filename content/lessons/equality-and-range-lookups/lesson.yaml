@@ -1,0 +1,50 @@
+id: equality-and-range-lookups
+title: "Equality and range lookups"
+audience: intermediate
+status: published
+prerequisites: [unique-and-composite-indexes]
+outcomes:
+  - "Predict which conditions an index can serve"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: [IX-4]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [an-index-serves-equality-and-ranges, like-with-a-beginning, no-index-for-these, an-index-can-spare-sorting]
+examples:
+  [
+    an-index-for-a-range,
+    an-index-for-a-list,
+    an-index-for-a-beginning,
+    no-index-for-not-equal,
+    no-index-for-a-function,
+    an-index-for-the-order,
+  ]
+question: "Which conditions can an index answer?"
+limits:
+  - "If you search without regard to big and small letters, create the index with `COLLATE CI`. Then `toLowerCase()` can use it."
+  - "There is also a `HASH` index. It serves only `=` and `IN`. [Hash index](/learn/indexing/hash-index) explains when it is worth it."
+furtherReading: []
+selfCheck:
+  - question: "You search by year with created.format('yyyy') = '2026', and it is slow. What do you write instead?"
+    options:
+      - text: "created >= '2026-01-01' AND created < '2027-01-01'"
+        correct: true
+        explanation: "A range. The index knows the dates in order."
+      - text: "created.format('yyyy') IN ['2026']"
+        explanation: "IN can use an index, but only for the stored value. Here, the function is still in the way."
+      - text: "The same with an index on created"
+        explanation: "The index can’t look inside a function."
+  - question: "Which of these can’t use the index on name?"
+    options:
+      - text: "name LIKE 'Go%'"
+        explanation: "A fixed beginning is a range too."
+      - text: "name <> 'Goa'"
+        correct: true
+        explanation: "Almost everything fits, so all records are read."
+      - text: "name BETWEEN 'A' AND 'C'"
+        explanation: "That is a range."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

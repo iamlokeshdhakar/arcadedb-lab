@@ -1,0 +1,55 @@
+## Why does my setting do nothing?
+
+You start the server with a new value, and one database goes on as before. A value can be in two places, and one of them wins.
+
+ArcadeDB has hundreds of settings, and nearly all of them can stay as they are. For the few that you change, choose the place:
+
+| Place            | How                                   | Counts for                                    |
+| ---------------- | ------------------------------------- | --------------------------------------------- |
+| **The server**   | `-Darcadedb.…` at the start           | All databases that have no value of their own |
+| **One database** | ``ALTER DATABASE `arcadedb.…` value`` | This database                                 |
+
+Here is one setting in both places. It says how many buckets a new type gets:
+
+<Example id="where-a-setting-counts" />
+
+Look at the third line. The server says 2, and `Blog` follows. `Shop` keeps its own 4.
+
+<Claim id="a-database-setting-wins" />
+
+<Claim id="a-start-setting-is-not-stored" />
+
+So write the values for the server into the script or the service file that starts it. The start script also reads them from the variable `ARCADEDB_SETTINGS`:
+
+```bash
+export ARCADEDB_SETTINGS="-Darcadedb.server.mode=production -Darcadedb.typeDefaultBuckets=4"
+bin/server.sh
+```
+
+Some settings make sense in one place only. The port belongs to the server. The list in the docs says for each one what it does.
+
+## Always read it back.
+
+A spelling mistake is easy to make and hard to see. Here the first name is wrong, and the second one is right:
+
+<Example id="ok-is-not-proof" />
+
+Both answers are `ok`, and `Shop` still has 1.
+
+<Claim id="ok-is-not-proof" />
+
+<Claim id="a-wrong-value-is-only-logged" />
+
+So ask the database what it really uses:
+
+<Example id="read-a-setting" />
+
+`own` is `true` when the database has a value of its own. For the settings of the server, open `/api/v1/server` with a `GET`, or look into the server page of Studio.
+
+## Which way for which change?
+
+- **It should hold for good, for one database:** `ALTER DATABASE`.
+- **It should hold for good, for the server:** at the start.
+- **A server setting, now, until the next restart:** the command `set server setting`. Not every setting is read again while the server runs, so check that it did something.
+
+<Insight>Set it, then read it back. An answer `ok` only says that the request arrived.</Insight>

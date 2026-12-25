@@ -1,0 +1,9 @@
+id: code-stripe-hash-version
+kind: source-code
+title: "StripeDirectory.java, HASH_VERSION"
+verifies: "Why the rule for choosing a stripe can’t simply be changed"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/StripeDirectory.java
+lines: "74"
+contains: "public static final byte HASH_VERSION"

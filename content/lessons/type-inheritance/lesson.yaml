@@ -1,0 +1,52 @@
+id: type-inheritance
+title: "Type inheritance"
+audience: intermediate
+status: published
+prerequisites: [properties-and-data-types]
+outcomes:
+  - "Use a super type in a query"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-super-type-reads-its-sub-types,
+    sub-types-inherit-the-rules,
+    a-change-to-the-super-type-reaches-sub-types,
+  ]
+examples:
+  [
+    places-of-every-kind,
+    only-the-beaches,
+    a-rule-is-inherited,
+    one-name-for-all-places,
+    delete-from-the-super-type,
+  ]
+question: "How do you treat different things as one, without losing what makes them different?"
+limits:
+  - "A super type is only useful if you ask for all of its sub types together. If you never do, separate types are simpler."
+furtherReading: []
+selfCheck:
+  - question: "Beach and Fort extend Place. What does SELECT count(*) FROM Place count?"
+    options:
+      - text: "Only records created as Place"
+        explanation: "For that, add WHERE @type = 'Place'."
+      - text: "Places, beaches and forts"
+        correct: true
+        explanation: "A query on a type reads its sub types too."
+      - text: "Only beaches and forts"
+        explanation: "A record created as Place counts too, such as the station in the example."
+  - question: "A customer has several orders. Should Order extend Customer?"
+    options:
+      - text: "No, an order isn’t a customer"
+        correct: true
+        explanation: "A customer has orders. That is a connection, so use an edge or a link."
+      - text: "Yes, so that it inherits the name"
+        explanation: "Then every query on Customer would count the orders as customers."
+      - text: "Yes, they belong together"
+        explanation: "Belonging together isn’t enough. An order is not a kind of customer."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

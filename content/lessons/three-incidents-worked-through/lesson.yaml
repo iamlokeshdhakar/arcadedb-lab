@@ -1,0 +1,46 @@
+id: three-incidents-worked-through
+title: "Three incidents worked through"
+audience: advanced
+status: published
+prerequisites:
+  [
+    health-metrics-and-logs,
+    backup-restore-and-recovery,
+    elections-failover-and-partitions,
+    find-and-fix-a-bottleneck,
+  ]
+outcomes:
+  - "Go from a symptom to its cause with evidence"
+labs: [{ lab: cluster-simulator }, { lab: performance-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [see-and-stop-what-runs, an-index-shows-what-is-double, bring-back-only-the-missing]
+examples: [stop-the-report, orders-that-exist-twice, every-order-once, bring-them-back]
+question: "How do you get from “it’s broken” to the cause?"
+limits:
+  - "The stories are made up, and the data is tiny. Real incidents seldom show their cause at the first look."
+furtherReading: []
+selfCheck:
+  - question: "Everything is slow. Why don’t you restart at once?"
+    options:
+      - text: "It wipes out the evidence"
+        correct: true
+        explanation: "You would no longer see what was running, and it may come back."
+      - text: "It damages the data"
+        explanation: "A normal stop damages nothing. But it throws everybody out."
+      - text: "It empties the log"
+        explanation: "The log is in files. What is lost is the list of what is running now."
+  - question: "Which is the better repair for double orders?"
+    options:
+      - text: "Delete the doubles once a week"
+        explanation: "They come back, and until then customers are charged twice."
+      - text: "A UNIQUE index on the cart"
+        correct: true
+        explanation: "Then the database refuses the second one, whatever the program does."
+      - text: "Never send again after a 504"
+        explanation: "Then an order that wasn’t stored is lost for good."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

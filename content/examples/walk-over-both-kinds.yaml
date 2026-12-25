@@ -1,0 +1,9 @@
+id: walk-over-both-kinds
+title: "Walk over both"
+language: sql
+after: one-edge-of-each-kind
+database: People
+statement: |
+  SELECT name, out('Knows').name AS knows, out('Follows').name AS follows FROM Person WHERE name = 'Asha'
+expected: |
+  [{ "name": "Asha", "knows": ["Ben"], "follows": ["Ben"] }]

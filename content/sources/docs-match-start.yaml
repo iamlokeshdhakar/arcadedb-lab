@@ -1,0 +1,9 @@
+id: docs-match-start
+kind: docs
+title: "SQL, match, starting point"
+verifies: "That the pattern starts where the fewest records are expected"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-match.adoc
+lines: "385"
+contains: "The engine starts the pattern from the node it expects to produce the fewest records."

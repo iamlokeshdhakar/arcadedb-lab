@@ -1,0 +1,10 @@
+id: switch-mcp-on
+title: "Switch it on for one user"
+language: bash
+after: what-the-reader-may-do
+statement: |
+  ask mcp '{ "jsonrpc": "2.0", "id": 1, "method": "tools/list" }'
+  ask mcp/config '{ "enabled": true, "profile": "rag", "allowedUsers": ["report"] }'
+expected: |
+  {"jsonrpc":"2.0","id":1,"error":{"code":-32600,"message":"MCP server is disabled"}}
+  {"enabled":true,"allowReads":true,"allowInsert":false,"allowUpdate":false,"allowDelete":false,"allowSchemaChange":false,"allowAdmin":false,"profile":"rag","allowedUsers":["report"],"allowedOrigins":[]}

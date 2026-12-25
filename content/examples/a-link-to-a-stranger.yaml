@@ -1,0 +1,13 @@
+id: a-link-to-a-stranger
+title: "Add another hotel, then follow the link"
+language: sql
+after: a-link-to-nothing
+database: Travel
+statement: |
+  INSERT INTO Hotel SET name = 'Motel 9';
+  SELECT title, hotel.name AS hotel FROM Trip ORDER BY title;
+expected: |
+  [
+    { "title": "Sun", "hotel": "Motel 9" },
+    { "title": "Surf", "hotel": "Motel 9" }
+  ]

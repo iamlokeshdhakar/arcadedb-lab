@@ -1,0 +1,48 @@
+id: bucket-selection-strategies
+title: "Bucket selection strategies"
+audience: intermediate
+status: published
+prerequisites: [buckets, properties-and-data-types]
+outcomes:
+  - "Pick a strategy and explain its effect on lookups"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    round-robin-is-the-default,
+    one-bucket-for-each-thread,
+    a-partition-needs-a-unique-index,
+    the-key-decides-the-bucket,
+    a-partition-key-stays,
+    choose-the-buckets-before-the-records,
+  ]
+examples: [one-after-the-other, partition-by-the-key, one-bucket-is-enough, the-key-cannot-change]
+question: "Does it matter which bucket a new record goes to?"
+limits:
+  - "`thread` was not run here. One program that sends one request after another can’t show it."
+furtherReading: []
+selfCheck:
+  - question: "Bookings are nearly always looked up by their code, and a code never changes. Which strategy fits?"
+    options:
+      - text: "round-robin"
+        explanation: "It works, but a lookup has to ask every bucket."
+      - text: "thread"
+        explanation: "It helps programs that write at the same time. The place still says nothing about the code."
+      - text: "partitioned('code')"
+        correct: true
+        explanation: "The code tells the bucket, so a lookup asks only one."
+  - question: "You want to partition the bookings by country. What does ArcadeDB say?"
+    options:
+      - text: "It refuses"
+        correct: true
+        explanation: "The key needs a unique index, and many bookings share a country."
+      - text: "It uses round-robin in place of it"
+        explanation: "It doesn’t choose another strategy for you. Without a unique index, it refuses."
+      - text: "It puts each country into one bucket"
+        explanation: "That would need a key that can repeat, and partitioned doesn’t allow that."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

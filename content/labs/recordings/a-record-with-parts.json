@@ -1,0 +1,66 @@
+{
+  "scenario": "a-record-with-parts",
+  "hash": "ebe99a8b77ce8585969eb3e437983d96eda28c3e94fc23c71de3f1b654118937",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:0",
+          "@type": "Trip",
+          "@cat": "d",
+          "stops": [
+            {
+              "city": "Pune",
+              "nights": 2
+            },
+            {
+              "city": "Goa",
+              "nights": 3
+            }
+          ],
+          "title": "Two cities",
+          "traveller": {
+            "name": "Asha",
+            "home": "Mumbai"
+          }
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "title": "Two cities",
+          "home": "Mumbai",
+          "cities": ["Pune", "Goa"]
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "traveller": {
+            "name": "Asha",
+            "home": "Delhi"
+          }
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

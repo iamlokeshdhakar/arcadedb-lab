@@ -1,0 +1,66 @@
+## A beach is a place.
+
+A travel club has beaches and forts. Both have a name. Forts also have a year in which they were built. And often you want to ask about all places at once, whatever they are.
+
+You could make one type `Place` with a property `kind`. Or you say it the way you would say it in words: a beach **is a** place, and a fort **is a** place.
+
+<Example id="places-of-every-kind" />
+
+`Beach EXTENDS Place` makes `Place` the **super type** and `Beach` the **sub type**. We asked `Place` only, and the beach and the fort came along.
+
+<Diagram
+  title="One super type, two sub types"
+  kind="simplified"
+  description="Place is at the top and has the property name. Beach and Fort are below it. Fort has the extra property built."
+>
+  <Layers
+    arrows={false}
+    rows={[
+      { label: "Super type", boxes: [{ text: "Place", note: "name", tone: "strong" }] },
+      {
+        label: "Sub types",
+        boxes: [
+          { text: "Beach", note: "name" },
+          { text: "Fort", note: "name, built" },
+        ],
+      },
+    ]}
+  />
+</Diagram>
+
+You can still ask for one kind:
+
+<Example id="only-the-beaches" />
+
+<Claim id="a-super-type-reads-its-sub-types" />
+
+## Rules are inherited.
+
+The mandatory `name` was declared for `Place`. Try a beach without one:
+
+<Example id="a-rule-is-inherited" />
+
+The unique index is inherited too, and it looks at the whole family. A fort can’t take the name of a beach:
+
+<Example id="one-name-for-all-places" />
+
+<Claim id="sub-types-inherit-the-rules" />
+
+## It works for changes too.
+
+This is easy to forget. A `DELETE` on the super type reaches the sub types:
+
+<Example id="delete-from-the-super-type" />
+
+<Claim id="a-change-to-the-super-type-reaches-sub-types" />
+
+So `DELETE FROM Place` without a condition would delete every beach and every fort.
+
+## When to use it.
+
+Use a sub type if you can say “is a”, and if you sometimes ask for all of them together. A beach is a place: yes. A booking is a guest: no. A booking **has** a guest, so that is a link or an edge.
+
+<Insight>
+  A sub type inherits the properties, rules and indexes of its super type. Whatever you do to the super type,
+  reading or deleting, includes the sub types.
+</Insight>

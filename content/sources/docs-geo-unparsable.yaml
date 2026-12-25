@@ -1,0 +1,9 @@
+id: docs-geo-unparsable
+kind: docs
+title: "Geospatial index, inserting geometries"
+verifies: "What the docs say about a text that is no geometry"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/geospatial.adoc
+lines: "80"
+contains: "unparsable WKT values in the indexed property are silently skipped"

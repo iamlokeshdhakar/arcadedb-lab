@@ -1,0 +1,5 @@
+id: the-server-is-built-on-the-engine
+statement: "The engine is a module of its own. It opens files, runs queries and commits. The server is built on top of it and adds HTTP, users and plugins."
+evidence:
+  - { level: source-verified, source: code-server-needs-engine, checkedOn: 2026-12-23 }
+docsDisagree: false

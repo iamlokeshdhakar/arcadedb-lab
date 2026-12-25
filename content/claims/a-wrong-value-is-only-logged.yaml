@@ -1,0 +1,6 @@
+id: a-wrong-value-is-only-logged
+statement: "A value that isn’t allowed at the start is replaced by the default, with a warning in the log. A name that doesn’t exist isn’t mentioned at all."
+evidence:
+  - { level: tested, run: ok-is-not-proof, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-setting-values, checkedOn: 2026-12-23 }
+docsDisagree: false

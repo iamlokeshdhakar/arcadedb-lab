@@ -1,0 +1,81 @@
+id: the-update-that-got-lost
+lab: transaction-simulator
+order: 4
+group: Two writers
+title: Two sales at once
+goal: Two clients sell from the same stock at the same time. Do both sales count?
+seed:
+  - statement: CREATE DOCUMENT TYPE Stock BUCKETS 1
+  - statement: INSERT INTO Stock SET name = 'Mug', left = 10
+  - statement: INSERT INTO Stock SET name = 'Lamp', left = 5
+board: { type: Stock, name: name, value: left, start: { Mug: "10", Lamp: "5" } }
+steps:
+  - title: A begins
+    text: "Ten mugs are left. A sells one, under the default level `READ_COMMITTED`."
+    client: A
+    action: { do: begin, isolation: READ_COMMITTED }
+    expect: {}
+  - title: A reads
+    text: A reads that 10 are left. So it will write 9.
+    client: A
+    statement: SELECT left FROM Stock WHERE name = 'Mug'
+    effect: { do: read }
+    expect: { contains: ['[{"left":10}]'] }
+  - title: B sells three
+    text: B is faster and sells three. Now 7 are left.
+    client: B
+    statement: UPDATE Stock SET left = 7 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "7" }
+    expect: { contains: ['"left":7'] }
+  - title: A writes
+    text: A doesn’t know about B. It writes the 9 that it worked out before.
+    client: A
+    statement: UPDATE Stock SET left = 9 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "9" }
+    expect: { rows: 1 }
+  - title: A commits
+    text: Four of ten mugs were sold, so 6 should be left.
+    client: A
+    action: { do: commit }
+    predict:
+      question: What happens?
+      options: ["The commit is refused", "It works, and 6 are left", "It works, and B’s sale is lost"]
+      answer: "It works, and B’s sale is lost"
+    note: "Stored is 9, as if B had sold nothing, and nobody got an error. A took its copy only when it wrote, so there was no conflict to find. Use `REPEATABLE_READ`, or let the statement do the sum: `SET left = left - 1`."
+    expect: { contains: ['"left":9'] }
+  - title: Begin, stricter
+    text: "The same again under `REPEATABLE_READ`. Now 9 are left."
+    client: A
+    action: { do: begin, isolation: REPEATABLE_READ }
+    expect: {}
+  - title: A reads again
+    text: A reads 9, so it will write 8.
+    client: A
+    statement: SELECT left FROM Stock WHERE name = 'Mug'
+    effect: { do: read }
+    expect: { contains: ['[{"left":9}]'] }
+  - title: B sells three more
+    text: B is faster again. Now 6 are left.
+    client: B
+    statement: UPDATE Stock SET left = 6 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "6" }
+    expect: { contains: ['"left":6'] }
+  - title: A writes again
+    text: A writes its 8.
+    client: A
+    statement: UPDATE Stock SET left = 8 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "8" }
+    note: No error so far, as before.
+    expect: { rows: 1 }
+  - title: A commits again
+    text: A read 9, but 6 is stored by now.
+    client: A
+    action: { do: commit }
+    predict:
+      question: What happens this time?
+      options: ["The commit is refused", "It works, and B’s sale is lost"]
+      answer: "The commit is refused"
+    note: A had its copy since it read, and the record has changed after that. B’s sale stays. A reads again and starts over.
+    expect: { error: true, contains: ["concurrent change to the same record", '"left":6'] }
+lessons: [the-two-isolation-levels-and-what-can-still-go-wrong, how-conflicts-are-found-and-when-pages-merge]
+basis: [TX-1, TX-2, TX-3]

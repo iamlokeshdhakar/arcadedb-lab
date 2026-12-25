@@ -1,0 +1,9 @@
+id: code-chosen-width
+kind: source-code
+title: "LSMVectorIndex.java, the width of a search"
+verifies: "Which width is taken if you don’t say one"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/vector/LSMVectorIndex.java
+lines: "10176"
+contains: "private int searchBeam(final int k"

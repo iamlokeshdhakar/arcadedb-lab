@@ -1,0 +1,9 @@
+id: docs-get-database-from-server
+kind: docs
+title: "Embedded Server, one database instance"
+verifies: "That such a program takes the database from its server"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/tutorials/embed-server.adoc
+lines: "96-98"
+contains: "When you embed the server, you should always get the database instance from the server itself"

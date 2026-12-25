@@ -1,0 +1,9 @@
+id: code-sql-optimize
+kind: source-code
+title: "SelectExecutionPlanner.java, optimizeQuery"
+verifies: "That the conditions are rearranged first"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java
+lines: "1334"
+contains: "protected static void optimizeQuery(final QueryPlanningInfo info, final CommandContext context) {"

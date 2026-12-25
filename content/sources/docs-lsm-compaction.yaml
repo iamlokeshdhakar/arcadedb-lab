@@ -1,0 +1,9 @@
+id: docs-lsm-compaction
+kind: docs
+title: "LSM tree, compaction"
+verifies: "When an index is compacted, and how much memory that may take"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/lsm-tree.adoc
+lines: "30-38"
+contains: "During compaction, new compressed version of the pages are stored."

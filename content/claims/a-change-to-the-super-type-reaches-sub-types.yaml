@@ -1,0 +1,5 @@
+id: a-change-to-the-super-type-reaches-sub-types
+statement: "`DELETE` on a super type deletes matching records of its sub types too."
+evidence:
+  - { level: tested, run: delete-from-the-super-type, checkedOn: 2026-12-23 }
+docsDisagree: false

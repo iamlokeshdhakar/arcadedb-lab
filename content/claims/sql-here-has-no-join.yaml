@@ -1,0 +1,6 @@
+id: sql-here-has-no-join
+statement: "ArcadeDB’s SQL has no `JOIN`. Links and edges take its place."
+evidence:
+  - { level: tested, run: no-join-in-sql, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-no-join, checkedOn: 2026-12-23 }
+docsDisagree: false

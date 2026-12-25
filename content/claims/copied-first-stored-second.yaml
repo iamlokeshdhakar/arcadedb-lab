@@ -1,0 +1,6 @@
+id: copied-first-stored-second
+statement: "The leader first sends a change to the others. It answers `200` only when more than half of the nodes have it in their log."
+evidence:
+  - { level: documented, source: docs-ha-three-phases, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-quorum, checkedOn: 2026-12-23 }
+docsDisagree: false

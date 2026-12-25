@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-save-in-between
+writtenBy: example-harness
+example: a-save-in-between
+exampleHash: ae1a99378bb6f6af767f8a30124382866e5709c497a87ef59fbe6a3298dc98bd
+scriptHash: a13277b426c1d63a6e2e8da7e648b2aaf2b5898539882108647a9445cbec6971
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:05:11.645Z
+endedAt: 2026-12-23T07:05:12.063Z
+result: pass
+output: |-
+  Normal level: Asha’s commit answers 204, and the seat is now 3
+  REPEATABLE_READ: Asha’s commit answers 503, and the seat is now 2

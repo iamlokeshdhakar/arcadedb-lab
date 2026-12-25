@@ -1,0 +1,6 @@
+id: many-pages-slow-a-lookup-down
+statement: "Before the compaction, a lookup has to look into each of these pages. Afterwards, a few pages are enough."
+evidence:
+  - { level: tested, run: an-index-grows, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lsm-compaction, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,10 @@
+id: a-status-that-is-not-allowed
+title: "Another status"
+language: sql
+after: a-booking-without-a-guest
+database: Travel
+statement: |
+  INSERT INTO Booking SET guest = 'Ben', status = 'maybe';
+outcome: error
+expected: |
+  The property 'Booking.status' does not match the regular expression 'open|paid'. …

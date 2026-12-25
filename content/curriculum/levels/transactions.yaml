@@ -1,0 +1,25 @@
+id: transactions
+title: "Transactions and concurrency"
+tagline: "Two writers, one record"
+outcome: "Use transactions correctly under load and explain each guarantee."
+buildsOn: [fundamentals, data-organization, indexing, storage-engine]
+completionCheck: "Predict the result of six interleaved transactions."
+modules:
+  - id: transactions
+    title: "Transactions"
+    lessons:
+      - acid-and-the-life-of-a-transaction
+      - transactions-over-http
+      - rollback-and-failed-statements
+  - id: concurrency
+    title: "Concurrency"
+    lessons:
+      - the-two-isolation-levels-and-what-can-still-go-wrong
+      - how-conflicts-are-found-and-when-pages-merge
+      - locks-and-unique-keys-under-concurrency
+      - retry-correctly
+  - id: inside-a-commit
+    title: "Inside a commit"
+    lessons:
+      - inside-a-commit-with-group-commit
+      - asynchronous-and-batch-writes

@@ -1,0 +1,9 @@
+id: docs-replay-after-a-crash
+kind: docs
+title: "Databases, closing a database"
+verifies: "That the log is replayed after a forced kill"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/databases.adoc
+lines: "44"
+contains: "On a forced kill the next start replays the WAL"

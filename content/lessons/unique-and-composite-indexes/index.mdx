@@ -1,0 +1,57 @@
+## How do you forbid a second one?
+
+Two guests must not get the same booking number. A `UNIQUE` index checks that at every write. Here, `City.name` has one, and Goa is already stored:
+
+<Example id="a-second-goa" />
+
+You can’t add the rule later if the data already breaks it. India has two cities here:
+
+<Example id="a-unique-index-too-late" />
+
+<Claim id="a-unique-index-refuses-a-second" />
+
+So decide early what has to be unique, such as an e-mail address or an order number.
+
+One thing slips through: records without the value.
+
+<Example id="two-cities-without-a-name" />
+
+<Claim id="a-unique-index-ignores-missing-values" />
+
+If every record needs a name, add the rule `NOTNULL` and `MANDATORY`, as in <LessonLink id="constraints-defaults-and-null" />.
+
+## Two properties, one index.
+
+You often ask for a country and a number of people. One index can serve both:
+
+```sql
+CREATE INDEX ON City (country, people) NOTUNIQUE;
+```
+
+Think of a phone book: sorted by last name, and within that by first name. Look at the first line of each plan:
+
+<Example id="both-properties" />
+
+Knowing only the last name is fine:
+
+<Example id="only-the-first-property" />
+
+Knowing only the first name is no help. The plan says `SCAN`, so the whole book is read:
+
+<Example id="only-the-second-property" />
+
+<Claim id="the-first-property-decides" />
+
+## Which one goes first?
+
+1. The property that you search with `=`.
+2. Then the one with a range, like `people > 3`.
+
+With `(country, people)`, the cities of India stand together, sorted by size. “India, more than 3” is one piece of the index. With `(people, country)`, they would be scattered among all the others.
+
+If you also search by the second one alone, give it an index of its own.
+
+<Insight>
+  `UNIQUE` is a rule that the database checks for you. And in an index on two properties, the first one opens
+  the door.
+</Insight>

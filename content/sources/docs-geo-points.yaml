@@ -1,0 +1,9 @@
+id: docs-geo-points
+kind: docs
+title: "Geospatial index, geo.point"
+verifies: "That longitude comes first"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/geospatial.adoc
+lines: "148"
+contains: "Creates a 2D point from longitude and latitude"

@@ -1,0 +1,7 @@
+id: requests-wait-in-a-line
+statement: "By default, the server runs at most twice as many requests at once as it has cores, and at least 4. Others wait in line. After 30 seconds, or with 256 already waiting, a request is refused, over HTTP with `503`."
+evidence:
+  - { level: source-verified, source: code-gate-size, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-gate-queue, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-gate, checkedOn: 2026-12-23 }
+docsDisagree: false

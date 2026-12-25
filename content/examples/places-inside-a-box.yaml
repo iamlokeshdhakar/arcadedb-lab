@@ -1,0 +1,23 @@
+id: places-inside-a-box
+title: "Which places are inside this box?"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Place;
+  CREATE PROPERTY Place.coords STRING;
+  CREATE INDEX ON Place (coords) GEOSPATIAL;
+  INSERT INTO Place SET name = 'Gateway of India', coords = 'POINT(72.8347 18.9220)';
+  INSERT INTO Place SET name = 'Marine Drive', coords = 'POINT(72.8236 18.9440)';
+  INSERT INTO Place SET name = 'Pune Station', coords = 'POINT(73.8743 18.5286)';
+  INSERT INTO Place SET name = 'Shaniwar Wada', coords = 'POINT(73.8553 18.5195)';
+statement: |
+  SELECT name FROM Place
+  WHERE geo.within(coords, geo.geomFromText(
+    'POLYGON((73.80 18.45, 73.95 18.45, 73.95 18.60, 73.80 18.60, 73.80 18.45))'
+  )) = true
+  ORDER BY name;
+expected: |
+  [
+    { "name": "Pune Station" },
+    { "name": "Shaniwar Wada" }
+  ]

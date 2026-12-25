@@ -1,0 +1,5 @@
+id: weigh-instead-of-guessing
+statement: "The size on the disk depends on your own records and indexes. A sample tells you more than any rule."
+evidence:
+  - { level: tested, run: weigh-a-sample, checkedOn: 2026-12-23 }
+docsDisagree: false

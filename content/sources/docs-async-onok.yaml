@@ -1,0 +1,9 @@
+id: docs-async-onok
+kind: docs
+title: "Java API, onOk"
+verifies: "That a record’s own callback comes before the commit"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/java-api/java-ref-database-async.adoc
+lines: "489"
+contains: "This is the durability signal for `createRecord()`"

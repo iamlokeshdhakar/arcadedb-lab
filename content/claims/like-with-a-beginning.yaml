@@ -1,0 +1,6 @@
+id: like-with-a-beginning
+statement: "`LIKE` with a fixed beginning, such as `'G%'`, uses an index."
+evidence:
+  - { level: tested, run: an-index-for-a-beginning, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-like-uses-an-index, checkedOn: 2026-12-23 }
+docsDisagree: false

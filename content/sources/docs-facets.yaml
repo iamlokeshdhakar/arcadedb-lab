@@ -1,0 +1,9 @@
+id: docs-facets
+kind: docs
+title: "SQL, FACETS"
+verifies: "That the facets count every match, not only the rows that are returned"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-facets.adoc
+lines: "29"
+contains: "* The facets count *every match* of the query"

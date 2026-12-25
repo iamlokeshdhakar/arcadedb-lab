@@ -1,0 +1,9 @@
+id: docs-indexed-keys
+kind: docs
+title: "Key-value, how keys work"
+verifies: "That a unique index on a property serves as the key"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/key-value.adoc
+lines: "11-15"
+contains: "The RID provides O(1) direct access"

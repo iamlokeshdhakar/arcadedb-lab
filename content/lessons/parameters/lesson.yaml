@@ -1,0 +1,48 @@
+id: parameters
+title: "Parameters"
+audience: beginner
+status: published
+prerequisites: [filter-sort-and-page]
+outcomes:
+  - "Pass parameters and explain why text concatenation is unsafe"
+labs: [{ lab: query-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [a-parameter-is-only-a-value, a-parameter-can-be-a-list, a-forgotten-parameter]
+examples:
+  [
+    ask-with-a-parameter,
+    a-name-with-a-trick,
+    the-trick-as-a-parameter,
+    a-list-as-a-parameter,
+    a-forgotten-parameter-new,
+  ]
+question: "How do you put a value from outside into a query without danger?"
+limits:
+  - "The name of a property can’t be a parameter. If people may choose it, compare it with a fixed list first."
+  - "Parameters protect the statement. They don’t decide who may see which booking. Your program still has to check that."
+furtherReading: []
+selfCheck:
+  - question: "Your program builds the statement by adding the text from a search box. What is the danger?"
+    options:
+      - text: "The text can become a part of the statement"
+        correct: true
+        explanation: "Then a stranger decides what your query does."
+      - text: "The query gets slower with a long text"
+        explanation: "Speed isn’t the problem here."
+      - text: "An unknown name gives an empty answer"
+        explanation: "That is harmless. A parameter gives an empty answer for it, too."
+  - question: 'A guest types x" OR "a" = "a into the search box, and you send it as a parameter. What comes back?'
+    options:
+      - text: "Every booking"
+        explanation: "That happens when you glue the text into the statement."
+      - text: "An error, because of the quotes"
+        explanation: "In a parameter, quotes are only letters of the value."
+      - text: "Nothing, unless a guest has this name"
+        correct: true
+        explanation: "A parameter is only a value. ArcadeDB looks for exactly this name."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

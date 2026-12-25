@@ -1,0 +1,50 @@
+id: start-stop-and-manage-databases-on-a-server
+title: "Start, stop and manage databases on a server"
+audience: intermediate
+status: published
+prerequisites: [embedded-or-server]
+outcomes:
+  - "Start and stop a server cleanly"
+  - "Create, close and drop a database"
+labs: []
+basis:
+  findings: [SV-1, SV-2]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    only-http-is-open-by-default,
+    a-server-command-creates-a-database,
+    only-root-sends-server-commands,
+    drop-database-removes-everything,
+    closed-is-not-gone,
+    a-normal-stop-closes-in-order,
+  ]
+examples: [a-short-way-to-the-server, close-open-drop, closed-stays-closed, three-ways-to-stop]
+question: "How do you start and stop a server, and look after its databases?"
+limits:
+  - "`shutdown` answers `ok` before the server is down. Wait until the process has ended."
+  - "Names that begin with a dot, and `lost+found`, are kept for the server. Don’t use them for a database."
+furtherReading: []
+selfCheck:
+  - question: "You want to copy the folder of one database, and the server has to go on for the others. What do you do?"
+    options:
+      - text: "Copy it as it is"
+        explanation: "The files change while you copy. You would mix old and new parts."
+      - text: "Stop the server, copy, start it"
+        explanation: "That stops the other databases too, and they have to go on."
+      - text: "close database, copy, open database"
+        correct: true
+        explanation: "While it is closed, nothing changes its files."
+  - question: "A client gets 503 “Database is closed”. Is the data lost?"
+    options:
+      - text: "No, somebody closed it"
+        correct: true
+        explanation: "open database brings it back."
+      - text: "Yes, somebody dropped it"
+        explanation: "A dropped database answers 404, “Database not found”."
+      - text: "Perhaps, the server has crashed"
+        explanation: "A server that has crashed doesn’t answer at all. This one does."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

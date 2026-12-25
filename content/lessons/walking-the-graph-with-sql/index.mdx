@@ -1,0 +1,47 @@
+## One step.
+
+“People you may know” is a list of your friends’ friends. To build it, you walk through the graph, one step at a time.
+
+We stay with the friends of the last lesson. Asha knows Ben and Chen, both know Dita, and Dita knows Eli.
+
+One step from Asha:
+
+<Example id="friends-as-rows" />
+
+`out('Knows')` alone would give one row with a list. `expand` turns the list into rows, one for each friend, as if you had asked for people directly.
+
+## Two steps.
+
+Friends of friends are two steps away, so you write `out` twice:
+
+<Example id="friends-of-friends" />
+
+Dita is there twice, once through Ben and once through Chen. If you want each person once:
+
+<Example id="each-friend-once" />
+
+<Claim id="two-ways-give-a-name-twice" />
+
+Watch out for this when you count. Two ways to one person are not two people.
+
+## Use the neighbors to filter.
+
+The step can also stand in the condition. Who knows Dita? `out('Knows').name` is a list of names, and `CONTAINS` looks for hers in it:
+
+<Example id="who-knows-dita" />
+
+Or in the order. Who has the most connections? `size()` counts them:
+
+<Example id="who-has-many-friends" />
+
+## Where to start.
+
+A walk is fast if it begins at one vertex. So begin with something that finds it, like a name with an index. “Who knows Dita?” above looks at every person. This one starts at Dita and goes against the arrows:
+
+```sql
+SELECT in('Knows').name AS known_by FROM Person WHERE name = 'Dita'
+```
+
+<Insight>
+  One `out` is one step. Start at the vertex you know, and take duplicates out before you count.
+</Insight>

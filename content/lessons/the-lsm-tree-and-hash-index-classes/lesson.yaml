@@ -1,0 +1,47 @@
+id: the-lsm-tree-and-hash-index-classes
+title: "The LSM tree and hash index classes"
+audience: advanced
+status: published
+prerequisites:
+  [
+    the-commit-in-transactioncontext,
+    the-lsm-tree-from-write-to-compaction,
+    pages-in-localbucket-and-pagemanager,
+    hash-index,
+  ]
+outcomes:
+  - "Trace an insert and a lookup"
+  - "Trace a page split"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: [IX-2, IX-3, IX-4]
+  needsResearch: false
+  generalTheory: false
+claims: [a-key-waits-in-the-transaction, new-keys-go-to-the-last-page, a-full-page-is-split]
+examples: []
+question: "What do the index classes do at an insert, a lookup and a full page?"
+limits:
+  - "Full-text and geospatial indexes use an LSM tree inside. Vector indexes have classes of their own."
+furtherReading: []
+selfCheck:
+  - question: "A transaction inserts a key and is rolled back. What has to be undone in the index file?"
+    options:
+      - text: "The key has to be removed from its page"
+        explanation: "It was never there."
+      - text: "Nothing"
+        correct: true
+        explanation: "The key was only noted in the transaction."
+      - text: "The last page has to be compacted"
+        explanation: "A compaction merges full pages. This key never reached a page."
+  - question: "Why can queries go on while a compaction runs?"
+    options:
+      - text: "The index is copied into memory first"
+        explanation: "It is read from the pages, like always."
+      - text: "New keys wait until it is done"
+        explanation: "They don’t wait. They go into the newest pages, which the compaction leaves alone."
+      - text: "Full pages don’t change any more"
+        correct: true
+        explanation: "The compaction can read them without locking anybody out. Only the exchange at the end needs a lock."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

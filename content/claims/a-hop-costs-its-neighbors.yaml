@@ -1,0 +1,6 @@
+id: a-hop-costs-its-neighbors
+statement: "The cost of a hop depends on the number of edges of that vertex, not on the size of the database."
+evidence:
+  - { level: tested, run: one-hop-in-two-sizes, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-hop, checkedOn: 2026-12-23 }
+docsDisagree: false

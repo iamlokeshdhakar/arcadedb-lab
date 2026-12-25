@@ -1,0 +1,9 @@
+id: docs-gremlin-engine
+kind: docs
+title: "Gremlin, security notice"
+verifies: "That the Groovy engine is dangerous and not the default"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/gremlin/gremlin.adoc
+lines: "23-25"
+contains: "ArcadeDB uses the secure Java Gremlin engine by default"

@@ -1,0 +1,9 @@
+id: the-write-did-not-happen
+title: Count the cities
+language: bash
+after: a-query-cannot-write
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hello \
+    -d '{ "language": "sql", "command": "SELECT count(*) AS cities FROM City" }'
+expected: |
+  {"user":"root","result":[{"cities":1}],…}

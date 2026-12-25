@@ -1,0 +1,9 @@
+id: docs-backup-non-stop
+kind: docs
+title: "Backup"
+verifies: "That a backup runs while the database is used and holds every finished transaction"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/backup.adoc
+lines: "4-6"
+contains: "ArcadeDB allows to execute a non-stop backup"

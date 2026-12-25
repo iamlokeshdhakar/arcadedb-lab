@@ -1,0 +1,96 @@
+## When it is worth it.
+
+Kubernetes runs containers on many computers and starts them again when something breaks. If your company has it already, ArcadeDB fits in. If you only have one database, Docker on one computer is far less work.
+
+Four words you will meet:
+
+- **Pod:** a running container, here one node of ArcadeDB.
+- **Namespace:** a named place for things that belong together.
+- **Chart:** a ready-made plan of what to start.
+- **Helm:** the tool that installs a chart.
+
+<Claim id="the-chart-builds-a-cluster" />
+
+You add your own values in a file. This one asks for three nodes, your own password, and disk and memory for each:
+
+```yaml
+# values.yaml
+replicaCount: 3
+image:
+  tag: "26.12.1"
+arcadedb:
+  credentials:
+    rootPassword:
+      secret:
+        name: shop-db-root
+        key: rootPassword
+persistence:
+  size: 50Gi
+resources:
+  requests:
+    cpu: "1"
+    memory: 4Gi
+  limits:
+    memory: 4Gi
+```
+
+Now put the password into Kubernetes and install the chart. The file `root-password` holds the password and nothing else:
+
+<Example id="install-the-chart" />
+
+`all-values.yaml` then lists everything that you can set.
+
+## What it leaves to you.
+
+The chart starts a database. Whether it is a safe one depends on you:
+
+| Yours to do                      | Why                                                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| The password                     | Bring your own, or the chart makes one up                                                                                   |
+| The memory                       | The chart sets no limit                                                                                                     |
+| The processor                    | Ask for a share, but set no limit                                                                                           |
+| The size of the disk             | It is 8 GB if you say nothing. See <LessonLink id="plan-capacity-and-test-the-load" />                                      |
+| Three different machines         | The chart only prefers it. Make it a rule, because three nodes on one machine fail together                                 |
+| `backups` and the log            | They are lost with the pod. `persistence.backups.enabled: true` gives the backups a disk. Users and tokens have one already |
+| The connection between the nodes | It isn’t encrypted. Close port 2434 for others with `networkPolicy.enabled: true`                                           |
+| Backups                          | They have to go out of the cluster                                                                                          |
+
+Why the first three? One word first: to **render** a chart means to turn it, with your values, into the files that Kubernetes reads.
+
+<Claim id="the-chart-makes-up-a-password" />
+
+<Claim id="the-chart-sets-no-memory" />
+
+<Claim id="no-limit-for-the-processor" />
+
+The chart asks each node two questions, at two addresses:
+
+<Claim id="two-questions-two-addresses" />
+
+In a cluster, a node should get work only when it has caught up, as in <LessonLink id="configure-a-cluster-and-change-its-members" />. The chart sees to that by itself. Settings of your own go into this list:
+
+```yaml
+arcadedb:
+  extraCommands:
+    - -Darcadedb.server.mode=production
+    - -Darcadedb.command.timeout=30000
+```
+
+Keep the first line. Your list takes the place of the chart’s, and without that line you would be in development mode.
+
+## Take a node away on purpose.
+
+Delete one pod and watch:
+
+<Example id="kill-a-node-on-purpose" />
+
+The pod comes back with its old disk and catches up. While you watch, let your application run. It should only notice a short pause.
+
+<Claim id="the-disks-stay" />
+
+So a wrong `uninstall` doesn’t take your data. Deleting the whole namespace does. And you also go on paying for the disks until you delete them yourself.
+
+<Insight>
+  The chart takes the building off your hands, not the decisions: password, memory, disk, spread and backup
+  are yours.
+</Insight>

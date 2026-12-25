@@ -1,0 +1,10 @@
+id: a-record-grows
+title: "The first one grows a lot"
+language: sql
+after: a-record-is-born
+database: Travel
+statement: |
+  UPDATE City SET story = format('%0200000d', 7) WHERE name = 'Goa';
+  SELECT @rid, name, story.length() AS letters FROM City WHERE name = 'Goa';
+expected: |
+  [{ "@rid": "#1:0", "name": "Goa", "letters": 200000 }]

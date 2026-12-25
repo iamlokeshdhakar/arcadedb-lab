@@ -1,0 +1,9 @@
+id: docs-polymorphic
+kind: docs
+title: "Inheritance, queries"
+verifies: "That a query on a type also reads its sub types by default"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/inheritance.adoc
+lines: "29"
+contains: "treats all queries as polymorphic"

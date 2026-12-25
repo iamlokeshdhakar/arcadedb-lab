@@ -1,0 +1,8 @@
+id: ten-pages-start-a-compaction
+statement: "After a commit, ArcadeDB compacts the index in the background. By default, it does so once 10 pages or more are not compacted yet."
+evidence:
+  - { level: tested, run: an-index-grows, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-lsm-after-commit, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-compaction-pages, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lsm-compaction, checkedOn: 2026-12-23 }
+docsDisagree: false

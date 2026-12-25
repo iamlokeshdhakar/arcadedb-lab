@@ -1,0 +1,46 @@
+id: pages-in-localbucket-and-pagemanager
+title: "Pages in LocalBucket and PageManager"
+audience: advanced
+status: published
+prerequisites:
+  [
+    map-of-the-repository-and-how-a-database-opens,
+    inside-a-page-records-encoding-and-overflow,
+    the-page-cache-and-flushing,
+  ]
+outcomes:
+  - "Trace a record to its slot"
+  - "Follow a page from memory to file"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-2, ST-5, ST-10]
+  needsResearch: false
+  generalTheory: false
+claims: [the-position-gives-the-page, a-change-is-made-on-a-copy, one-thread-writes-the-pages]
+examples: []
+question: "Which classes turn a record id into bytes, and how do changed bytes reach the file?"
+limits:
+  - "Both classes are long, because they also handle many special cases: large records, repairs, and several threads at once."
+furtherReading: []
+selfCheck:
+  - question: "Your transaction hasn’t touched a page yet. Where does PageManager look for it first?"
+    options:
+      - text: "In the cache"
+        correct: true
+        explanation: "That is the quickest way. The file comes last."
+      - text: "In the file, to get the newest version"
+        explanation: "The newest version can still be on its way to the file. That is why the queue is checked before."
+      - text: "Among the pages still to be written"
+        explanation: "That comes second, when the cache doesn’t have the page."
+  - question: "In which class would you look for “how does ArcadeDB find a free place for a record”?"
+    options:
+      - text: "PageManager"
+        explanation: "It brings pages, and doesn’t know what is on them."
+      - text: "LocalBucket"
+        correct: true
+        explanation: "It knows the list of places on each page."
+      - text: "PageManagerFlushThread"
+        explanation: "It only takes changed pages from the queue and writes them."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

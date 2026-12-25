@@ -1,0 +1,9 @@
+id: docs-fails-halfway
+kind: docs
+title: "Transactions, a statement that fails halfway"
+verifies: "That a failed statement is taken back on its own"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "528"
+contains: "A statement that fails inside a transaction you keep is taken back on its own"

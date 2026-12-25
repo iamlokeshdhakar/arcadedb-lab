@@ -1,0 +1,9 @@
+id: code-four-packages
+kind: source-code
+title: "README.md, the four packages"
+verifies: "Which parts each of the four packages leaves out"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: README.md
+lines: "200-207"
+contains: "`headless` - this package excludes"

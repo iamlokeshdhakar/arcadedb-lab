@@ -1,0 +1,17 @@
+id: nearest-first
+title: "The nearest first"
+language: sql
+after: at-most-two-steps
+database: Travel
+statement: |
+  SELECT name, $depth AS steps FROM (
+    TRAVERSE out('Knows') FROM (SELECT FROM Person WHERE name = 'Asha') STRATEGY BREADTH_FIRST
+  );
+expected: |
+  [
+    { "name": "Asha", "steps": 0 },
+    { "name": "Chen", "steps": 1 },
+    { "name": "Ben", "steps": 1 },
+    { "name": "Dita", "steps": 2 },
+    { "name": "Eli", "steps": 3 }
+  ]

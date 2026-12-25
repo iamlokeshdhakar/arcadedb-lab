@@ -1,0 +1,15 @@
+id: a-record-byte-by-byte
+title: "One record, byte by byte"
+language: steps
+script: a-record-byte-by-byte
+statement: |
+  INSERT INTO City SET city = 'Goa', visits = 5
+  Stop the server and read the record from the file.
+expected: |
+  00              a document
+  00 00 00 0a     the values begin at byte 10
+  02              2 properties
+  01 00           name 1 in the dictionary, city: value at 0
+  02 05           name 2 in the dictionary, visits: value at 5
+  01 03 47 6f 61  kind 1, a text of 3 bytes: Goa
+  04 0a           kind 4, a whole number: 5

@@ -1,0 +1,13 @@
+id: is-null-finds-both
+title: "IS NULL"
+language: sql
+after: look-for-null
+database: Travel
+statement: |
+  SELECT guest FROM Booking WHERE phone IS NULL ORDER BY guest;
+expected: |
+  [
+    { "guest": "Asha" },
+    { "guest": "Ben" },
+    { "guest": "Chen" }
+  ]

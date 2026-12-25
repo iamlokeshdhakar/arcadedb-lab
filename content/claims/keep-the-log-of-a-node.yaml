@@ -1,0 +1,9 @@
+id: keep-the-log-of-a-node
+statement: "A node keeps the log of the cluster in the folder `.raft-storage` beside its databases. Keep it on the same lasting disk, and never delete it to “clean up”."
+evidence:
+  - { level: documented, source: docs-ha-durable-log, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-raft-folder, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "The docs put this folder into the main folder of the server."
+  codeShows: "The code puts it beside the databases, in `databases/.raft-storage`."

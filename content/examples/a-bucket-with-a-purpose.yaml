@@ -1,0 +1,12 @@
+id: a-bucket-with-a-purpose
+title: "A bucket with a name of your own"
+language: sql
+after: read-one-bucket
+database: Travel
+statement: |
+  CREATE BUCKET Archive;
+  ALTER TYPE City BUCKET +Archive;
+  INSERT INTO City BUCKET Archive SET name = 'Hampi';
+  SELECT @rid, name FROM BUCKET:Archive;
+expected: |
+  [{ "@rid": "#4:0", "name": "Hampi" }]

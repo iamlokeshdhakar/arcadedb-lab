@@ -1,0 +1,18 @@
+id: one-by-one-or-together
+lab: performance-playground
+order: 3
+group: Writes
+title: One by one, or together
+goal: A sensor sends thousands of readings. Do you store each one alone, or many in one commit?
+steps:
+  - title: From 1 to 1,000
+    text: A reading is one value of the sensor. Each request is one statement and one commit, with 1, 10, 100 or 1,000 readings in it.
+    action: { do: measure, work: store, at: [1, 10, 100, 1000] }
+    predict:
+      question: How many more readings per second with 1,000 in a commit than with 1?
+      options: [About the same, About 3 times, More than 20 times]
+      answer: More than 20 times
+    note: Alone, each reading pays for its own way to the database and its own commit. Together, they share both. But what is in one commit also fails together. And in the test of our lesson, more than 1,000 made it slower again.
+    expect: { measured: [{ of: perSecond, at: 1000, times: 20, than: 1 }] }
+lessons: [write-speed-batches-and-bulk-loading, measure-honestly]
+basis: [ST-7]

@@ -1,0 +1,9 @@
+id: docs-https-port
+kind: docs
+title: "Settings, HTTPS port"
+verifies: "The port for encrypted requests"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "398"
+contains: "|`server.httpsIncomingPort`"

@@ -1,0 +1,29 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: correct-a-sample-now-refused
+writtenBy: example-harness
+example: correct-a-sample-now-refused
+exampleHash: e6186637b74134ca2689d01a7aadd43e24fef691e0049d87e617b0100a340c9a
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:05:57.174Z
+endedAt: 2026-12-23T07:05:57.199Z
+result: pass
+output: >-
+  HTTP 500
+
+  Cannot UPDATE the samples of the TIMESERIES type 'Weather': a sample cannot be updated once written. To
+  change one, delete it with DELETE FROM Weather WHERE ts = <timestamp> [AND <tag> = <value> ...] and insert
+  it again; DELETE with a time range and TRUNCATE TYPE remove more, and the RETENTION of the type removes the
+  samples older than it

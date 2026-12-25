@@ -1,0 +1,5 @@
+id: a-value-that-cannot-be-converted-is-refused
+statement: "A word can’t become a number. ArcadeDB refuses the record."
+evidence:
+  - { level: tested, run: a-word-is-no-number, checkedOn: 2026-12-23 }
+docsDisagree: false

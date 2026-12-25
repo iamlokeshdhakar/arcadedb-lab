@@ -1,0 +1,24 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: after-a-restart
+writtenBy: example-harness
+example: after-a-restart
+exampleHash: 9ea127c65a2e775045a3ea06251f3b1fe4f551339cf7632f4786fb2d21f106fa
+scriptHash: 1272bf0e0075f7148965d31c0b5ca7bac6d62b7549db37ffa549f419c91d5e80
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:06:18.952Z
+endedAt: 2026-12-23T07:06:20.901Z
+result: pass
+output: Pune 3, Goa 1

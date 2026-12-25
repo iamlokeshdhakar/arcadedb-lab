@@ -1,0 +1,17 @@
+id: an-optional-part
+title: "Keep those without a friend"
+language: sql
+after: a-pattern-with-a-not
+database: Travel
+statement: |
+  MATCH {type: Person, as: a} -Knows-> {as: b, optional: true}
+  RETURN a.name AS person, b.name AS friend ORDER BY person, friend;
+expected: |
+  [
+    { "person": "Asha", "friend": "Ben" },
+    { "person": "Asha", "friend": "Chen" },
+    { "person": "Ben", "friend": "Dita" },
+    { "person": "Chen", "friend": "Dita" },
+    { "person": "Dita", "friend": "Eli" },
+    { "person": "Eli", "friend": null }
+  ]

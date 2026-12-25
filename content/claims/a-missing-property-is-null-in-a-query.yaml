@@ -1,0 +1,5 @@
+id: a-missing-property-is-null-in-a-query
+statement: "Asking for a property that a record doesn’t have is no error. The answer is `null`."
+evidence:
+  - { level: tested, run: a-missing-property-reads-as-null, checkedOn: 2026-12-23 }
+docsDisagree: false

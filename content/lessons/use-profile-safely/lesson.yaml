@@ -1,0 +1,41 @@
+id: use-profile-safely
+title: "Use `PROFILE` safely"
+audience: intermediate
+status: published
+prerequisites: [read-an-explain-plan]
+outcomes:
+  - "Measure a query without changing data by accident"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-7]
+  needsResearch: false
+  generalTheory: false
+claims: [profile-runs-the-statement, explain-does-not-run, cypher-explain-only-describes]
+examples: [profile-a-query, profile-an-insert, the-ghost-is-there, explain-an-insert]
+question: "How do you measure a query without changing anything by accident?"
+limits:
+  - "Over HTTP, `PROFILE` showed no times for a SQL `UPDATE` or `DELETE` when we tried it. Still treat it as if it changes your data. In Cypher, it did change and delete."
+  - "Measure with as many records as you will really have. A plan can be fine with 100 records and slow with a million."
+furtherReading: []
+selfCheck:
+  - question: "You want to know how long a DELETE would take on your real data. What do you do?"
+    options:
+      - text: "PROFILE DELETE on the real database"
+        explanation: "It may really delete the records."
+      - text: "EXPLAIN DELETE on the real database"
+        explanation: "That is safe, but nothing runs, so you see no times."
+      - text: "Restore a backup and measure it there"
+        correct: true
+        explanation: "There the deletion does no harm."
+  - question: "PROFILE shows 900 μs the first time and 80 μs after that. Which number is right?"
+    options:
+      - text: "Only the first"
+        explanation: "Most of your users will see something closer to the later ones."
+      - text: "Both, but the first includes warming up"
+        correct: true
+        explanation: "Later runs find the data in memory."
+      - text: "Neither, because PROFILE only estimates"
+        explanation: "PROFILE runs the query and measures it."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

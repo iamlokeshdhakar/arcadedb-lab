@@ -1,0 +1,11 @@
+id: look-around-in-studio
+title: Find the type and the server’s state
+language: steps
+after: query-in-studio
+script: look-around-in-studio
+statement: |
+  Open the Database tab. Press the round arrows beside Types to read the list again. City now stands under Documents.
+  Open the Server tab. It names the version and shows memory, disk and cache.
+expected: |
+  Database: City 1
+  Server: v.{{version}}

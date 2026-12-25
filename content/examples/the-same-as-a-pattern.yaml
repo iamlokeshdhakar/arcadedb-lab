@@ -1,0 +1,12 @@
+id: the-same-as-a-pattern
+title: "The same as a pattern"
+language: sql
+after: from-a-word-to-a-person
+database: Travel
+statement: |
+  MATCH {type: Person, as: person}-Wrote->
+    {type: Review, as: review, where: (SEARCH_INDEX('Review[text]', 'quiet') = true)}
+    -About->{type: Place, as: place}
+  RETURN person.name AS writer, place.name AS place;
+expected: |
+  [{ "writer": "Asha", "place": "Palm Beach" }]

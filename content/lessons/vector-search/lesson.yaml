@@ -1,0 +1,62 @@
+id: vector-search
+title: "Vector search"
+audience: intermediate
+status: published
+prerequisites: [the-document-model]
+outcomes:
+  - "Run a nearest-neighbor search and explain “approximate”"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [IX-1, IX-7]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    neighbors-come-with-a-distance,
+    a-vector-search-has-no-no,
+    a-vector-index-is-approximate,
+    all-lists-have-one-length,
+  ]
+examples:
+  [
+    photos-like-this-one,
+    a-search-always-finds-something,
+    only-close-photos,
+    compare-with-every-photo,
+    a-list-of-the-wrong-length,
+  ]
+question: "How do you find things that are similar, when there is no word to search for?"
+limits:
+  - "Five records are too few to see the search miss anything. How often it misses on your data has to be measured there."
+furtherReading: []
+selfCheck:
+  - question: "You ask for the 10 nearest photos, and only 3 are similar. What do you get?"
+    options:
+      - text: "Nothing, because there aren’t 10 similar ones"
+        explanation: "The search always returns the nearest ones, even if none of them is similar."
+      - text: "10 photos, the similar ones first"
+        correct: true
+        explanation: "You decide where to stop, by the distance or with `maxDistance`."
+      - text: "3 photos"
+        explanation: "The search doesn’t know what is similar enough for you, unless you give it a `maxDistance`."
+  - question: "Why can the index miss a close neighbor?"
+    options:
+      - text: "It walks along connections and doesn’t compare with every record"
+        correct: true
+        explanation: "That is what makes it fast, and approximate."
+      - text: "The numbers are stored with errors"
+        explanation: "With the settings used here, they aren’t. The shortcut is the reason."
+      - text: "It compares only some numbers of each vector"
+        explanation: "No number is skipped. What the search skips is whole photos that lie off its way."
+  - question: "You switch to a new model that also makes lists of 384 numbers. What do you do with the old vectors?"
+    options:
+      - text: "Keep them, the length is the same"
+        explanation: "The numbers mean something else now, and distances between old and new say nothing."
+      - text: "Keep them, with a smaller `maxDistance`"
+        explanation: "A limit only helps if the distance means something. Between two models it doesn’t."
+      - text: "Make them again with the new model"
+        correct: true
+        explanation: "Only vectors of the same model can be compared."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

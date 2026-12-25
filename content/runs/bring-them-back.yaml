@@ -1,0 +1,29 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: bring-them-back
+writtenBy: example-harness
+example: bring-them-back
+exampleHash: 51d24710b92b7bf1f789d36e83854608c7eecd70e5d7670f433dfab2d32ccd44
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:57:43.630Z
+endedAt: 2026-12-23T11:57:44.248Z
+result: pass
+output: |-
+  {"result":"ok"}
+  {"user":"root","result":[{"count":2}],"limit":20000,"returned":1,"truncated":false}
+  {"result":"ok"}
+  [{"name":"Ana","city":"Rome"},{"name":"Cem","city":"Rome"}]
+  {"user":"root","result":[{"name":"Ana","city":"Rome"},{"name":"Ben","city":"Oslo"},{"name":"Cem","city":"Rome"},{"name":"Dora","city":"Oslo"}],"limit":20000,"returned":4,"truncated":false}
+  {"result":"ok"}

@@ -1,0 +1,24 @@
+id: server-and-interfaces
+title: "Server architecture and interfaces"
+tagline: "Many ways in, one server"
+outcome: "Choose an interface, secure it and know its limits."
+buildsOn: [fundamentals, sql-and-query-execution, transactions]
+completionCheck: "Choose an interface and a permission set for three applications."
+modules:
+  - id: the-server
+    title: "The server"
+    lessons:
+      - embedded-or-server
+      - start-stop-and-manage-databases-on-a-server
+      - configuration-and-its-scopes
+  - id: interfaces
+    title: "Interfaces"
+    lessons:
+      - the-http-api-in-depth
+      - postgresql-and-bolt
+      - choose-an-interface-and-a-driver
+  - id: access
+    title: "Access"
+    lessons:
+      - users-permissions-secrets-and-tokens
+      - the-mcp-server-for-ai-tools

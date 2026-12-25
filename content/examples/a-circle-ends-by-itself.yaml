@@ -1,0 +1,17 @@
+id: a-circle-ends-by-itself
+title: "A circle"
+language: sql
+after: nearest-first
+database: Travel
+statement: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Eli')
+    TO (SELECT FROM Person WHERE name = 'Asha');
+  SELECT name FROM (TRAVERSE out('Knows') FROM (SELECT FROM Person WHERE name = 'Asha'));
+expected: |
+  [
+    { "name": "Asha" },
+    { "name": "Ben" },
+    { "name": "Dita" },
+    { "name": "Eli" },
+    { "name": "Chen" }
+  ]

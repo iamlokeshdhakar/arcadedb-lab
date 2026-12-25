@@ -1,0 +1,30 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: stop-the-server
+writtenBy: example-harness
+example: stop-the-server
+exampleHash: dd4b64d3f8616a408c50a79dd64cbe93d82c6ce5311a16653aebd98b609b8407
+scriptHash: a5b153961616baa59e460b04530d4271f3ca6d3e5946265f0c9b06c845cfe8df
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:45.879Z
+endedAt: 2026-12-23T07:07:46.233Z
+result: pass
+output: |2-
+   ^CReceived shutdown signal. The server will be halted
+  Shutting down ArcadeDB Server...
+  - Stop MCPPlugin plugin
+
+  2026-12-23 07:07:45.885 INFO  [undertow] stopping server: Undertow - 2.4.4.Final- Stop metrics collection
+  ArcadeDB Server is down

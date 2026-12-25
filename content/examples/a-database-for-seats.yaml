@@ -1,0 +1,15 @@
+id: a-database-for-seats
+title: "Prepare a database"
+language: bash
+after: set-the-password
+statement: |
+  curl -s -o /dev/null -w 'HTTP %{http_code}\n' -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server \
+    -d '{ "command": "create database Hall" }'
+  curl -s -o /dev/null -w 'HTTP %{http_code}\n' -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hall \
+    -d '{ "language": "sql", "command": "CREATE DOCUMENT TYPE Seat" }'
+  curl -s -o /dev/null -w 'HTTP %{http_code}\n' -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hall \
+    -d '{ "language": "sql", "command": "INSERT INTO Seat SET number = 1" }'
+expected: |
+  HTTP 200
+  HTTP 200
+  HTTP 200

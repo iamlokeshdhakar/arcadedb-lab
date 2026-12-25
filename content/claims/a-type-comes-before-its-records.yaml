@@ -1,0 +1,8 @@
+id: a-type-comes-before-its-records
+statement: "In SQL, a type must exist before its first record. openCypher creates a missing type by itself. Properties do not have to be declared."
+evidence:
+  - { level: tested, run: create-the-type-city, checkedOn: 2026-12-23 }
+  - { level: tested, run: insert-goa, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-type-first, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-cypher-creates-types, checkedOn: 2026-12-23 }
+docsDisagree: false

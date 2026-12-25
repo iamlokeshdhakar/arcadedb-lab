@@ -1,0 +1,6 @@
+id: nothing-guards-a-link
+statement: "Deleting a record doesn’t touch the links that point to it. Following such a link is an error, until the id is used again. Then it shows the new record."
+evidence:
+  - { level: tested, run: a-link-to-nothing, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-link-to-a-stranger, checkedOn: 2026-12-23 }
+docsDisagree: false

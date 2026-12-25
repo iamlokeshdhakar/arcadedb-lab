@@ -1,0 +1,9 @@
+id: code-compare-on-replay
+kind: source-code
+title: "TransactionManager.java, the comparison with the page"
+verifies: "That an older entry is skipped, an equal one is written again, and a gap stops the recovery"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/TransactionManager.java
+lines: "2353-2365"
+contains: "if (txPage.currentPageVersion < page.getVersion()) {"

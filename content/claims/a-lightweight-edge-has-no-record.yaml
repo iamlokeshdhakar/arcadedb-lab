@@ -1,0 +1,6 @@
+id: a-lightweight-edge-has-no-record
+statement: "A lightweight edge exists only in the lists of its two vertices. It has no record of its own, and its record id ends in `-1`."
+evidence:
+  - { level: tested, run: one-edge-of-each-kind, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lightweight, checkedOn: 2026-12-23 }
+docsDisagree: false

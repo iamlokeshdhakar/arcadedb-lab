@@ -1,0 +1,11 @@
+id: a-link-to-nothing
+title: "Delete the hotel, then follow the link"
+language: sql
+after: who-links-here
+database: Travel
+statement: |
+  DELETE FROM Hotel WHERE name = 'Taj Resort';
+  SELECT title, hotel.name AS hotel FROM Trip;
+outcome: error
+expected: |
+  Record #2:0 not found

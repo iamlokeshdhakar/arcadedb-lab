@@ -1,0 +1,9 @@
+id: docs-upgrade-by-opening
+kind: docs
+title: "Upgrade"
+verifies: "That a newer version changes the files when it opens them"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/upgrade.adoc
+lines: "4-5"
+contains: "ArcadeDB automatically upgrades a database to a newer"

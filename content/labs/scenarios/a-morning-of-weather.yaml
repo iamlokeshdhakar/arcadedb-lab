@@ -1,0 +1,37 @@
+id: a-morning-of-weather
+lab: arcadedb-playground
+order: 8
+group: Data models
+title: "Time series: a morning of weather"
+goal: Two cities send their temperature again and again. How do you turn single values into an average for each hour?
+seed:
+  - statement: CREATE TIMESERIES TYPE Weather TIMESTAMP ts TAGS (city STRING) FIELDS (celsius DOUBLE)
+  - statement: INSERT INTO Weather SET ts = 1767225600000, city = 'Pune', celsius = 18.0
+  - statement: INSERT INTO Weather SET ts = 1767227400000, city = 'Pune', celsius = 20.0
+  - statement: INSERT INTO Weather SET ts = 1767229200000, city = 'Pune', celsius = 24.0
+  - statement: INSERT INTO Weather SET ts = 1767231000000, city = 'Pune', celsius = 26.0
+  - statement: INSERT INTO Weather SET ts = 1767225600000, city = 'Goa', celsius = 25.0
+  - statement: INSERT INTO Weather SET ts = 1767229200000, city = 'Goa', celsius = 27.0
+steps:
+  - title: Read the samples
+    text: One measurement is a sample. It has a time, a tag that says where, and a value.
+    statement: SELECT FROM Weather ORDER BY ts, city
+    note: "Four samples from Pune and two from Goa. There is no `@rid`, because a sample isn’t an ordinary record."
+    expect: { rows: 6, contains: [Pune, Goa] }
+  - title: Average by hour
+    text: "`ts.timeBucket` turns each time into the start of its hour. GROUP BY puts one hour and one city together."
+    statement: |-
+      SELECT ts.timeBucket('1h', ts) AS hour, city, avg(celsius) AS average
+      FROM Weather GROUP BY hour, city ORDER BY hour, city
+    note: In the first hour, Pune had 18 and 20 degrees, so the average is 19.
+    expect: { rows: 4, contains: ['"average":19'] }
+  - title: Delete the samples of Goa
+    text: The script deletes the samples of Goa and counts what is left.
+    language: sqlscript
+    statement: |-
+      DELETE FROM Weather WHERE city = 'Goa';
+      SELECT city, count(*) AS samples FROM Weather GROUP BY city ORDER BY city;
+    note: Four samples are left, all from Pune. You can delete a sample, but not change it. So use this type for values that stay as they are.
+    expect: { rows: 1, contains: [Pune], absent: [Goa] }
+lessons: [time-series]
+basis: [QL-6, Phase 2 runs]

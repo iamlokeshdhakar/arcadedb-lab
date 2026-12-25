@@ -1,0 +1,6 @@
+id: facets-count-all-matches
+statement: "`FACETS` counts all records that match, even if `LIMIT` returns only one of them."
+evidence:
+  - { level: tested, run: count-with-facets, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-facets, checkedOn: 2026-12-23 }
+docsDisagree: false

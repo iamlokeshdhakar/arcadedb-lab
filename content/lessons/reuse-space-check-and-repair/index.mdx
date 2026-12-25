@@ -1,0 +1,52 @@
+## You deleted a lot, and the disk is still full.
+
+Asha deletes ten years of bookings to make room, and the file is as large as before. We tried the same and counted its pages:
+
+<Example id="space-is-used-again" />
+
+<Claim id="files-keep-their-size" />
+
+So the free space waits for new records. `CHECK DATABASE COMPRESS` tidies up inside each page, but the file keeps its size. If you want the space on the disk back:
+
+- Remove the whole type with `DROP TYPE`. This deletes its files, **and all its records**. A type of vertices or edges has to be empty first.
+- Or export the database and import it into a new one. The records get new ids.
+
+The free place comes back together with its record id. <LessonLink id="record-identifiers" /> shows what that means for ids that you have written down.
+
+<Claim id="a-record-id-can-return" />
+
+## Is anything damaged?
+
+`CHECK DATABASE` goes through records, edges and indexes, and reports what doesn’t fit together. To show you, we damaged two records on purpose, Pune and Leh:
+
+<Example id="a-damaged-record" />
+
+Compare the first two `SELECT` lines. Pune is missing, Leh has lost its name, and there was no error.
+
+<Claim id="a-damaged-record-can-hide" />
+
+So don’t wait until somebody notices. Run `CHECK DATABASE` from time to time, and always after a crash.
+
+## Does FIX bring the data back?
+
+No. Look at what became of Pune:
+
+<Claim id="fix-removes-what-it-cannot-read" />
+
+Leh could still be reached, but its content couldn’t be read:
+
+<Claim id="the-check-reports-damaged-content" />
+
+So this is what helps:
+
+| The report shows           | What helps                                                    |
+| -------------------------- | ------------------------------------------------------------- |
+| A damaged index            | `REBUILD INDEX`, or `FIX`. The records are still there        |
+| Edges that lead to nothing | `FIX`. It removes what leads nowhere                          |
+| Damaged records            | **The backup.** `FIX` removes them or leaves them as they are |
+
+Before you use `FIX`, stop and copy the folder. What it deletes can’t be brought back otherwise. And look for the cause. It can be a power failure with level 0, or a failing disk.
+
+<Insight>
+  `CHECK DATABASE` finds damage, `FIX` cleans up around it, and only a backup brings the data back.
+</Insight>

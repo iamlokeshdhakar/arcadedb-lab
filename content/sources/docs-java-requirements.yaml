@@ -1,0 +1,9 @@
+id: docs-java-requirements
+kind: docs
+title: "Requirements, Java"
+verifies: "The Java versions that ArcadeDB runs on"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/requirements.adoc
+lines: "16-20"
+contains: "ArcadeDB runs on the Java Runtime Environment"

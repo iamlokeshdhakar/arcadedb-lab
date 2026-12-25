@@ -1,0 +1,47 @@
+id: asynchronous-and-batch-writes
+title: "Asynchronous and batch writes"
+audience: advanced
+status: published
+prerequisites: [inside-a-commit-with-group-commit]
+outcomes:
+  - "Say when an asynchronous write is durable"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    accepted-is-not-stored,
+    an-error-only-in-the-log,
+    one-failed-write-takes-others,
+    the-callback-comes-too-early,
+  ]
+examples: [accepted-and-refused, a-callback-that-came-too-early]
+question: "What do you give up when you don’t wait for a write?"
+limits:
+  - "“Committed” still means what `txWalFlush` says. With `0`, which is the default outside of production mode, a power failure can cost the last commits."
+  - "In the Java example, all records go through one worker. With more workers there are more batches, and only the batch with the error is lost."
+furtherReading: []
+selfCheck:
+  - question: "A program sends 1,000 inserts with awaitResponse false and gets 1,000 times 202. How many are stored?"
+    options:
+      - text: "1,000, after half a second"
+        explanation: "Only if nothing goes wrong. A failed write is only in the log of the server."
+      - text: "You can’t tell from the answers"
+        correct: true
+        explanation: "Count the records, and look into the log of the server."
+      - text: "1,000"
+        explanation: "202 only says that they arrived."
+  - question: "You import 10,000 rows and want it quick and safe. What do you do?"
+    options:
+      - text: "Several rows in one transaction, and wait"
+        correct: true
+        explanation: "One commit pays for many rows, and errors reach you."
+      - text: "One request for each row, and wait"
+        explanation: "That is safe, but each row pays for a commit of its own."
+      - text: "awaitResponse false"
+        explanation: "You wouldn’t hear of errors, and a crash can cost the rows that still wait."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

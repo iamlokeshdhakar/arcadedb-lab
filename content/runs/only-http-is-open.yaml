@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: only-http-is-open
+writtenBy: example-harness
+example: only-http-is-open
+exampleHash: 05c0e3bb90a38b46f81bc11ebd8e21d78815fa79d54d4581381cfc2daa6d974d
+scriptHash: 09d54eed3483b152721693d89552240082703e5a37122138bbace22be7e9815f
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:15.242Z
+endedAt: 2026-12-23T07:07:16.704Z
+result: pass
+output: |-
+  Default: 2480
+  With the PostgreSQL plugin: 2480, 5432

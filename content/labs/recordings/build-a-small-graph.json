@@ -1,0 +1,104 @@
+{
+  "scenario": "build-a-small-graph",
+  "hash": "b4e1b3a0a2db1cb45ac9fc92255a749c5c94f8e6b1a124a60ef85f0fd78f5b65",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:1",
+          "@type": "Person",
+          "@cat": "v",
+          "name": "Ben"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#4:0",
+          "@type": "Knows",
+          "@cat": "e",
+          "@in": "#1:1",
+          "@out": "#1:0",
+          "since": 2020
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:0",
+          "name": "Ana",
+          "depth": 0
+        },
+        {
+          "@rid": "#1:1",
+          "name": "Ben",
+          "depth": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:1",
+          "name": "Ben",
+          "depth": 0
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": {
+    "vertices": [
+      {
+        "id": "#1:0",
+        "type": "Person",
+        "properties": {
+          "name": "Ana"
+        }
+      },
+      {
+        "id": "#1:1",
+        "type": "Person",
+        "properties": {
+          "name": "Ben"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "#4:0",
+        "type": "Knows",
+        "properties": {
+          "since": 2020
+        },
+        "from": "#1:0",
+        "to": "#1:1"
+      }
+    ],
+    "total": {
+      "vertices": 2,
+      "edges": 1
+    }
+  }
+}

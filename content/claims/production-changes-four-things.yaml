@@ -1,0 +1,9 @@
+id: production-changes-four-things
+statement: "Production mode writes each commit to the disk before it answers, switches Studio off, forbids Cypher to read files on the server, and hides the details of errors."
+evidence:
+  - { level: tested, run: the-production-checklist, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-file-of-the-server, checkedOn: 2026-12-23 }
+  - { level: tested, run: an-error-in-production, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-production-defaults, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-production-errors, checkedOn: 2026-12-23 }
+docsDisagree: false

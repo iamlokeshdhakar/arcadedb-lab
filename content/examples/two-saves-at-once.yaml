@@ -1,0 +1,13 @@
+id: two-saves-at-once
+title: Two open transactions change one record
+language: steps
+script: two-saves-at-once
+statement: |
+  Store one booking with seat 1.
+  Begin a transaction for Asha and one for Ben.
+  Ben changes the seat to 2. Asha changes it to 3.
+  Ben commits. Then Asha commits.
+expected: |
+  Ben’s commit: 204
+  Asha’s commit: 503, ConcurrentModificationException
+  The seat is now 2

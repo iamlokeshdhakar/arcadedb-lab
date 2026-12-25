@@ -1,0 +1,41 @@
+## One method, two phases.
+
+You know the steps from <LessonLink id="inside-a-commit-with-group-commit" />. Now find them in the code. <SourceLink id="code-commit">commit</SourceLink> is short. It calls two phases:
+
+- **Phase 1** can say no. Everything that can fail belongs here.
+- **Phase 2** makes it real.
+
+## Phase 1: may I?
+
+<SourceLink id="code-first-phase">commit1stPhase</SourceLink> is long, but it has a clear order:
+
+1. **Lock.** Look for `lockFilesFromChanges`. It collects the files, and `lockFilesInOrder` locks them.
+2. **Write the changes to the pages.** Changed records were only noted until now. <SourceLink id="code-deferred-updates">updateRecordNoLock</SourceLink> puts them on the copies of the pages.
+3. **Update the indexes.** <SourceLink id="code-index-commit">commit</SourceLink> in `TransactionIndexContext` does that, and <SourceLink id="code-unique-check">checkUniqueIndexKeys</SourceLink> refuses a key that is taken. This is where the `409` comes from.
+4. **Compare versions.** For each page, <SourceLink id="code-page-version">checkPageVersion</SourceLink> compares its version with the current one.
+5. **Merge if possible.** If a page was changed by somebody else in the meantime, <SourceLink id="code-merge-other-records">rebaseSlots</SourceLink> tries to put your records on the newer page. If that isn’t possible, you get the `503`.
+6. **Prepare the entry for the log.** It is only built here, not written.
+
+<Claim id="updates-wait-for-the-commit" />
+
+<Claim id="a-commit-compares-page-versions" />
+
+## Phase 2: make it so.
+
+<SourceLink id="code-second-phase">commit2ndPhase</SourceLink> raises the versions of the pages. Then comes
+the line that everything depends on: <SourceLink id="code-wal-write-call">the log is written</SourceLink>.
+
+Look at the few lines around it. If the setting asks for a flush, the entry is only put into a queue here. That is group commit. Without it, the entry is written at once.
+
+After that, the pages are published, and the locks go.
+
+If something fails **before** this line, everything is thrown away and nothing has happened. If something fails **after** it, ArcadeDB can’t go back any more. It closes the door instead: the database accepts no more commits until it is opened again, and the recovery puts things right.
+
+## Try it.
+
+Search the class for `throw new ConcurrentModificationException`. Each place is one reason for a `503`, and the message tells you which. The most common one is in `checkPageVersion`, over in `PageManager`.
+
+<Insight>
+  Phase 1 asks every question that can be answered with no. Phase 2 has one line without a way back, and
+  everything in this class is arranged around it.
+</Insight>

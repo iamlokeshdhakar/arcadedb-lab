@@ -1,0 +1,12 @@
+id: walk-along-a-link
+title: "Walk along the link"
+language: sql
+after: trips-link-to-a-hotel
+database: Travel
+statement: |
+  SELECT title, hotel.name AS hotel, hotel.address.city AS city FROM Trip ORDER BY title;
+expected: |
+  [
+    { "title": "Sun", "hotel": "Taj", "city": "Goa" },
+    { "title": "Surf", "hotel": "Taj", "city": "Goa" }
+  ]

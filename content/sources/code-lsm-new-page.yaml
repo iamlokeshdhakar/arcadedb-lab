@@ -1,0 +1,9 @@
+id: code-lsm-new-page
+kind: source-code
+title: "LSMTreeIndexMutable.java, a new page"
+verifies: "That a new key goes into the last page, and a new page follows when it is full"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndexMutable.java
+lines: "645"
+contains: "protected MutablePage createNewPage() throws IOException"

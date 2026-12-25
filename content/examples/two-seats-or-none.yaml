@@ -1,0 +1,13 @@
+id: two-seats-or-none
+title: Two bookings in one transaction
+language: sqlscript
+after: a-rule-refuses-seat-nine
+database: Travel
+statement: |
+  BEGIN;
+  INSERT INTO Booking SET guest = 'Dita', city = 'Goa', seat = 2;
+  INSERT INTO Booking SET guest = 'Dita', city = 'Pune', seat = 1;
+  COMMIT;
+outcome: error
+expected: |
+  Duplicated key [Pune, 1] found on index 'Booking[city,seat]' already assigned to record #1:0

@@ -1,0 +1,9 @@
+id: docs-prometheus-plugin
+kind: docs
+title: "Server, metrics for Prometheus"
+verifies: "That the metrics need a plugin"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/server.adoc
+lines: "519-522"
+contains: "To publish the metrics as"

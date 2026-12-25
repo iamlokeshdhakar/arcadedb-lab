@@ -1,0 +1,9 @@
+id: three-kinds-of-records
+title: "One record of each kind"
+language: sql
+after: the-types-of-a-database
+database: Travel
+statement: |
+  SELECT FROM Visited;
+expected: |
+  [{ "@rid": "#8:0", "@type": "Visited", "@cat": "e", "@in": "#2:0", "@out": "#5:0" }]

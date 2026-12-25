@@ -1,0 +1,5 @@
+id: after-a-crash-the-log-is-replayed
+statement: "When the server was killed in the middle of its work, the next start reads the log again and brings the database back to a consistent state."
+evidence:
+  - { level: documented, source: docs-replay-after-a-crash, checkedOn: 2026-12-23 }
+docsDisagree: false

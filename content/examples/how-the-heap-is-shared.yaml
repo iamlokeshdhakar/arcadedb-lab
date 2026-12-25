@@ -1,0 +1,11 @@
+id: how-the-heap-is-shared
+title: "Two sizes of the heap"
+language: steps
+script: how-the-heap-is-shared
+statement: |
+  Start the server with ARCADEDB_OPTS_MEMORY="-Xmx1G" and read the numbers at /api/v1/server.
+  Do the same with -Xmx2G.
+expected: |
+  Heap      Page cache, at most   Queries, at most
+  1024 MB                256 MB             512 MB
+  2048 MB                512 MB            1024 MB

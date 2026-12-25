@@ -1,0 +1,9 @@
+id: docs-docker-five-volumes
+kind: docs
+title: "Docker, volumes"
+verifies: "Which five folders the image keeps on volumes, and what is in config"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/docker.adoc
+lines: "168"
+contains: "The image declares five volumes"

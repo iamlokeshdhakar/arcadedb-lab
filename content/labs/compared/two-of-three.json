@@ -1,0 +1,38 @@
+{
+  "scenario": "two-of-three",
+  "hash": "6213989820e9da5e57162dfc9bdb0bcd7a8d7c13d8c6acb2fa3c0aa1152c9953",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in containers made for the test",
+  "comparedOn": "2026-12-23",
+  "answers": [
+    {
+      "status": 200,
+      "seconds": 0
+    },
+    null,
+    {
+      "status": 200,
+      "seconds": 0
+    },
+    null,
+    {
+      "status": 504,
+      "seconds": 10
+    },
+    {
+      "status": 503,
+      "seconds": 20
+    },
+    {
+      "status": null,
+      "seconds": 14.2,
+      "back": true
+    },
+    {
+      "status": 200,
+      "seconds": 0,
+      "orders": [1, 2, 3, 4]
+    }
+  ]
+}

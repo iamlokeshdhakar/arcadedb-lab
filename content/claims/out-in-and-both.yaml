@@ -1,0 +1,6 @@
+id: out-in-and-both
+statement: "`out` follows the edges that start at a vertex, `in` those that end there, and `both` follows either."
+evidence:
+  - { level: tested, run: three-directions, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-out, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,11 @@
+id: a-second-program-is-refused
+title: "Open the folder of a running server"
+language: steps
+script: a-second-program-is-refused
+statement: |
+  Start a server with the database Library.
+  In a Java program, open the folder databases/Library.
+  Stop the server and run the program again.
+expected: |
+  While the server runs: Database 'Library' is locked by another process …
+  After it has stopped: {"name":"Dune"}

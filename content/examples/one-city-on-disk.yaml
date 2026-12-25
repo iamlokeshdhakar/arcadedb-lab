@@ -1,0 +1,7 @@
+id: one-city-on-disk
+title: One type and one record
+language: sql
+database: Travel
+statement: |
+  CREATE DOCUMENT TYPE City;
+  INSERT INTO City SET name = 'Pune';

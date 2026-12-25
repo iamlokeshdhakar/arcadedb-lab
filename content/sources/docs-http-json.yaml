@@ -1,0 +1,9 @@
+id: docs-http-json
+kind: docs
+title: "HTTP API, introduction"
+verifies: "That requests and answers are JSON over HTTP, and that no driver is needed"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "44-46"
+contains: "you don't need a driver"

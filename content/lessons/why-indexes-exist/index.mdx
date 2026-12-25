@@ -1,0 +1,39 @@
+## The last pages of a book.
+
+You look for the word “vertex” in a thick book. You can read every page. Or you turn to the index at the end, find the word, and go straight to page 212.
+
+A database has the same two ways. Here is a search without an index:
+
+<Example id="find-without-an-index" />
+
+`SCAN`: every city is read. After an index on `name` was created:
+
+<Example id="find-with-an-index" />
+
+`FETCH FROM INDEX`: it looks up Rome and goes to that one record.
+
+<Claim id="an-index-spares-reading" />
+
+The larger the type, the greater the difference. Twice as many cities means twice as much to read without an index. With one, a search hardly notices.
+
+## It isn’t free.
+
+When a new page is added to the book, somebody has to update the index.
+
+<Claim id="an-index-costs-at-every-write" />
+
+So don’t create one for every property “to be safe”.
+
+## When do you want one?
+
+| Good reasons                                     | Weak reasons                                 |
+| ------------------------------------------------ | -------------------------------------------- |
+| You often search by this property                | There are only a few thousand records        |
+| Two records must never have the same value       | You write a lot and hardly ever search by it |
+| You find a vertex by it, and start walking there | It has only two values, such as yes and no   |
+
+<Claim id="some-indexes-are-not-worth-it" />
+
+<Insight>
+  An index trades slower writing for faster finding. Create one for the questions that you really ask.
+</Insight>

@@ -1,0 +1,9 @@
+id: code-full-text-index
+kind: source-code
+title: "LSMTreeFullTextIndex.java, the class"
+verifies: "How a full-text index is built from Lucene and an LSM tree"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/fulltext/LSMTreeFullTextIndex.java
+lines: "92-94"
+contains: "parse the text with the configured analyzer. The analyzer uses"

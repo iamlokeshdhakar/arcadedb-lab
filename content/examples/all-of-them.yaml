@@ -1,0 +1,12 @@
+id: all-of-them
+title: "Every node must confirm"
+language: steps
+needs: nothing
+script: all-of-them
+statement: |
+  Start three nodes with arcadedb.ha.quorum=all. Write a record.
+  Kill one node, write another record, and look at what is stored.
+expected: |
+  Lamp, 3 of 3 nodes run: 200
+  Chair, 2 of 3 nodes run: 409 MajorityCommittedAllFailedException
+  In the database: Lamp, Chair

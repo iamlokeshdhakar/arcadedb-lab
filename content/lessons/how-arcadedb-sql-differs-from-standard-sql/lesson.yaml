@@ -1,0 +1,47 @@
+id: how-arcadedb-sql-differs-from-standard-sql
+title: "How ArcadeDB SQL differs from standard SQL"
+audience: beginner
+status: published
+prerequisites: [delete-records]
+outcomes:
+  - "List the differences that surprise SQL users"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-3]
+  needsResearch: false
+  generalTheory: false
+claims: [names-are-case-sensitive, equals-a-subquery-finds-nothing, two-signs-mean-something-else]
+examples:
+  [
+    a-type-is-no-table,
+    upper-and-lower-case-count,
+    compare-with-a-subquery,
+    in-a-subquery,
+    two-signs-that-differ,
+  ]
+question: "You know SQL. What will surprise you here?"
+limits:
+  - "These are the surprises met most often, not all of them. The reference in the official documentation has the whole language."
+furtherReading: []
+selfCheck:
+  - question: "SELECT City FROM Trip gives null in every row. What do you check first?"
+    options:
+      - text: "Whether the records were deleted"
+        explanation: "Then you would get no rows at all."
+      - text: "Whether the query needs a JOIN"
+        explanation: "ArcadeDB doesn’t know the word JOIN, so you would get an error."
+      - text: "The spelling, also big and small letters"
+        correct: true
+        explanation: "city and City are two different names."
+  - question: "How do you join first name and last name to one text?"
+    options:
+      - text: "first + ' ' + last"
+        correct: true
+        explanation: "+ joins texts."
+      - text: "first || ' ' || last"
+        explanation: "That makes a list here."
+      - text: "first, ' ', last"
+        explanation: "A comma separates columns, so you get three of them."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

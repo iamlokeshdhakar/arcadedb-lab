@@ -1,0 +1,5 @@
+id: ten-log-files
+statement: "The log is in the folder `log`. By default, there are at most ten files of 100 MB, and the oldest one is thrown away."
+evidence:
+  - { level: documented, source: docs-log-files, checkedOn: 2026-12-23 }
+docsDisagree: false

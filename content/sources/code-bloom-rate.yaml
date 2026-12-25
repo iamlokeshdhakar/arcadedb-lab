@@ -1,0 +1,9 @@
+id: code-bloom-rate
+kind: source-code
+title: "GlobalConfiguration.java, indexBloomFilterRate"
+verifies: "That a filter is built for compacted parts"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "1511"
+contains: 'INDEX_BLOOM_FILTER_RATE("arcadedb.indexBloomFilterRate"'

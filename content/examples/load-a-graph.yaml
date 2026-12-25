@@ -1,0 +1,15 @@
+id: load-a-graph
+title: "Four ways to load edges"
+language: steps
+script: load-a-graph
+statement: |
+  Store 20,000 people with a UNIQUE index on nr. Then connect them.
+  Send CREATE EDGE Knows FROM (SELECT …) TO (SELECT …), one in each request, then 500 in one script.
+  Send people and edges together to the address /batch, without and with the log, three times in turn. The middle one counts.
+measured: true
+expected: |
+  Way                                  Edges   Edges each second
+  One statement for each request …
+  500 statements in one script …
+  The address /batch …
+  The address /batch, with the log …

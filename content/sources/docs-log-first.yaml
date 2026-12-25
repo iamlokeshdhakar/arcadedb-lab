@@ -1,0 +1,9 @@
+id: docs-log-first
+kind: docs
+title: "Transactions, why write order matters"
+verifies: "That the log is written before the pages, and that the pages can follow later"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "357-368"
+contains: "At commit time ArcadeDB always issues the WAL"

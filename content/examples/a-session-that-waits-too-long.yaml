@@ -1,0 +1,13 @@
+id: a-session-that-waits-too-long
+title: "A transaction that waits too long"
+language: steps
+script: a-session-that-waits-too-long
+statement: |
+  Begin a transaction and insert a booking.
+  Do nothing for 12 seconds.
+  Commit.
+  Count the bookings.
+expected: |
+  The insert: 200
+  The commit, 12 seconds later: 404
+  Stored bookings: 0

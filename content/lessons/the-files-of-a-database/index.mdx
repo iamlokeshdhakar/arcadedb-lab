@@ -1,0 +1,55 @@
+## Open the folder.
+
+You know that a database is a folder. Now let’s look at every file in it. This database has one document type with an index, one vertex type and one edge type:
+
+<Example id="files-while-it-runs" />
+
+## Read a name.
+
+The name says almost everything. Take `City_0.1.65536.v0.bucket`:
+
+| Part     | It means                                        |
+| -------- | ----------------------------------------------- |
+| `City_0` | The bucket                                      |
+| `1`      | The number of the file. It is the `1` in `#1:0` |
+| `65536`  | The size of a page in bytes                     |
+| `v0`     | The version of the file format                  |
+| `bucket` | The kind of file                                |
+
+All files share one row of numbers, indexes and the dictionary too. So the buckets of a type don’t have to be numbered one after the other.
+
+## What each file is for.
+
+| File                                         | What is in it                          |
+| -------------------------------------------- | -------------------------------------- |
+| `City_0`, `Knows_0`, `Person_0` `.bucket`    | The records                            |
+| `Person_0_out_edges`, `Person_0_in_edges`    | For each person, the list of its edges |
+| `.umtidx`, `.numtidx` and other `…idx` files | Indexes                                |
+| `dictionary`                                 | The names of types and properties      |
+| `schema.json`                                | Types, properties, buckets and indexes |
+| `schema.prev.json`                           | The same, one change earlier           |
+| `configuration.json`                         | Settings of this database              |
+| `txlog_….wal`                                | The log                                |
+
+Vectors and time series bring more files of their own.
+
+## Two files say how it is doing.
+
+<Claim id="a-lock-file-marks-an-open-database" />
+
+So a folder without a server and with `database.lck` tells you that something went wrong. Don’t delete it, and don’t delete the log. ArcadeDB needs both to put things right. <LessonLink id="crash-recovery-step-by-step" /> shows how.
+
+<Claim id="statistics-come-at-the-stop" />
+
+## Don’t copy a running folder.
+
+While the server runs, the files change under your hands. A copy would mix old and new parts. Let ArcadeDB make it:
+
+<Claim id="a-backup-while-it-runs" />
+
+After a normal stop, you can copy the folder as a whole. Single files are of no use without the others.
+
+<Insight>
+  The folder is the database. Look into it as much as you like, but leave changing, moving and deleting to
+  ArcadeDB.
+</Insight>

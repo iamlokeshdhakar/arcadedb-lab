@@ -1,0 +1,76 @@
+{
+  "scenario": "first-type-and-record",
+  "hash": "e1d225d7db8267d4e97f4852bb472f3ac8956f4e391250923f33edf8db2378be",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "operation": "create document type",
+          "typeName": "City",
+          "created": true
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:0",
+          "@type": "City",
+          "@cat": "d",
+          "name": "Goa",
+          "beaches": 40
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:0",
+          "@type": "City",
+          "@cat": "d",
+          "name": "Goa",
+          "beaches": 40
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

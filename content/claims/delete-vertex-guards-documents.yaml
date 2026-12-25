@@ -1,0 +1,6 @@
+id: delete-vertex-guards-documents
+statement: "`DELETE VERTEX` on a type of documents is refused."
+evidence:
+  - { level: tested, run: the-wrong-word-new, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-delete-vertex, checkedOn: 2026-12-23 }
+docsDisagree: false

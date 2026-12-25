@@ -1,0 +1,9 @@
+id: nobody-was-found
+title: "A name that isn’t there"
+language: sql
+after: see-the-record-after-the-update
+database: Travel
+statement: |
+  UPDATE City SET visits = 0 WHERE name = 'Atlantis';
+expected: |
+  [{ "count": 0 }]

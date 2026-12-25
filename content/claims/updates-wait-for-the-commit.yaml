@@ -1,0 +1,6 @@
+id: updates-wait-for-the-commit
+statement: "A changed record is written to its page only in the first phase of the commit, after the files are locked."
+evidence:
+  - { level: source-verified, source: code-first-phase, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-deferred-updates, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,60 @@
+## A vertex carries two addresses.
+
+You ask for Asha’s friends, and ArcadeDB has them at once. It doesn’t search all edges of the database. How does it know where to look?
+
+<Claim id="a-vertex-has-two-pointers" />
+
+Each line of such a list has two record ids: the edge, and the vertex at the other end.
+
+<Diagram
+  title="From Asha to her friends"
+  kind="simplified"
+  description="The record of the vertex Asha holds two addresses, one for outgoing and one for incoming edges. The address for outgoing edges leads to the newest piece of a list. This piece leads to an older one. Each line in the list names an edge and the vertex at its other end."
+>
+  <Layers
+    rows={[
+      { label: "The vertex", boxes: [{ text: "Asha", note: "out: here, in: there", tone: "strong" }] },
+      {
+        label: "The newest piece of the list",
+        boxes: [
+          { text: "Edge #7:2", note: "to Chitra" },
+          { text: "Edge #7:1", note: "to Dev" },
+        ],
+      },
+      { label: "An older piece", boxes: [{ text: "Edge #7:0", note: "to Ben" }] },
+    ]}
+  />
+</Diagram>
+
+## The lists live next door.
+
+You saw the files in <LessonLink id="the-files-of-a-database" />. For the bucket `Person_0` there is a `Person_0_out_edges` and a `Person_0_in_edges`. So the vertex itself stays small, even if it has a million edges.
+
+## How a list grows.
+
+<Example id="edge-lists-grow" />
+
+<Claim id="lists-grow-in-pieces" />
+
+This suits both ends. A vertex with two edges wastes little space. A vertex with thousands doesn’t need thousands of pieces.
+
+<Claim id="the-newest-edge-comes-first" />
+
+## One edge, several writes.
+
+Creating one edge between Asha and Ben changes up to five things:
+
+1. The record of the edge itself.
+2. A line in Asha’s list of outgoing edges.
+3. A line in Ben’s list of incoming edges.
+4. Asha, if her list got a new piece.
+5. Ben, if his did.
+
+All of it is one transaction. So either both sides know the edge, or none does.
+
+The one exception is a type that you create with `UNIDIRECTIONAL`. There, the third step is left out on purpose. It is cheaper to write, and you can’t simply walk back.
+
+<Insight>
+  An edge isn’t something ArcadeDB has to look up. Both vertices have it written down, with the address of the
+  other side.
+</Insight>

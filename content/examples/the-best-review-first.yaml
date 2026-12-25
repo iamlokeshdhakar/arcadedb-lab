@@ -1,0 +1,16 @@
+id: the-best-review-first
+title: "Put the best match first"
+language: sql
+after: reviews-with-a-word
+database: Travel
+statement: |
+  SELECT place, $score.format('%.2f') AS score FROM Review
+  WHERE SEARCH_INDEX('Review[text]', 'quiet beach')
+  ORDER BY $score DESC;
+expected: |
+  [
+    { "place": "Sea View", "score": "1.32" },
+    { "place": "Palm Beach", "score": "1.11" },
+    { "place": "Rocky Bay", "score": "0.53" },
+    { "place": "Hill House", "score": "0.50" }
+  ]

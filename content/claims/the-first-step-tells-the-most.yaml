@@ -1,0 +1,6 @@
+id: the-first-step-tells-the-most
+statement: "`FETCH FROM TYPE` goes through the records of the type, one after the other. `FETCH FROM INDEX` reads only what the index finds."
+evidence:
+  - { level: tested, run: a-plan-that-reads-everything, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-plan-with-an-index, checkedOn: 2026-12-23 }
+docsDisagree: false

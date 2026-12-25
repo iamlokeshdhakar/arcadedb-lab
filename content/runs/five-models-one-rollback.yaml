@@ -1,0 +1,30 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: five-models-one-rollback
+writtenBy: example-harness
+example: five-models-one-rollback
+exampleHash: 76425be375add96ce433aeacdf107a8787034aaf016fadb2876f4b9a021f2a41
+scriptHash: ef5a95c6cbda71a48533561079b556b5b334dc18ea5102ccfa441af74b314b37
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:06:27.550Z
+endedAt: 2026-12-23T07:06:28.515Z
+result: pass
+output: |-
+  Document: 1 inside, 0 after the rollback
+  Vertex: 1 inside, 0 after the rollback
+  Full-text: 1 inside, 0 after the rollback
+  Vector: 1 inside, 0 after the rollback
+  Place: 1 inside, 0 after the rollback
+  Time series: 1 inside, 1 after the rollback

@@ -1,0 +1,13 @@
+id: a-column-outside-the-group
+title: "Ask for the title as well"
+language: sql
+after: one-row-for-each-city
+database: Travel
+statement: |
+  SELECT city, title FROM Trip GROUP BY city ORDER BY city;
+expected: |
+  [
+    { "city": "Goa", "title": null },
+    { "city": "Kochi", "title": null },
+    { "city": "Pune", "title": null }
+  ]

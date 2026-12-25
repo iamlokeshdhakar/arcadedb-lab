@@ -1,0 +1,9 @@
+id: docs-larger-page-cache
+kind: docs
+title: "Performance tuning, memory"
+verifies: "When a larger page cache helps, and how large it may be"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/performance-tuning.adoc
+lines: "19"
+contains: "The page cache lives inside the JVM heap"

@@ -1,0 +1,6 @@
+id: a-unique-index-ignores-missing-values
+statement: "A unique index allows many records without a value."
+evidence:
+  - { level: tested, run: two-cities-without-a-name, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-null-strategy, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: ask-for-the-content
+title: "Ask for what is inside"
+language: sql
+after: store-under-a-key
+database: Travel
+statement: |
+  SELECT id FROM Cart WHERE items CONTAINS 'map';
+expected: |
+  [{ "id": "ben" }]

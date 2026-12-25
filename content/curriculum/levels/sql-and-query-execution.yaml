@@ -1,0 +1,31 @@
+id: sql-and-query-execution
+title: "SQL and query execution"
+tagline: "From the text to the plan"
+outcome: "Write correct queries and explain how they run."
+buildsOn: [data-organization, graph]
+completionCheck: "Diagnose a slow query from its plan."
+modules:
+  - id: arcadedb-sql
+    title: "ArcadeDB SQL"
+    lessons:
+      - how-arcadedb-sql-differs-from-standard-sql
+      - filter-sort-and-page
+      - aggregate
+      - combine-data-without-join
+      - parameters
+      - scripts
+  - id: execution
+    title: "Execution"
+    lessons:
+      - from-query-text-to-a-plan
+      - read-an-explain-plan
+      - use-profile-safely
+      - how-match-is-planned
+      - find-why-a-query-is-slow
+  - id: other-languages
+    title: "Other languages"
+    lessons:
+      - opencypher
+      - two-planners-compared
+      - gremlin
+      - graphql-mongodb-and-redis-queries

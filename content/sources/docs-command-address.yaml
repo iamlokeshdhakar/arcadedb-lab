@@ -1,0 +1,9 @@
+id: docs-command-address
+kind: docs
+title: "HTTP API, execute a command"
+verifies: "That `/command` runs a write as its own transaction"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1676-1680"
+contains: "===== Execute database command (POST)"

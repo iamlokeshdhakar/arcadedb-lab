@@ -1,0 +1,31 @@
+id: start-three-nodes
+title: "Three nodes on your computer"
+language: bash
+after: set-the-password
+statement: |
+  mkdir -p cluster
+  (umask 077; printf %s "$ARCADEDB_PASSWORD" > cluster/root-password)
+  NODES=node1@127.0.0.1:2434:2481,node2@127.0.0.1:2435:2482,node3@127.0.0.1:2436:2483
+
+  start() {
+    mkdir -p "cluster/node$1"
+    ARCADEDB_OPTS_MEMORY=-Xmx512M ARCADEDB_LOG_DIR="$PWD/cluster/node$1/log" bin/server.sh \
+      -Darcadedb.server.name="node$1" \
+      -Darcadedb.server.rootPath="$PWD/cluster/node$1" \
+      -Darcadedb.server.rootPasswordPath="$PWD/cluster/root-password" \
+      -Darcadedb.server.httpIncomingHost=127.0.0.1 \
+      -Darcadedb.server.httpIncomingPort=$((2480 + $1)) \
+      -Darcadedb.server.readinessRequiresHA=true \
+      -Darcadedb.ha.enabled=true \
+      -Darcadedb.ha.raftPort=$((2433 + $1)) \
+      -Darcadedb.ha.serverList="$NODES" > "cluster/node$1/out.txt" 2>&1 &
+    echo $! > "cluster/node$1/pid"
+  }
+  ready() { until curl -sf "http://localhost:$((2480 + $1))/api/v1/ready"; do sleep 1; done; echo "node$1 is ready"; }
+
+  start 1; start 2; start 3
+  ready 1; ready 2; ready 3
+expected: |
+  node1 is ready
+  node2 is ready
+  node3 is ready

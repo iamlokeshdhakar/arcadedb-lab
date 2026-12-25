@@ -1,0 +1,25 @@
+id: data-models
+title: "ArcadeDB data models"
+tagline: "One domain, several shapes"
+outcome: "Know each supported model, how it is stored and where it stops being a good fit."
+buildsOn: [fundamentals]
+completionCheck: "Model one domain three ways and defend the best fit."
+modules:
+  - id: core-models
+    title: "Core models"
+    lessons:
+      - the-document-model
+      - the-graph-model
+      - key-value-access
+  - id: specialized-models
+    title: "Specialized models"
+    lessons:
+      - full-text-search
+      - vector-search
+      - time-series
+      - geospatial-data
+  - id: models-together
+    title: "Models together"
+    lessons:
+      - what-the-models-share-and-what-they-do-not
+      - combining-models-in-one-query

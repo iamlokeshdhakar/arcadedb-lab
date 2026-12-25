@@ -1,0 +1,302 @@
+{
+  "scenario": "nobody-on-call",
+  "hash": "7d188c59d64f1d34da7e5ae881739d44da7978f3897d486b2363fd3c5507e700",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "yes"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "yes"
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "yes"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "yes"
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          },
+          {
+            "client": "B",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "onCall": 2
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "yes"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "yes"
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          },
+          {
+            "client": "B",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "onCall": 2
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "yes"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "yes"
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          },
+          {
+            "client": "B",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "yes"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "yes"
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          },
+          {
+            "client": "B",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "yes"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "yes"
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          },
+          {
+            "client": "B",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "no"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "yes"
+          }
+        ],
+        "open": [
+          {
+            "client": "B",
+            "isolation": "REPEATABLE_READ",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ana",
+            "onCall": "no"
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Doctor",
+            "@cat": "d",
+            "name": "Ben",
+            "onCall": "no"
+          }
+        ],
+        "open": []
+      }
+    }
+  ],
+  "graph": null
+}

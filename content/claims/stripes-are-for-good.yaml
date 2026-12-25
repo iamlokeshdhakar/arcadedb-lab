@@ -1,0 +1,6 @@
+id: stripes-are-for-good
+statement: "Once a vertex has stripes, there is no way back. Its neighbors then come back in mixed order."
+evidence:
+  - { level: tested, run: a-hub-gets-stripes, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-supernodes-tradeoffs, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,5 @@
+id: count-star-and-count-a-property
+statement: "`count(*)` counts records. `count(price)` counts only those that have a price."
+evidence:
+  - { level: tested, run: one-row-for-everything, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-http-ceiling
+kind: docs
+title: "Settings, the most rows in one answer"
+verifies: "The limit of 1,000,000 rows and the status 413"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "355"
+contains: "|`server.httpQueryMaxResultRows`|"

@@ -1,0 +1,9 @@
+id: docs-row-ceiling
+kind: docs
+title: "Settings, rows of an answer"
+verifies: "The highest number of rows"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "355"
+contains: "|`server.httpQueryMaxResultRows`"

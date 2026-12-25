@@ -1,0 +1,9 @@
+id: docs-lsm-ten-pages
+kind: docs
+title: "LSM-Tree Algorithm, compaction"
+verifies: "That compaction starts at 10 pages by default, and can write several parts"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/lsm-tree.adoc
+lines: "30-38"
+contains: "By default the minimum is 10 pages not compacted"

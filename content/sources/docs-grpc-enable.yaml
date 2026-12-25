@@ -1,0 +1,9 @@
+id: docs-grpc-enable
+kind: docs
+title: "gRPC, enabling"
+verifies: "That gRPC is a plugin on port 50051"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/grpc-api.adoc
+lines: "11-20"
+contains: "The gRPC module is bundled in the `full` distribution"

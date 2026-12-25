@@ -1,0 +1,9 @@
+id: code-replay-same-version
+kind: source-code
+title: "TransactionManager.java, versions on replay"
+verifies: "That an entry with the version of the page is written again"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/TransactionManager.java
+lines: "2353-2373"
+contains: "RE-APPLIES the delta"

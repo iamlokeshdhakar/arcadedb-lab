@@ -1,0 +1,9 @@
+id: docs-restore-new-name
+kind: docs
+title: "Restore"
+verifies: "That the target must not exist"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/restore.adoc
+lines: "29"
+contains: "The database must not already exist"

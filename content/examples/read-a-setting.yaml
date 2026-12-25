@@ -1,0 +1,10 @@
+id: read-a-setting
+title: "Read a setting of this database"
+language: sql
+setup: |
+  ALTER DATABASE `arcadedb.typeDefaultBuckets` 4
+statement: |
+  SELECT key, value, overridden AS own FROM (SELECT expand(settings) FROM schema:database)
+  WHERE key = 'arcadedb.typeDefaultBuckets'
+expected: |
+  [{"key":"arcadedb.typeDefaultBuckets","value":4,"own":true}]

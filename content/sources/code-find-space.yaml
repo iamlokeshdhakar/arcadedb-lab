@@ -1,0 +1,9 @@
+id: code-find-space
+kind: source-code
+title: "LocalBucket.java, findAvailableSpace"
+verifies: "How a page with room is found"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/LocalBucket.java
+lines: "9615"
+contains: "findAvailableSpace(final int"

@@ -1,0 +1,9 @@
+id: docs-one-transaction-manager
+kind: docs
+title: "Multi-model, introduction"
+verifies: "The statement that all models share one transaction manager"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/multi-model.adoc
+lines: "6"
+contains: "the same transaction manager"

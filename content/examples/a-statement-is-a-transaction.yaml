@@ -1,0 +1,10 @@
+id: a-statement-is-a-transaction
+title: "Two records, and the second is refused"
+language: sql
+after: ben-has-nothing-extra
+database: Travel
+statement: |
+  INSERT INTO Account (owner, money) VALUES ('Chen', 10), ('Asha', 10);
+outcome: error
+expected: |
+  Duplicated key [Asha] found on index 'Account[owner]' already assigned to record #1:0

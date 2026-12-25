@@ -1,0 +1,9 @@
+id: code-lsm-search-compacted
+kind: source-code
+title: "LSMTreeIndexCompacted.java, searchInCompactedIndex"
+verifies: "How the compacted parts are searched"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndexCompacted.java
+lines: "697"
+contains: "protected void searchInCompactedIndex("

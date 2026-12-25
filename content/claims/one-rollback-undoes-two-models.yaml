@@ -1,0 +1,6 @@
+id: one-rollback-undoes-two-models
+statement: "A rollback undoes a new document and a new vertex together."
+evidence:
+  - { level: tested, run: undo-two-models, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-one-transaction-manager, checkedOn: 2026-12-23 }
+docsDisagree: false

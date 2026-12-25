@@ -1,0 +1,7 @@
+id: an-old-leader-steps-back
+statement: "A leader that was cut off and comes back sees that there is a newer one, follows it, and fetches what it missed."
+evidence:
+  - { level: tested, run: a-leader-that-sleeps, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-split-brain, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-catch-up, checkedOn: 2026-12-23 }
+docsDisagree: false

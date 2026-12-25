@@ -1,0 +1,9 @@
+id: docs-ha-add-peer-example
+kind: docs
+title: "HA, add a peer"
+verifies: "The example with both ports in the address"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "1198"
+contains: '"address":"10.0.0.4:2434:2480"}'

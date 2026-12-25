@@ -1,0 +1,9 @@
+id: docs-full-disk
+kind: docs
+title: "Kubernetes, what to watch"
+verifies: "That a full disk stops writes"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/kubernetes.adoc
+lines: "877"
+contains: "* *PVC capacity*"

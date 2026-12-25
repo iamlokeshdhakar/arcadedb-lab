@@ -1,0 +1,49 @@
+## You say what, the database decides how.
+
+A SQL query says what you want. It doesn’t say how to find it. ArcadeDB works that out in four stages:
+
+<Diagram
+  title="From your text to the answer"
+  kind="simplified"
+  description="The text of the query is read. It becomes a plan, a list of steps. The steps run one after the other. The answer comes back."
+>
+  <Layers
+    rows={[
+      { label: "Read", boxes: ["Your text"] },
+      { label: "Plan", boxes: ["A list of steps"] },
+      { label: "Run", boxes: ["One step after the other"] },
+      { label: "Answer", boxes: ["Records"] },
+    ]}
+  />
+</Diagram>
+
+1. **Read.** A typing mistake in a keyword ends the journey here, with a syntax error.
+2. **Plan.** ArcadeDB decides on the steps: where to get the records, what to filter, when to sort.
+3. **Run.** The steps run. Each one hands its records to the next.
+4. **Answer.** You get what the last step gives.
+
+## Look at a plan.
+
+Put `EXPLAIN` in front of a query, and you see the plan:
+
+<Example id="a-plan-before-it-runs" />
+
+Read the lines that start with `+` from top to bottom:
+
+- Go through the type `City` and keep those in India.
+- Take the name, and the number of people for sorting.
+- Sort.
+- Take only the name.
+- Stop after one.
+
+The strange name with `$$$` is a helper that ArcadeDB made up for the sorting.
+
+<Claim id="a-query-becomes-a-plan" />
+
+And this is what comes out when the plan runs:
+
+<Example id="the-answer-of-the-plan" />
+
+<Insight>
+  Two queries can ask for the same thing and run in different ways. The plan shows you which way it will be.
+</Insight>

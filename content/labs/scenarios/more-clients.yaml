@@ -1,0 +1,21 @@
+id: more-clients
+lab: performance-playground
+order: 4
+group: Many at once
+title: More clients
+goal: More and more clients ask at the same time. Do you get more answers, or does everybody just wait longer?
+steps:
+  - title: From 1 to 8 clients
+    text: Each client counts books without an index, waits for its answer and asks again. ArcadeDB may use two processors here.
+    action: { do: measure, work: crowd, at: [1, 2, 4, 8] }
+    predict:
+      question: With 8 clients in place of 4, how many answers come in a second?
+      options: ["Twice as many", "About as many", "Half as many"]
+      answer: "About as many"
+    note: Look at all three charts. With 4 clients, both processors are busy. With 8, there are hardly more answers, and each one takes longer. So the processor is the limit here. If it were idle and answers were still slow, you’d look at the disk or at locks.
+    expect:
+      {
+        measured: [{ of: median, at: 8, times: 1.5, than: 2 }, { of: perSecond, at: 4, times: 0.7, than: 8 }],
+      }
+lessons: [read-speed-under-concurrent-load, find-and-fix-a-bottleneck]
+basis: [SV-7]

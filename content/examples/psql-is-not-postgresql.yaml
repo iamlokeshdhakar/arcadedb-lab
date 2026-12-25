@@ -1,0 +1,8 @@
+id: psql-is-not-postgresql
+title: "What PostgreSQL would accept"
+language: bash
+after: psql-in-cypher
+statement: |
+  psql -h localhost -U root -d Travel -c "SELECT a.name FROM City a JOIN City b ON a.name = b.name"
+expected: |
+  ERROR:  Syntax error on executing query: … mismatched input 'JOIN' …

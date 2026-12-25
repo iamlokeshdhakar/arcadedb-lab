@@ -1,0 +1,15 @@
+id: start-a-server
+title: Start the server
+language: bash
+needs: nothing
+after: unpack-the-release
+statement: bin/server.sh -Darcadedb.server.httpIncomingHost=127.0.0.1
+keepsRunning:
+  until: Studio web tool available at
+  answers:
+    - { prompt: "auto generate it]:", answer: "{{password}}" }
+    - { prompt: "will not work):", answer: "{{password}}" }
+expected: |
+  …
+  … ArcadeDB Server started in 'development' mode …
+  … Studio web tool available at http://127.0.0.1:2480

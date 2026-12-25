@@ -1,0 +1,9 @@
+id: docs-property-rules
+kind: docs
+title: "SQL, create property"
+verifies: "The rules a property can carry"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-properties.adoc
+lines: "28-36"
+contains: "`mandatory &lt;true|false&gt;`"

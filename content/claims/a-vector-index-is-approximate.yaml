@@ -1,0 +1,5 @@
+id: a-vector-index-is-approximate
+statement: "The vector index is a graph of neighbors. A search walks through it and can miss a close record. That is what “approximate” means."
+evidence:
+  - { level: documented, source: docs-vector-graph, checkedOn: 2026-12-23 }
+docsDisagree: false

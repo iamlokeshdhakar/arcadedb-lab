@@ -1,0 +1,5 @@
+id: the-log-is-the-point-of-no-return
+statement: "A commit checks first and then writes the log. Once the log is written, an error doesn’t undo the commit any more."
+evidence:
+  - { level: source-verified, source: code-point-of-no-return, checkedOn: 2026-12-23 }
+docsDisagree: false

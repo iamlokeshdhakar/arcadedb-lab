@@ -1,0 +1,9 @@
+id: ask-for-the-strategy
+title: "Which strategy does the type use?"
+language: sql
+after: one-after-the-other
+database: Travel
+statement: |
+  SELECT name, bucketSelectionStrategy FROM schema:types;
+expected: |
+  [{ "name": "Booking", "bucketSelectionStrategy": "round-robin" }]

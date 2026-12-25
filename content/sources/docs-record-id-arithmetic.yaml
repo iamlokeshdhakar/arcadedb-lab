@@ -1,0 +1,9 @@
+id: docs-record-id-arithmetic
+kind: docs
+title: "Basic concepts, record retrieval"
+verifies: "How a page and a place on it follow from the position"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "77-84"
+contains: "Bucket files are organized in pages (with default size"

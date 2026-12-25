@@ -1,0 +1,9 @@
+id: create-and-read-a-record
+title: Create a type and read one record
+language: sql
+setup: |
+  CREATE DOCUMENT TYPE City;
+statement: |
+  -- Add one city, then read it back
+  INSERT INTO City SET name = 'Pune', visits = 3;
+  SELECT name, visits FROM City WHERE visits > 1;

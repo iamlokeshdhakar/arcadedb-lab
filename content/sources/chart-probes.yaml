@@ -1,0 +1,9 @@
+id: chart-probes
+kind: docs
+title: "Helm chart 26.12.1, probes"
+verifies: "The addresses that the chart asks"
+repository: ArcadeData/arcadedb-helm
+commit: 7c8161052678974dd6b50ceb5f4ac940da9fef0c
+path: charts/arcadedb/values.yaml
+lines: "370-383"
+contains: "path: /api/v1/ready"

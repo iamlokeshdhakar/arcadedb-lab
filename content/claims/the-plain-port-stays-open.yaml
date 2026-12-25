@@ -1,0 +1,7 @@
+id: the-plain-port-stays-open
+statement: "The encrypted port comes in addition. The plain one stays open, so close it for others with a firewall."
+evidence:
+  - { level: tested, run: ask-it-in-secret, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-https-port, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-plain-port-stays, checkedOn: 2026-12-23 }
+docsDisagree: false

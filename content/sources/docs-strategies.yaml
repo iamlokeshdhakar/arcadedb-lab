@@ -1,0 +1,9 @@
+id: docs-strategies
+kind: docs
+title: "Basic concepts, round-robin"
+verifies: "That round-robin is the default and goes in circles"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "246"
+contains: "The default strategy when a type has more than one bucket."

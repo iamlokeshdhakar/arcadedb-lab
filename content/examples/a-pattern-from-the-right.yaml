@@ -1,0 +1,33 @@
+id: a-pattern-from-the-right
+title: "Both have a type"
+language: sql
+after: a-pattern-from-the-left
+database: Travel
+statement: |
+  EXPLAIN MATCH {type: Person, as: a} -Knows-> {type: Person, as: b, where: (name = 'Eli')}
+  RETURN a.name AS name;
+expected: |
+  + PREFETCH a
+    + FETCH FROM TYPE Person ()
+      + FETCH FROM BUCKET 1 (Person_0) ASC = 0 RECORDS ()
+  + PREFETCH b
+    + FETCH FROM INDEX Person[name] ()
+      name = 'Eli'
+    + EXTRACT VALUE FROM INDEX ENTRY ()
+      filtering buckets [1]
+    + FILTER ITEMS BY TYPE () 
+      Person
+  + SET 
+     b
+    AS
+    + FETCH FROM INDEX Person[name] ()
+      name = 'Eli'
+    + EXTRACT VALUE FROM INDEX ENTRY ()
+      filtering buckets [1]
+    + FILTER ITEMS BY TYPE () 
+      Person
+  + MATCH      <----
+    {a}.out('Knows'){b}
+  + BIND $matched ()
+  + CALCULATE PROJECTIONS ()
+    a.name AS name

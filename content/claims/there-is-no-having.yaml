@@ -1,0 +1,6 @@
+id: there-is-no-having
+statement: "There is no `HAVING`. Put the grouped query inside another `SELECT` and filter there."
+evidence:
+  - { level: tested, run: no-having, checkedOn: 2026-12-23 }
+  - { level: tested, run: filter-the-groups, checkedOn: 2026-12-23 }
+docsDisagree: false

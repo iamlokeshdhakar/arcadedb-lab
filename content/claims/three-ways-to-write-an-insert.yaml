@@ -1,0 +1,8 @@
+id: three-ways-to-write-an-insert
+statement: "`SET`, `VALUES` and `CONTENT` are three ways to write the same insert. `VALUES` and `CONTENT` can hold several records."
+evidence:
+  - { level: tested, run: two-cities-in-one-insert, checkedOn: 2026-12-23 }
+  - { level: tested, run: insert-a-json-record, checkedOn: 2026-12-23 }
+  - { level: tested, run: only-the-new-id, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-insert-forms, checkedOn: 2026-12-23 }
+docsDisagree: false

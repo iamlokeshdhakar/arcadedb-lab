@@ -1,0 +1,10 @@
+id: undeclared-properties-are-accepted
+statement: "A record may have properties that its type doesn’t declare, also when the type declares others."
+evidence:
+  - { level: tested, run: a-type-without-properties, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-declared-type-takes-more, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-declared-and-undeclared, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "Another page of the docs describes a schema-full mode that rejects undeclared properties."
+  codeShows: "They are accepted, although the type has declared properties."

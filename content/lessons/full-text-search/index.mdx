@@ -1,0 +1,74 @@
+## Search for words, not for letters.
+
+Guests write reviews. Someone asks for “a quiet beach”, and no review is called that. You need a search that knows words.
+
+An index of the kind `FULL_TEXT` reads each text, takes it apart into words and remembers which review holds which word. One line creates it: `CREATE INDEX ON Review (text) FULL_TEXT`.
+
+The setup below stores five reviews. `SEARCH_INDEX` asks the index for a word:
+
+<Example id="reviews-with-a-word" />
+
+`Review[text]` is the name of the index: the type, and the property in brackets. It found “The beach is loud” although that text is about something else. A word search doesn’t understand a text. It only knows what is in it.
+
+## The best match first.
+
+Now search for two words and sort by `$score`:
+
+<Example id="the-best-review-first" />
+
+One of the words is enough to be found. Here, the reviews with both words come first, and “Sea View” wins because it says “quiet” three times. That isn’t a rule: one rare word can count more than two common ones.
+
+<Claim id="a-score-orders-the-matches" />
+
+The score only puts the results of one search in order. A score of 1.32 means nothing by itself, and you can’t compare it with the score of another search.
+
+## This word, but not that one.
+
+A `+` makes a word necessary:
+
+<Example id="both-words-wanted" />
+
+A `-` shuts a word out. Here we want a beach where nobody writes “quiet”:
+
+<Example id="one-word-but-not-the-other" />
+
+These signs come from Lucene, a library that many search engines use. ArcadeDB uses it to take texts and questions apart.
+
+## A search for “walk” doesn’t find “walking”.
+
+“Old Fort” offers walking tours. Does a search for “walk” find it?
+
+<Example id="walk-is-not-walking" />
+
+It doesn’t. For the index, “walk” and “walking” are two words.
+
+<Claim id="words-not-letters" />
+
+You can ask for everything that starts with “walk”:
+
+<Example id="words-that-start-with-walk" />
+
+Or you tell the index which language the texts are in. The part that takes a text apart is called an **analyzer**. The setup chooses the one for English under `METADATA`:
+
+<Example id="an-analyzer-for-english" />
+
+<Claim id="an-analyzer-decides-what-a-word-is" />
+
+Think about this before you create the index. A new analyzer means building the index again.
+
+## Words in a certain order.
+
+Quotation marks are for a phrase. The setup stores two texts with the same two words:
+
+<Example id="a-phrase-in-order" />
+
+<Claim id="a-phrase-keeps-its-order" />
+
+## When to use it.
+
+Use it for texts that people write, such as reviews and notes. For a key that you know exactly, a unique index is enough.
+
+<Insight>
+  A full-text index answers “which texts hold these words, and which one fits best?”. It doesn’t know what a
+  text means.
+</Insight>

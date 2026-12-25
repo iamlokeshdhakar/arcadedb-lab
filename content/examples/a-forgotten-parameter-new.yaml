@@ -1,0 +1,9 @@
+id: a-forgotten-parameter-new
+title: "Forget the parameter"
+language: bash
+after: a-list-as-a-parameter
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hello \
+    -d '{ "language": "sql", "command": "SELECT seats FROM Booking WHERE guest = :name" }'
+expected: |
+  …"detail":"Expected parameter(s): name"…

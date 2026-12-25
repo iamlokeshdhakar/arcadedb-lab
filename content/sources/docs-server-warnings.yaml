@@ -1,0 +1,9 @@
+id: docs-server-warnings
+kind: docs
+title: "Monitoring, health warnings"
+verifies: "What the server checks every ten seconds"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/monitoring.adoc
+lines: "214-224"
+contains: "The server runs a health monitor that samples"

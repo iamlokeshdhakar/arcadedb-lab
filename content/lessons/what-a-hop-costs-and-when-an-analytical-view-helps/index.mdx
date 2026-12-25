@@ -1,0 +1,52 @@
+## Does it get slower as the data grows?
+
+One **hop** is one step from a vertex to its neighbors. We asked for Asha’s friends in a small database, added 100,000 people, and asked again:
+
+<Example id="one-hop-in-two-sizes" />
+
+The hop stayed the same. But look at Ben, who has 5,000 friends.
+
+<Claim id="a-hop-costs-its-neighbors" />
+
+## Two hops can be a lot.
+
+Costs multiply. If everybody has 100 friends, two hops from one person touch 100 × 100 = 10,000 lines, and three hops a million. So the question to ask before you write a path is: how many edges does a vertex have at each step?
+
+- Start at the smaller side.
+- Filter as early as possible.
+- Set a limit for the depth.
+
+`out()` reads only the list. `outE()` gives you the edges, and as soon as you look at a property, each one has to be loaded. So take it only if you need the edge.
+
+## When you need the whole graph.
+
+Some questions don’t start at one vertex. Who is the most important person in the network? Which groups are there? Then the hops go through all lists, scattered over many pages.
+
+For this, ArcadeDB can keep a second form of the graph:
+
+<Claim id="a-view-is-a-second-form" />
+
+```sql
+CREATE GRAPH ANALYTICAL VIEW people
+  VERTEX TYPES (Person) EDGE TYPES (Knows)
+  UPDATE MODE SYNCHRONOUS
+```
+
+<Claim id="the-planner-can-use-a-view" />
+
+List every vertex type that has vertices. If one is missing, most questions don’t use the view.
+
+## Is it worth it?
+
+| Your questions                                | A view?                                     |
+| --------------------------------------------- | ------------------------------------------- |
+| Start at one vertex and go one or two steps   | No, the lists are made for that             |
+| Go through most of the graph, again and again | Yes                                         |
+| Change the graph all the time                 | Rarely. The view has to follow every change |
+
+It costs memory and has to be kept up to date. With `UPDATE MODE OFF`, which is the default, it is out of date after the next change. Queries then leave it aside until you rebuild it.
+
+<Insight>
+  A hop is cheap because it reads one list. If you need all lists, over and over, a packed copy in memory is
+  the better tool.
+</Insight>

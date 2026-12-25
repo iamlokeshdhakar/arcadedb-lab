@@ -1,0 +1,27 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: locked-out-for-a-while
+writtenBy: example-harness
+example: locked-out-for-a-while
+exampleHash: 8e292bac8aca17b628b356c37538df9698d540317faa16170e422f8b58e89952
+scriptHash: 709c7299ac5209fc27aaf8b4e5fc8d3ea180093fcc08cdb5039a767e8f2251d1
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T10:26:02.399Z
+endedAt: 2026-12-23T10:26:02.685Z
+result: pass
+output: |-
+  Wrong password: 401
+  Right password, right after that: 401
+  Too many failed authentication attempts. Try again later.

@@ -1,0 +1,17 @@
+id: three-hotels
+title: "Three hotels and their ids"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Hotel;
+  INSERT INTO Hotel SET name = 'Taj';
+  INSERT INTO Hotel SET name = 'Inn';
+  INSERT INTO Hotel SET name = 'Lodge';
+statement: |
+  SELECT @rid, name FROM Hotel;
+expected: |
+  [
+    { "@rid": "#1:0", "name": "Taj" },
+    { "@rid": "#1:1", "name": "Inn" },
+    { "@rid": "#1:2", "name": "Lodge" }
+  ]

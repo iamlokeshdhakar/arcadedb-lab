@@ -1,0 +1,10 @@
+id: two-conditions-apart
+title: "Two conditions, each on its own"
+language: sql
+after: trips-through-goa
+database: Travel
+statement: |
+  SELECT title FROM Trip
+  WHERE stops.city CONTAINS 'Goa' AND stops.nights CONTAINS 2;
+expected: |
+  [{ "title": "Two cities" }]

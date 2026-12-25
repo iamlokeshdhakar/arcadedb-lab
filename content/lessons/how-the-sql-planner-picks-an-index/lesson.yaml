@@ -1,0 +1,50 @@
+id: how-the-sql-planner-picks-an-index
+title: "How the SQL planner picks an index"
+audience: advanced
+status: published
+prerequisites: [read-an-explain-plan, equality-and-range-lookups]
+outcomes:
+  - "Predict the chosen index from the rules"
+labs: [{ lab: query-playground }, { lab: index-visualizer }]
+basis:
+  findings: [IX-5]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    the-first-rule-is-coverage,
+    a-whole-index-before-a-part,
+    then-keys-then-values,
+    two-indexes-can-work-together,
+    the-planner-does-not-count,
+  ]
+examples: [more-conditions-win, unique-wins, a-range-before-a-value]
+question: "Two indexes fit. Which one will ArcadeDB use?"
+limits:
+  - "Full-text, vector and geospatial functions have rules of their own."
+  - "With `ORDER BY` and `LIMIT`, the planner may count some index entries before it decides."
+  - "While it reads, ArcadeDB can still change its mind and read the whole type if an index turns out to match most of it."
+  - "`OR` is planned for each part on its own."
+furtherReading: []
+selfCheck:
+  - question: "`WHERE city = 'Goa' AND price < 100`, with one index on city and one on price. Which one does ArcadeDB start with?"
+    options:
+      - text: "city"
+        correct: true
+        explanation: "One value goes before a range."
+      - text: "The one that matches fewer records"
+        explanation: "The SQL planner keeps no count of that. It goes by the form of the conditions."
+      - text: "price"
+        explanation: "A range comes last, because it can match almost everything."
+  - question: "A query uses the wrong one of two indexes. What is the most reliable fix?"
+    options:
+      - text: "Create the right index again"
+        explanation: "The order of creation is not something to build on."
+      - text: "Swap the two conditions in the query"
+        explanation: "In the lesson, `price` was written first, and `stars` was chosen all the same."
+      - text: "Create a composite index on both properties"
+        correct: true
+        explanation: "It covers both conditions, and that is the first rule."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

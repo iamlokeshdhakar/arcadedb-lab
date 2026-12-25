@@ -1,0 +1,5 @@
+id: a-hand-over-is-short
+statement: "If you stop the leader in the normal way, it hands over to another node first, so the cluster doesn’t have to wait for an election."
+evidence:
+  - { level: documented, source: docs-ha-hand-off, checkedOn: 2026-12-23 }
+docsDisagree: false

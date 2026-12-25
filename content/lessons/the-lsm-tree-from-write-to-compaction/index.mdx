@@ -1,0 +1,73 @@
+## Sorted, and still cheap to write.
+
+An ordinary index, `UNIQUE` or `NOTUNIQUE`, is an **LSM tree**. It solves a problem: an index must be sorted, so that you can find things in it. But keeping one large sorted list means moving things around at every insert.
+
+The idea of the LSM tree is to write now and tidy up later.
+
+## Writing: always at the end.
+
+<Claim id="new-keys-go-to-the-last-page" />
+
+So each page is sorted, but all pages together aren’t. `Goa` can be in the first page and in the last one.
+
+And a deletion?
+
+<Claim id="a-deletion-is-a-note" />
+
+<Diagram
+  title="An index before and after compaction"
+  kind="simplified"
+  description="Before: three full pages, each sorted for itself, and a last page that takes new keys. The keys of the pages overlap. After: the full pages are merged into one sorted part with a table of contents and a filter, and an empty last page takes new keys."
+>
+  <Layers
+    rows={[
+      {
+        label: "Before",
+        boxes: [
+          { text: "Agra, Goa, Pune" },
+          { text: "Delhi, Goa, Leh" },
+          { text: "Agra, Kochi" },
+          { text: "New keys", tone: "strong" },
+        ],
+      },
+      { label: "Compaction", boxes: ["Merge and sort"] },
+      {
+        label: "After",
+        boxes: [
+          { text: "Agra, Delhi, Goa, Kochi, Leh, Pune", note: "with a filter" },
+          { text: "New keys", tone: "strong" },
+        ],
+      },
+    ]}
+  />
+</Diagram>
+
+## Reading: look everywhere.
+
+The price comes when you read. A key could be in any page, so a lookup has to go through them. We counted:
+
+<Example id="an-index-grows" />
+
+<Claim id="many-pages-slow-a-lookup-down" />
+
+## Tidying up.
+
+**Compaction** merges the full pages into one sorted part. You don’t have to start it:
+
+<Claim id="ten-pages-start-a-compaction" />
+
+<Claim id="a-filter-says-not-here" />
+
+New keys keep arriving in the meantime, in new pages. So an index is always a bit of both: some tidy parts and a few new pages.
+
+Each compaction adds one more tidy part. When there are about ten, or when searches pass too many deleted keys, they are merged into one, and only then the deleted keys really go.
+
+## What this means for you.
+
+- Many inserts are cheap, and that is what this kind of index is good at.
+- After a very large import, lookups can be slower for a while. It passes by itself.
+- Ranges and `ORDER BY` work, because each part is sorted and ArcadeDB merges them while it reads.
+
+<Insight>
+  An LSM tree puts off the sorting. Writing is quick now, reading gets quick again after the compaction.
+</Insight>

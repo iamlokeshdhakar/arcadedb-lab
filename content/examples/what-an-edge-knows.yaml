@@ -1,0 +1,15 @@
+id: what-an-edge-knows
+title: "What the edges know"
+language: sql
+after: who-was-in-goa
+database: Travel
+statement: |
+  SELECT @out.name AS who, @in.name AS city, nights
+  FROM Visited
+  ORDER BY who, city;
+expected: |
+  [
+    { "who": "Asha", "city": "Goa", "nights": 3 },
+    { "who": "Asha", "city": "Pune", "nights": 2 },
+    { "who": "Ben", "city": "Goa", "nights": 1 }
+  ]

@@ -1,0 +1,53 @@
+## Who has to wait for whom?
+
+A **lock** says: this is mine for now, everybody else waits. If each change took one, a slow program could hold up all the others. So ArcadeDB locks only at the commit, and only for a moment:
+
+<Claim id="locks-come-at-the-commit" />
+
+Because every commit takes its files in the same order, two of them can’t each hold what the other one needs. You don’t have to order your statements for this.
+
+A lock covers a whole file, not a record. Commits that write into the same bucket go one after the other. So a type with many writers can gain from several buckets, as in <LessonLink id="bucket-selection-strategies" />.
+
+## A key that two people want.
+
+Asha and Ben register the same mail address at the same moment. There is a `UNIQUE` index, but neither transaction sees the other one yet:
+
+<Example id="one-key-twice" />
+
+<Claim id="a-duplicate-shows-at-the-commit" />
+
+So never tell a user “this name is yours” after the insert. Tell them after the commit.
+
+| Answer to the commit | It means                 | What to do                                           |
+| -------------------- | ------------------------ | ---------------------------------------------------- |
+| `503`                | Somebody else was faster | Try the whole transaction again                      |
+| `409`                | The key is taken         | Ask for another key, or use the record that is there |
+
+If you only want “create it unless it exists”, `UPDATE … UPSERT` from <LessonLink id="update-records" /> does both in one statement.
+
+## A lock of your own.
+
+Sometimes it is better to wait than to collide. With `LOCK TYPE`, you take the lock at the beginning:
+
+<Example id="a-lock-makes-others-wait" />
+
+The seat is 11, not 2. Ben’s change waited, and then it started from Asha’s 10.
+
+<Claim id="lock-type-stops-writers-only" />
+
+Two rules come with it:
+
+<Claim id="lock-first-and-once" />
+
+If you write a type that you didn’t lock, the commit is refused. So name them all: `LOCK TYPE Booking, Invoice`.
+
+## When is it worth it?
+
+- A rule spans several records, as in <LessonLink id="the-two-isolation-levels-and-what-can-still-go-wrong" />.
+- Many clients keep changing the same few records, and trying again takes longer than waiting.
+
+Otherwise, leave it out. While you hold it, nobody else can write that type.
+
+<Insight>
+  Let the database lock at the commit. Lock yourself only when a rule needs it, and then keep it short.
+</Insight>

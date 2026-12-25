@@ -1,0 +1,9 @@
+id: code-geo-on-lsm
+kind: source-code
+title: "LSMTreeGeoIndex.java, what it is built on"
+verifies: "That a geospatial index keeps its cells in an LSM tree"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/geospatial/LSMTreeGeoIndex.java
+lines: "94-105"
+contains: "LSMTreeIndex                     underlyingIndex"

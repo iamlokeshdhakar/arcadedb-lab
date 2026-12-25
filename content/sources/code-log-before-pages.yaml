@@ -1,0 +1,9 @@
+id: code-log-before-pages
+kind: source-code
+title: "TransactionContext.java, commit"
+verifies: "That the log is written before the pages are published"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionContext.java
+lines: "5355-5404"
+contains: "database.getTransactionManager().writeTransactionToWAL(changes.modifiedPages"

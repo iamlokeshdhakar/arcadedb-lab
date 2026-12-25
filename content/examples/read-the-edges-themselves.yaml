@@ -1,0 +1,13 @@
+id: read-the-edges-themselves
+title: "Ask the edges"
+language: sql
+after: only-the-newer-friends
+database: Travel
+statement: |
+  SELECT @out.name AS a, @in.name AS b, since FROM Knows WHERE since > 2020 ORDER BY since;
+expected: |
+  [
+    { "a": "Asha", "b": "Chen", "since": 2021 },
+    { "a": "Chen", "b": "Dita", "since": 2022 },
+    { "a": "Dita", "b": "Eli", "since": 2023 }
+  ]

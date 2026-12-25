@@ -1,0 +1,11 @@
+id: a-script-without-begin
+title: "The same without BEGIN and COMMIT"
+language: sqlscript
+after: chen-was-not-stored
+database: Travel
+statement: |
+  UPDATE Account SET money = money + 500 WHERE owner = 'Ben';
+  UPDATE Account SET money = money - 500 WHERE owner = 'Asha';
+outcome: error
+expected: |
+  The property 'Account.money' value -430 is less than 0

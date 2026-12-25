@@ -1,0 +1,9 @@
+id: search-by-the-beginning
+title: "Titles that begin with an s"
+language: sql
+after: several-conditions
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE title LIKE 's%';
+expected: |
+  []

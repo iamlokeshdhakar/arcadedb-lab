@@ -1,0 +1,9 @@
+id: code-sql-pull
+kind: source-code
+title: "SelectExecutionPlan.java, fetchNext"
+verifies: "That the last step is asked for rows"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlan.java
+lines: "48"
+contains: "public ResultSet fetchNext(final int n) {"

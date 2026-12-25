@@ -1,0 +1,70 @@
+## Two ways to say “this belongs to that”.
+
+A trip has a hotel, and a hotel has an address. Both sound the same. In ArcadeDB they are stored in different ways:
+
+- The **address** lies inside the hotel. It is an **embedded** record, and nobody else has it.
+- The **hotel** is a record of its own. The trip holds only a **link** to it.
+
+<Example id="trips-link-to-a-hotel" />
+
+Look at what the trips really hold: `#2:0`, the record id of the hotel. Both trips point to the same one.
+
+## Follow the dots.
+
+You don’t have to deal with the record id. A dot is enough, both for the link and for the record inside:
+
+<Example id="walk-along-a-link" />
+
+`hotel.address.city` goes over the link to the hotel, then into its address, then to the city.
+
+<Claim id="a-link-is-a-stored-record-id" />
+
+Now the hotel gets a new name. We change it in one place:
+
+<Example id="rename-the-hotel" />
+
+This is the point of a link. If each trip had a copy of the hotel, you would have to change every copy.
+
+## The other direction is harder.
+
+The trip knows its hotel. The hotel doesn’t know its trips. To find them, you have to search the trips:
+
+<Example id="who-links-here" />
+
+<Claim id="a-link-goes-one-way" />
+
+<Claim id="a-statement-finds-the-links" />
+
+## Nobody watches over a link.
+
+What happens when the hotel is deleted?
+
+<Example id="a-link-to-nothing" />
+
+The deletion went through, and now the trips point to nothing. But it gets worse. Somebody adds a new hotel:
+
+<Example id="a-link-to-a-stranger" />
+
+Two trips now have a hotel that nobody ever booked. The new record got the old address, as you saw in <LessonLink id="record-identifiers" />.
+
+<Claim id="nothing-guards-a-link" />
+
+So before you delete a record, ask who points to it, for example with `FIND REFERENCES #2:0`. Or use an edge: when a vertex is deleted, its edges go too.
+
+## Which one do you need?
+
+| Ask yourself                                           | Then use        |
+| ------------------------------------------------------ | --------------- |
+| Does it belong to this record alone?                   | Embedded record |
+| Is it shared, and do you only go one way?              | Link            |
+| Is it shared, and do you ask from both sides?          | Edge            |
+| Does the connection have data of its own, like a date? | Edge            |
+
+<Claim id="an-embedded-record-has-no-address" />
+
+An edge connects vertices only. A link can point to any record.
+
+<Insight>
+  Embed what belongs to one record. Link what is shared. And if you ask from both ends, or if things get
+  deleted often, use an edge.
+</Insight>

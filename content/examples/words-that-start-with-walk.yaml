@@ -1,0 +1,13 @@
+id: words-that-start-with-walk
+title: "Search for words that start with walk"
+language: sql
+after: walk-is-not-walking
+database: Travel
+statement: |
+  SELECT place FROM Review WHERE SEARCH_INDEX('Review[text]', 'walk*')
+  ORDER BY place;
+expected: |
+  [
+    { "place": "Hill House" },
+    { "place": "Old Fort" }
+  ]

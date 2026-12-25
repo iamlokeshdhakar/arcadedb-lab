@@ -1,0 +1,8 @@
+id: then-keys-then-values
+statement: "If two indexes cover the same number of conditions, the planner prefers a whole key of a `UNIQUE` index, and then a value over a range."
+evidence:
+  - { level: tested, run: a-range-before-a-value, checkedOn: 2026-12-23 }
+  - { level: tested, run: unique-wins, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-choice-of-an-index, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-choice-before, checkedOn: 2026-12-23 }
+docsDisagree: false

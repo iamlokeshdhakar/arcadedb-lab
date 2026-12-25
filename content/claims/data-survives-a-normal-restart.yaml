@@ -1,0 +1,5 @@
+id: data-survives-a-normal-restart
+statement: "After a normal stop and start, the records are still there."
+evidence:
+  - { level: tested, run: after-a-restart, checkedOn: 2026-12-23 }
+docsDisagree: false

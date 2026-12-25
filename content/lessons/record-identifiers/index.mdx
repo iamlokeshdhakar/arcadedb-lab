@@ -1,0 +1,64 @@
+## An address for every record.
+
+Every record has a **record id**, or **RID** for short. You have seen it as `@rid`:
+
+<Example id="three-hotels" />
+
+<Claim id="a-record-id-has-two-parts" />
+
+So `#1:2` means: go to bucket 1, position 2. Counting starts at 0, so this is the third place.
+
+<Diagram
+  title="How to read a record id"
+  kind="simplified"
+  description="The record id #1:2 is split into its parts: 1 is the number of the bucket, and 2 is the position in that bucket, the third place."
+>
+  <Layers
+    arrows={false}
+    rows={[
+      { label: "The record id", boxes: [{ text: "#1:2", tone: "strong" }] },
+      {
+        label: "Its two parts",
+        boxes: [
+          { text: "1", note: "the bucket" },
+          { text: "2", note: "the position in it, counted from 0" },
+        ],
+      },
+    ]}
+  />
+</Diagram>
+
+## Why it is fast.
+
+A phone book has to be searched. An address doesn’t: you just go there. ArcadeDB works out the place in the file from the position.
+
+<Claim id="the-position-gives-the-page" />
+
+This is the reason why edges and links are quick to follow. They hold record ids.
+
+If there is nothing at the address, you get an empty answer and no error.
+
+## The trap: an address can get a new tenant.
+
+Now delete the first hotel:
+
+<Example id="delete-the-first-hotel" />
+
+The place `#1:0` is free. Suppose somebody still has `#1:0` written down, in a bookmark or in another system. Before you read on, make a guess: what does it show after one more hotel is added?
+
+<Example id="an-old-id-with-a-new-record" />
+
+The old address leads to a different hotel. There is no error and no warning.
+
+<Claim id="a-record-id-can-return" />
+
+## So don’t hand it out.
+
+A record id is right for ArcadeDB’s own use, and for your program in the moment. It is wrong for anything that lives longer than the record: a web address, an invoice, another database.
+
+Give the record a property of its own for that, such as a booking code, and put a unique index on it. The lesson <LessonLink id="key-value-access" /> shows how to read a record by such a key.
+
+<Insight>
+  A record id is an address, not a name. It says where a record is, and after the record is gone, someone else
+  may live there.
+</Insight>

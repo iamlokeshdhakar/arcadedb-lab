@@ -1,0 +1,6 @@
+id: many-clients-share-the-disk
+statement: "Many clients with small commits also write more in total, because their commits share the trips to the disk."
+kind: measurement
+evidence:
+  - { level: tested, run: many-writers, checkedOn: 2026-12-23 }
+docsDisagree: false

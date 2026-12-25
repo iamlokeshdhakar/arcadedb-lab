@@ -1,0 +1,9 @@
+id: docs-ha-quorum
+kind: docs
+title: "High availability, the quorum"
+verifies: "What majority and all mean"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/high-availability.adoc
+lines: "67-73"
+contains: "The default quorum is `MAJORITY`"

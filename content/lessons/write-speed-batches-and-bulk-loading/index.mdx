@@ -1,0 +1,51 @@
+## The commit is the expensive part.
+
+Each commit has fixed costs: it locks and it checks. With `txWalFlush` 1, as in production mode, it also waits for the disk. One row or a hundred, that part stays nearly the same. So put more into one commit:
+
+<Example id="rows-in-one-commit" />
+
+<Claim id="larger-commits-write-more" />
+
+The first steps bring the most. After that, a larger piece gains little and has a price: it needs more memory, it takes longer, and if one row is wrong, all of them are refused. **Begin with some hundred to a thousand rows,** and measure with your own.
+
+## If each row has to be stored at once.
+
+An order can’t wait for 999 others. Then many small commits are right, and they help each other:
+
+<Example id="many-writers" />
+
+<Claim id="many-clients-share-the-disk" />
+
+That is the group commit from <LessonLink id="inside-a-commit-with-group-commit" />. It works by itself when `txWalFlush` is 1 or 2. At 0, the default outside production mode, no commit waits for the disk, and a power failure can take the last orders.
+
+## Load a whole graph.
+
+Edges are more work than rows, because each one has to find its two ends. There is an address made for it:
+
+<Example id="a-small-batch" />
+
+`@id` is a name that counts only within this request. The edges use it to say whom they connect.
+
+How much does it bring?
+
+<Example id="load-a-graph" />
+
+<Claim id="batch-is-the-fast-way" />
+
+<Claim id="batch-has-no-log-by-default" />
+
+Look at the last two lines: the log cost little here. So **add `wal=true`.** It helps when the server is killed, but not when the power fails. After any crash during a load, begin again with a new database.
+
+## Before a large load.
+
+1. **Load into a new database,** or make a backup first.
+2. **Create the types before.** `/batch` doesn’t create them.
+3. **Create indexes that you don’t need for loading afterwards.** Each one costs at every row.
+4. **Try it with a small part,** and look at the result.
+5. **Count at the end.** Compare the number of vertices and edges with your source.
+
+<Claim id="a-broken-load-can-stay-half-done" />
+
+Then it is easiest to drop the database and start again.
+
+<Insight>Many rows in one commit, and `/batch` for a graph. Count what arrived before you trust it.</Insight>

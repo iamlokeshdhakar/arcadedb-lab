@@ -1,0 +1,12 @@
+id: undo-two-models
+title: A document and a vertex, then undone
+language: steps
+script: undo-two-models
+statement: |
+  Create a document type Receipt and a vertex type City.
+  Begin a transaction and insert one record of each.
+  Count them inside the transaction.
+  Roll back and count again.
+expected: |
+  Inside: 1 receipt, 1 city
+  After the rollback: 0 receipts, 0 cities

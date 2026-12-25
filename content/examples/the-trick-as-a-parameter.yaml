@@ -1,0 +1,10 @@
+id: the-trick-as-a-parameter
+title: "The same name as a parameter"
+language: bash
+after: a-name-with-a-trick
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hello \
+    -d '{ "language": "sql", "command": "SELECT guest, seats FROM Booking WHERE guest = :name",
+      "params": { "name": "x\" OR \"a\" = \"a" } }'
+expected: |
+  {"user":"root","result":[],"limit":20000,"returned":0,"truncated":false}

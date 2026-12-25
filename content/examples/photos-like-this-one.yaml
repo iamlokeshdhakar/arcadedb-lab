@@ -1,0 +1,21 @@
+id: photos-like-this-one
+title: "Two photos that are close to a point"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Photo;
+  CREATE PROPERTY Photo.features ARRAY_OF_FLOATS;
+  CREATE INDEX ON Photo (features) LSM_VECTOR METADATA { dimensions: 3, similarity: 'COSINE' };
+  INSERT INTO Photo SET title = 'Sunset at the beach', features = [0.9, 0.1, 0.0];
+  INSERT INTO Photo SET title = 'Waves at noon', features = [0.8, 0.3, 0.1];
+  INSERT INTO Photo SET title = 'Snow on the pass', features = [0.0, 0.2, 0.9];
+  INSERT INTO Photo SET title = 'Mountain hut', features = [0.1, 0.4, 0.8];
+  INSERT INTO Photo SET title = 'Old market', features = [0.3, 0.9, 0.2];
+statement: |
+  SELECT title, distance.format('%.4f') AS distance
+  FROM (SELECT expand(vector.neighbors('Photo[features]', [0.85, 0.2, 0.05], 2)));
+expected: |
+  [
+    { "title": "Sunset at the beach", "distance": "0.0089" },
+    { "title": "Waves at noon", "distance": "0.0098" }
+  ]

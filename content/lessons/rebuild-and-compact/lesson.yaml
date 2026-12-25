@@ -1,0 +1,40 @@
+id: rebuild-and-compact
+title: "Rebuild and compact"
+audience: advanced
+status: published
+prerequisites: [the-lsm-tree-from-write-to-compaction]
+outcomes:
+  - "Choose a maintenance action and know what it blocks"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [compact-only-merges, a-rebuild-reads-all-records, who-waits-for-a-rebuild]
+examples: [compact-by-hand, rebuild-while-others-work]
+question: "When does an index need your help, and what does it block?"
+limits:
+  - "We tested one ordinary index with 400,000 entries. “Went on” means that more than ten requests got through in that time, not that they were as quick as usual."
+furtherReading: []
+selfCheck:
+  - question: "Lookups are slow after an import of ten million records. What is the gentlest step?"
+    options:
+      - text: "Drop the index and create it again"
+        explanation: "That reads all records again, just like a rebuild."
+      - text: "Wait, or COMPACT INDEX"
+        correct: true
+        explanation: "Merging the parts is enough, because nothing is broken."
+      - text: "REBUILD INDEX"
+        explanation: "It reads all ten million records again."
+  - question: "You rebuild an ordinary index on `Booking` in the middle of the day, on a single server. Who may have to wait?"
+    options:
+      - text: "Those who write bookings"
+        correct: true
+        explanation: "Writes into the same type wait while their bucket is rebuilt."
+      - text: "Everybody on this server"
+        explanation: "Reading goes on, and so do writes into other types."
+      - text: "Those who read bookings"
+        explanation: "Reading goes on during the rebuild."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

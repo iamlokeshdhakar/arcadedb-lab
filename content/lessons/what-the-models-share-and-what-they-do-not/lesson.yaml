@@ -1,0 +1,40 @@
+id: what-the-models-share-and-what-they-do-not
+title: "What the models share and what they do not"
+audience: intermediate
+status: published
+prerequisites: [the-graph-model, key-value-access, time-series]
+outcomes:
+  - "Say which models share pages, WAL and transactions"
+labs: []
+basis:
+  findings: [QL-4, QL-6]
+  needsResearch: false
+  generalTheory: false
+claims: [five-models-share-one-transaction, simple-redis-values-live-in-memory]
+examples: [five-models-one-rollback]
+question: "If everything runs in one engine, does everything follow the same rules?"
+limits:
+  - "The rollback of an edge, a key-value record and a Redis value wasn’t run. The column about the restart was run for documents and for Redis values. The rest follows from the docs and the code."
+furtherReading: []
+selfCheck:
+  - question: "One transaction inserts a document, an edge and a time-series sample. It is rolled back. What is left?"
+    options:
+      - text: "Nothing"
+        explanation: "That holds for the document and the edge only."
+      - text: "All three"
+        explanation: "The document and the edge are undone."
+      - text: "The sample"
+        correct: true
+        explanation: "It was stored at once, in a transaction of its own."
+  - question: "Is a full-text index a second copy of your texts?"
+    options:
+      - text: "No, it leads from words to the records"
+        correct: true
+        explanation: "That is why it follows the records, also in a rollback."
+      - text: "No, it takes the place of the texts"
+        explanation: "The texts stay in their records. The index is a directory that leads to them."
+      - text: "Yes, and you have to keep both equal"
+        explanation: "ArcadeDB keeps the index up to date by itself."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,6 @@
+id: skip-and-offset
+statement: "`SKIP` and `OFFSET` mean the same."
+evidence:
+  - { level: tested, run: the-second-page, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-offset, checkedOn: 2026-12-23 }
+docsDisagree: false

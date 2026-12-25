@@ -1,0 +1,92 @@
+## What if there is no word for it?
+
+You have a photo and want others that look like it. No word helps, because the photos have no text. So how can a database compare pictures?
+
+The trick is to turn each picture into a list of numbers, called a **vector**. A program outside the database, usually a trained model, does that. It gives similar pictures similar numbers. Then “similar” becomes “close together”, and closeness is something a computer can calculate.
+
+Real vectors have hundreds of numbers. Ours have three, made up by hand, so that you can follow them: beach, town, mountain.
+
+| Photo               | Beach | Town | Mountain |
+| ------------------- | ----- | ---- | -------- |
+| Sunset at the beach | 0.9   | 0.1  | 0.0      |
+| Waves at noon       | 0.8   | 0.3  | 0.1      |
+| Old market          | 0.3   | 0.9  | 0.2      |
+| Mountain hut        | 0.1   | 0.4  | 0.8      |
+| Snow on the pass    | 0.0   | 0.2  | 0.9      |
+
+## Ask for the neighbors.
+
+A new photo gets the numbers 0.85, 0.2 and 0.05. Which two photos are the closest?
+
+<Example id="photos-like-this-one" />
+
+<Claim id="neighbors-come-with-a-distance" />
+
+The setup created an index of the kind `LSM_VECTOR`. It has to know how many numbers a vector has and how to measure closeness. `COSINE` compares the direction of two vectors and ignores their length. It is a common choice for pictures and texts.
+
+## There is always an answer.
+
+Ask for all five:
+
+<Example id="a-search-always-finds-something" />
+
+“Snow on the pass” has nothing to do with a beach. It is here because you asked for five.
+
+<Claim id="a-vector-search-has-no-no" />
+
+So somebody has to decide how far is too far. You can say it in the query, with a third setting:
+
+<Example id="only-close-photos" />
+
+The right number depends on the model and on your data. You have to find it by trying.
+
+## Why is it called approximate?
+
+You could compare the new photo with every photo in the database. For five photos, that is the simplest way:
+
+<Example id="compare-with-every-photo" />
+
+This is exact, and with millions of photos it is a lot of work. The index takes a shortcut. It connects each vector with some of its neighbors. A search starts somewhere and moves from neighbor to neighbor, always closer to the goal.
+
+<Diagram
+  title="Walking to the neighbors"
+  kind="simplified"
+  description="The search starts at a far point and moves along the connections, each time to a point that is closer to the goal. It skips the points that are off its way."
+>
+  <Network
+    height={210}
+    nodes={[
+      { id: "start", text: "Start", x: 48, y: 40, tone: "strong" },
+      { id: "a", text: "Closer", x: 150, y: 80, tone: "strong" },
+      { id: "goal", text: "Closest", x: 268, y: 60, tone: "strong" },
+      { id: "x", text: "Not seen", x: 60, y: 160 },
+      { id: "y", text: "Not seen", x: 238, y: 170 },
+    ]}
+    edges={[
+      { from: "start", to: "a", tone: "strong" },
+      { from: "a", to: "goal", tone: "strong" },
+      { from: "x", to: "a" },
+      { from: "x", to: "y" },
+      { from: "y", to: "goal" },
+    ]}
+  />
+</Diagram>
+
+It saves a lot of comparisons. The price is that it can walk past a close neighbor without seeing it.
+
+<Claim id="a-vector-index-is-approximate" />
+
+With five photos, both ways gave the same two results.
+
+## All lists need the same length.
+
+<Example id="a-list-of-the-wrong-length" />
+
+<Claim id="all-lists-have-one-length" />
+
+For the same reason, all vectors in one index should come from the same model. Another model may use the same length and still mean something else by each number. ArcadeDB can’t notice that.
+
+<Insight>
+  The database compares numbers. Whether close numbers mean similar things depends on the model that made
+  them.
+</Insight>

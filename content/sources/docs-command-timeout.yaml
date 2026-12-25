@@ -1,0 +1,9 @@
+id: docs-command-timeout
+kind: docs
+title: "Settings, time of a command"
+verifies: "That there is no limit by default"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "505"
+contains: "|`command.timeout`"

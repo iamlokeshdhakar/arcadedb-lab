@@ -1,0 +1,10 @@
+id: deleted-slots-are-reused
+statement: "The slots of deleted records are reused by default, so an old record id can later name a different record."
+evidence:
+  - level: source-verified
+    source: reuse-setting
+    checkedOn: 2026-12-23
+docsDisagree: true
+disagreement:
+  docsSay: "The record id of a deleted record is not recycled."
+  codeShows: "`arcadedb.bucketReuseSpaceMode` defaults to `high`, which reuses freed slots."

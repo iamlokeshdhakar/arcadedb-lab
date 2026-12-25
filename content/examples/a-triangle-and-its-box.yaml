@@ -1,0 +1,13 @@
+id: a-triangle-and-its-box
+title: "A shape that isn’t a box"
+language: sql
+after: how-far-is-it
+database: Travel
+statement: |
+  SELECT name FROM Place
+  WHERE geo.within(coords, geo.geomFromText(
+    'POLYGON((73.85 18.51, 73.88 18.51, 73.85 18.54, 73.85 18.51))'
+  )) = true
+  ORDER BY name;
+expected: |
+  [{ "name": "Shaniwar Wada" }]

@@ -1,0 +1,13 @@
+id: ask-over-bolt
+title: "Cypher over Bolt, and SQL"
+language: steps
+settings:
+  - "-Darcadedb.server.plugins=Bolt:com.arcadedb.bolt.BoltProtocolPlugin"
+  - "-Darcadedb.bolt.host=127.0.0.1"
+script: ask-over-bolt
+statement: |
+  Send MATCH (c:City) WHERE c.visits > $n RETURN c.name AS name, with n = 2.
+  Send SELECT name FROM City.
+expected: |
+  The Cypher query: Pune
+  The SQL query: Neo.ClientError.Statement.SyntaxError

@@ -1,0 +1,41 @@
+id: measure-honestly
+title: "Measure honestly"
+audience: intermediate
+status: published
+prerequisites: [find-why-a-query-is-slow]
+outcomes:
+  - "Design a benchmark that others can repeat"
+labs: [{ lab: performance-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: true
+claims: [the-first-rounds-are-slower, the-average-hides-the-slow-ones]
+examples: [the-first-rounds, the-average-hides]
+question: "How do you measure so that the number means something?"
+limits:
+  - "All measurements of this level ran on one small virtual computer. The program that asked ran on the same one, so it took part of the processor. The numbers say nothing about larger computers and don’t compare ArcadeDB with other databases."
+  - "We measured with programs of our own. For your application, use a load tool that you know."
+furtherReading: [docs-measure-your-own, docs-warm-up]
+selfCheck:
+  - question: "A colleague says: “My change made it twice as fast. I ran it once before and once after.” What do you ask first?"
+    options:
+      - text: "Which Java version was it?"
+        explanation: "Worth writing down, but it was the same both times."
+      - text: "Is twice as fast enough for us?"
+        explanation: "First find out whether the change did anything at all."
+      - text: "Was it warm both times?"
+        correct: true
+        explanation: "The second run is often faster without any change."
+  - question: "The average is 0.5 ms and 99 of 100 answers take at most 9 ms. What does that tell you?"
+    options:
+      - text: "The database is slow in general"
+        explanation: "Half of the answers may still be very fast."
+      - text: "A few answers are far slower"
+        correct: true
+        explanation: "Find out why: another kind of query, a pause, or waiting for a turn."
+      - text: "One of 100 answers got lost"
+        explanation: "All of them came. The slowest just took longer than 9 ms."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

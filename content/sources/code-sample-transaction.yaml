@@ -1,0 +1,9 @@
+id: code-sample-transaction
+kind: source-code
+title: "TimeSeriesShard.java, appendSamples"
+verifies: "That an append begins and commits a transaction of its own"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/timeseries/TimeSeriesShard.java
+lines: "464-473"
+contains: "for (int attempt = 3; attempt > 0; attempt--) {"

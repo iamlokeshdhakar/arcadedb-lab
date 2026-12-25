@@ -1,0 +1,7 @@
+id: changes-on-one-page-are-merged
+statement: "If two transactions change different records on the same page, both commits usually succeed. The second one is put on top of the first."
+evidence:
+  - { level: tested, run: two-records-on-one-page, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-only-changed-pages, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-merge-setting, checkedOn: 2026-12-23 }
+docsDisagree: false

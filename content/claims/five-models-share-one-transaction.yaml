@@ -1,0 +1,9 @@
+id: five-models-share-one-transaction
+statement: "Documents, vertices and the records behind full-text, vector and geospatial indexes are all undone by one rollback. Time-series samples are not."
+evidence:
+  - { level: tested, run: five-models-one-rollback, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-samples-and-transactions, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: The overview says that all models share the same transaction. The SQL page names time series as the one exception.
+  codeShows: The samples were still there after the rollback.

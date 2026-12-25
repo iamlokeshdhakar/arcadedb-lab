@@ -1,0 +1,9 @@
+id: docs-plain-port-stays
+kind: docs
+title: "HA, TLS"
+verifies: "That the plain port stays open beside the encrypted one"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "1330"
+contains: "When `arcadedb.ssl.enabled=true`, the server binds an HTTPS listener"

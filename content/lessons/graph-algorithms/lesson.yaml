@@ -1,0 +1,41 @@
+id: graph-algorithms
+title: "Graph algorithms"
+audience: intermediate
+status: published
+prerequisites: [paths-and-shortest-paths]
+outcomes:
+  - "Run an algorithm and interpret its result"
+labs: [{ lab: query-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [algorithms-are-called-from-cypher, scores-compare-only-within-one-graph]
+examples: [who-is-important, which-groups-are-there, who-is-a-bridge]
+question: "How do you ask something about the whole graph?"
+limits:
+  - "An algorithm works through the whole graph and can take long on a large one. Don’t run it for every visitor of your website."
+  - "All edge types count. `algo.wcc` lets you name the ones you want, `algo.pagerank` and `algo.betweenness` don’t."
+furtherReading: []
+selfCheck:
+  - question: "Eli has the highest PageRank, but only one person knows him. How can that be?"
+    options:
+      - text: "He stands between most of the others"
+        explanation: "That would be betweenness, and there Eli has 0."
+      - text: "The one who knows him has a high score"
+        correct: true
+        explanation: "PageRank passes a score on. Dita is known by two people."
+      - text: "It is a mistake in the data"
+        explanation: "The number of arrows isn’t all that counts."
+  - question: "You import customer data and get 4,000 components, but you expected one. What does that suggest?"
+    options:
+      - text: "The algorithm is wrong"
+        explanation: "It is more likely that edges weren’t created. Remember that a wrong name gives no error."
+      - text: "Many edges point the wrong way"
+        explanation: "The direction doesn’t matter for components."
+      - text: "Connections are missing"
+        correct: true
+        explanation: "Each component is cut off from all others."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

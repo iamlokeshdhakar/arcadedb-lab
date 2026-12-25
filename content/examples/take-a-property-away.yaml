@@ -1,0 +1,10 @@
+id: take-a-property-away
+title: "Take a property away"
+language: sql
+after: an-update-without-a-condition
+database: Travel
+statement: |
+  UPDATE City REMOVE checked;
+  SELECT FROM City WHERE name = 'Pune';
+expected: |
+  [{ "@rid": "#1:0", "@type": "City", "@cat": "d", "name": "Pune", "visits": 3 }]

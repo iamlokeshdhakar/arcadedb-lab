@@ -1,0 +1,9 @@
+id: docs-login-tokens
+kind: docs
+title: "HTTP API, login tokens"
+verifies: "That a login gives a token that ends after 30 minutes without use"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "73-75"
+contains: "1. Call <<http-login,`POST /api/v1/login`>>"

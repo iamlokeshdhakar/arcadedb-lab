@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: make-a-backup
+writtenBy: example-harness
+example: make-a-backup
+exampleHash: 54273e103a02720a75c6ac5b15b5824d37bfed65efd82941a2d66715239c5f32
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:48:42.136Z
+endedAt: 2026-12-23T11:48:42.521Z
+result: pass
+output: |-
+  {"result":"ok"}
+  {"user":"root","result":[{"operation":"create document type","typeName":"Purchase","created":true}],"limit":20000,"returned":1,"truncated":false}
+  {"user":"root","result":[{"@rid":"#1:0","@type":"Purchase","@cat":"d","product":"Lamp"},{"@rid":"#1:1","@type":"Purchase","@cat":"d","product":"Chair"},{"@rid":"#1:2","@type":"Purchase","@cat":"d","product":"Desk"}],"limit":20000,"returned":3,"truncated":false}
+  {"result":"ok","backupFile":"Shop-backup-20261223-114842489.zip"}
+  Shop-backup-20261223-114842489.zip

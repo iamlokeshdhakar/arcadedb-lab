@@ -1,0 +1,42 @@
+## A diary of changes.
+
+**WAL** means write-ahead log: write into the log ahead of everything else. You know why it exists from <LessonLink id="the-page-cache-and-flushing" />. Now let’s read one:
+
+<Example id="what-the-log-holds" />
+
+Go through it from the top. The bytes are counted from the very start of the page:
+
+- **Entry 1** isn’t in the list of statements. `name` was a new word, so ArcadeDB put it into the dictionary first, in a transaction of its own.
+- **Entry 2** is the first record. The page didn’t exist yet, so all of it is new.
+- **Entry 3** is the second record. Three small pieces: how far the list reaches, the place in the list, and the record.
+- **Entry 4** is the update.
+- `SELECT` left nothing, and **entry 5** is the delete.
+
+<Claim id="the-log-holds-changed-bytes" />
+
+Entry 4 has 3 bytes, because `Leh` differs from `Goa` in 3 bytes. If the record keeps its size, ArcadeDB logs only from the first changed byte to the last.
+
+Each entry also carries the number of its transaction, the time, and the new version of each page. A fixed number at the end shows that the entry is complete.
+
+## What isn’t in it.
+
+There is no “begin” and no “rollback”. A transaction that isn’t committed never gets this far. So nothing in the log ever has to be undone.
+
+## Where is the checkpoint?
+
+A log that only grows would fill the disk, and reading it after a crash would take forever. Many databases write a mark into the log now and then, a **checkpoint**: everything before this line is in the data files.
+
+ArcadeDB has no such line. It throws away whole files instead:
+
+<Claim id="a-log-file-goes-when-its-pages-are-safe" />
+
+<Claim id="an-idle-log-goes-too" />
+
+A normal stop does the same with all of them, as you see at the end of the example.
+
+So the rule is simple. **If a log file is there, it may still be needed.** After a crash, ArcadeDB reads every one of them from the beginning, and no more than that.
+
+<Insight>
+  The log is short on purpose. It holds what the data files may not have yet, and it goes some time after they
+  have everything.
+</Insight>

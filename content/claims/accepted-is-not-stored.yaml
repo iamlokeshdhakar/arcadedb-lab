@@ -1,0 +1,7 @@
+id: accepted-is-not-stored
+statement: 'With `"awaitResponse": false`, the answer `202` means “received”. Without new work, ArcadeDB stores the write after about half a second. If the server crashes before that, the write is lost.'
+evidence:
+  - { level: tested, run: accepted-is-not-stored, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-await-response, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-async-over-http, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,55 @@
+## Going up is easy, going back may not be.
+
+You install the new version, and an hour later your most important page is broken. Can you simply start the old version again?
+
+Often not:
+
+<Claim id="opening-changes-the-files" />
+
+After that, the old version may refuse the files, or read them wrongly. When it works, you can see in the number of the version:
+
+<Claim id="three-numbers" />
+
+<Claim id="the-way-back-may-be-closed" />
+
+So your way back isn’t the old program. It is **the old program and a copy from before**.
+
+## First on a copy.
+
+Read what has changed: the docs have a list for each release, with what to do. Look for the languages and connections that you use.
+
+Then try it where nobody is waiting: a second installation, with your data from a backup.
+
+<Example id="try-it-on-a-copy" />
+
+The answers before and after are equal, and `CHECK DATABASE` finds nothing. Do this with the new release and your real backup, and take your ten most important queries instead of two. Compare also how long they take.
+
+## Then the real server.
+
+1. Tell the people who use it.
+2. Unpack the new release into a **folder of its own**, and check the download, as in <LessonLink id="install-and-run-arcadedb-locally" />. The old folder stays as it is.
+3. Stop the old server in the normal way.
+4. Make the copy from before: `databases` and `config`, both while nothing runs.
+5. Copy `databases` into the new installation. From `config`, take over the files that you or the server have changed: users, groups, tokens and the plan for the backups. Take over your settings too.
+6. Start it. Look into the log, ask your questions, run `CHECK DATABASE`.
+7. Let the users in.
+
+Keep the old folder until you are sure, some weeks if there is room.
+
+## If it goes wrong.
+
+Stop the new server and start the old one in its old folder. Its files were never touched by the new one, because you gave the new one a copy.
+
+What was written since then is only in the new one. So decide **before** the upgrade how long you will look at it before you let the users write.
+
+If you find out weeks later, the way back is longer: export the database with the new version and import it with the old one. Try that first, too.
+
+## In a cluster.
+
+<Claim id="one-node-after-the-other" />
+
+The steps are those of <LessonLink id="configure-a-cluster-and-change-its-members" />. For a short time, two versions run side by side. Finish on the same day, and change nothing in the schema until all are done.
+
+<Claim id="a-node-does-not-go-back" />
+
+<Insight>Never give the new version your only copy.</Insight>

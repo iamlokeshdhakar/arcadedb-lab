@@ -1,0 +1,9 @@
+id: docs-null-strategy
+kind: docs
+title: "SQL, create index, NULL_STRATEGY"
+verifies: "That records without a value are left out by default"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-indexes.adoc
+lines: "94"
+contains: "* `SKIP` (default) excludes null values from the index"

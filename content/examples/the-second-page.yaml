@@ -1,0 +1,12 @@
+id: the-second-page
+title: "The second page"
+language: sql
+after: where-null-goes
+database: Travel
+statement: |
+  SELECT title FROM Trip ORDER BY title SKIP 2 LIMIT 2;
+expected: |
+  [
+    { "title": "Quiet" },
+    { "title": "Sun" }
+  ]

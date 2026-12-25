@@ -1,0 +1,70 @@
+## One app, several shapes.
+
+A travel app stores trips, and a trip is a good document. It also knows who travelled with whom, and that is a graph. And it keeps track of who is signed in, which is a job for key-value.
+
+One way to build this is one database for each shape.
+
+<Diagram
+  title="One database for each shape"
+  kind="simplified"
+  description="The app talks to three separate databases: one for documents, one for the graph and one for keys and values. Each has its own copy of what it needs."
+>
+  <Layers
+    rows={[
+      { label: "Your app", boxes: ["Travel app"] },
+      { label: "Databases", boxes: ["Documents", "Graph", "Key-value"] },
+    ]}
+  />
+</Diagram>
+
+## What several databases ask of you.
+
+Each of the three may be excellent at its own job. The trouble is in between:
+
+- **Copies drift apart.** Asha’s name stands in two places. One is updated, and the other one isn’t yet.
+- **No transaction covers all of them.** The document is saved, the graph is down, and now you have half a trip.
+- **Everything comes three times.** Three programs to install, to update, to back up and to watch.
+
+A **multi-model database** offers several models in one engine. ArcadeDB is one of them.
+
+## The gain: one transaction for both.
+
+Here a receipt is saved as a document and a city as a vertex, both inside one transaction. Then the transaction is rolled back, which means taken back.
+
+<Example id="undo-two-models" />
+
+If the two models were two databases, you would have to clean up in each of them. Here nothing is left in either.
+
+<Claim id="one-rollback-undoes-two-models" />
+
+## The fine print: not every model takes part.
+
+“One engine” sounds as if every promise held for every model. It pays to check. Here are two cases in ArcadeDB where it doesn’t.
+
+The first is time series: long rows of measurements, such as a temperature every minute.
+
+<Example id="a-sample-outlives-a-rollback" />
+
+<Claim id="a-time-series-sample-outlives-a-rollback" />
+
+The second is the simple commands of the Redis language, which ArcadeDB also understands:
+
+<Claim id="simple-redis-values-live-in-memory" />
+
+Neither is a mistake as such. Fast measurements and short-lived values are often fine without these promises. But you have to know it before you rely on them.
+
+<Insight>When a database says “all models”, ask for each promise: which of my models does it cover?</Insight>
+
+## What one engine costs.
+
+Nothing here is free. These are general trade-offs, and they hold for any multi-model database:
+
+|                       | Several databases                     | One multi-model database             |
+| --------------------- | ------------------------------------- | ------------------------------------ |
+| Depth                 | Each one is a specialist              | Some models may offer less           |
+| Data in two models    | You copy it and keep the copies equal | It is stored once                    |
+| Changes across models | Your app has to clean up              | One transaction, where it is covered |
+| Running it            | Several programs                      | One program                          |
+| When it is down       | One part of the app stops             | All of it stops                      |
+
+If one model does almost all the work in your app, a specialist for it may serve you better. If two or three matter and their data belongs together, one engine saves you a lot of glue.

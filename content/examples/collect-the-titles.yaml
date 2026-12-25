@@ -1,0 +1,13 @@
+id: collect-the-titles
+title: "Collect the titles"
+language: sql
+after: a-column-outside-the-group
+database: Travel
+statement: |
+  SELECT city, list(title) AS titles FROM Trip GROUP BY city ORDER BY city;
+expected: |
+  [
+    { "city": "Goa", "titles": ["Sun", "Surf"] },
+    { "city": "Kochi", "titles": ["Quiet"] },
+    { "city": "Pune", "titles": ["Fort", "Hills"] }
+  ]

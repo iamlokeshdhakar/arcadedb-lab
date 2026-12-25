@@ -1,0 +1,7 @@
+id: a-majority-must-run
+statement: "A cluster takes writes as long as more than half of its nodes run and can reach each other. Below that, it only answers reads."
+evidence:
+  - { level: tested, run: one-gone-two-gone, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-quorum, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-split-brain, checkedOn: 2026-12-23 }
+docsDisagree: false

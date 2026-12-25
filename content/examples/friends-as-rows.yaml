@@ -1,0 +1,27 @@
+id: friends-as-rows
+title: "One step, one row for each friend"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE PROPERTY Person.name STRING;
+  CREATE INDEX ON Person (name) UNIQUE;
+  CREATE EDGE TYPE Knows;
+  INSERT INTO Person (name, age) VALUES ('Asha', 31), ('Ben', 27), ('Chen', 35), ('Dita', 29), ('Eli', 41);
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Ben') SET since = 2019;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Chen') SET since = 2021;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Ben')
+    TO (SELECT FROM Person WHERE name = 'Dita') SET since = 2020;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Chen')
+    TO (SELECT FROM Person WHERE name = 'Dita') SET since = 2022;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Dita')
+    TO (SELECT FROM Person WHERE name = 'Eli') SET since = 2023;
+statement: |
+  SELECT expand(out('Knows')) FROM Person WHERE name = 'Asha';
+expected: |
+  [
+    { "@rid": "#1:2", "@type": "Person", "@cat": "v", "name": "Chen", "age": 35 },
+    { "@rid": "#1:1", "@type": "Person", "@cat": "v", "name": "Ben", "age": 27 }
+  ]

@@ -1,0 +1,51 @@
+id: durability-levels
+title: "Durability levels"
+audience: advanced
+status: published
+prerequisites: [the-wal-and-why-it-has-no-checkpoint-record]
+outcomes:
+  - "Choose a flush level and state what can be lost"
+labs: [{ lab: storage-explorer }, { lab: transaction-simulator }]
+basis:
+  findings: [ST-7]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    three-levels-of-flushing,
+    a-power-failure-can-damage,
+    a-commit-does-not-wait-for-the-disk,
+    production-mode-sets-level-one,
+    a-database-keeps-its-level,
+    level-two-adds-nothing,
+  ]
+examples: [which-level-is-on]
+question: "Which data can you lose, and which setting decides it?"
+limits:
+  - "Level 1 helps only if the disk is honest. Some disks and virtual machines say “written” before it is true."
+  - "Loading over the address `/batch` leaves the log out unless you add `wal=true`. No level protects such writes, not even from a killed process."
+  - "The docs call level 0 safe on drives that survive a power failure. But at level 0 the log may not have reached the drive yet. Take 1 there too."
+  - "In a cluster, other rules decide what a commit waits for."
+furtherReading: []
+selfCheck:
+  - question: "With level 0, the server process is killed. Which answered commits are lost?"
+    options:
+      - text: "None"
+        correct: true
+        explanation: "The operating system has the log and is still running."
+      - text: "The last few"
+        explanation: "That can happen when the power fails, not when only the process dies."
+      - text: "All since the last backup"
+        explanation: "You need the backup when the disk breaks. Here, the log is still there."
+  - question: "You run a shop on a server that somebody installed with the defaults. What do you check first?"
+    options:
+      - text: "Whether Studio is switched off"
+        explanation: "Production mode does that as well, but it isn’t what protects the orders."
+      - text: "Whether txWalFlush is 1"
+        correct: true
+        explanation: "Production mode sets it too. With 0, a power failure can cost orders that were already confirmed."
+      - text: "Whether txWalFlush is 2"
+        explanation: "Level 1 already protects you, and 2 adds nothing to that."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,9 @@
+id: docs-graphql-subset
+kind: docs
+title: "GraphQL"
+verifies: "That a subset is supported and the types are not saved"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/graphql/graphql.adoc
+lines: "4"
+contains: "ArcadeDB Server supports a subset of"

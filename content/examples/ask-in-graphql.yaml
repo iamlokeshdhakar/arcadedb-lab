@@ -1,0 +1,24 @@
+id: ask-in-graphql
+title: "Then ask"
+language: graphql
+after: describe-in-graphql
+database: Travel
+statement: |
+  { bookByTitle(title: "Rain") { title authors { name } } }
+expected: |
+  [
+    {
+      "@rid": "#1:0",
+      "@type": "Book",
+      "@cat": "v",
+      "title": "Rain",
+      "authors": [
+        {
+          "@rid": "#4:0",
+          "@type": "Author",
+          "@cat": "v",
+          "name": "Asha"
+        }
+      ]
+    }
+  ]

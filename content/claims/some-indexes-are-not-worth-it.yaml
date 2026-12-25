@@ -1,0 +1,5 @@
+id: some-indexes-are-not-worth-it
+statement: "An index brings little if there are few records, if you hardly ever search by the property, or if it has only two or three values."
+evidence:
+  - { level: documented, source: docs-when-to-skip, checkedOn: 2026-12-23 }
+docsDisagree: false

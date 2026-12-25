@@ -1,0 +1,13 @@
+id: decide-in-a-script
+title: "Only if there is a friend"
+language: sqlscript
+after: remember-in-a-script
+database: Travel
+statement: |
+  LET $friends = SELECT expand(out('Knows')) FROM Person WHERE name = 'Asha';
+  IF ($friends.size() > 0) {
+    INSERT INTO Log SET text = 'Asha has friends';
+  }
+  SELECT text FROM Log;
+expected: |
+  [{ "text": "Asha has friends" }]

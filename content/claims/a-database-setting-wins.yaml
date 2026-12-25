@@ -1,0 +1,6 @@
+id: a-database-setting-wins
+statement: "A value that a database has for itself wins over the value of the server. It is stored in the database and survives a restart."
+evidence:
+  - { level: tested, run: where-a-setting-counts, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-setting-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

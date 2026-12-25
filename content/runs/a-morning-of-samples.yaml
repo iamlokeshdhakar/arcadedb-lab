@@ -1,0 +1,55 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-morning-of-samples
+writtenBy: example-harness
+example: a-morning-of-samples
+exampleHash: fa9a8bdd54aad61dcc23c84c5a3207bd6c1c41796e76be9fba8183fd1a929a80
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:53.399Z
+endedAt: 2026-12-23T07:07:53.809Z
+result: pass
+output: |-
+  [
+    {
+      "ts": "2026-01-01 00:00:00",
+      "city": "Goa",
+      "celsius": 25
+    },
+    {
+      "ts": "2026-01-01 00:00:00",
+      "city": "Pune",
+      "celsius": 18
+    },
+    {
+      "ts": "2026-01-01 00:30:00",
+      "city": "Pune",
+      "celsius": 20
+    },
+    {
+      "ts": "2026-01-01 01:00:00",
+      "city": "Goa",
+      "celsius": 27
+    },
+    {
+      "ts": "2026-01-01 01:00:00",
+      "city": "Pune",
+      "celsius": 24
+    },
+    {
+      "ts": "2026-01-01 01:30:00",
+      "city": "Pune",
+      "celsius": 26
+    }
+  ]

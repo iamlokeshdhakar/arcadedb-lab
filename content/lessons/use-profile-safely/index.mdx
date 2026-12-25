@@ -1,0 +1,42 @@
+## A plan with a stopwatch.
+
+`EXPLAIN` tells you what would happen. `PROFILE` does it, and tells you how long the steps took:
+
+<Example id="profile-a-query" />
+
+`μs` are microseconds, millionths of a second. You will see other numbers, and different ones each time.
+
+So don’t trust one run. Run it a few times and ignore the first, because ArcadeDB may still have to read from disk.
+
+## It really happens.
+
+To give you the times, `PROFILE` has to run the statement. With a `SELECT`, that is harmless. Now with an `INSERT`:
+
+<Example id="profile-an-insert" />
+
+That looks like a plan and nothing else. But look:
+
+<Example id="the-ghost-is-there" />
+
+<Claim id="profile-runs-the-statement" />
+
+Do the same with `EXPLAIN`, and nothing is stored:
+
+<Example id="explain-an-insert" />
+
+<Claim id="explain-does-not-run" />
+
+In Cypher, `EXPLAIN` is just as careful:
+
+<Claim id="cypher-explain-only-describes" />
+
+## The simple rule.
+
+| Your statement               | Use                                                     |
+| ---------------------------- | ------------------------------------------------------- |
+| `SELECT` or another question | `EXPLAIN` first, then `PROFILE`                         |
+| `INSERT`, `UPDATE`, `DELETE` | `EXPLAIN`. To time it, run it on a copy of the database |
+
+<Insight>
+  `EXPLAIN` looks, `PROFILE` acts. Never put `PROFILE` in front of something that you don’t want to happen.
+</Insight>

@@ -1,0 +1,15 @@
+id: query-in-studio
+title: Run statements in the Query tab
+language: steps
+after: create-a-database-in-studio
+script: query-in-studio
+statement: |
+  Open the Query tab. The language is SQL.
+  Type `CREATE DOCUMENT TYPE City` and press the round Run button.
+  Clear the editor, type `INSERT INTO City SET name = 'Pune', visits = 3` and run it.
+  Clear the editor, type `SELECT name, visits FROM City` and run it.
+  Read the Table view, then press Json.
+expected: |
+  Returned 1 records
+  Table: Pune 3
+  Json: "name": "Pune"

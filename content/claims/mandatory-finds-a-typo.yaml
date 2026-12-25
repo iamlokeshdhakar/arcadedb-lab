@@ -1,0 +1,6 @@
+id: mandatory-finds-a-typo
+statement: "A mandatory property catches a typing mistake in its name, because the real one is then missing."
+evidence:
+  - { level: tested, run: mandatory-catches-the-typo, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-all-property-rules, checkedOn: 2026-12-23 }
+docsDisagree: false

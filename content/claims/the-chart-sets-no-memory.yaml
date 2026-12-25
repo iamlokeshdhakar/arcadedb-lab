@@ -1,0 +1,7 @@
+id: the-chart-sets-no-memory
+statement: "The chart sets no limit for memory. Without one, 75% of the whole machine goes to the heap."
+evidence:
+  - { level: documented, source: docs-k8s-resources, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-docker-heap, checkedOn: 2026-12-23 }
+  - { level: documented, source: chart-resources, checkedOn: 2026-12-23 }
+docsDisagree: false

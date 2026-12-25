@@ -1,0 +1,5 @@
+id: your-own-setting-wins
+statement: "If you set one of these yourself, your value counts, also in production mode."
+evidence:
+  - { level: documented, source: docs-production-defaults, checkedOn: 2026-12-23 }
+docsDisagree: false

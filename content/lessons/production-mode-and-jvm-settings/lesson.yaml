@@ -1,0 +1,47 @@
+id: production-mode-and-jvm-settings
+title: "Production mode and JVM settings"
+audience: advanced
+status: published
+prerequisites: [configuration-and-its-scopes, durability-levels, heap-page-cache-and-garbage-collection]
+outcomes:
+  - "Start a server with settings that you can defend"
+labs: []
+basis:
+  findings: [ST-7, ST-10]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    development-is-the-default,
+    production-changes-four-things,
+    your-own-setting-wins,
+    out-of-memory-ends-the-server,
+  ]
+examples: [the-production-checklist, a-file-of-the-server]
+question: "Which settings does a server need that others depend on?"
+limits:
+  - "The service file for systemd was not run here. It follows from how the start script and systemd work."
+  - "What happens in a power failure was not tested."
+furtherReading: [docs-production-defaults]
+selfCheck:
+  - question: "In production mode, your request gets a 400 without a reason. How do you find it?"
+    options:
+      - text: "Look into the log of the server"
+        explanation: "Only failures of the server itself are there, not mistakes in a request."
+      - text: "Look at detail in the answer"
+        explanation: "That is what production mode leaves out."
+      - text: "Send it to a test server"
+        correct: true
+        explanation: "In development mode, the answer says what is wrong."
+  - question: "Studio is off in production mode. How do you look at the data?"
+    options:
+      - text: "Not at all, that is the price"
+        explanation: "You can also switch Studio on again, if only you can reach it."
+      - text: "With the console or over HTTP"
+        correct: true
+        explanation: "Studio is only one of the ways in."
+      - text: "Go back to development mode"
+        explanation: "Then all four protections are gone, only for a look."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

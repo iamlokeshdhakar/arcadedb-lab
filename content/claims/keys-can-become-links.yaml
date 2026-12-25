@@ -1,0 +1,5 @@
+id: keys-can-become-links
+statement: "Data that comes with keys can be turned into links with one `UPDATE`, if the property is declared as a `LINK`."
+evidence:
+  - { level: tested, run: make-links-from-keys, checkedOn: 2026-12-23 }
+docsDisagree: false

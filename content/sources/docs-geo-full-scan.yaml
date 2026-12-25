@@ -1,0 +1,9 @@
+id: docs-geo-full-scan
+kind: docs
+title: "Geospatial index, querying"
+verifies: "Which functions can’t use the index"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/geospatial.adoc
+lines: "103"
+contains: "always perform a full scan because"

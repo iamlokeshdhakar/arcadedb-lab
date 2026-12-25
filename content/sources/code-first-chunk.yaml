@@ -1,0 +1,9 @@
+id: code-first-chunk
+kind: source-code
+title: "GlobalConfiguration.java, edgeListInitialChunkSize"
+verifies: "That the first piece of a list has 64 bytes"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "868"
+contains: "arcadedb.graph.edgeListInitialChunkSize"

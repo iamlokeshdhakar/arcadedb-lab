@@ -1,0 +1,9 @@
+id: docs-mcp-clients
+kind: docs
+title: "MCP server, clients"
+verifies: "How a client is connected"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/mcp/mcp.adoc
+lines: "1514"
+contains: "To connect an AI assistant to ArcadeDB, configure the client"

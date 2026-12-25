@@ -1,0 +1,6 @@
+id: begin-alone-is-refused
+statement: "A `BEGIN` sent on its own over HTTP is refused."
+evidence:
+  - { level: tested, run: begin-on-its-own, checkedOn: 2026-12-23 }
+  - { level: documented, source: release-note-begin, checkedOn: 2026-12-23 }
+docsDisagree: false

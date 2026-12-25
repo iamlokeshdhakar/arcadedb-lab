@@ -1,0 +1,12 @@
+id: two-people
+title: "Two vertices"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE EDGE TYPE Knows;
+statement: |
+  CREATE VERTEX Person SET name = 'Asha', age = 31;
+  CREATE VERTEX Person SET name = 'Ben', age = 27;
+expected: |
+  [{ "@rid": "#1:1", "@type": "Person", "@cat": "v", "name": "Ben", "age": 27 }]

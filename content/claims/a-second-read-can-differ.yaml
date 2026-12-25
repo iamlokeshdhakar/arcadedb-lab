@@ -1,0 +1,10 @@
+id: a-second-read-can-differ
+statement: "With `READ_COMMITTED`, reading the same record twice can give two answers. With `REPEATABLE_READ`, the second answer is the same as the first."
+evidence:
+  - { level: tested, run: a-second-read, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-isolation-contract, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-isolation-levels, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "An example says that the second read shows the old value, and names no level."
+  codeShows: "That is true for `REPEATABLE_READ` only. With the default level, the second read shows the new value."

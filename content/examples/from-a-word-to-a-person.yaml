@@ -1,0 +1,38 @@
+id: from-a-word-to-a-person
+title: "From a word to a person"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE VERTEX TYPE Place;
+  CREATE VERTEX TYPE Review;
+  CREATE PROPERTY Review.text STRING;
+  CREATE INDEX ON Review (text) FULL_TEXT;
+  CREATE EDGE TYPE Wrote;
+  CREATE EDGE TYPE About;
+  CREATE VERTEX Person SET name = 'Asha';
+  CREATE VERTEX Person SET name = 'Ben';
+  CREATE VERTEX Place SET name = 'Palm Beach';
+  CREATE VERTEX Place SET name = 'Rocky Bay';
+  CREATE VERTEX Review SET text = 'A quiet beach with a small hotel';
+  CREATE VERTEX Review SET text = 'The beach is loud, the music is loud';
+  CREATE EDGE Wrote FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM Review WHERE text LIKE 'A quiet%');
+  CREATE EDGE Wrote FROM (SELECT FROM Person WHERE name = 'Ben') TO (SELECT FROM Review WHERE text LIKE 'The beach%');
+  CREATE EDGE About FROM (SELECT FROM Review WHERE text LIKE 'A quiet%') TO (SELECT FROM Place WHERE name = 'Palm Beach');
+  CREATE EDGE About FROM (SELECT FROM Review WHERE text LIKE 'The beach%') TO (SELECT FROM Place WHERE name = 'Rocky Bay');
+statement: |
+  SELECT text, in('Wrote').name AS writer, out('About').name AS place
+  FROM Review
+  WHERE SEARCH_INDEX('Review[text]', 'quiet');
+expected: |
+  [
+    {
+      "text": "A quiet beach with a small hotel",
+      "writer": [
+        "Asha"
+      ],
+      "place": [
+        "Palm Beach"
+      ]
+    }
+  ]

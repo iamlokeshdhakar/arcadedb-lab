@@ -1,0 +1,57 @@
+id: inside-a-page-records-encoding-and-overflow
+title: "Inside a page: records, encoding and overflow"
+audience: advanced
+status: published
+prerequisites: [the-files-of-a-database, record-identifiers]
+outcomes:
+  - "Find a record from its RID by hand"
+  - "Decode a small record"
+  - "Predict when a record becomes a chunk chain"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-2, ST-3, ST-5]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-page-has-2048-places,
+    the-position-gives-the-page,
+    a-record-holds-numbers-for-names,
+    a-large-record-is-cut-into-pieces,
+  ]
+examples: [places-on-a-page, a-record-byte-by-byte, a-record-in-pieces]
+question: "How does ArcadeDB find a record in a file, and what does it look like there?"
+limits:
+  - "This is for understanding. You never need to read these files yourself."
+furtherReading: []
+selfCheck:
+  - question: "Where is `#1:2050`?"
+    options:
+      - text: "File 1, page 2, place 2"
+        explanation: "Pages count from 0, so the second page is page 1."
+      - text: "File 1, page 1, place 2"
+        correct: true
+        explanation: "2,050 divided by 2,048 is 1, and 2 is left over."
+      - text: "File 1, page 2, place 50"
+        explanation: "A page has 2,048 places, not 1,000."
+  - question: "A record has 150,000 characters. What happens on 64 KB pages?"
+    options:
+      - text: "It is cut into three pieces"
+        correct: true
+        explanation: "Each page holds at most about 57,000 bytes of it."
+      - text: "Its page grows until it fits"
+        explanation: "All pages of a file have the same size."
+      - text: "It is refused"
+        explanation: "Its size alone is no error."
+  - question: "Do short property names save space?"
+    options:
+      - text: "Yes, in every record"
+        explanation: "The names aren’t in the records."
+      - text: "Only in types with many records"
+        explanation: "The number of records makes no difference, because none of them holds the names."
+      - text: "Hardly"
+        correct: true
+        explanation: "Each name is stored once, in the dictionary."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

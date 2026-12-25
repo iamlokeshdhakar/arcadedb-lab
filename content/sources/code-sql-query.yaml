@@ -1,0 +1,9 @@
+id: code-sql-query
+kind: source-code
+title: "SQLQueryEngine.java, query"
+verifies: "Where a SQL statement enters the engine"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/SQLQueryEngine.java
+lines: "205"
+contains: "public ResultSet query(final String query, ContextConfiguration configuration, final Map<String, Object> parameters) {"

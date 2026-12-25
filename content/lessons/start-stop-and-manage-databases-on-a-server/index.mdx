@@ -1,0 +1,68 @@
+## Before others depend on it.
+
+You need to know what is open to the network, what only closes a database and what deletes it, and how to stop without harm.
+
+## Start it with what you need.
+
+You know the start from <LessonLink id="install-and-run-arcadedb-locally" />. Everything that you want to have different goes behind it as `-Darcadedb.…`. This server has a name, and only this computer may connect:
+
+```bash
+bin/server.sh -Darcadedb.server.httpIncomingHost=127.0.0.1 -Darcadedb.server.name=shop-1
+```
+
+The network protocols beside HTTP are **plugins**. They stay off until you name them:
+
+```bash
+bin/server.sh -Darcadedb.server.plugins=Postgres:com.arcadedb.postgres.PostgresProtocolPlugin \
+  -Darcadedb.postgres.host=127.0.0.1
+```
+
+<Claim id="only-http-is-open-by-default" />
+
+For several plugins, put a comma between them. Turn on only what you use, because each one is one more door.
+
+## Commands for the server.
+
+Creating or closing a database isn’t SQL. These commands go to `/api/v1/server`, and a small helper saves typing:
+
+<Example id="a-short-way-to-the-server" />
+
+<Claim id="a-server-command-creates-a-database" />
+
+<Claim id="only-root-sends-server-commands" />
+
+<Example id="close-open-drop" />
+
+After `close`, the list is empty, but `open` still finds the database. After `drop`, nothing is left.
+
+| Command           | Use it                                              |
+| ----------------- | --------------------------------------------------- |
+| `create database` | Once for each application                           |
+| `close database`  | Before you copy or replace the folder of a database |
+| `open database`   | To put it back into use                             |
+| `drop database`   | When the data may go for good                       |
+| `list databases`  | To see what is in use. A closed one is missing here |
+
+<Claim id="drop-database-removes-everything" />
+
+## Closed is not gone.
+
+Does it stay closed after a restart?
+
+<Example id="closed-stays-closed" />
+
+<Claim id="closed-is-not-gone" />
+
+So don’t rely on `close database` to keep people out for long.
+
+## Stop it the soft way.
+
+An open database has a file `database.lck` in its folder. A clean stop removes it:
+
+<Example id="three-ways-to-stop" />
+
+<Claim id="a-normal-stop-closes-in-order" />
+
+After `kill -9` the data is put right at the next start, as in <LessonLink id="crash-recovery-step-by-step" />. A tool that starts and stops servers for you, such as systemd or Docker, sends a plain `kill` first and `kill -9` if it takes too long. Give it enough time to wait.
+
+<Insight>Close a database to keep it, drop it to lose it. Neither of them asks whether you are sure.</Insight>

@@ -1,0 +1,9 @@
+id: docs-record-smallest
+kind: docs
+title: "Records, documents, vertices, edges"
+verifies: "That a record is the smallest thing you load and store"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "3-8"
+contains: "A record is the smallest unit"

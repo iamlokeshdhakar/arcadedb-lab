@@ -1,0 +1,9 @@
+id: docs-mcp-open-world
+kind: docs
+title: "MCP server, annotations"
+verifies: "That a query can fetch from the network"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/mcp/mcp.adoc
+lines: "321"
+contains: '`query` and `execute_command` are "open world"'

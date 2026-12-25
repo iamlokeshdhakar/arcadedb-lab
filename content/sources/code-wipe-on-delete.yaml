@@ -1,0 +1,9 @@
+id: code-wipe-on-delete
+kind: source-code
+title: "GlobalConfiguration.java, bucketWipeOutOnDelete"
+verifies: "That this is the default"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "361"
+contains: 'BUCKET_WIPEOUT_ONDELETE("arcadedb.bucketWipeOutOnDelete"'

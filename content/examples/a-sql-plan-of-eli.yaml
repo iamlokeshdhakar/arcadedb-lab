@@ -1,0 +1,48 @@
+id: a-sql-plan-of-eli
+title: "In SQL"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE PROPERTY Person.name STRING;
+  CREATE INDEX ON Person (name) UNIQUE;
+  CREATE EDGE TYPE Knows;
+  INSERT INTO Person (name, age) VALUES ('Asha', 31), ('Ben', 27), ('Chen', 35), ('Dita', 29), ('Eli', 41);
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Ben') SET since = 2019;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Chen') SET since = 2021;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Ben')
+    TO (SELECT FROM Person WHERE name = 'Dita') SET since = 2020;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Chen')
+    TO (SELECT FROM Person WHERE name = 'Dita') SET since = 2022;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Dita')
+    TO (SELECT FROM Person WHERE name = 'Eli') SET since = 2023;
+statement: |
+  EXPLAIN MATCH {type: Person, as: a} -Knows-> {type: Person, as: b, where: (name = 'Eli')}
+  RETURN a.name AS name;
+expected: |
+  + PREFETCH a
+    + FETCH FROM TYPE Person ()
+      + FETCH FROM BUCKET 1 (Person_0) ASC = 0 RECORDS ()
+  + PREFETCH b
+    + FETCH FROM INDEX Person[name] ()
+      name = 'Eli'
+    + EXTRACT VALUE FROM INDEX ENTRY ()
+      filtering buckets [1]
+    + FILTER ITEMS BY TYPE () 
+      Person
+  + SET 
+     b
+    AS
+    + FETCH FROM INDEX Person[name] ()
+      name = 'Eli'
+    + EXTRACT VALUE FROM INDEX ENTRY ()
+      filtering buckets [1]
+    + FILTER ITEMS BY TYPE () 
+      Person
+  + MATCH      <----
+    {a}.out('Knows'){b}
+  + BIND $matched ()
+  + CALCULATE PROJECTIONS ()
+    a.name AS name

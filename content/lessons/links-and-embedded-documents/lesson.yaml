@@ -1,0 +1,55 @@
+id: links-and-embedded-documents
+title: "Links and embedded documents"
+audience: intermediate
+status: published
+prerequisites: [create-and-read-records]
+outcomes:
+  - "Choose between a link, an embedded document and an edge"
+labs: []
+basis:
+  findings: [QL-3]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-link-is-a-stored-record-id,
+    a-link-goes-one-way,
+    a-statement-finds-the-links,
+    nothing-guards-a-link,
+    an-embedded-record-has-no-address,
+  ]
+examples:
+  [
+    trips-link-to-a-hotel,
+    walk-along-a-link,
+    rename-the-hotel,
+    who-links-here,
+    a-link-to-nothing,
+    a-link-to-a-stranger,
+  ]
+question: "When does one record hold another, and when does it only point to it?"
+limits:
+  - "`FIND REFERENCES` reads through the types. With a lot of data, that takes time."
+furtherReading: []
+selfCheck:
+  - question: "You often ask for the hotel of a trip, and just as often for the trips of a hotel. What do you use?"
+    options:
+      - text: "A link from the trip to the hotel"
+        explanation: "It goes one way. For the other direction you have to search the trips."
+      - text: "An edge"
+        correct: true
+        explanation: "It can be followed from both ends."
+      - text: "The hotel, embedded in each trip"
+        explanation: "The hotel is shared. Every trip would have a copy of its own."
+  - question: "You delete a hotel that three trips link to. What does ArcadeDB do about the links?"
+    options:
+      - text: "It removes them"
+        explanation: "It does that for the edges of a vertex, not for links."
+      - text: "It refuses to delete the hotel"
+        explanation: "The deletion goes through without a word."
+      - text: "Nothing"
+        correct: true
+        explanation: "The links stay and lead nowhere, or later to a stranger."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

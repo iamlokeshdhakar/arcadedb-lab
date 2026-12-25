@@ -1,0 +1,56 @@
+id: the-big-picture-server-engine-and-files
+title: "The big picture: server, engine and files"
+audience: beginner
+status: published
+prerequisites: [arcadedb-at-a-glance]
+outcomes:
+  - "Sketch the path of a request from client to disk"
+labs: []
+basis:
+  findings: [ST-1, SV-1]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    two-addresses-two-sides,
+    a-page-is-64-kilobytes,
+    the-log-comes-first,
+    a-database-is-a-directory,
+    one-process-at-a-time,
+  ]
+examples: [one-city-on-disk, look-at-the-files]
+question: What happens between your request and the disk?
+limits:
+  - Your folder can hold more files. Every type, index and edge list adds its own.
+furtherReading: []
+selfCheck:
+  - question: A statement has a typo in its SQL. Which station notices it?
+    options:
+      - text: The engine
+        correct: true
+        explanation: It reads the statement and works out how to answer it.
+      - text: The server
+        explanation: It checks the address and the login, and then it passes the statement on.
+      - text: The client
+        explanation: Your program only sends the statement. It doesn’t have to understand SQL.
+  - question: A transaction commits. Where are its changes written first?
+    options:
+      - text: Into the bucket files
+        explanation: They follow later, in the background.
+      - text: Into schema.json
+        explanation: That file holds the types and their rules, not the records.
+      - text: Into the log
+        correct: true
+        explanation: The log comes first, so that the engine can finish the job after a crash.
+  - question: The server has a database open. A second program tries to open the same folder for writing. What happens?
+    options:
+      - text: Both write, and the engine sorts it out
+        explanation: Two engines that write to the same files would destroy them.
+      - text: The second program is told that the database is locked
+        correct: true
+        explanation: Only one process at a time can open a database for writing. The others send their requests to the server.
+      - text: The second program gets its own copy of the files
+        explanation: Nothing is copied. There is one folder, and the lock guards it.
+revision: 4
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

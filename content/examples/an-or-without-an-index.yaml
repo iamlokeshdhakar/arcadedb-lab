@@ -1,0 +1,13 @@
+id: an-or-without-an-index
+title: "An OR with a property that has no index"
+language: sql
+after: the-same-search-with-the-index
+database: Travel
+statement: |
+  EXPLAIN SELECT nr FROM Purchase WHERE mail = 'asha@example.com' OR nr = 2;
+expected: |
+  + FETCH FROM TYPE Purchase WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (Purchase_0) ()
+      mail = 'asha@example.com' OR nr = 2
+  + CALCULATE PROJECTIONS ()
+    nr

@@ -1,0 +1,74 @@
+## One vertex that everybody wants.
+
+Most people have some hundred followers. A film star has millions. Such a vertex is called a **supernode**, and it is hard for two reasons: its list is very long, and many clients write into it at the same time.
+
+## Many writers, one list.
+
+What if 16 clients add followers to the same star at once? Each may try only once, so you see every refusal:
+
+<Example id="many-followers-at-once" />
+
+`200` means stored. `503` means that somebody else was faster: nothing was stored, and you can try again. Most of them got through, although they all changed the same list.
+
+<Claim id="new-edges-are-put-together" />
+
+<LessonLink id="retry-correctly" /> shows how to try again on a `503`.
+
+## A long list is split.
+
+If the list keeps growing, ArcadeDB gives the writers more room. You don’t have to do anything for it. Look at the number of files:
+
+<Example id="a-hub-gets-stripes" />
+
+<Claim id="a-busy-vertex-gets-stripes" />
+
+<Diagram
+  title="A list with stripes"
+  kind="simplified"
+  description="The vertex Star used to lead to one list. Now it leads to a small directory. The directory leads to the old list, which stays as it is, and to 16 stripes for new edges. Which stripe an edge goes to depends on the neighbor."
+>
+  <Layers
+    rows={[
+      { label: "The vertex", boxes: [{ text: "Star", tone: "strong" }] },
+      { label: "A small directory", boxes: ["Where the lists are"] },
+      {
+        label: "The lists",
+        boxes: [
+          { text: "The old list", note: "stays as it is" },
+          { text: "Stripe 1" },
+          { text: "Stripe 2" },
+          { text: "… 16", note: "for new edges" },
+        ],
+      },
+    ]}
+  />
+</Diagram>
+
+## What stripes do, and what they don’t.
+
+They are made for writers:
+
+<Claim id="stripes-help-writers" />
+
+And they stay:
+
+<Claim id="stripes-are-for-good" />
+
+## Deleting takes a search.
+
+Someone stops following the star. Before the edge can go, it has to be found:
+
+<Claim id="an-old-edge-is-far-back" />
+
+Stripes help here as well. ArcadeDB computes the stripe from the neighbor and searches only this one and the old list.
+
+Deleting the whole vertex is more work still. Each neighbor has a line about it in its own list, and all of these have to go. For a star with a million followers, that is a very large transaction.
+
+## Better: don’t build one.
+
+Ask yourself whether anybody walks along all these edges. “India” connected to 50 million people by `livesIn` is a supernode that helps nobody. A property `country` with an index does the same job. Or put something in between, such as the city.
+
+<Insight>
+  ArcadeDB helps a supernode to take many writes at once and to find one edge. It can’t make a list of a
+  million neighbors short. Only your model can.
+</Insight>

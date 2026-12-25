@@ -1,0 +1,28 @@
+id: a-server-with-a-certificate
+title: "A second server with encryption"
+language: bash
+after: set-the-password
+statement: |
+  mkdir -p secure
+  export STORE_PASSWORD=$(openssl rand -hex 16)
+  openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=localhost" \
+    -addext "subjectAltName=DNS:localhost" -keyout secure/key.pem -out secure/cert.pem 2> /dev/null
+  openssl pkcs12 -export -inkey secure/key.pem -in secure/cert.pem -out secure/key.p12 -passout env:STORE_PASSWORD
+  keytool -importcert -noprompt -alias lab -file secure/cert.pem \
+    -keystore secure/trust.p12 -storetype PKCS12 -storepass:env STORE_PASSWORD 2> /dev/null
+  (
+    umask 077
+    printf %s "$ARCADEDB_PASSWORD" > secure/root-password
+    echo "-Darcadedb.ssl.keyStorePassword=$STORE_PASSWORD -Darcadedb.ssl.trustStorePassword=$STORE_PASSWORD" > secure/settings
+  )
+
+  ARCADEDB_SETTINGS="@$PWD/secure/settings" bin/server.sh \
+    -Darcadedb.server.rootPath="$PWD/secure" \
+    -Darcadedb.server.rootPasswordPath="$PWD/secure/root-password" \
+    -Darcadedb.server.httpIncomingHost=127.0.0.1 -Darcadedb.server.httpIncomingPort=2481 \
+    -Darcadedb.ssl.enabled=true -Darcadedb.server.httpsIncomingPort=2491 \
+    -Darcadedb.ssl.keyStore="$PWD/secure/key.p12" \
+    -Darcadedb.ssl.trustStore="$PWD/secure/trust.p12" > secure/out.txt 2>&1 &
+  for second in $(seq 30); do curl -sf http://localhost:2481/api/v1/ready && echo "It runs" && break; sleep 1; done
+expected: |
+  It runs

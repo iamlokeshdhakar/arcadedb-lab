@@ -1,0 +1,9 @@
+id: an-edge-in-gremlin
+title: "Filter by the year"
+language: gremlin
+after: two-steps-in-gremlin
+database: Travel
+statement: |
+  g.V().has('Person', 'name', 'Asha').outE('Knows').has('since', P.gte(2020)).inV().values('name')
+expected: |
+  [{ "result": "Chen" }]

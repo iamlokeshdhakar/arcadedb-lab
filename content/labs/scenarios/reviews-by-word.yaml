@@ -1,0 +1,44 @@
+id: reviews-by-word
+lab: arcadedb-playground
+order: 6
+group: Data models
+title: "Text: reviews with a word"
+goal: Which reviews talk about a quiet beach? Find texts by their words, and put the best match first.
+seed:
+  - statement: CREATE DOCUMENT TYPE Review
+  - statement: CREATE PROPERTY Review.text STRING
+  - statement: CREATE INDEX ON Review (text) FULL_TEXT
+  - statement: "INSERT INTO Review SET place = 'Palm Beach', text = 'A quiet beach with a small hotel'"
+  - statement: "INSERT INTO Review SET place = 'Rocky Bay', text = 'The beach is loud, the music is loud'"
+  - statement: "INSERT INTO Review SET place = 'Hill House', text = 'Quiet rooms and a long walk to the station'"
+  - statement: "INSERT INTO Review SET place = 'Old Fort', text = 'Walking tours around the fort'"
+  - statement: "INSERT INTO Review SET place = 'Sea View', text = 'Quiet nights, quiet mornings, and the quiet beach below'"
+steps:
+  - title: Search for a word
+    text: You look for “beach”. The full-text index knows which reviews hold which word.
+    statement: SELECT place, text FROM Review WHERE SEARCH_INDEX('Review[text]', 'beach')
+    note: Three of the five reviews have the word. Where it stands in the text doesn’t matter.
+    expect: { rows: 3, contains: [Palm Beach, Rocky Bay, Sea View] }
+  - title: Search for walk
+    text: Hill House writes about a long walk, Old Fort about walking tours.
+    statement: SELECT place, text FROM Review WHERE SEARCH_INDEX('Review[text]', 'walk')
+    predict:
+      question: Will the review with “walking” be found?
+      options: ["Yes", "No"]
+      answer: "No"
+    note: Only Hill House is there. By default, the index compares whole words, and “walking” isn’t “walk”. The rules for words are called an analyzer. The one for English would match both.
+    expect: { rows: 1, contains: [Hill House], absent: [Old Fort] }
+  - title: Best match first
+    text: "Now two words at once. `$score` says how well a review fits."
+    statement: |-
+      SELECT place, $score AS score FROM Review
+      WHERE SEARCH_INDEX('Review[text]', 'quiet beach')
+      ORDER BY $score DESC
+    predict:
+      question: Rocky Bay has “beach”, but not “quiet”. Will it be found?
+      options: ["Yes", "No"]
+      answer: "Yes"
+    note: "One of the words is enough, for a low score. Sea View comes first: it has both words, and “quiet” three times."
+    expect: { rows: 4, contains: [Sea View] }
+lessons: [full-text-search]
+basis: [IX-8, Phase 2 runs]

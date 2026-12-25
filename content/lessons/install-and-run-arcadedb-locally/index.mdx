@@ -1,0 +1,82 @@
+## What you need.
+
+ArcadeDB is written in Java, so your computer needs Java to run it. Open a terminal and ask:
+
+<Example id="check-java" />
+
+<Claim id="needs-java-21" />
+
+If the command isn’t found, install Java first. The next commands also use `curl`, `tar` and `sha256sum`, which most Linux systems have.
+
+These steps were run on Linux. Nobody has tried them on macOS or Windows for this lesson. Two things are known to differ:
+
+- **macOS:** some Macs don’t have `sha256sum`. The docs use `shasum -a 256 -c` there.
+- **Windows:** the commands here are written for a Linux or macOS shell. The start script for Windows is `bin\server.bat`.
+
+## Get the release and check it.
+
+The first command downloads ArcadeDB. The second one downloads a **checksum**, a short fingerprint of the file.
+
+<Example id="download-the-release" />
+
+Now compare the two. The last line has to say `OK`.
+
+<Example id="check-the-download" />
+
+If it doesn’t, the file is damaged or it isn’t the one from the release page. Delete it and download it again.
+
+Then unpack it and go into the new folder. All the next commands start from there.
+
+<Example id="unpack-the-release" />
+
+You will use three of these folders: `bin` holds the start script, `databases` holds your data, and `config` holds the users.
+
+## Start it for this computer only.
+
+Without a setting, other computers in your network can reach a new server too:
+
+<Claim id="http-listens-on-every-address" />
+
+You only want to try it, so tell it to listen on your own computer and nowhere else. `127.0.0.1` is the address by which a computer calls itself.
+
+<Example id="start-a-server" />
+
+The first start stops and asks for a new password for `root`, the user who may do everything. Type at least 8 characters, press Enter, and type them again. You see stars in place of the letters.
+
+<Claim id="the-first-start-asks-for-a-password" />
+
+Remember the password. You need it in every lesson of this module. Leave this window open, because the server runs as long as it is there.
+
+## Is it ready?
+
+Open a second terminal window and ask the server:
+
+<Example id="is-it-ready" />
+
+The first window names the port in the line “Studio web tool available at”. If another program already uses 2480, ArcadeDB takes the next free one, and you need that number in every command.
+
+`204` means “yes, and there is nothing more to say”. If you get no answer at all, look at the first window. The reason is usually in its last lines.
+
+<Claim id="ready-answers-204" />
+
+## Stop it, and start it again.
+
+Always stop the server the normal way. Then it can finish its work and close the files.
+
+<Example id="stop-the-server" />
+
+You start it again with the same command. It knows your password now and asks for nothing.
+
+<Example id="start-it-again" />
+
+## The same with Docker.
+
+If you already use Docker, you don’t need Java. The image brings its own. Stop the other server first, because both want port 2480.
+
+<Example id="start-with-docker" />
+
+<Claim id="docker-takes-the-password-as-a-setting" />
+
+Choose a password without spaces here, because a space would cut it short. Whoever may use Docker on this computer can read it in the settings of the container.
+
+`-p 127.0.0.1:2480:2480` again opens the port for your own computer only. And be careful with `--rm`: when this container stops, it is removed together with your databases. That is fine for a first try and for nothing else.

@@ -1,0 +1,10 @@
+id: a-vertex-takes-its-edges-along
+title: "Delete a city"
+language: sql
+after: the-same-edge-twice
+database: Travel
+statement: |
+  DELETE VERTEX FROM City WHERE name = 'Panaji';
+  SELECT count(*) AS edges FROM Visited;
+expected: |
+  [{ "edges": 1 }]

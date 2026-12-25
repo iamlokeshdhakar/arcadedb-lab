@@ -1,0 +1,41 @@
+id: why-replicate-and-the-roles-in-a-cluster
+title: "Why replicate, and the roles in a cluster"
+audience: advanced
+status: published
+prerequisites: [acid-and-the-life-of-a-transaction, start-stop-and-manage-databases-on-a-server]
+outcomes:
+  - "Name the failures that replication covers"
+  - "Explain leader, follower and majority"
+labs: [{ lab: cluster-simulator }]
+basis:
+  findings: [HA-1, HA-3]
+  needsResearch: false
+  generalTheory: false
+claims: [one-leader-takes-the-writes, a-majority-must-run, every-node-has-everything]
+examples: [one-gone-two-gone]
+question: "What do you gain from a second and a third server, and what not?"
+limits:
+  - "The three nodes ran on one computer. Several computers with a real network between them were not tested."
+furtherReading: []
+selfCheck:
+  - question: "You have two nodes, and one fails. What happens?"
+    options:
+      - text: "The other one takes over completely"
+        explanation: "It can’t know whether the first one is dead or only out of reach."
+      - text: "Reads still work, writes don’t"
+        correct: true
+        explanation: "One of two isn’t more than half."
+      - text: "Everything stops, reading too"
+        explanation: "The node that is left still answers reads from its full copy."
+  - question: "A colleague empties the wrong table. Does the cluster help?"
+    options:
+      - text: "No, the deletion is copied too"
+        correct: true
+        explanation: "You need a backup for that."
+      - text: "Yes, a follower still has the old data"
+        explanation: "Followers copy every change within a moment."
+      - text: "Yes, if you stop the leader at once"
+        explanation: "The followers have the deletion within a moment, so the next leader has it too."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

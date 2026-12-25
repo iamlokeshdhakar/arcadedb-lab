@@ -1,0 +1,10 @@
+id: a-stricter-rule-later-new
+title: "A stricter rule for existing records"
+language: sql
+after: not-equal-and-null
+database: Travel
+statement: |
+  ALTER PROPERTY Booking.seats MIN 2;
+outcome: error
+expected: |
+  Cannot set MIN 2: record #1:0 violates it, … Fix or delete the non-conforming records first …

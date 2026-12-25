@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-view-and-the-same-question
+writtenBy: example-harness
+example: a-view-and-the-same-question
+exampleHash: b9adb09fa78f25599bcf89c4da9ea6edffa15a8fd268cf8b88414e18e1816e02
+scriptHash: 17418cfc8d0605cf42f9c7894de3c0f982c628757715edf8a8329c4166adf1be
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:34:32.835Z
+endedAt: 2026-12-23T09:34:33.975Z
+result: pass
+output: |-
+  Without a view: follows the edges, Asha and Ben, Ben and Asha
+  With the view: uses the view, Asha and Ben, Ben and Asha

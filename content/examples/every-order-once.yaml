@@ -1,0 +1,12 @@
+id: every-order-once
+title: "Make sure that it can’t happen again"
+language: steps
+script: every-order-once
+statement: |
+  Create a UNIQUE index on the cart while one is there twice.
+  Delete the second one and create the index again. Then send the same order once more.
+expected: |
+  The index, with a double: 409
+  The index, after tidying up: 200
+  The same order once more: 409 DuplicatedKeyException
+  Orders for c-17: 1

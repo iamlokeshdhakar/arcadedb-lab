@@ -1,0 +1,10 @@
+id: begin-over-http
+title: "Begin, and keep the number of the session"
+language: bash
+after: a-database-for-seats
+statement: |
+  SESSION=$(curl -s -X POST -D - -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/begin/Hall |
+    tr -d '\r' | sed -n 's/^arcadedb-session-id: //Ip')
+  echo "$SESSION"
+expected: |
+  AS-…

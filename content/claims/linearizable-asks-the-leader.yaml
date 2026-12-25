@@ -1,0 +1,7 @@
+id: linearizable-asks-the-leader
+statement: "`linearizable` always gives you the newest state, also what others wrote. On a follower, it can take some seconds when little is written, because the follower waits for the next message of the leader."
+evidence:
+  - { level: tested, run: read-after-a-write, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-ha-heartbeat, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-read-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

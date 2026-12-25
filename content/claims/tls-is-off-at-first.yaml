@@ -1,0 +1,6 @@
+id: tls-is-off-at-first
+statement: "Encryption is off until you switch it on. It needs a file with your certificate and key, and a file with the certificates that the server trusts."
+evidence:
+  - { level: tested, run: a-server-with-a-certificate, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-tls-settings, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,42 @@
+id: configuration-and-its-scopes
+title: "Configuration and its scopes"
+audience: intermediate
+status: published
+prerequisites: [start-stop-and-manage-databases-on-a-server]
+outcomes:
+  - "Set a value at the right scope and verify it"
+labs: []
+basis:
+  findings: [ST-7]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [a-database-setting-wins, a-start-setting-is-not-stored, ok-is-not-proof, a-wrong-value-is-only-logged]
+examples: [where-a-setting-counts, ok-is-not-proof, read-a-setting]
+question: "Where do you set a value, and how do you know that it counts?"
+limits:
+  - "After `ALTER DATABASE`, a value also stays when you copy, back up or restore the database, because it is stored with it."
+  - "Memory for Java isn’t an ArcadeDB setting. It goes into `ARCADEDB_OPTS_MEMORY`."
+furtherReading: [docs-setting-levels]
+selfCheck:
+  - question: "You start the server with typeDefaultBuckets=2. A new type in Shop still gets 4 buckets. Why?"
+    options:
+      - text: "The server ignores the setting"
+        explanation: "Other databases do get 2."
+      - text: "Shop has a value of its own"
+        correct: true
+        explanation: "It was set once with ALTER DATABASE, and it wins."
+      - text: "The setting needs another restart"
+        explanation: "The server has just been started with it, and other databases do get 2."
+  - question: "You set txWalFlush with a spelling mistake in the name. What tells you?"
+    options:
+      - text: "An error at the start"
+        explanation: "A name that doesn’t exist is passed over in silence."
+      - text: "A warning in the log"
+        explanation: "A wrong value gets one. A name that doesn’t exist gets nothing."
+      - text: "Nothing, until you read it back"
+        correct: true
+        explanation: "schema:database shows what the database really uses."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,13 @@
+id: who-was-in-goa
+title: "The same edges, from the other end"
+language: sql
+after: the-club-as-a-graph
+database: Travel
+statement: |
+  SELECT name FROM (SELECT expand(in('Visited')) FROM City WHERE name = 'Goa')
+  ORDER BY name;
+expected: |
+  [
+    { "name": "Asha" },
+    { "name": "Ben" }
+  ]

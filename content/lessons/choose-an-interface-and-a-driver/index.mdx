@@ -1,0 +1,54 @@
+## Six doors, one house.
+
+All interfaces lead to the same databases, users and rights. So you can mix them: load over one, and read over another.
+
+| Interface  | Language                   | Port    | Take it when                             |
+| ---------- | -------------------------- | ------- | ---------------------------------------- |
+| HTTP       | SQL, Cypher and the others | `2480`  | You start something new, in any language |
+| gRPC       | SQL, Cypher and the others | `50051` | Two servers move a lot of data           |
+| PostgreSQL | SQL, Cypher with a prefix  | `5432`  | A tool speaks nothing else               |
+| Bolt       | Cypher                     | `7687`  | Your program uses a Neo4j driver         |
+| MongoDB    | MongoDB queries            | `27017` | You move an existing program over        |
+| Redis      | Redis commands             | `6379`  | You move an existing program over        |
+
+HTTP is always there. The other five are plugins, and you turn on the ones you need.
+
+<Claim id="grpc-is-for-streams" />
+
+Be careful with Redis. Simple values such as counters live in memory only:
+
+<Claim id="simple-redis-values-live-in-memory" />
+
+## A driver, or plain HTTP?
+
+A driver hides the addresses and the JSON. You don’t need one: every language can send an HTTP request.
+
+<Claim id="drivers-for-three-languages" />
+
+For Java, there is a remote library with mostly the same calls as the embedded engine. In every other language, take HTTP with the library that you know.
+
+Whatever you choose, check the version of the driver against the version of your server before you install it.
+
+## Three habits.
+
+**Keep the connection.** This is one client that sends small queries:
+
+<Example id="one-connection-or-many" />
+
+<Claim id="a-kept-connection-is-faster" />
+
+Over a real network, and with TLS, a new connection costs even more. So create the client or the driver once, when your program starts, and share it. Don’t create one for each query.
+
+**Close what you open.** Close a session after its work, and the driver when your program ends. Otherwise connections pile up on the server.
+
+**Send values as parameters.** That holds for every door, as in <LessonLink id="parameters" />.
+
+## How to decide.
+
+1. Is there a tool that can only speak one protocol? Then the choice is made.
+2. Does your program already use Neo4j, MongoDB or Redis? Start with that door, and test each query.
+3. Otherwise, take HTTP. Change only when you have measured that it is too slow.
+
+<Insight>
+  Start with HTTP. Turn on another door for a tool that needs it, not because it might be useful.
+</Insight>

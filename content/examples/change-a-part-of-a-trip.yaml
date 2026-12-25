@@ -1,0 +1,10 @@
+id: change-a-part-of-a-trip
+title: "Change only the home of the traveller"
+language: sql
+after: add-a-stop
+database: Travel
+statement: |
+  UPDATE Trip SET traveller.home = 'Delhi' WHERE title = 'Two cities';
+  SELECT traveller FROM Trip WHERE title = 'Two cities';
+expected: |
+  [{ "traveller": {"name": "Asha", "home": "Delhi"} }]

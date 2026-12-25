@@ -1,0 +1,9 @@
+id: docs-production-errors
+kind: docs
+title: "Server, errors in production mode"
+verifies: "That a client no longer sees the details"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/server.adoc
+lines: "197"
+contains: "In `production` mode no wire surface sends"

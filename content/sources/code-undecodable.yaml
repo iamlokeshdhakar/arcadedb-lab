@@ -1,0 +1,9 @@
+id: code-undecodable
+kind: source-code
+title: "DatabaseChecker.java, checkRecordContent"
+verifies: "That a record that can’t be decoded is reported, not repaired"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/DatabaseChecker.java
+lines: "945"
+contains: "cannot be decoded ("

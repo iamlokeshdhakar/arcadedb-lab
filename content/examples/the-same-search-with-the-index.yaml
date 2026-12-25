@@ -1,0 +1,16 @@
+id: the-same-search-with-the-index
+title: "The same question, without the function"
+language: sql
+after: a-slow-search
+database: Travel
+statement: |
+  EXPLAIN SELECT nr FROM Purchase WHERE mail = 'asha@example.com';
+expected: |
+  + FETCH FROM INDEX Purchase[mail] ()
+    mail = 'asha@example.com'
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + FILTER ITEMS BY TYPE () 
+    Purchase
+  + CALCULATE PROJECTIONS ()
+    nr

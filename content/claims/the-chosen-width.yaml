@@ -1,0 +1,5 @@
+id: the-chosen-width
+statement: "Without `efSearch`, a search keeps at least 100 candidates."
+evidence:
+  - { level: source-verified, source: code-chosen-width, checkedOn: 2026-12-23 }
+docsDisagree: false

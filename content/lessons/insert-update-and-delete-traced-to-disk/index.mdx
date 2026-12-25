@@ -1,0 +1,53 @@
+## Follow one record.
+
+One record, four statements. After each one, we looked at the last entry of the log and at the page in the file:
+
+<Example id="one-record-on-its-page" />
+
+## Insert.
+
+The new record gets the next free place, here place 1. Its bytes go behind the last record on the page, at byte 8,210, counted after the first 8 bytes of the page. The version of the page goes from 1 to 2.
+
+## Update.
+
+`Leh` is as long as `Goa`, so it is written over it. `Thiruvananthapuram` is longer. It still begins at byte 8,210, because there was room behind it.
+
+If another record had been in the way, ArcadeDB would have moved that one and changed its entry in the list. If the whole page had been full, part of the record would have gone to another page, as in <LessonLink id="inside-a-page-records-encoding-and-overflow" />.
+
+<Claim id="an-update-keeps-the-place" />
+
+That is why links and edges to a record survive every update.
+
+## Delete.
+
+The place is set to “free”, and that would be enough. But ArcadeDB does more:
+
+<Claim id="a-delete-wipes-the-bytes" />
+
+You see it in the log: 4 bytes for the place, and 28 for the record that is overwritten.
+
+## Is it really gone?
+
+Now a question that matters for personal data. A guest is stored in a type with an index on `name`, and then deleted. Which files still hold the name?
+
+<Example id="where-a-deleted-word-stays" />
+
+<Claim id="a-deleted-word-can-stay-elsewhere" />
+
+The bucket has a gap too. If a long value was replaced by a shorter one before the delete, the end of the old one can stay:
+
+<Example id="what-an-update-leaves" />
+
+<Claim id="the-end-of-an-old-value-can-stay" />
+
+No query finds any of this. But somebody who gets a copy of the files could. So if a name has to disappear:
+
+1. Delete the record.
+2. Run `REBUILD INDEX` for the indexes that held it, and `CHECK DATABASE COMPRESS`.
+3. Restart the server normally.
+4. Think of the backups. They still have it.
+
+<Insight>
+  Each of the three statements changes a page, raises its version and leaves an entry in the log. “Deleted”
+  means that nobody finds it. It doesn’t mean yet that every byte is gone.
+</Insight>

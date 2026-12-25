@@ -1,0 +1,50 @@
+id: nobody-sees-it-yet
+lab: transaction-simulator
+order: 1
+group: The basics
+title: When do others see a change?
+goal: Client A changes a price, but isn’t done yet. What does client B see in the meantime?
+seed:
+  - statement: CREATE DOCUMENT TYPE Item BUCKETS 1
+  - statement: INSERT INTO Item SET name = 'Mug', price = 10
+  - statement: INSERT INTO Item SET name = 'Lamp', price = 40
+board: { type: Item, name: name, value: price, start: { Mug: "10", Lamp: "40" } }
+steps:
+  - title: Begin
+    text: A and B are two programs that use the same database. A opens a transaction.
+    client: A
+    action: { do: begin }
+    note: The card of client A now says “Open”. What A does from here on counts together, or not at all.
+    expect: {}
+  - title: Change the price
+    text: "A makes the mug cheaper: 8 in place of 10."
+    client: A
+    statement: UPDATE Item SET price = 8 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "8" }
+    expect: { rows: 1 }
+  - title: Look from outside
+    text: B asks for the price, without a transaction.
+    client: B
+    statement: SELECT name, price FROM Item WHERE name = 'Mug'
+    effect: { do: read }
+    predict:
+      question: Which price does B get?
+      options: ["8", "10"]
+      answer: "10"
+    note: The 8 is only in A’s own copy. Under “Stored, for everybody” the price is still 10, and that is what B reads.
+    expect: { rows: 1, contains: ['"price":10'] }
+  - title: Commit
+    text: A is done, and wants to keep the change.
+    client: A
+    action: { do: commit }
+    note: Now the 8 is stored, and A has no copy any more.
+    expect: { contains: ['"price":8'] }
+  - title: Look again
+    text: B asks the same question again.
+    client: B
+    statement: SELECT name, price FROM Item WHERE name = 'Mug'
+    effect: { do: read }
+    note: Now B gets 8, like everybody else. With Roll back in place of Commit, it would have stayed 10. A change that isn’t committed is never shown to others.
+    expect: { rows: 1, contains: ['"price":8'] }
+lessons: [acid-and-the-life-of-a-transaction, transactions-over-http]
+basis: [TX-1, TX-3]

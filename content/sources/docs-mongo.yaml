@@ -1,0 +1,9 @@
+id: docs-mongo
+kind: docs
+title: "MongoDB query language"
+verifies: "That there is a query language and a protocol"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/mongodb-ql/mongo.adoc
+lines: "4"
+contains: "ArcadeDB provides support for both MongoDB Query Language"

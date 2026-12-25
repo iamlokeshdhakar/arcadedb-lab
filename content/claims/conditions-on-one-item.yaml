@@ -1,0 +1,6 @@
+id: conditions-on-one-item
+statement: "`CONTAINS (…)` with several conditions asks for one item that meets all of them. Two separate conditions can be met by two different items."
+evidence:
+  - { level: tested, run: two-conditions-apart, checkedOn: 2026-12-23 }
+  - { level: tested, run: two-conditions-on-one-stop, checkedOn: 2026-12-23 }
+docsDisagree: false

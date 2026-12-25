@@ -1,0 +1,9 @@
+id: code-publish-pages
+kind: source-code
+title: "PageManager.java, publishPages"
+verifies: "That committed pages go into the cache and into the queue"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/PageManager.java
+lines: "2151"
+contains: "public void publishPages(final List<MutablePage> pagesToWrite"

@@ -1,0 +1,9 @@
+id: code-vertex-heads
+kind: source-code
+title: "BinarySerializer.java, serializeVertex"
+verifies: "That a vertex holds one pointer for outgoing and one for incoming edges"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/serializer/BinarySerializer.java
+lines: "290"
+contains: "public Binary serializeVertex("

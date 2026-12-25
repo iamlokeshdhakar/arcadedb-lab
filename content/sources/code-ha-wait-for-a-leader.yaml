@@ -1,0 +1,9 @@
+id: code-ha-wait-for-a-leader
+kind: source-code
+title: "GlobalConfiguration.java, forwardLeaderWaitTimeoutMs"
+verifies: "That a follower holds a write for a while when there is no leader"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "3260-3272"
+contains: "Maximum time in milliseconds a follower waits for a leader"

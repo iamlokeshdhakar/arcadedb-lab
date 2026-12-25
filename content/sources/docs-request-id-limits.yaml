@@ -1,0 +1,9 @@
+id: docs-request-id-limits
+kind: docs
+title: "HTTP API, what isn’t replayed"
+verifies: "Which requests this doesn’t cover"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "472-474"
+contains: "* Not replayed: a request inside a client-managed transaction"

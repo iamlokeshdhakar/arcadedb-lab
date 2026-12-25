@@ -1,0 +1,40 @@
+id: record-identifiers
+title: "Record identifiers"
+audience: beginner
+status: published
+prerequisites: [buckets]
+outcomes:
+  - "Read a RID, and explain why an old RID can name a new record"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [ST-2, ST-4]
+  needsResearch: false
+  generalTheory: false
+claims: [a-record-id-has-two-parts, the-position-gives-the-page, a-record-id-can-return]
+examples: [three-hotels, delete-the-first-hotel, an-old-id-with-a-new-record]
+question: "What do the two numbers in a record id mean, and why should you not keep them forever?"
+limits:
+  - "A setting, `arcadedb.bucketReuseSpaceMode`, decides how eagerly free places are used again. Only the default was run here."
+furtherReading: [docs-rid-not-recycled]
+selfCheck:
+  - question: "What does #12:0 mean?"
+    options:
+      - text: "Bucket 0, position 12"
+        explanation: "The order is the other way round: first the bucket, then the position."
+      - text: "Record 12, version 0"
+        explanation: "The first number is the bucket. A record id has no version."
+      - text: "The first place in bucket 12"
+        correct: true
+        explanation: "Bucket 12, position 0. Counting starts at 0."
+  - question: "A shop prints the @rid of each order on the invoice. What can go wrong?"
+    options:
+      - text: "After an order is deleted, its number can show another order"
+        correct: true
+        explanation: "The id of a deleted record can be given to a new one."
+      - text: "Nothing, a record id is never used twice"
+        explanation: "One page of the docs says so, but the run in this lesson shows the opposite."
+      - text: "Nothing, a deleted order just isn’t found"
+        explanation: "That lasts only until a new record gets the free place. Then the number shows the wrong order."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

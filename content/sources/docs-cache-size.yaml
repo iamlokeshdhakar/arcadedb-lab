@@ -1,0 +1,9 @@
+id: docs-cache-size
+kind: docs
+title: "Settings, maxPageRAM"
+verifies: "How large the page cache is"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "580"
+contains: "|`maxPageRAM`|"

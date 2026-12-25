@@ -1,0 +1,9 @@
+id: docs-models-and-languages
+kind: docs
+title: "What is ArcadeDB, TL;DR"
+verifies: "The models, the languages, the ways to run it and the license"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/tutorials/what-is-arcadedb.adoc
+lines: "10-14"
+contains: "* Six data models"

@@ -1,0 +1,48 @@
+id: locks-and-unique-keys-under-concurrency
+title: "Locks and unique keys under concurrency"
+audience: advanced
+status: published
+prerequisites: [how-conflicts-are-found-and-when-pages-merge, unique-and-composite-indexes]
+outcomes:
+  - "Explain lock order and when to lock explicitly"
+  - "Explain when a duplicate is detected"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-5, TX-3]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    locks-come-at-the-commit,
+    a-duplicate-shows-at-the-commit,
+    lock-type-stops-writers-only,
+    lock-first-and-once,
+  ]
+examples: [one-key-twice, a-lock-makes-others-wait]
+question: "When does ArcadeDB lock something, and when should you?"
+limits:
+  - "There is no lock for a single record, and no `SELECT … FOR UPDATE`."
+  - "`LOCK BUCKET` locks a single bucket instead of the whole type."
+furtherReading: []
+selfCheck:
+  - question: "An INSERT with a UNIQUE key answers 200 inside a transaction. Is the key yours?"
+    options:
+      - text: "Yes, but only for 5 seconds"
+        explanation: "5 seconds is how long a lock is waited for. The insert reserves nothing."
+      - text: "Only after the commit"
+        correct: true
+        explanation: "That is when the keys of others are compared."
+      - text: "Yes"
+        explanation: "Another transaction may have the same key and commit first."
+  - question: "You lock Booking, then you change Booking and Invoice. What happens?"
+    options:
+      - text: "Invoice is changed without a lock"
+        explanation: "Once you use LOCK, you can’t write a type that you didn’t name."
+      - text: "Invoice is locked automatically"
+        explanation: "Only the types that you name are locked."
+      - text: "The commit is refused"
+        correct: true
+        explanation: "Everything that you write has to be locked, once you use LOCK."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

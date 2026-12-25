@@ -1,0 +1,10 @@
+id: explain-an-insert
+title: "The same with EXPLAIN"
+language: sql
+after: the-ghost-is-there
+database: Travel
+statement: |
+  EXPLAIN INSERT INTO City SET name = 'Shadow';
+  SELECT count(*) AS shadows FROM City WHERE name = 'Shadow';
+expected: |
+  [{ "shadows": 0 }]

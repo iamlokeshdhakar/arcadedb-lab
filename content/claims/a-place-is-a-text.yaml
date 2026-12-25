@@ -1,0 +1,6 @@
+id: a-place-is-a-text
+statement: "A place is stored as text, such as `POINT(73.8553 18.5195)`. The first number is the longitude, the second the latitude."
+evidence:
+  - { level: tested, run: north-and-east-swapped, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-geo-points, checkedOn: 2026-12-23 }
+docsDisagree: false

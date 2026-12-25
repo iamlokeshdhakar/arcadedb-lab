@@ -1,0 +1,14 @@
+id: two-rows-or-none
+title: "One statement, two rows"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Seat;
+  CREATE PROPERTY Seat.number INTEGER;
+  CREATE INDEX ON Seat (number) UNIQUE;
+  INSERT INTO Seat SET number = 1;
+statement: |
+  INSERT INTO Seat (number) VALUES (2), (1);
+outcome: error
+expected: |
+  Duplicated key [1] found on index 'Seat…' already assigned to record #1:0

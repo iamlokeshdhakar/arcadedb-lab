@@ -1,0 +1,12 @@
+id: group-across-a-link
+title: "Count across the link"
+language: sql
+after: make-links-from-keys
+database: Travel
+statement: |
+  SELECT hotel.city AS city, count(*) AS trips FROM Trip GROUP BY hotel.city ORDER BY city;
+expected: |
+  [
+    { "city": "Goa", "trips": 1 },
+    { "city": "Pune", "trips": 2 }
+  ]

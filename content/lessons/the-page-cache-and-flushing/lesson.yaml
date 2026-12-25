@@ -1,0 +1,43 @@
+id: the-page-cache-and-flushing
+title: "The page cache and flushing"
+audience: advanced
+status: published
+prerequisites: [inside-a-page-records-encoding-and-overflow]
+outcomes:
+  - "Explain what is cached, where and for whom"
+  - "Explain why a commit does not wait for data files"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-10, ST-7]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [pages-stay-in-memory, the-cache-gets-a-quarter, a-change-is-made-on-a-copy, one-thread-writes-the-pages]
+examples: [first-from-the-disk]
+question: "What does ArcadeDB keep in memory, and when does it write to the files?"
+limits:
+  - "The operating system has a cache of its own below this one. “Read from the file” in the example doesn’t always mean that the disk was used."
+  - "With `txWalFlush` 1 or 2, others can see a page shortly before its log is written. The data file still comes after the log."
+furtherReading: []
+selfCheck:
+  - question: "A query takes long after a restart, and then it is quick. What happened?"
+    options:
+      - text: "The database repaired itself"
+        explanation: "A normal restart needs no repair."
+      - text: "Its pages are in the cache now"
+        correct: true
+        explanation: "The first run had to read them from the file."
+      - text: "The answer was stored"
+        explanation: "ArcadeDB keeps pages, not answers. The second time, it worked the answer out from memory."
+  - question: "Right after a commit, the changed page isn’t in the data file yet. Is that a problem if the server is killed?"
+    options:
+      - text: "No, the commit waited for the file"
+        explanation: "By default, it doesn’t wait for the data files."
+      - text: "Yes, the change is lost"
+        explanation: "That would be true without the log."
+      - text: "No, the log has the change"
+        correct: true
+        explanation: "The next start puts it into the file."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

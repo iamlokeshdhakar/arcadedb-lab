@@ -1,0 +1,47 @@
+id: combining-models-in-one-query
+title: "Combining models in one query"
+audience: intermediate
+status: published
+prerequisites: [the-graph-model, full-text-search]
+outcomes:
+  - "Write a query that joins a search result to a graph walk"
+labs: [{ lab: query-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [one-statement-can-cross-models, a-subquery-brings-in-samples]
+examples:
+  [
+    from-a-word-to-a-person,
+    the-same-as-a-pattern,
+    the-same-in-cypher,
+    from-the-graph-to-the-word,
+    places-first-then-weather,
+  ]
+question: "Can one query use a word search and a graph at the same time?"
+limits:
+  - "Which way is faster depends on your data. [Read an `EXPLAIN` plan](/learn/sql-and-query-execution/read-an-explain-plan) shows how to look at the plan of a query."
+furtherReading: []
+selfCheck:
+  - question: "A million reviews, and you want what Ben wrote about noise. Ben wrote five reviews. Where do you start?"
+    options:
+      - text: "With the word “loud”"
+        explanation: "It may stand in thousands of reviews by other people."
+      - text: "With Ben"
+        correct: true
+        explanation: "Five texts are quickly checked."
+      - text: "It doesn’t matter, the work is the same"
+        explanation: "It isn’t. From Ben you check five texts, from the word perhaps thousands."
+  - question: "Why is “writer” a list in the first example and a single value in the second?"
+    options:
+      - text: "The first follows edges, and there could be several writers"
+        correct: true
+        explanation: "`in(…)` returns all it finds. `MATCH` makes one row for each path."
+      - text: "It is a mistake in the first one"
+        explanation: "Both answers are right. They have different shapes."
+      - text: "`MATCH` shows only the first writer"
+        explanation: "It leaves nobody out. A second writer would be a second row."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

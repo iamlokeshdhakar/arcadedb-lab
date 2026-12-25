@@ -1,0 +1,9 @@
+id: docs-backup-statement
+kind: docs
+title: "SQL, BACKUP DATABASE"
+verifies: "That a backup works while the database is in use, and leaves out the log"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-database-admin.adoc
+lines: "87-91"
+contains: "Executes a backup of the current database."

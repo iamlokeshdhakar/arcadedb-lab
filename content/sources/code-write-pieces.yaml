@@ -1,0 +1,9 @@
+id: code-write-pieces
+kind: source-code
+title: "LocalBucket.java, writeMultiPageRecord"
+verifies: "That a record too large for a page is written in pieces"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/LocalBucket.java
+lines: "8009"
+contains: "writeMultiPageRecord(final"

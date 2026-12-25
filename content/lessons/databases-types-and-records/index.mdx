@@ -1,0 +1,66 @@
+## A place for everything.
+
+Before you store anything, it helps to know the three words you will meet all the time: **database**, **type** and **record**.
+
+- A **database** holds everything that belongs together, for one app or one project. A server can hold several.
+- A **type** gives a name to one sort of thing: `Person`, `City`, `Booking`.
+- A **record** is one such thing: Asha, Goa, booking number 7.
+
+If you know spreadsheets: the database is the file, a type is a sheet, and a record is a row. But records of one type may differ from each other.
+
+## Ask the database what it has.
+
+You don’t have to remember your types. The database describes itself. `schema:types` reads like a type, but its records are your types:
+
+<Example id="the-types-of-a-database" />
+
+There are four types here, and three kinds of them.
+
+<Claim id="every-record-is-one-of-three" />
+
+| Kind         | What it is for                    | Here             |
+| ------------ | --------------------------------- | ---------------- |
+| **Document** | Data that stands on its own       | A booking        |
+| **Vertex**   | A thing that can have connections | A person, a city |
+| **Edge**     | A connection between two vertices | A visit          |
+
+You choose the kind when you create the type: `CREATE DOCUMENT TYPE`, `CREATE VERTEX TYPE` or `CREATE EDGE TYPE`.
+
+<Claim id="a-type-comes-before-its-records" />
+
+## What every record brings along.
+
+Read one record whole:
+
+<Example id="a-record-knows-its-type" />
+
+`guest` and `seats` are ours. The three names with an `@` come from ArcadeDB:
+
+- `@rid` is the address of the record. It has <LessonLink id="record-identifiers">a lesson of its own</LessonLink>.
+- `@type` is the name of its type.
+- `@cat` is the kind: `d` for document, `v` for vertex, `e` for edge.
+
+An edge has two more, because it has to know both of its ends:
+
+<Example id="three-kinds-of-records" />
+
+`@out` is where the edge starts, and `@in` is where it ends.
+
+## Throw a type away.
+
+`DROP TYPE` removes a type. If it is a type of vertices or edges with records, ArcadeDB stops you:
+
+<Example id="a-type-with-records" />
+
+<Claim id="a-filled-graph-type-is-not-dropped" />
+
+Delete the vertices first, then the type. Don’t follow the hint about `UNSAFE`: it can leave broken edges behind.
+
+**A type of documents has no such guard.** It goes at once, with all of its records:
+
+<Example id="drop-a-type-of-documents" />
+
+<Insight>
+  A database holds types, and a type holds records. Every record is a document, a vertex or an edge, and it
+  knows its own type.
+</Insight>

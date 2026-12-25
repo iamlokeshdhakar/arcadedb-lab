@@ -1,0 +1,78 @@
+## Sign in.
+
+**Studio** is the page that ArcadeDB serves to your browser. You can create a database, run statements and look at the server there, without a program and without a terminal.
+
+Start your server as in <LessonLink id="install-and-run-arcadedb-locally" />. Then:
+
+<Example id="sign-in-to-studio" />
+
+<Claim id="studio-comes-with-the-server" />
+
+The bar on the left is the way to everything else. In a low window it shows only the icons, and the names appear when there is more room.
+
+## Make a database to play with.
+
+<Example id="create-a-database-in-studio" />
+
+The name you see at the top is the database you are working in. When you have more than one, you choose it there.
+
+## Run something in the Query tab.
+
+This is the tab you will use most. You type a statement, choose its language and press the round button.
+
+<Example id="query-in-studio" />
+
+<Screenshot
+  name="query"
+  alt="The Query tab of Studio. The editor holds SELECT name, visits FROM City. The table below shows Pune with 3 visits."
+  caption="The statement is at the top, and the result is below it. The number of milliseconds belongs to this one run on this one machine. It says nothing about speed in general."
+/>
+
+The names above the result are different views of the same answer. **Table** is good for reading. **Json** shows the whole answer of the server.
+
+<Claim id="studio-shows-one-result-in-several-views" />
+
+Look at **Auto Limit** above the editor. It can hide rows from you, even if your statement asks for more with `LIMIT`:
+
+<Claim id="studio-asks-for-twenty-rows" />
+
+## Find what you made.
+
+<Example id="look-around-in-studio" />
+
+<Claim id="the-list-of-types-waits-for-you" />
+
+The **Database** tab shows how your database is built: its types, their properties and their indexes.
+
+<Screenshot
+  name="database"
+  alt="The Database tab of Studio. The type City stands under Documents on the left, with one record. On the right there are no properties and no indexes yet."
+  caption="City has one record. The list of properties is empty, because nobody has declared any."
+/>
+
+The **Server** tab shows how the server is doing: its version, its memory and its disk.
+
+<Screenshot
+  name="server"
+  alt="The Server tab of Studio with cards for CPU, memory, disk, read cache and operations, and an empty chart below them."
+  caption="The cards say how much of each thing is in use. The ones for memory and disk also count the other programs on the computer."
+/>
+
+## Which tab for what?
+
+Three tabs are enough for this level:
+
+| You want to…                                 | Open     |
+| -------------------------------------------- | -------- |
+| Run a statement and read its answer          | Query    |
+| See the types, or create or drop a database  | Database |
+| See the version, the memory and the settings | Server   |
+
+The others are for later: Security for users, Cluster for several servers that work together, Profiler for slow queries, and API for the addresses of the HTTP interface.
+
+<Claim id="the-tabs-of-studio" />
+
+<Insight>
+  Studio is for looking and trying. Whatever you do there, a program can do over HTTP, and the next lesson
+  shows how.
+</Insight>

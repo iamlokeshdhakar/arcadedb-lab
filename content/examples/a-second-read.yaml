@@ -1,0 +1,13 @@
+id: a-second-read
+title: "Read twice, with a change in between"
+language: steps
+script: a-second-read
+statement: |
+  Store one booking with seat 1.
+  Asha begins a transaction and reads the seat.
+  Ben changes it to 2. His change is committed.
+  Asha reads the seat again.
+  Do the same with the level REPEATABLE_READ.
+expected: |
+  READ_COMMITTED: seat 1, then seat 2
+  REPEATABLE_READ: seat 1, then seat 1

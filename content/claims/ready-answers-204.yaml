@@ -1,0 +1,6 @@
+id: ready-answers-204
+statement: "A server that is ready answers `204` at `/api/v1/ready`, and it asks for no login there."
+evidence:
+  - { level: tested, run: is-it-ready, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ready, checkedOn: 2026-12-23 }
+docsDisagree: false

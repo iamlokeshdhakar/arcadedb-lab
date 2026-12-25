@@ -1,0 +1,25 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-rule-refuses-seat-nine
+writtenBy: example-harness
+example: a-rule-refuses-seat-nine
+exampleHash: e0692cdbd759788b971c2f02642626913fe54dbad081644ce5b6471f11ec1154
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:04.928Z
+endedAt: 2026-12-23T07:07:04.937Z
+result: pass
+output: |-
+  HTTP 400
+  The property 'Booking.seat' value 9 is greater than 4

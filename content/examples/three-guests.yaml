@@ -1,0 +1,11 @@
+id: three-guests
+title: "Three bookings"
+language: bash
+after: create-the-database-hello
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hello \
+    -d '{ "language": "sql", "command": "CREATE DOCUMENT TYPE Booking" }'
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hello \
+    -d '{ "language": "sql", "command": "INSERT INTO Booking (guest, seats) VALUES (\"Asha\", 2), (\"Ben\", 1), (\"Chen\", 4)" }'
+expected: |
+  …"returned":3,"truncated":false}

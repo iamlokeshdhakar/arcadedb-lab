@@ -1,0 +1,12 @@
+id: who-has-many-friends
+title: "Who has the most connections?"
+language: sql
+after: each-friend-once
+database: Travel
+statement: |
+  SELECT name, both('Knows').size() AS connections FROM Person ORDER BY connections DESC, name LIMIT 2;
+expected: |
+  [
+    { "name": "Dita", "connections": 3 },
+    { "name": "Asha", "connections": 2 }
+  ]

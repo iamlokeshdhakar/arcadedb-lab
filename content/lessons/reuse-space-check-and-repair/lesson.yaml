@@ -1,0 +1,49 @@
+id: reuse-space-check-and-repair
+title: "Reuse space, check and repair"
+audience: advanced
+status: published
+prerequisites: [insert-update-and-delete-traced-to-disk]
+outcomes:
+  - "Predict which space is reused and why files do not shrink"
+  - "Read a check report and choose a repair"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-4]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    files-keep-their-size,
+    a-record-id-can-return,
+    a-damaged-record-can-hide,
+    fix-removes-what-it-cannot-read,
+    the-check-reports-damaged-content,
+  ]
+examples: [space-is-used-again, a-damaged-record]
+question: "What happens to the space of deleted records, and how do you find and repair damage?"
+limits:
+  - "Pages carry no checksum. If a bit in the middle of a text changes on the disk, the check can’t see it."
+  - "`CHECK DATABASE` reads everything, so it takes long on a large database. You can limit it to one type."
+furtherReading: []
+selfCheck:
+  - question: "You deleted 90% of the records of a type, and the disk is as full as before. What frees the space?"
+    options:
+      - text: "Nothing, it comes back by itself"
+        explanation: "Files don’t shrink by themselves. The free space waits for new records."
+      - text: "CHECK DATABASE COMPRESS"
+        explanation: "It makes room inside the pages. The file stays as large as it is."
+      - text: "An export and an import into a new database"
+        correct: true
+        explanation: "Files never shrink, so new ones are needed."
+  - question: "CHECK DATABASE reports a record that it can’t read. What is your first step?"
+    options:
+      - text: "Run REBUILD INDEX"
+        explanation: "That helps if an index is damaged. Here, it is the record itself."
+      - text: "Copy the folder and look for a backup"
+        correct: true
+        explanation: "Only a backup brings the record back."
+      - text: "Run CHECK DATABASE FIX"
+        explanation: "It may delete the record, and then even an expert can’t save it."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

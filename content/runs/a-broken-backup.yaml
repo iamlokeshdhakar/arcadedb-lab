@@ -1,0 +1,25 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-broken-backup
+writtenBy: example-harness
+example: a-broken-backup
+exampleHash: aaa2968a1b9f9a8957a989be9088966a63f9d4e5315e5676be8eb94eda45611e
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:48:42.725Z
+endedAt: 2026-12-23T11:48:42.765Z
+result: pass
+output: |-
+  {"error":"Invalid backup archive: it cannot be read as a database backup, it may be truncated, corrupt or not a backup","requestId":"9fbfd25f6b6efcf5-b","exception":"com.arcadedb.server.BackupRefusedException","detail":"Invalid backup archive: it cannot be read as a database backup, it may be truncated, corrupt or not a backup -> Error during restore of database from file 'file://<folder>/server-0/arcadedb-26.12.1/backups/Shop/cut-off.zip' -> The archive 'file://<folder>/server-0/arcadedb-26.12.1/backups/Shop/cut-off.zip' is incomplete: it does not end with the central directory a backup writes last, so it is a backup that did not finish or a truncated copy of one, and restoring it would silently lose every entry after the cut"}
+  {"result":["Shop"]}

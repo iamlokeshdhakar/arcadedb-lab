@@ -1,0 +1,12 @@
+id: read-one-bucket
+title: "Read a single bucket"
+language: sql
+after: the-buckets-of-a-type
+database: Travel
+statement: |
+  SELECT @rid, name FROM BUCKET:City_1;
+expected: |
+  [
+    { "@rid": "#2:0", "name": "Delhi" },
+    { "@rid": "#2:1", "name": "Pune" }
+  ]

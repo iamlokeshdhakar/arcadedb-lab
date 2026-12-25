@@ -1,0 +1,21 @@
+id: look-at-the-cluster
+title: "Who leads? Write here, read there"
+language: bash
+after: start-three-nodes
+statement: |
+  ask() { curl -s -u "root:$ARCADEDB_PASSWORD" "http://localhost:$1/api/v1/$2" ${3:+-d "$3"}; echo; }
+
+  ask 2481 cluster | grep -oE '"(leaderId|role)":"[^"]*"'
+  ask 2481 server '{ "command": "create database Shop" }'
+  ask 2482 command/Shop '{ "language": "sql", "command": "CREATE DOCUMENT TYPE Purchase" }'
+  ask 2483 command/Shop '{ "language": "sql", "command": "INSERT INTO Purchase SET product = '\''Lamp'\''" }'
+  ask 2481 query/Shop '{ "language": "sql", "command": "SELECT product FROM Purchase" }'
+expected: |
+  "leaderId":"127.0.0.1_243…"
+  "role":"…"
+  "role":"…"
+  "role":"…"
+  {"result":"ok"}
+  {…"result":[{"operation":"create document type","typeName":"Purchase"…}]…}
+  {…"result":[{…"product":"Lamp"}]…}
+  {…"result":[{"product":"Lamp"}]…}

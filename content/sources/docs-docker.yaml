@@ -1,0 +1,9 @@
+id: docs-docker
+kind: docs
+title: "Run with Docker"
+verifies: "The command that starts the image"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/docker.adoc
+lines: "8-10"
+contains: "docker run --rm -p 2480:2480 --name my_arcadedb"

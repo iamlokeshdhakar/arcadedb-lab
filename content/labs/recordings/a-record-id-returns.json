@@ -1,0 +1,52 @@
+{
+  "scenario": "a-record-id-returns",
+  "hash": "483170b4c44853b7c978d72aaf61a80bbf0b842fc5f32f9220111a1472e547f8",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:0",
+          "name": "Pune"
+        },
+        {
+          "@rid": "#1:1",
+          "name": "Goa"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:1",
+          "@type": "City",
+          "@cat": "d",
+          "name": "Mumbai"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

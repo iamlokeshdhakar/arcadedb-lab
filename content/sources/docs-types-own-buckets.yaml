@@ -1,0 +1,9 @@
+id: docs-types-own-buckets
+kind: docs
+title: "Basic concepts, types"
+verifies: "That a type has its own buckets, one by default, and is read through all of them"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "102-107"
+contains: "Each type has its own <<buckets,buckets (data files)>>"

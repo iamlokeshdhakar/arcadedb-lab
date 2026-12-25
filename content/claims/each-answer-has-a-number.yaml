@@ -1,0 +1,6 @@
+id: each-answer-has-a-number
+statement: "Each answer has a number in the header `X-Request-Id`. With `arcadedb.server.logFormat=json`, the lines that the server prints carry it too, so you find the reason for a failed request."
+evidence:
+  - { level: tested, run: follow-a-request, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-log-json, checkedOn: 2026-12-23 }
+docsDisagree: false

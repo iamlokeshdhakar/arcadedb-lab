@@ -1,0 +1,50 @@
+## What an index is good at.
+
+An ordinary index keeps its values in order. That makes two things easy: finding one value, and finding everything between two values.
+
+<Example id="an-index-for-a-range" />
+
+Several single values work too:
+
+<Example id="an-index-for-a-list" />
+
+<Claim id="an-index-serves-equality-and-ranges" />
+
+A text with a fixed beginning is a range too: everything from G up to H.
+
+<Example id="an-index-for-a-beginning" />
+
+<Claim id="like-with-a-beginning" />
+
+## What it can’t do.
+
+Everything but Goa is almost everything, so it reads all:
+
+<Example id="no-index-for-not-equal" />
+
+And it knows only the stored values, not what a function would make of them:
+
+<Example id="no-index-for-a-function" />
+
+<Claim id="no-index-for-these" />
+
+## The list to remember.
+
+| Condition                       | Uses the index? |
+| ------------------------------- | --------------- |
+| `name = 'Goa'`, `name IN [...]` | Yes             |
+| `name > 'G'`, `BETWEEN`         | Yes             |
+| `name LIKE 'G%'`                | Yes             |
+| `name LIKE '%a'`, `ILIKE`       | No              |
+| `name <> 'Goa'`                 | No              |
+| `name.toLowerCase() = 'goa'`    | No              |
+
+## A present on top: the order.
+
+If you sort by the property that the index was searched by, the records already come in order. There is no `ORDER BY` in this plan:
+
+<Example id="an-index-for-the-order" />
+
+<Claim id="an-index-can-spare-sorting" />
+
+<Insight>Ask for the stored value itself, with `=`, `IN` or a range. Then the index can help.</Insight>

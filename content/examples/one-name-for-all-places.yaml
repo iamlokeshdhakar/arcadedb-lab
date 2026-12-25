@@ -1,0 +1,10 @@
+id: one-name-for-all-places
+title: "A fort with the name of a beach"
+language: sql
+after: a-rule-is-inherited
+database: Travel
+statement: |
+  CREATE VERTEX Fort SET name = 'Palm Beach';
+outcome: error
+expected: |
+  Duplicated key [Palm Beach] found on index 'Place[name]' already assigned to record #5:0

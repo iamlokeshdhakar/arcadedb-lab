@@ -1,0 +1,12 @@
+id: the-same-in-cypher
+title: "The same in Cypher"
+language: cypher
+after: the-same-as-a-pattern
+database: Travel
+statement: |
+  CALL db.index.fulltext.queryNodes('Review[text]', 'quiet')
+  YIELD node, score
+  MATCH (person:Person)-[:Wrote]->(node)-[:About]->(place:Place)
+  RETURN person.name AS writer, place.name AS place
+expected: |
+  [{ "writer": "Asha", "place": "Palm Beach" }]

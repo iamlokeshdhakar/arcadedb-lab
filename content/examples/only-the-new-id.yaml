@@ -1,0 +1,9 @@
+id: only-the-new-id
+title: "Ask only for the new id"
+language: sql
+after: insert-a-json-record
+database: Travel
+statement: |
+  INSERT INTO City SET name = 'Delhi', visits = 2 RETURN @rid;
+expected: |
+  [{ "@rid": "#1:3" }]

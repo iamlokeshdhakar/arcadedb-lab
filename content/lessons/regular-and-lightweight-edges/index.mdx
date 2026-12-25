@@ -1,0 +1,57 @@
+## Does an edge need a record?
+
+“Asha booked Goa, on May 3, for two nights.” This edge has something to say, so it needs a record.
+
+“Asha follows Ben.” That is all there is. For such edges, ArcadeDB has a lighter kind:
+
+```sql
+CREATE EDGE TYPE Follows LIGHTWEIGHT
+```
+
+<Claim id="a-lightweight-edge-has-no-record" />
+
+Here are both kinds between the same two people:
+
+<Example id="one-edge-of-each-kind" />
+
+`Knows` is a record at `#4:0`. `Follows` has `-1` instead of a place, because there is none.
+
+## Walking is the same.
+
+<Example id="walk-over-both-kinds" />
+
+<Claim id="walking-is-not-faster" />
+
+This surprises many people. Lightweight edges are lighter to **write** and to **store**, not quicker to follow.
+
+<Example id="light-edges-save-space" />
+
+<Claim id="lightweight-saves-the-records" />
+
+## What you give up.
+
+<Example id="a-lightweight-edge-holds-nothing" />
+
+<Claim id="no-properties-on-lightweight-edges" />
+
+You can also ask the edge type itself:
+
+<Claim id="select-finds-lightweight-edges" />
+
+But there are no records to go through, so ArcadeDB has to read the vertices for this. If you ask that often, take a regular type.
+
+## Which one?
+
+| Your edges                                           | Take        |
+| ---------------------------------------------------- | ----------- |
+| Have a date, a weight or any other property          | Regular     |
+| Might get one later                                  | Regular     |
+| Are queried by themselves, with `SELECT FROM`        | Regular     |
+| Only say “these two belong together”, by the million | Lightweight |
+
+Choose when you create the type. `ALTER TYPE … WITH lightweight = true` can switch it later, but only while there are no edges.
+
+<Insight>
+  A regular edge is a record that also stands in two lists. A lightweight edge is only the two lines in the
+  lists.
+</Insight>

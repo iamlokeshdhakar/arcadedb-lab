@@ -1,0 +1,8 @@
+id: no-ranges-in-a-hash-index
+statement: "A hash index serves `=` and `IN` on its whole key. It has no order, so it is no help for `<`, `>` or `ORDER BY`."
+evidence:
+  - { level: tested, run: a-hash-index-finds-one-value, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-hash-index-has-no-ranges, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-hash-index, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-hash-whole-key, checkedOn: 2026-12-23 }
+docsDisagree: false

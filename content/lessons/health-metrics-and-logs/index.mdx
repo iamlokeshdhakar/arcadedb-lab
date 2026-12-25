@@ -1,0 +1,68 @@
+## Three questions.
+
+- **Is it all right?** The server answers with yes or no.
+- **Is it getting worse?** The metrics show it, over days and weeks.
+- **What happened?** The log tells you.
+
+You need all three, in this order.
+
+## Is it all right?
+
+Start the server with the metrics, because you need them in a moment:
+
+<Example id="a-password-for-the-metrics" />
+
+<Example id="is-it-healthy" />
+
+<Claim id="alive-and-ready" />
+
+Let a program ask `ready` every few seconds, from another computer. If it runs on the same one, it is silent when that computer dies.
+
+`204` says nothing about your data. So add a check of your own: one small query on your most important type, with a login that may only read.
+
+## Is it getting worse?
+
+**Prometheus** is a program that collects numbers from many servers and draws them over time. ArcadeDB has a page for it:
+
+<Example id="ask-for-the-metrics" />
+
+<Claim id="metrics-need-the-plugin" />
+
+`arcadedb_engine_mvcc_conflicts_total` counts the conflicts between writers. `arcadedb_query_admission_waited_total` counts the requests that had to wait for their turn. `jvm_gc_pause_seconds_sum` adds up the seconds that the garbage collector made everybody wait. These three only grow, so watch how fast.
+
+There are more than a hundred numbers. Begin with these six, each with an alarm:
+
+| Watch                                | Alarm when                      | Then                                                                       |
+| ------------------------------------ | ------------------------------- | -------------------------------------------------------------------------- |
+| `ready`                              | It isn’t `204` for a minute     | Look into the log                                                          |
+| Free space on the disk               | Less than a fifth is left       | Make room before writing stops                                             |
+| The time of your most important page | It takes twice as long as usual | <LessonLink id="find-and-fix-a-bottleneck" />                              |
+| Answers with `503`                   | More than a few in a minute     | Conflicts, or too many requests at once                                    |
+| Time for the garbage collector       | It grows faster and faster      | The heap is too small, or a query wants too much                           |
+| The age of the newest backup         | More than a day                 | A failed backup is only in the log and the server events. Nobody calls you |
+
+In a cluster, add two: is there a leader, and how far are the followers behind?
+
+An alarm that nobody acts on is worse than none, because soon nobody looks any more. So write down for each one who does what.
+
+<Claim id="the-server-warns-by-itself" />
+
+You see these warnings in Studio, or with the server command `get server events`.
+
+## What happened?
+
+<Claim id="ten-log-files" />
+
+One request among thousands is hard to find by its time. Look for its number instead. It is only in what the server prints, not in these files, so keep that output too, for example with systemd or Docker:
+
+<Example id="follow-a-request" />
+
+<Claim id="each-answer-has-a-number" />
+
+So write that number into the log of your application whenever an answer isn’t `200`.
+
+In production mode, only failures of the server itself are in the log. A mistake in a request, such as a wrong name, isn’t. Send it to a test server to see the reason.
+
+The log can hold parts of what clients sent. Treat it like the data itself: not everybody should read it.
+
+<Insight>Few signals, each with an alarm, and each alarm with somebody who knows what to do.</Insight>

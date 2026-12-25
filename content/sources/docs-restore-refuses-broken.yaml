@@ -1,0 +1,9 @@
+id: docs-restore-refuses-broken
+kind: docs
+title: "Restore, a broken archive"
+verifies: "That an unfinished archive is refused"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/restore.adoc
+lines: "64"
+contains: "a restore refuses an archive the backup did not finish writing"

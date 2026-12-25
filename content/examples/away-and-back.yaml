@@ -1,0 +1,17 @@
+id: away-and-back
+title: "A node is away and comes back"
+language: bash
+after: look-at-the-cluster
+statement: |
+  kill "$(cat cluster/node3/pid)"; sleep 5
+  ask 2481 command/Shop '{ "language": "sql", "command": "INSERT INTO Purchase SET product = '\''Chair'\''" }'
+  start 3; ready 3
+  ask 2483 query/Shop '{ "language": "sql", "command": "SELECT product FROM Purchase" }'
+
+  leader=$(ask 2481 cluster | grep -oE '"leaderHttpAddress":"[^"]*"' | grep -oE '[0-9]{4}')
+  ask "$leader" cluster/verify/Shop '{}' | grep -o '"overallStatus":"[^"]*"'
+expected: |
+  {…"product":"Chair"…}
+  node3 is ready
+  {…"result":[{"product":"Lamp"},{"product":"Chair"}]…}
+  "overallStatus":"ALL_CONSISTENT"

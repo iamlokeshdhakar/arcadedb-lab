@@ -1,0 +1,9 @@
+id: docs-pg-other-languages
+kind: docs
+title: "Postgres plugin, other languages"
+verifies: "That a word in curly brackets changes the language"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/postgres.adoc
+lines: "72"
+contains: "To use another supported language, like"

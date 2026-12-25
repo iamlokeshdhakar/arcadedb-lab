@@ -1,0 +1,9 @@
+id: code-lock-order
+kind: source-code
+title: "TransactionManager.java, tryLockFiles"
+verifies: "That files are locked in the order of their numbers"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/TransactionManager.java
+lines: "2805-2807"
+contains: "public List<Integer> tryLockFiles(final int[] fileIds"

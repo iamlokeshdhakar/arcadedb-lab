@@ -1,0 +1,9 @@
+id: code-drop-type-guard
+kind: source-code
+title: "DropTypeStatement.java, the guard for graph types"
+verifies: "That a type of vertices or edges with records is not dropped"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/parser/DropTypeStatement.java
+lines: "84-97"
+contains: "because it contains Edges"

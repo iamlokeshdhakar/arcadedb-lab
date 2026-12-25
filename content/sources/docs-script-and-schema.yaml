@@ -1,0 +1,9 @@
+id: docs-script-and-schema
+kind: docs
+title: "SQL script, one transaction"
+verifies: "That a failed script takes back changes to records, and not to the schema"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-script.adoc
+lines: "16"
+contains: "Schema changes are the exception"

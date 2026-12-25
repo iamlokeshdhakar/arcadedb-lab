@@ -1,0 +1,12 @@
+id: no-direction-given
+title: "Without a direction"
+language: sql
+after: both-directions-for-the-way-back
+database: Travel
+statement: |
+  SELECT shortestPath(
+    (SELECT FROM Town WHERE name = 'Goa'),
+    (SELECT FROM Town WHERE name = 'Mumbai')
+  ).name AS way;
+expected: |
+  [{ "way": ["Goa", "Pune", "Mumbai"] }]

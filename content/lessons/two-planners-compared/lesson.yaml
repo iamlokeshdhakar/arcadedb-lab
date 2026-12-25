@@ -1,0 +1,40 @@
+id: two-planners-compared
+title: "Two planners compared"
+audience: advanced
+status: published
+prerequisites: [opencypher, read-an-explain-plan]
+outcomes:
+  - "Contrast rule-based SQL planning with Cypher costs"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [IX-5, IX-6]
+  needsResearch: false
+  generalTheory: false
+claims: [sql-plans-by-rules, cypher-plans-by-cost]
+examples: [a-sql-plan-of-eli, a-cypher-plan]
+question: "Why can SQL and Cypher take different ways to the same answer?"
+limits:
+  - "Both can take the same way or different ones. Neither is faster in general."
+furtherReading: []
+selfCheck:
+  - question: "A Cypher plan says cost=25.10. How long will it take?"
+    options:
+      - text: "25.10 milliseconds"
+        explanation: "The cost has no unit of time."
+      - text: "You can’t tell"
+        correct: true
+        explanation: "It only helps to compare plans. PROFILE shows real times."
+      - text: "Longer than the same query in SQL"
+        explanation: "The cost only compares Cypher plans with each other."
+  - question: "In SQL, MATCH {type: Person, as: a} -Knows-> {as: b, where: (name = 'Eli')} starts at a. How do you make it start at Eli?"
+    options:
+      - text: "Wait until there is more data"
+        explanation: "A vertex without a type comes last, however much data there is."
+      - text: "Leave out the type of a as well"
+        explanation: "Then neither has a type, and b still isn’t a better place to start."
+      - text: "Write the type on b as well"
+        correct: true
+        explanation: "Then SQL can expect few records there and start with Eli."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

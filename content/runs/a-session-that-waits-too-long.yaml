@@ -1,0 +1,27 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-session-that-waits-too-long
+writtenBy: example-harness
+example: a-session-that-waits-too-long
+exampleHash: 43b5341dc16b293c57e011f92b9bd3a0416d954b82202c6f9e9ffaf5ff4ae3f8
+scriptHash: 632b1e3b932538e697de8de9cf8ff649936a8c6639677c443ff824d387cfc455
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T08:46:34.429Z
+endedAt: 2026-12-23T08:46:46.956Z
+result: pass
+output: |-
+  The insert: 200
+  The commit, 12 seconds later: 404
+  Stored bookings: 0

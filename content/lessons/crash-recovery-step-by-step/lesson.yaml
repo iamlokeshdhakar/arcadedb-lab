@@ -1,0 +1,48 @@
+id: crash-recovery-step-by-step
+title: "Crash recovery step by step"
+audience: advanced
+status: published
+prerequisites: [durability-levels]
+outcomes:
+  - "Order the recovery steps and say what starts them"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-8, ST-9]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-killed-server-loses-nothing-answered,
+    the-lock-file-starts-the-recovery,
+    the-replay-goes-by-versions,
+    a-damaged-log-is-set-aside,
+    a-stopped-replay-says-so,
+  ]
+examples: [killed-while-it-writes]
+question: "A server was killed. What happens at the next start?"
+limits:
+  - "The numbers come from one run on one machine. A single test can show a fault, but it can’t prove that there is none."
+  - "If the lock file is there but no log file, ArcadeDB says that it found none, and then “completed”. That is normal if nothing was written in the last minute before the crash. If somebody deleted the log files, what was only in them is lost."
+furtherReading: []
+selfCheck:
+  - question: "After a crash, somebody deletes `database.lck` so that the server “starts cleanly”. What is the danger?"
+    options:
+      - text: "None, it is only a lock"
+        explanation: "It is also the sign of an unfinished stop."
+      - text: "The server doesn’t start any more"
+        explanation: "It does start, but without the recovery."
+      - text: "The recovery doesn’t start"
+        correct: true
+        explanation: "The lock file is what tells ArcadeDB that the log is still needed."
+  - question: "An entry of the log has the same version as the page in the file. Why write it again?"
+    options:
+      - text: "The version in the file may be wrong"
+        explanation: "The version is right. It is the rest of the page that may be missing."
+      - text: "The page may be only half written"
+        correct: true
+        explanation: "Writing the same bytes again repairs it, and changes nothing if it was fine."
+      - text: "It isn’t needed, but it does no harm"
+        explanation: "It has a purpose: the page may be only half written."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,9 @@
+id: docs-ha-504
+kind: docs
+title: "HA, outcome unknown"
+verifies: "That 504 means nobody knows, and what to do"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "783-787"
+contains: "A write can also end in an outcome nobody knows"

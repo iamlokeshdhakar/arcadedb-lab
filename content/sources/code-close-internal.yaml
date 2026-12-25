@@ -1,0 +1,9 @@
+id: code-close-internal
+kind: source-code
+title: "LocalDatabase.java, closeInternal"
+verifies: "What happens at a normal close"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "4950"
+contains: "private void closeUnderWriteLock(final boolean drop) {"

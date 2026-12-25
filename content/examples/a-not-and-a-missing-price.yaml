@@ -1,0 +1,9 @@
+id: a-not-and-a-missing-price
+title: "Not above 50"
+language: sql
+after: upper-or-lower-case
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE NOT (price > 50) ORDER BY title;
+expected: |
+  [{ "title": "Fort" }]

@@ -1,0 +1,12 @@
+id: one-connection-or-many
+title: "2,000 small queries, one after the other"
+language: steps
+script: one-connection-or-many
+statement: |
+  Send 2,000 lookups by key, each over a new connection.
+  Send them again over one connection that stays open.
+  Repeat it three times and take the middle value.
+measured: true
+expected: |
+  A new connection for each query: … ms for each query
+  One connection, kept open: … ms for each query

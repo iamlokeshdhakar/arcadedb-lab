@@ -1,0 +1,7 @@
+id: lists-grow-in-pieces
+statement: "The list of a vertex grows in pieces. By default, the first has 64 bytes, and each new one is twice as large, up to 8,192 bytes."
+evidence:
+  - { level: tested, run: edge-lists-grow, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-first-chunk, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-chunk-doubles, checkedOn: 2026-12-23 }
+docsDisagree: false

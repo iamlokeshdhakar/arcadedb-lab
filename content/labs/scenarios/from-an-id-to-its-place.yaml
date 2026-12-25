@@ -1,0 +1,40 @@
+id: from-an-id-to-its-place
+lab: storage-explorer
+order: 2
+group: Files and pages
+title: From an id to its place
+goal: "What does an id like #1:1 say, and does it stay when the record grows or goes?"
+seed:
+  - statement: CREATE DOCUMENT TYPE Note BUCKETS 1
+  - statement: INSERT INTO Note SET title = 'Milk', body = 'Two bottles'
+  - statement: INSERT INTO Note SET title = 'Bread', body = 'The dark one'
+  - statement: INSERT INTO Note SET title = 'Eggs', body = 'Ten'
+steps:
+  - title: Read one
+    text: Find the id of the note about bread in the answer. Then find the same id on the page.
+    statement: SELECT @rid, title, body FROM Note WHERE title = 'Bread'
+    look: { bucket: Note_0 }
+    note: "`#1:1` means bucket 1, place 1. Places count from 0. With an id, ArcadeDB goes straight to the page and the place, without a search. Links and edges use this too."
+    expect: { rows: 1, contains: ["#1:1"] }
+  - title: Make it longer
+    text: The note about bread gets a longer text.
+    statement: UPDATE Note SET body = 'The dark one with the seeds' WHERE title = 'Bread'
+    look: { bucket: Note_0 }
+    predict:
+      question: Does its id change?
+      options: ["Yes", "No"]
+      answer: "No"
+    note: "It is still `#1:1`, though it grew from 32 to 47 bytes. ArcadeDB made the room inside the page. So a link to a record stays right when the record grows."
+    expect: { contains: ['"count":1'] }
+  - title: Delete it
+    text: The note goes. Look at its place on the page, and at the size of the file.
+    statement: DELETE FROM Note WHERE title = 'Bread'
+    look: { bucket: Note_0 }
+    predict:
+      question: Does the file get smaller?
+      options: ["Yes", "No"]
+      answer: "No"
+    note: The place is free, and a new record can take it, together with the id. The file keeps its 65,536 bytes. Deleting makes room for new records, not on the disk.
+    expect: { contains: ['"count":1'] }
+lessons: [inside-a-page-records-encoding-and-overflow, insert-update-and-delete-traced-to-disk]
+basis: [ST-2, ST-4]

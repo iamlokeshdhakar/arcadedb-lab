@@ -1,0 +1,6 @@
+id: one-leader-takes-the-writes
+statement: "A cluster has one leader. It puts every change into the right order. The others, the followers, copy it and answer reads. You can send any request to any node."
+evidence:
+  - { level: tested, run: one-gone-two-gone, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-roles, checkedOn: 2026-12-23 }
+docsDisagree: false

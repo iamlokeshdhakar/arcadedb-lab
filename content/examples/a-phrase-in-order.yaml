@@ -1,0 +1,16 @@
+id: a-phrase-in-order
+title: "Words in this order"
+language: sql
+after: an-analyzer-for-english
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Phrase;
+  CREATE PROPERTY Phrase.text STRING;
+  CREATE INDEX ON Phrase (text) FULL_TEXT;
+  INSERT INTO Phrase SET text = 'A quiet beach';
+  INSERT INTO Phrase SET text = 'A beach, seldom quiet';
+statement: |
+  SELECT text FROM Phrase WHERE SEARCH_INDEX('Phrase[text]', '"quiet beach"')
+  ORDER BY text;
+expected: |
+  [{ "text": "A quiet beach" }]

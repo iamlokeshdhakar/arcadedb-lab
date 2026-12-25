@@ -1,0 +1,24 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: sign-in-to-studio
+writtenBy: example-harness
+example: sign-in-to-studio
+exampleHash: 1a5b63364d2cf10bbfdd03275bb3a92f162c3dd7d4ee49194c92af31c49d050d
+scriptHash: db1c43df61b5a4555e2ccedcf99040455e67583457bf6ccd1abae0249a3cefd9
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:06:46.523Z
+endedAt: 2026-12-23T07:06:48.620Z
+result: pass
+output: Query, Database, Server, Profiler, Security, Cluster, API, Info, Support, Sponsor, Settings, Logout

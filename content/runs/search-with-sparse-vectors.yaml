@@ -1,0 +1,33 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: search-with-sparse-vectors
+writtenBy: example-harness
+example: search-with-sparse-vectors
+exampleHash: 411d91c37c7cd310a0472f2c164e487d7c6a8e4fd55fc70784111a1a0f1e32ed
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:25:19.252Z
+endedAt: 2026-12-23T09:25:19.321Z
+result: pass
+output: |-
+  [
+    {
+      "title": "Night train",
+      "score": 0.82
+    },
+    {
+      "title": "Tea in Pune",
+      "score": 0.17999999
+    }
+  ]

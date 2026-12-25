@@ -1,0 +1,10 @@
+id: a-word-is-no-number
+title: "A word for the seats"
+language: sql
+after: text-became-a-number
+database: Travel
+statement: |
+  INSERT INTO Trip SET title = 'Pune', seats = 'many';
+outcome: error
+expected: |
+  Cannot convert type 'class java.lang.String' to 'INTEGER' found in property 'seats' -> For input string: "many"

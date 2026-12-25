@@ -1,0 +1,7 @@
+id: the-chart-builds-a-cluster
+statement: "The official chart gives each server a disk of its own. With `replicaCount: 3`, it also builds the cluster, with the list of nodes and everything."
+evidence:
+  - { level: documented, source: docs-k8s-chart, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-k8s-three, checkedOn: 2026-12-23 }
+  - { level: documented, source: chart-replicas, checkedOn: 2026-12-23 }
+docsDisagree: false

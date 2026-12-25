@@ -1,0 +1,15 @@
+id: java-tries-three-times
+title: "How often does it try?"
+language: java
+statement: |
+  AtomicInteger tries = new AtomicInteger();
+  try {
+    db.transaction(() -> {
+      tries.incrementAndGet();
+      throw new ConcurrentModificationException("somebody was faster");
+    });
+  } catch (ConcurrentModificationException e) {
+    System.out.println("Gave up after " + tries + " tries");
+  }
+expected: |
+  Gave up after 3 tries

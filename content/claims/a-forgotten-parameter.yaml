@@ -1,0 +1,5 @@
+id: a-forgotten-parameter
+statement: "ArcadeDB refuses a statement if a parameter is missing."
+evidence:
+  - { level: tested, run: a-forgotten-parameter-new, checkedOn: 2026-12-23 }
+docsDisagree: false

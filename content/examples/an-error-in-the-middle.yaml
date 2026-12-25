@@ -1,0 +1,17 @@
+id: an-error-in-the-middle
+title: "One transaction, three requests, one mistake"
+language: steps
+script: an-error-in-the-middle
+statement: |
+  A UNIQUE index keeps each seat from being stored twice.
+  Begin a transaction over HTTP.
+  Insert seat 1. Insert seat 1 again. Insert seat 2.
+  Look from outside which seats are stored.
+  Commit, and look again.
+expected: |
+  Insert seat 1: 200
+  Insert seat 1: 409
+  Insert seat 2: 404
+  Stored before the commit: nothing
+  Commit: 404
+  Stored after it: nothing

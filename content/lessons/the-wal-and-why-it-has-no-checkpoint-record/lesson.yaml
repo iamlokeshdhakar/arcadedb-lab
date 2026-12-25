@@ -1,0 +1,42 @@
+id: the-wal-and-why-it-has-no-checkpoint-record
+title: "The WAL, and why it has no checkpoint record"
+audience: advanced
+status: published
+prerequisites: [the-page-cache-and-flushing, transactions-in-brief]
+outcomes:
+  - "Read the fields of a WAL record"
+  - "Say what bounds recovery work instead"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-6, ST-8]
+  needsResearch: false
+  generalTheory: false
+claims: [the-log-holds-changed-bytes, a-log-file-goes-when-its-pages-are-safe, an-idle-log-goes-too]
+examples: [what-the-log-holds]
+question: "What does the log hold, and what keeps it from growing without end?"
+limits:
+  - "Several log files can be in use at once, one per processor core at most by default. 64 MB is the size at which a file is replaced, not a limit for all of them."
+  - "Some writes leave the log out, and a crash can’t be repaired for them. The address `/batch` does so unless you add `wal=true`. The setting `arcadedb.txWAL` and a Java program can do it too."
+furtherReading: []
+selfCheck:
+  - question: "A `.wal` file is a day old and only 2 KB. Can you delete it to clean up?"
+    options:
+      - text: "No, never"
+        correct: true
+        explanation: "ArcadeDB removes it when nothing needs it any more."
+      - text: "Yes, the data is in the bucket files by now"
+        explanation: "You can’t know that from the outside."
+      - text: "Yes, once you have a backup"
+        explanation: "The backup is a copy. The database itself may still need this file."
+  - question: "What does the log hold after a transaction was rolled back?"
+    options:
+      - text: "An entry that says “rollback”"
+        explanation: "There is no such entry. The log has only commits."
+      - text: "Its changes and a note to undo them"
+        explanation: "Some databases do that. ArcadeDB doesn’t."
+      - text: "Nothing of it"
+        correct: true
+        explanation: "Only a commit writes into the log. A new property name is the one exception, because it was committed on its own."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

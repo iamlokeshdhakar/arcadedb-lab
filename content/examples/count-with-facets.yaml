@@ -1,0 +1,12 @@
+id: count-with-facets
+title: "One row, and the counts of all matches"
+language: steps
+script: count-with-facets
+statement: |
+  INSERT INTO Car (brand, seats) VALUES ('Tata', 5), ('Tata', 7), ('Mahindra', 5), ('Tata', 5)
+  SELECT brand, seats FROM Car WHERE seats = 5 FACETS brand TERMS LIMIT 1
+expected: |
+  Rows: [{"brand":"Tata","seats":5}]
+  Tata: 2
+  Mahindra: 1
+  Counted from: index

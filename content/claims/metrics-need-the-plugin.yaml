@@ -1,0 +1,9 @@
+id: metrics-need-the-plugin
+statement: "The page for Prometheus is there only when you name the plugin at the start."
+evidence:
+  - { level: tested, run: ask-for-the-metrics, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-prometheus-plugin, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "The page about monitoring says that the plugin starts by itself. The page about the server says that you have to add it."
+  codeShows: "Without the plugin in the settings, /prometheus answered 404 on a fresh installation. With it, the page was there."

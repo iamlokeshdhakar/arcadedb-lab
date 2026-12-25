@@ -1,0 +1,7 @@
+id: verify-compares-the-copies
+statement: "`cluster/verify`, sent to the leader, compares the files of all nodes. `ALL_CONSISTENT` means that every node was reached and all copies are equal. A follower only tells you about its own files."
+evidence:
+  - { level: tested, run: away-and-back, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-leader-that-sleeps, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-verify, checkedOn: 2026-12-23 }
+docsDisagree: false

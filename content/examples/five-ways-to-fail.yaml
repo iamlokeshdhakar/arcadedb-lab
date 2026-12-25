@@ -1,0 +1,17 @@
+id: five-ways-to-fail
+title: "Five mistakes, five numbers"
+language: bash
+after: rows-as-a-stream
+statement: |
+  status() { ask "$@" -o /dev/null -w "$1: %{http_code}"; }
+  status query/Cafe '{ "language": "sql", "command": "SELEC" }'
+  status query/Cafe '{ "language": "sql", "command": "SELECT 1" }' -u root:wrong
+  status query/Caffe '{ "language": "sql", "command": "SELECT 1" }'
+  status command/Cafe '{ "language": "sql", "command": "INSERT INTO Purchase SET nr = 1" }'
+  status commit/Cafe '' -H 'arcadedb-session-id: AS-old'
+expected: |
+  query/Cafe: 400
+  query/Cafe: 401
+  query/Caffe: 404
+  command/Cafe: 409
+  commit/Cafe: 404

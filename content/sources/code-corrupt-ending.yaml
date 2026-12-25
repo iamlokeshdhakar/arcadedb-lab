@@ -1,0 +1,9 @@
+id: code-corrupt-ending
+kind: source-code
+title: "TransactionManager.java, a damaged log"
+verifies: "That a damaged log file gets a new name instead of being deleted"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/TransactionManager.java
+lines: "1565"
+contains: 'walFile.getName() + ".corrupt"'

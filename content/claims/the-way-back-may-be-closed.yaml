@@ -1,0 +1,5 @@
+id: the-way-back-may-be-closed
+statement: "Within the same month, such as 26.12.1 and 26.12.2, a database can go up and down. To an older month, there is no promise."
+evidence:
+  - { level: documented, source: docs-versions-and-files, checkedOn: 2026-12-23 }
+docsDisagree: false

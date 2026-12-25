@@ -1,0 +1,9 @@
+id: docs-one-bucket-query
+kind: docs
+title: "Basic concepts, one bucket per period"
+verifies: "That one bucket can be read without the others"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "158-166"
+contains: "You can also query specific records from a single bucket."

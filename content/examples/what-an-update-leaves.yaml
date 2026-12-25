@@ -1,0 +1,14 @@
+id: what-an-update-leaves
+title: "Look for an older, longer value"
+language: steps
+script: what-an-update-leaves
+statement: |
+  INSERT INTO Guest SET name = 'Asha'
+  INSERT INTO Guest SET name = 'Begum Fatima Zubeida'
+  UPDATE Guest SET name = 'x' WHERE name = 'Begum Fatima Zubeida'
+  DELETE FROM Guest WHERE name = 'x'
+  Stop the server normally and search its files for “Zubeida”.
+  Run CHECK DATABASE COMPRESS, stop again and search once more.
+expected: |
+  After the delete and a normal stop: Guest_0.1.65536.v0.bucket
+  After CHECK DATABASE COMPRESS: none

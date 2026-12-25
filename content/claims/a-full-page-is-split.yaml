@@ -1,0 +1,7 @@
+id: a-full-page-is-split
+statement: "When a page of a hash index is full, only this page is split in two. If the directory is too small for that, it doubles."
+evidence:
+  - { level: source-verified, source: code-hash-split, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-hash-double, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-hash-index, checkedOn: 2026-12-23 }
+docsDisagree: false

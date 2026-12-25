@@ -1,0 +1,10 @@
+id: connect-cluster-lets-a-node-in
+statement: "`connect cluster`, sent to a node of the cluster, lets a new node in. The new node gets all databases from the others."
+evidence:
+  - { level: tested, run: add-a-fourth-node, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-add-peer-address, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-add-peer-example, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "The request POST /api/v1/cluster/peer takes an address with both ports, such as 10.0.0.4:2434:2480."
+  codeShows: "The request uses the address as it is. With both ports in it, it was refused with “nothing answered at its Raft address”. The command connect cluster splits the entry correctly."

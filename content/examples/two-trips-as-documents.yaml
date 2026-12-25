@@ -1,0 +1,31 @@
+id: two-trips-as-documents
+title: "Two trips, each in one record"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Trip;
+  INSERT INTO Trip CONTENT { "title": "Two cities", "traveller": { "name": "Asha", "home": "Mumbai" }, "stops": [ { "city": "Pune", "nights": 2 }, { "city": "Goa", "nights": 3 } ] };
+  INSERT INTO Trip CONTENT { "title": "Hills", "traveller": { "name": "Ben" }, "stops": [ { "city": "Manali", "nights": 4 } ] };
+statement: |
+  SELECT title, traveller, stops FROM Trip;
+expected: |
+  [
+    {
+      "title": "Two cities",
+      "traveller": {
+        "name": "Asha",
+        "home": "Mumbai"
+      },
+      "stops": [
+        {
+          "city": "Pune",
+          "nights": 2
+        },
+        {
+          "city": "Goa",
+          "nights": 3
+        }
+      ]
+    },
+    { "title": "Hills", "traveller": {"name": "Ben"}, "stops": [{"city": "Manali", "nights": 4}] }
+  ]

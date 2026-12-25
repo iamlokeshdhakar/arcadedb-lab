@@ -1,0 +1,41 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-damaged-record
+writtenBy: example-harness
+example: a-damaged-record
+exampleHash: 21ce7575c8401e1f4baeb2a27a0d8bfd7cff047d078320a3c5af0736ccf8b9e4
+scriptHash: b3108a90059906d2c64e1f47cde2c5c64daf264ce9a1162a26dc2e75569796e5
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:06:36.567Z
+endedAt: 2026-12-23T09:06:39.448Z
+result: pass
+output: >-
+  SELECT name FROM City: Goa, Pune, Leh, Agra
+
+  CHECK DATABASE: 0 errors
+
+  Now the file is damaged.
+
+  SELECT name FROM City: Goa, null, Agra
+
+  CHECK DATABASE: 2 errors
+    invalid record offset 70000 in page for record #1:1
+    record #1:2 cannot be decoded (Error on deserialize record. It may be corrupted (headerEndOffset=-1 at position 1, buffer size=13)): restore it from its source
+  CHECK DATABASE FIX: 2 errors, deleted #1:1
+    invalid record offset 70000 in page for record #1:1
+    record #1:2 cannot be decoded (Error on deserialize record. It may be corrupted (headerEndOffset=-1 at position 1, buffer size=13)): restore it from its source
+  CHECK DATABASE: 1 errors
+    record #1:2 cannot be decoded (Error on deserialize record. It may be corrupted (headerEndOffset=-1 at position 1, buffer size=13)): restore it from its source
+  SELECT name FROM City: Goa, null, Agra

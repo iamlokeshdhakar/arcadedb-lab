@@ -1,0 +1,56 @@
+id: postgresql-and-bolt
+title: "PostgreSQL and Bolt"
+audience: intermediate
+status: published
+prerequisites: [start-stop-and-manage-databases-on-a-server, parameters, opencypher]
+outcomes:
+  - "Connect a PostgreSQL client and a Neo4j driver, and know what they can’t do"
+labs: []
+basis:
+  findings: [SV-2]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    curly-brackets-change-the-language,
+    postgres-is-only-the-door,
+    bolt-takes-cypher-only,
+    neo4j-drivers-are-tested,
+  ]
+examples:
+  [
+    a-server-with-postgresql,
+    psql-reads,
+    psql-in-cypher,
+    psql-is-not-postgresql,
+    ask-over-bolt,
+    the-neo4j-driver,
+  ]
+question: "How do tools for PostgreSQL and Neo4j connect to ArcadeDB?"
+limits:
+  - "Both send data without encryption unless you turn on TLS for them. [TLS, network limits and risky features](/learn/production/tls-network-limits-and-risky-features) shows how."
+  - "Over PostgreSQL, an answer has a size limit of its own, `arcadedb.postgres.queryMaxRows`."
+  - "Over Bolt, very exact numbers of the type `DECIMAL` arrive as ordinary floating-point numbers."
+furtherReading: [docs-bolt-limits, docs-pg-max-rows, docs-bolt-javascript]
+selfCheck:
+  - question: "A report tool connects over PostgreSQL. It builds joins on its own. What will happen?"
+    options:
+      - text: "The joins are refused"
+        correct: true
+        explanation: "ArcadeDB SQL has no JOIN. You need a tool that takes your own statements."
+      - text: "It works, because the protocol is PostgreSQL’s"
+        explanation: "The protocol only carries the text. ArcadeDB reads it."
+      - text: "The tool can’t sign in"
+        explanation: "It can. The login works as usual. It is the SQL that differs."
+  - question: "You turned on the Bolt plugin, and a colleague can connect from another office. Why?"
+    options:
+      - text: "Bolt has no password"
+        explanation: "It has. The login is the same as for HTTP."
+      - text: "Bolt uses the port of HTTP"
+        explanation: "It has a port of its own, 7687, and you have just opened it."
+      - text: "The port is open to others"
+        correct: true
+        explanation: "Set arcadedb.bolt.host, or close the port in the firewall."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

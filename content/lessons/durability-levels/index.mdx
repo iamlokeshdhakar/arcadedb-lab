@@ -1,0 +1,58 @@
+## “Booked”, and then the power fails.
+
+Asha books a seat and reads “confirmed”. A second later, the power fails. Is her booking still there? One setting decides that.
+
+A commit writes the log. But “written” can mean two things: the operating system has it, or the disk has it. The setting `arcadedb.txWalFlush` says what a commit waits for:
+
+<Claim id="three-levels-of-flushing" />
+
+## Two kinds of bad days.
+
+| What happens                               | `0`                                       | `1` or `2`                        |
+| ------------------------------------------ | ----------------------------------------- | --------------------------------- |
+| **The server process is killed**           | No answered commit is lost                | No answered commit is lost        |
+| **The power fails, or the system crashes** | Commits can be lost, files can be damaged | The log has every answered commit |
+| **The disk breaks**                        | Everything on it is lost                  | Everything on it is lost          |
+
+Don’t confuse the first two rows. If only the process dies, the operating system still has the log and writes it. If the computer goes down, whatever was in memory is gone.
+
+We tested the first row at level 0, by killing the server, in <LessonLink id="crash-recovery-step-by-step" />. **We did not test a power failure.** The second row is what the docs say.
+
+The third row is the reason for backups. No level replaces them.
+
+## Why “damaged”, and not only “lost”?
+
+<Claim id="a-power-failure-can-damage" />
+
+The operating system writes in the order that suits it. Without being forced, a data page can reach the disk before the log does.
+
+## Which one do you have?
+
+Ask with `SELECT settings FROM schema:database`, and look for `arcadedb.txWalFlush`. We did that four times:
+
+<Example id="which-level-is-on" />
+
+A new server says `0`, and that means:
+
+<Claim id="a-commit-does-not-wait-for-the-disk" />
+
+There are two ways to level 1, for the whole server or for one database:
+
+<Claim id="production-mode-sets-level-one" />
+
+<Claim id="a-database-keeps-its-level" />
+
+## Which one should you take?
+
+- **Data that you can’t get back:** `1`. Start the server with `-Darcadedb.server.mode=production`, or set the level yourself. Production mode also switches Studio off.
+- **A test, or an import that you can repeat:** `0` is fine.
+- **`2`:** there is hardly a reason for it.
+
+<Claim id="level-two-adds-nothing" />
+
+The price of `1` is time, because every commit waits for the disk. Two things help: more work in one transaction, and commits that share a trip. <LessonLink id="inside-a-commit-with-group-commit" /> shows both.
+
+<Insight>
+  A new server runs with level 0. If your data matters and nobody has changed that, this is the first setting
+  to look at.
+</Insight>

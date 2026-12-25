@@ -1,0 +1,173 @@
+{
+  "scenario": "nobody-sees-it-yet",
+  "hash": "70e84d77c437fa95828fee93269f5c0797061a9629b3f5449c72ac651e74213b",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Mug",
+            "price": 10
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Lamp",
+            "price": 40
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Mug",
+            "price": 10
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Lamp",
+            "price": 40
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "name": "Mug",
+          "price": 10
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Mug",
+            "price": 10
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Lamp",
+            "price": 40
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Mug",
+            "price": 8
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Lamp",
+            "price": 40
+          }
+        ],
+        "open": []
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "name": "Mug",
+          "price": 8
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Mug",
+            "price": 8
+          },
+          {
+            "@rid": "#1:1",
+            "@type": "Item",
+            "@cat": "d",
+            "name": "Lamp",
+            "price": 40
+          }
+        ],
+        "open": []
+      }
+    }
+  ],
+  "graph": null
+}

@@ -1,0 +1,11 @@
+id: rebuild-while-others-work
+title: "Who has to wait during a rebuild"
+language: steps
+script: rebuild-while-others-work
+statement: |
+  Insert 400,000 readings with an index on n, and start REBUILD INDEX `Reading[n]`.
+  While it runs, one client reads another type, one writes into it, and one searches for a reading.
+expected: |
+  Reading another type: went on
+  Writing another type: went on
+  Searching with the index itself: went on

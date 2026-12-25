@@ -1,0 +1,9 @@
+id: docs-ha-409
+kind: docs
+title: "HA, committed remotely"
+verifies: "That 409 means the write is stored and must not be sent again"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "776-778"
+contains: "When a write is forwarded from a replica to the leader (or issued directly to the leader)"

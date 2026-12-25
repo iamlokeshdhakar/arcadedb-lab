@@ -1,0 +1,9 @@
+id: code-gate-after-login
+kind: source-code
+title: "DatabaseAbstractHandler.java, the place in line"
+verifies: "That a request over HTTP gets its place in line when it is about to run"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/http/handler/DatabaseAbstractHandler.java
+lines: "292"
+contains: "admit(exchange)"

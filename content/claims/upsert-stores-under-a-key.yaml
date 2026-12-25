@@ -1,0 +1,6 @@
+id: upsert-stores-under-a-key
+statement: "`UPSERT` changes the record with that key, or creates it if there is none."
+evidence:
+  - { level: tested, run: store-under-a-key, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-update-clauses, checkedOn: 2026-12-23 }
+docsDisagree: false

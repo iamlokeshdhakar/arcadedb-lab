@@ -1,0 +1,6 @@
+id: the-list-of-types-waits-for-you
+statement: "The list of types on the Database tab does not notice a new type by itself. The round arrows read it again."
+evidence:
+  - { level: tested, run: look-around-in-studio, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-list-of-types, checkedOn: 2026-12-23 }
+docsDisagree: false

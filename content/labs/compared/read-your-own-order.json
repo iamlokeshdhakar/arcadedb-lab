@@ -1,0 +1,38 @@
+{
+  "scenario": "read-your-own-order",
+  "hash": "b63c54c27fc32c5a8b77f4a756fd250a1e2e4facaa6ecef590ffe3ecbaf1bdeb",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in containers made for the test",
+  "comparedOn": "2026-12-23",
+  "answers": [
+    {
+      "status": 200,
+      "seconds": 0
+    },
+    {
+      "status": 200,
+      "seconds": 0,
+      "missed": 7
+    },
+    {
+      "status": 200,
+      "seconds": 0,
+      "orders": [1, 2]
+    },
+    null,
+    {
+      "status": 200,
+      "seconds": 0
+    },
+    {
+      "status": 200,
+      "seconds": 10,
+      "orders": [1, 2]
+    },
+    {
+      "status": 503,
+      "seconds": 10
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+## Two classes, two jobs.
+
+- **`LocalBucket`** knows what is on a page: places, records, pieces.
+- **`PageManager`** knows where a page is: in memory, on its way, or in the file.
+
+A bucket never opens a file by itself. It asks for a page and gets one.
+
+## Reading `#1:4097`.
+
+1. <SourceLink id="code-get-record">getRecordInternal</SourceLink> gets the record id. It divides the position
+   by the number of places per page, as you did by hand in
+   <LessonLink id="inside-a-page-records-encoding-and-overflow" />.
+2. It asks its transaction for the page. The transaction looks at its own copies first.
+3. If it has none, <SourceLink id="code-cached-page">getCachedPage</SourceLink> looks in the cache.
+4. If the page isn’t there either, <SourceLink id="code-load-page">loadPage</SourceLink> looks among the pages that are still to be written, and last in the file.
+5. <SourceLink id="code-slot-lookup">getRecordPositionInPage</SourceLink> reads the list of places and finds
+   the byte.
+6. Back in step 1, the number in front of the record decides: an ordinary record, a pointer, or the first of several pieces.
+
+<Claim id="the-position-gives-the-page" />
+
+## Writing a record.
+
+1. <SourceLink id="code-create-record">createRecordInternal</SourceLink> turns the record into bytes.
+2. <SourceLink id="code-find-space">findAvailableSpace</SourceLink> looks for a page with room, and for a free
+   place on it. If it finds none, a new page is added.
+3. <SourceLink id="code-page-to-modify">getPageToModify</SourceLink> gives the transaction a copy of that
+   page.
+4. The bytes go into the copy. Nobody else has seen anything yet.
+
+<Claim id="a-change-is-made-on-a-copy" />
+
+## From memory to the file.
+
+After the commit, <SourceLink id="code-publish-pages">publishPages</SourceLink> puts the new pages into the cache and into a queue. <SourceLink id="code-flush-run">run</SourceLink> in `PageManagerFlushThread` empties the queue, all day long.
+
+If the cache is full, <SourceLink id="code-evict-pages">evictOldestPages</SourceLink> makes room.
+
+<Claim id="one-thread-writes-the-pages" />
+
+## Try it.
+
+Open `LocalBucket` at the very top. The long comment describes the layout of a page. Then look for `FIRST_CHUNK` and `NEXT_CHUNK`: these are the marks −2 and −3 for the pieces of a large record.
+
+But trust the code more than the comment. The comment says that the version of a page takes 8 bytes. The code reads 4.
+
+<Insight>
+  A record’s way is always the same: record id, page, place, bytes. `LocalBucket` does the arithmetic, and
+  `PageManager` brings the page.
+</Insight>

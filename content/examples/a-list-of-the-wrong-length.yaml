@@ -1,0 +1,10 @@
+id: a-list-of-the-wrong-length
+title: "A list with two numbers"
+language: sql
+after: compare-with-every-photo
+database: Travel
+statement: |
+  INSERT INTO Photo SET title = 'Too short', features = [1.0, 2.0];
+outcome: error
+expected: |
+  Vector dimension does not match index dimension 3: got float[] of length 2

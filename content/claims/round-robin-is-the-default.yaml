@@ -1,0 +1,7 @@
+id: round-robin-is-the-default
+statement: "By default, new records go to the buckets in turn. This is called round-robin."
+evidence:
+  - { level: tested, run: one-after-the-other, checkedOn: 2026-12-23 }
+  - { level: tested, run: ask-for-the-strategy, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-strategies, checkedOn: 2026-12-23 }
+docsDisagree: false

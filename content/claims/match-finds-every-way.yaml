@@ -1,0 +1,6 @@
+id: match-finds-every-way
+statement: "`MATCH` returns one row for each way in which the pattern fits."
+evidence:
+  - { level: tested, run: a-first-pattern, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-longer-pattern, checkedOn: 2026-12-23 }
+docsDisagree: false

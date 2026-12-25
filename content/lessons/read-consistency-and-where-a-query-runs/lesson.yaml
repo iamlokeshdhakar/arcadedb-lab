@@ -1,0 +1,48 @@
+id: read-consistency-and-where-a-query-runs
+title: "Read consistency, and where a query runs"
+audience: advanced
+status: published
+prerequisites: [a-replicated-write-its-quorum-and-its-outcomes]
+outcomes:
+  - "Read your own writes on every node"
+labs: [{ lab: cluster-simulator }]
+basis:
+  findings: [HA-3, HA-5]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-follower-can-be-a-moment-behind,
+    the-bookmark-closes-the-gap,
+    no-bookmark-no-promise,
+    linearizable-asks-the-leader,
+    a-lonely-node-refuses-linearizable,
+  ]
+examples: [read-after-a-write, a-node-on-its-own]
+question: "Why is the record that you have just written not there?"
+limits:
+  - "Leader and follower ran on one computer. With a real network between them, a follower can be further behind."
+  - "The two headers belong to HTTP. How other drivers do it was not tested here."
+furtherReading: []
+selfCheck:
+  - question: "You store a comment and reload the page. It is missing now and then. What helps?"
+    options:
+      - text: "Set the level to read_your_writes"
+        explanation: "It is the default already. Without a bookmark it changes nothing."
+      - text: "Send the write to the leader"
+        explanation: "Every write goes to the leader anyway. It is the read that comes too early."
+      - text: "Send the bookmark with the read"
+        correct: true
+        explanation: "The node waits until it has the comment."
+  - question: "Where does linearizable cost almost nothing?"
+    options:
+      - text: "On a follower"
+        explanation: "On a quiet cluster it waited for some seconds."
+      - text: "On the leader"
+        correct: true
+        explanation: "It was as fast as a normal read there."
+      - text: "On a node that has lost the others"
+        explanation: "There, it is refused with 503."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

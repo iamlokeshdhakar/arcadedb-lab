@@ -1,0 +1,10 @@
+id: a-pattern-with-a-not
+title: "Who isn’t known by anyone?"
+language: sql
+after: a-pattern-with-a-condition
+database: Travel
+statement: |
+  MATCH {type: Person, as: a}, NOT {as: a} <-Knows- {}
+  RETURN a.name AS person;
+expected: |
+  [{ "person": "Asha" }]

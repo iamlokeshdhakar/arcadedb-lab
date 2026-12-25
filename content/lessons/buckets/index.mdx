@@ -1,0 +1,61 @@
+## A type is a name. A bucket is a file.
+
+You work with types, and most of the time that is enough. But the records have to lie somewhere, and that place is a **bucket**: a file on the disk. You meet it when you read a record id, and when many programs write at once.
+
+A type has one bucket unless you ask for more. This one asks for three:
+
+<Example id="a-type-with-three-buckets" />
+
+Six cities went in one after the other. Look at the first number of each `@rid`: `1`, `2` or `3`. That is the bucket. The cities were dealt out like cards: one to each bucket, then from the start again.
+
+The database can also list its buckets:
+
+<Example id="the-buckets-of-a-type" />
+
+<Claim id="a-type-reads-all-its-buckets" />
+
+<Diagram
+  title="One type, three files"
+  kind="simplified"
+  description="The type City stands above three buckets, City_0, City_1 and City_2. Each bucket is one file with two of the six cities."
+>
+  <Layers
+    rows={[
+      { label: "The type", boxes: [{ text: "City", tone: "strong" }] },
+      {
+        label: "Its buckets, one file each",
+        boxes: [
+          { text: "City_0", note: "Agra, Kochi" },
+          { text: "City_1", note: "Delhi, Pune" },
+          { text: "City_2", note: "Goa, Surat" },
+        ],
+      },
+    ]}
+  />
+</Diagram>
+
+It doesn’t work the other way round. Two types never share a file:
+
+<Claim id="a-bucket-belongs-to-one-type" />
+
+## Why have more than one?
+
+There are two reasons:
+
+- **Many writers at once.** Programs that write to different files don’t have to wait for each other. That is the usual reason.
+- **Reading less.** If a query needs only one bucket, ArcadeDB can skip the others. The lesson <LessonLink id="bucket-selection-strategies" /> shows how.
+
+More buckets are also more files, and each index gets more parts. Start with one. You can add a bucket later.
+
+## Read only one of them.
+
+A query on the type reads all three files. When you want just one, name it:
+
+<Example id="read-one-bucket" />
+
+<Claim id="one-bucket-can-be-read-alone" />
+
+<Insight>
+  A type is the name you use. A bucket is the file where the records are. One type can have several buckets,
+  but a bucket has only one type.
+</Insight>

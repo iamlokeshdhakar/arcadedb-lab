@@ -1,0 +1,13 @@
+id: close-enough
+title: "How many of the ten nearest are found"
+language: steps
+script: close-enough
+statement: |
+  Insert 10,000 records with 32 random values each, and index them with LSM_VECTOR.
+  Run REBUILD INDEX, so that the graph holds all of them.
+  Ask 50 times for the ten nearest with vector.neighbors, and compare with the exact answer.
+  Do that with efSearch 10, 50 and 200.
+expected: |
+  efSearch 10: 6… % of the ten nearest found
+  efSearch 50: 9… % of the ten nearest found
+  efSearch 200: … % of the ten nearest found

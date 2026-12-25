@@ -1,0 +1,6 @@
+id: a-score-orders-the-matches
+statement: "Each match has a `$score`. Rare words, repeated words and short texts raise it."
+evidence:
+  - { level: tested, run: the-best-review-first, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-bm25, checkedOn: 2026-12-23 }
+docsDisagree: false

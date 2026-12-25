@@ -1,0 +1,7 @@
+id: cypher-plans-by-cost
+statement: "For many patterns, the Cypher planner compares estimated costs. It guesses how many records fit, and it prefers a start with an index."
+evidence:
+  - { level: tested, run: a-cypher-plan, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-cypher-costs, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-cypher-anchor, checkedOn: 2026-12-23 }
+docsDisagree: false

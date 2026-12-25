@@ -1,0 +1,24 @@
+id: properties-with-a-type
+title: "Four properties with a type"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Trip;
+  CREATE PROPERTY Trip.title STRING;
+  CREATE PROPERTY Trip.seats INTEGER;
+  CREATE PROPERTY Trip.day DATE;
+  CREATE PROPERTY Trip.price DECIMAL;
+statement: |
+  INSERT INTO Trip SET title = 'Goa', seats = '12', day = '2026-01-15', price = 99.50;
+expected: |
+  [
+    {
+      "@rid": "#1:0",
+      "@type": "Trip",
+      "@cat": "d",
+      "title": "Goa",
+      "seats": 12,
+      "day": "2026-01-15",
+      "price": 99.5
+    }
+  ]

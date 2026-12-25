@@ -1,0 +1,54 @@
+id: write-speed-batches-and-bulk-loading
+title: "Write speed, batches and bulk loading"
+audience: advanced
+status: published
+prerequisites:
+  [
+    find-and-fix-a-bottleneck,
+    inside-a-commit-with-group-commit,
+    how-a-vertex-stores-its-edges-and-how-the-lists-grow,
+  ]
+outcomes:
+  - "Choose a batch size by measuring"
+  - "Load many records without losing the overview"
+labs: [{ lab: performance-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    larger-commits-write-more,
+    many-clients-share-the-disk,
+    batch-is-the-fast-way,
+    batch-has-no-log-by-default,
+    a-broken-load-can-stay-half-done,
+  ]
+examples: [rows-in-one-commit, many-writers, a-small-batch, load-a-graph]
+question: "How do you get a lot of data in quickly, without losing track?"
+limits:
+  - "Measured with small rows on a virtual disk that answered in less than a millisecond. On a slower disk, larger commits gain even more."
+  - "ArcadeDB can also import files such as CSV, and has an importer for Neo4j. Those weren’t tried here."
+furtherReading: [docs-batch-order]
+selfCheck:
+  - question: "A sensor program sends one reading in each commit, all from one client, and can’t keep up. What do you try first?"
+    options:
+      - text: "A faster processor"
+        explanation: "The program mostly waits for commits."
+      - text: "Put an index on the time"
+        explanation: "An index costs something at every row. Writing gets slower, not faster."
+      - text: "Put many readings in one commit"
+        correct: true
+        explanation: "The fixed costs of a commit are then paid once for all."
+  - question: "A load over /batch breaks off with 503. What do you do?"
+    options:
+      - text: "Send the same file again"
+        explanation: "A part may be stored already. Then you have it twice."
+      - text: "Look at what is stored, or start anew"
+        correct: true
+        explanation: "The answer doesn’t say how far it came. Only with QueryAdmissionException nothing was stored."
+      - text: "Send only the rest of the file"
+        explanation: "You don’t know where the rest begins. The answer doesn’t say how far it came."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

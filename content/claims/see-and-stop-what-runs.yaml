@@ -1,0 +1,6 @@
+id: see-and-stop-what-runs
+statement: "`list queries` shows what the server is working on now, for how long and for whom. `terminate query` stops one of them."
+evidence:
+  - { level: tested, run: stop-the-report, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-running-queries, checkedOn: 2026-12-23 }
+docsDisagree: false

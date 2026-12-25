@@ -1,0 +1,9 @@
+id: code-ha-bookmark-wait
+kind: source-code
+title: "AppliedIndexWaits.java"
+verifies: "What happens when the wait for a bookmark ends"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: ha-raft/src/main/java/com/arcadedb/server/ha/raft/AppliedIndexWaits.java
+lines: "197-199"
+contains: "READ_YOUR_WRITES consistency timeout"

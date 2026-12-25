@@ -1,0 +1,5 @@
+id: a-stopped-replay-says-so
+statement: "If the replay had to stop early, the log says that the recovery did not complete."
+evidence:
+  - { level: documented, source: docs-recovery-messages, checkedOn: 2026-12-23 }
+docsDisagree: false

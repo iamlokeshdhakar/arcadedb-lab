@@ -1,0 +1,9 @@
+id: text-became-a-number
+title: "What was stored?"
+language: sql
+after: properties-with-a-type
+database: Travel
+statement: |
+  SELECT seats.type() AS seats, price.type() AS price, day.format('dd.MM.yyyy') AS day FROM Trip;
+expected: |
+  [{ "seats": "INTEGER", "price": "DECIMAL", "day": "15.01.2026" }]

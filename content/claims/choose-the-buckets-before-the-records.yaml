@@ -1,0 +1,5 @@
+id: choose-the-buckets-before-the-records
+statement: "If you add a bucket to a partitioned type or change the strategy when records exist, their places no longer match the key. A lookup then asks all buckets again."
+evidence:
+  - { level: documented, source: docs-repartition, checkedOn: 2026-12-23 }
+docsDisagree: false

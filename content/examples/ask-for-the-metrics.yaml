@@ -1,0 +1,9 @@
+id: ask-for-the-metrics
+title: "Look at some metrics"
+language: bash
+after: is-it-healthy
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/prometheus |
+    grep -E '^(process_cpu_usage|jvm_gc_pause_seconds_sum|arcadedb_engine_mvcc_conflicts_total|arcadedb_query_admission_waited_total)'
+expected: |
+  …arcadedb_engine_mvcc_conflicts_total…

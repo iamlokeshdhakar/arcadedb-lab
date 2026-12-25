@@ -1,0 +1,5 @@
+id: a-container-forgets
+statement: "What a container writes is gone when the container is removed. What is on a volume stays."
+evidence:
+  - { level: documented, source: docs-docker-lost-without-volumes, checkedOn: 2026-12-23 }
+docsDisagree: false

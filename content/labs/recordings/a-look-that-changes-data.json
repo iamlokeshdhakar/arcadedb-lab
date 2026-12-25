@@ -1,0 +1,75 @@
+{
+  "scenario": "a-look-that-changes-data",
+  "hash": "eb10ef3117f4e38da9f7d08d8d453bbc1acfc5bd8998c2cf145adad8a79fa169",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ CREATE EMPTY RECORDS (2μs)\n  1 record\n+ SET TYPE\n  Note\n+ UPDATE SET\n  title = 'Bread'\n  done = false\n+ SAVE RECORD",
+        "steps": [
+          {
+            "text": "+ CREATE EMPTY RECORDS (2μs)\n1 record",
+            "children": []
+          },
+          {
+            "text": "+ SET TYPE\nNote",
+            "children": []
+          },
+          {
+            "text": "+ UPDATE SET\ntitle = 'Bread'\ndone = false",
+            "children": []
+          },
+          {
+            "text": "+ SAVE RECORD",
+            "children": []
+          }
+        ]
+      },
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "notes": 2
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 12.445 ms\nRows Returned: 0\n\nExecution Plan (Cost-Based Optimizer):\n+ NodeByLabelScan(n:Note) [cost=2.00, rows=2]\n\nEstimated Cost: 2.00\nEstimated Rows: 2\n\nSteps After the Optimized Match:\n+ SET (1 items) (2,224μs)\n",
+        "steps": []
+      },
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "title": "Milk",
+          "done": true
+        },
+        {
+          "title": "Bread",
+          "done": true
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

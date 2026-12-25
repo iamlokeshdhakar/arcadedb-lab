@@ -1,0 +1,6 @@
+id: three-levels-of-flushing
+statement: "With `txWalFlush` 0, a commit hands the log to the operating system. With 1, it waits until the disk has the content of the log. With 2, it also waits for details such as the time of the change."
+evidence:
+  - { level: tested, run: count-the-flushes, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-flush-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

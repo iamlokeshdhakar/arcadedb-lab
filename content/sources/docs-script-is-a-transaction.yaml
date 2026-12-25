@@ -1,0 +1,9 @@
+id: docs-script-is-a-transaction
+kind: docs
+title: "SQL script"
+verifies: "That a script is a transaction, with or without BEGIN"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-script.adoc
+lines: "16"
+contains: "* *Implicit transaction.*"

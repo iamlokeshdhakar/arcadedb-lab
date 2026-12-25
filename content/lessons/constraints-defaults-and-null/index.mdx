@@ -1,0 +1,67 @@
+## Rules that every record has to follow.
+
+A booking needs a guest. It has between 1 and 4 seats, and its status is `open` or `paid`. You could check this in every program that writes. Or you tell it to the database once, and then it checks what they write.
+
+<Example id="a-booking-with-defaults" />
+
+The insert named only a guest. Seats and status came from the **defaults**.
+
+<Claim id="a-default-fills-what-is-missing" />
+
+| Rule                  | What it means                                            |
+| --------------------- | -------------------------------------------------------- |
+| `mandatory true`      | The property has to be there                             |
+| `notnull true`        | It must not be `NULL`                                    |
+| `min 1`, `max 4`      | Smallest and largest number. For a text, its length      |
+| `regexp 'open\|paid'` | The text has to match the pattern, here one of two words |
+| `readonly true`       | The value can’t be changed later                         |
+| `default 1`           | The value to store if none is given                      |
+
+Break a rule, and the record isn’t stored:
+
+<Example id="a-status-that-is-not-allowed" />
+
+## NULL is not nothing.
+
+`NULL` means: there is no value here. But leaving a property out and writing `NULL` are two different things. The default of `seats` is 1. What happens if somebody writes `NULL` on purpose? Make a guess:
+
+<Example id="null-meets-a-default" />
+
+<Claim id="an-explicit-null-and-a-default" />
+
+If a value must never be missing, a default isn’t enough. Add `mandatory true` and `notnull true`. The first refuses a record without the property, the second refuses `NULL`.
+
+## Look for NULL the right way.
+
+The next example adds Chen with the phone `NULL`, and Dita with a number. Asha and Ben have no phone at all. Who has no phone?
+
+<Example id="look-for-null" />
+
+Nobody? `NULL` means “unknown”, and unknown is never equal to anything, not even to another unknown. There is a question made for it:
+
+<Example id="is-null-finds-both" />
+
+<Claim id="equals-null-finds-nothing" />
+
+The same idea has a second effect. Whose phone is not `777`?
+
+<Example id="not-equal-and-null" />
+
+<Claim id="not-equal-leaves-out-null" />
+
+If you want the records without a phone as well, say so: `phone <> '777' OR phone IS NULL`.
+
+## A new rule for old records.
+
+Asha booked 1 seat. Now you decide that 2 is the minimum:
+
+<Example id="a-stricter-rule-later-new" />
+
+<Claim id="a-stricter-rule-on-old-records" />
+
+So find the records that break the rule, repair them, and only then change the rule.
+
+<Insight>
+  Rules belong in the database, where they are checked for every program. And NULL means unknown: ask for it
+  with IS NULL, never with an equals sign.
+</Insight>

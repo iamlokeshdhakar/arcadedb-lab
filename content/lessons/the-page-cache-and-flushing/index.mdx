@@ -1,0 +1,67 @@
+## Memory first, file later.
+
+Reading from a disk is slow, and reading from memory is fast. So ArcadeDB keeps pages in memory, in the **page cache**.
+
+After a restart the cache is empty. Here the same question is asked twice:
+
+<Example id="first-from-the-disk" />
+
+<Claim id="pages-stay-in-memory" />
+
+So don’t judge a query by its first run after a start. The second one shows the normal case.
+
+## How large is it?
+
+<Claim id="the-cache-gets-a-quarter" />
+
+When it is full, ArcadeDB removes the pages that nobody has used for the longest time. They aren’t lost, because the file has them. They only have to be read again.
+
+To give it more, give Java more memory. The variable `ARCADEDB_OPTS_MEMORY` sets that before the start, for example `-Xmx4G`. Leave some memory to the operating system, because it keeps parts of the files in memory too.
+
+## A change on its way to the disk.
+
+<Diagram
+  title="Where a change is"
+  kind="simplified"
+  description="A change begins on a copy of the page that only its transaction sees. At the commit it goes into the log and then into the page cache, where everybody sees it. A thread in the background hands the page to the operating system, which writes it to the disk later."
+>
+  <Layers
+    rows={[
+      {
+        label: "During the transaction",
+        boxes: [{ text: "Its own copy of the page", note: "only it can see this" }],
+      },
+      {
+        label: "At the commit",
+        boxes: [
+          { text: "The log", tone: "strong" },
+          { text: "The page cache", note: "now everybody sees it" },
+        ],
+      },
+      {
+        label: "A moment later",
+        boxes: [{ text: "The operating system", note: "a thread in the background hands the page over" }],
+      },
+      { label: "When it likes, or when forced", boxes: ["The disk"] },
+    ]}
+  />
+</Diagram>
+
+<Claim id="a-change-is-made-on-a-copy" />
+
+That is why a rollback is cheap: the copy is thrown away.
+
+<Claim id="one-thread-writes-the-pages" />
+
+## Why doesn’t the commit wait?
+
+A page has 65,536 bytes, even if you changed only three of them. A transaction may touch many pages, all over the disk. The log needs only the changed bytes, one after the other.
+
+So the log goes first, and the pages can take their time. If the server is killed in between, the log still has the change.
+
+If too many commits are waiting for the thread, new ones have to wait too.
+
+<Insight>
+  A page can be in four places: in a transaction, in the cache, with the operating system and on the disk.
+  “Written” can mean any of the last three, so always ask which one.
+</Insight>

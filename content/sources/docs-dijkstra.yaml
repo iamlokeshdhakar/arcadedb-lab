@@ -1,0 +1,9 @@
+id: docs-dijkstra
+kind: docs
+title: "SQL, dijkstra()"
+verifies: "That the cheapest path by a property of the edges is returned, and that the direction is OUT by default"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-functions.adoc
+lines: "472-473"
+contains: "Returns the cheapest path between two vertices using the"

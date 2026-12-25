@@ -1,0 +1,22 @@
+id: a-declared-type-takes-more
+title: "A property that nobody declared"
+language: sql
+after: a-type-without-properties
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Trip;
+  CREATE PROPERTY Trip.title STRING;
+  CREATE PROPERTY Trip.seats INTEGER;
+statement: |
+  INSERT INTO Trip SET title = 'Goa', seats = 12, weather = 'sunny';
+expected: |
+  [
+    {
+      "@rid": "#2:0",
+      "@type": "Trip",
+      "@cat": "d",
+      "title": "Goa",
+      "seats": 12,
+      "weather": "sunny"
+    }
+  ]

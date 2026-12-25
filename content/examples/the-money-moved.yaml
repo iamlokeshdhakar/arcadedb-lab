@@ -1,0 +1,12 @@
+id: the-money-moved
+title: "Look at both accounts"
+language: sql
+after: move-money
+database: Travel
+statement: |
+  SELECT owner, money FROM Account ORDER BY owner;
+expected: |
+  [
+    { "owner": "Asha", "money": 70 },
+    { "owner": "Ben", "money": 50 }
+  ]

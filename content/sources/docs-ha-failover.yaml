@@ -1,0 +1,9 @@
+id: docs-ha-failover
+kind: docs
+title: "HA, automatic failover"
+verifies: "How an election starts"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "682-684"
+contains: "If the leader becomes unreachable, replicas start a new Raft election"

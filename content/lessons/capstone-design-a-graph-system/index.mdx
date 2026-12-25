@@ -1,0 +1,73 @@
+## Your turn.
+
+You plan a whole system, from the question to the backup. There is no single right answer. But for each decision you should be able to say **why**, and **how you know**.
+
+Read the task. Then make your own plan with the eight steps, before you look at ours.
+
+> **Concerts.** People follow artists. Artists play concerts in cities. Each evening, about 200,000 people open the app and see the concerts of their artists in their city. There are two million people, 50,000 artists and 300,000 concerts. One artist has 800,000 followers. If the app is down on a Friday evening, that is expensive. Nobody dies of it.
+
+## Eight steps.
+
+1. **The questions.** Write down the three most frequent ones, in words.
+2. **The model.** What is a vertex, an edge, a property?
+3. **The indexes.** Where does each question begin?
+4. **The danger.** Which vertex gets very many edges?
+5. **The writes.** What must never happen twice, or by half?
+6. **The size.** Weigh a sample, count the busiest second.
+7. **The failure.** What may be down for how long, and what may be lost?
+8. **The doors.** Who may come in, and what may they do?
+
+## Our plan.
+
+**1 and 2. Questions and model.** The first question is “Which concerts of my artists are in my city?”. It goes from a person to artists to concerts, so these three are vertices.
+
+<Example id="the-model-of-the-concerts" />
+
+The city is a property of the concert, because nothing begins at a city yet. If a question such as “What is on in Oslo?” comes, `Concert.city` gets an index.
+
+**3. Indexes.** The question begins at one person, so `Person.id` has one.
+
+<Example id="the-question-of-the-concerts" />
+
+**4. The danger.** The artist with 800,000 followers. Our question never walks through these followers, because it comes from the other side:
+
+<Example id="from-both-sides" />
+
+<Claim id="from-the-small-side" />
+
+But who shows the number of followers? Not a count at each view. That goes into a property that is brought up to date now and then. More in <LessonLink id="supernodes-striping-and-deleting-edges" />.
+
+**5. Writes.** Following twice must not make two edges. The `UNIQUE` index on both ends takes care of it.
+
+<Claim id="a-unique-index-allows-one-edge-for-a-pair" />
+
+**6. Size.** 40 million follows, if each person has 20. We weigh a sample of 100,000, as in <LessonLink id="plan-capacity-and-test-the-load" />. 200,000 people in three hours are about 20 a second. We test with 200.
+
+**7. Failure.** Three nodes on three machines, `majority`, reads on all of them. A new concert may appear a second late, so reads need no bookmark. Only after “Follow” the app sends one. A backup each night to another place, and a test restore each month. Three nodes protect against a broken machine, not against a mistake: a wrong `DELETE` reaches all three. Then we bring the missing part back from the backup. If all three burn, we can lose up to a day.
+
+<Claim id="a-majority-must-run" />
+
+**8. Doors.** The app has a user that may read and write this one database, but may not change the schema. HTTPS, port 2434 only between the nodes, production mode, a time limit of two seconds for each command.
+
+## How do we know?
+
+A plan is a list of claims. Put the evidence beside each one:
+
+| We say                    | We know it because                                      |
+| ------------------------- | ------------------------------------------------------- |
+| The question is quick     | We measured it, with a person who follows 500 artists   |
+| No one follows twice      | We sent it twice and got a `409`                        |
+| It holds 200 a second     | A test at a fixed rate, for ten minutes                 |
+| It survives a dead leader | We killed one while the test was running                |
+| We can go back            | We restored last night’s backup and asked our questions |
+
+Where the second column is empty, you have a hope. That may be all right for the first week. But you should know it.
+
+## And now yours.
+
+Take a system from your own work, or one of these: a library with loans, a railway with connections, a clinic with appointments. Do the eight steps on one sheet. Then give it to somebody and let them ask “How do you know?” at every line.
+
+<Insight>
+  A good design isn’t the one with the most parts. It is the one where you can answer “why” and “how do you
+  know” for each part.
+</Insight>

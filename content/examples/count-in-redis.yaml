@@ -1,0 +1,9 @@
+id: count-in-redis
+title: "A counter"
+language: redis
+after: ask-in-graphql
+database: Travel
+statement: |
+  INCR visits
+expected: |
+  [{ "value": 1 }]

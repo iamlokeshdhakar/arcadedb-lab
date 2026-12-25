@@ -1,0 +1,9 @@
+id: docs-reuse-connections
+kind: docs
+title: "Bolt, choosing a protocol"
+verifies: "That connections should be reused"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/bolt.adoc
+lines: "39"
+contains: "Reuse connections and sessions on every route"

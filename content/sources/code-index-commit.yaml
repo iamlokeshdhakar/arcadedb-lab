@@ -1,0 +1,9 @@
+id: code-index-commit
+kind: source-code
+title: "TransactionIndexContext.java, commit"
+verifies: "That the keys are written into the indexes, and unique ones are checked"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionIndexContext.java
+lines: "639"
+contains: "public void commit("

@@ -1,0 +1,19 @@
+id: restore-it-beside-the-old-one
+title: "Restore it under another name, and check it"
+language: bash
+after: make-a-backup
+statement: |
+  FILE=$(ls backups/Shop | tail -1)
+  server "restore backup Shop $FILE as Shop"
+  server "restore backup Shop $FILE as ShopTest"
+
+  sql ShopTest "SELECT count(*) AS purchases FROM Purchase"
+  sql ShopTest "CHECK DATABASE" | grep -oE '"(totalErrors|totalWarnings)":[0-9]+'
+  server "drop database ShopTest"
+expected: |
+  {"error":"Database 'Shop' already exists. …}
+  {"result":"ok"}
+  {…"result":[{"purchases":3}]…}
+  "totalErrors":0
+  "totalWarnings":0
+  {"result":"ok"}

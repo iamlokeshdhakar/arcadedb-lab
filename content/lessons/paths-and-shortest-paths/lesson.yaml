@@ -1,0 +1,42 @@
+id: paths-and-shortest-paths
+title: "Paths and shortest paths"
+audience: intermediate
+status: published
+prerequisites: [depth-and-traverse]
+outcomes:
+  - "Find a shortest path and state its limits"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [shortest-path-counts-edges, no-path-is-an-empty-list, the-default-directions-differ]
+examples:
+  [the-fewest-roads, the-fewest-kilometers, no-way-back, both-directions-for-the-way-back, no-direction-given]
+question: "What is the shortest way from here to there?"
+limits:
+  - "Both functions return one way, even if several are equally short."
+  - "An edge without the property counts as 1. So a missing length makes a road look very short."
+furtherReading: []
+selfCheck:
+  - question: "You want the way with the fewest changes of train. Which function?"
+    options:
+      - text: "dijkstra with the ticket price"
+        explanation: "That finds the cheapest way, which may have more changes."
+      - text: "dijkstra with the kilometers"
+        explanation: "In the example, that way had 3 roads instead of 2."
+      - text: "shortestPath"
+        correct: true
+        explanation: "Each ride is an edge, and it finds the fewest edges."
+  - question: "dijkstra returns an empty list, but there is a road on the map. What do you check first?"
+    options:
+      - text: "The direction"
+        correct: true
+        explanation: "It only follows outgoing edges unless you say BOTH."
+      - text: "The kilometers"
+        explanation: "A wrong number can lead to another way, but the way is still there."
+      - text: "Whether a shorter way exists"
+        explanation: "Then you would get the shorter way, and not an empty list."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

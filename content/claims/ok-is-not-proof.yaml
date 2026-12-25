@@ -1,0 +1,6 @@
+id: ok-is-not-proof
+statement: "`set server setting` answers `ok` even for a name that doesn’t exist. For a setting that belongs to a database, it also answers `ok`, and an open database keeps its old value."
+evidence:
+  - { level: tested, run: ok-is-not-proof, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-unknown-server-setting, checkedOn: 2026-12-23 }
+docsDisagree: false

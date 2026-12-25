@@ -1,0 +1,9 @@
+id: code-query-budget
+kind: source-code
+title: "GlobalConfiguration.java, queryMaxHeapRAM"
+verifies: "That all queries together may hold half of the heap, and what happens beyond that"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "1195-1212"
+contains: 'QUERY_MAX_HEAP_RAM("arcadedb.queryMaxHeapRAM"'

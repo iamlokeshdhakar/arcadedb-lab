@@ -1,0 +1,5 @@
+id: an-update-keeps-the-place
+statement: "An update keeps the record’s place on the page, and so its record id, even when the record grows."
+evidence:
+  - { level: tested, run: one-record-on-its-page, checkedOn: 2026-12-23 }
+docsDisagree: false

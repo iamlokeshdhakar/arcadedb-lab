@@ -1,0 +1,7 @@
+id: a-link-is-a-stored-record-id
+statement: "A link is a property that holds the record id of another record. A dot follows it."
+evidence:
+  - { level: tested, run: trips-link-to-a-hotel, checkedOn: 2026-12-23 }
+  - { level: tested, run: walk-along-a-link, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-links, checkedOn: 2026-12-23 }
+docsDisagree: false

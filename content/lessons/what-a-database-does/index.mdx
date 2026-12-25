@@ -1,0 +1,87 @@
+## A file keeps data. A database answers for it.
+
+A small travel club writes its bookings into one text file, and at first that works well. Then the club grows, and the file starts to cause trouble.
+
+| The club wants                      | With a plain file                     | With a database             |
+| ----------------------------------- | ------------------------------------- | --------------------------- |
+| To know how full each trip is       | Someone writes a program that counts  | You ask, and it finds out   |
+| To sell only seats that exist       | Every program has to check for itself | The rule lives in one place |
+| To book two trips or neither        | A crash can leave one of the two      | Both, or nothing            |
+| Two people to work at the same time | The last one to save wins             | It can notice the conflict  |
+| To go on after a crash              | The file may be half old and half new | It puts itself in order     |
+
+A **database** is a program that keeps data and takes care of these five things for you. This lesson looks at each of them.
+
+The examples ran on a real ArcadeDB. You don’t need one to read on. When you want to try them yourself, <LessonLink id="install-and-run-arcadedb-locally" /> shows how.
+
+## You say what you want. It works out how.
+
+With a file, every new question needs a new program. With a database, you write a **query**: a sentence that says what you want to know.
+
+This one is written in SQL. The first part creates the bookings, and the last part asks how many there are for each city.
+
+<Example id="ask-a-question" />
+
+The query doesn’t say how to open a file, how to read a line or how to count. Finding a way is the work of the database.
+
+## A rule holds for everyone.
+
+Each trip has four seats. The setup of the last example said so once: `seat INTEGER (mandatory true, min 1, max 4)`. Now someone tries to book seat 9.
+
+<Example id="a-rule-refuses-seat-nine" />
+
+<Claim id="a-write-that-breaks-a-rule-is-refused" />
+
+The rule lives beside the data. It doesn’t matter which program writes, or who forgot to check. This is called **integrity**: the data keeps to the rules you gave it.
+
+## Two bookings, or none.
+
+Dita wants to visit Goa and Pune, and she only wants to go if both work out. A **transaction** ties several changes together, from `BEGIN` to `COMMIT`.
+
+The seat in Goa is free. The seat in Pune is already taken, and the word `UNIQUE` in the setup made sure that a seat can be sold only once.
+
+<Example id="two-seats-or-none" />
+
+What about the seat in Goa, which was free?
+
+<Example id="neither-seat-was-kept" />
+
+<Claim id="a-failed-transaction-leaves-nothing" />
+
+Not everything can be taken back this way. <LessonLink id="why-multi-model-databases-exist" /> shows an exception.
+
+<Insight>A transaction turns several steps into one. All of its records are kept, or none.</Insight>
+
+## Two people at the same moment.
+
+Asha and Ben change the same booking at the same time. With a plain file, the second save silently replaces the first one.
+
+In ArcadeDB, both work in a transaction, and both have changed the booking before either of them saves:
+
+<Example id="two-saves-at-once" />
+
+<Claim id="two-writers-are-told-apart-by-versions" />
+
+The second one is told that something is wrong. The program can read the new state and try again. Taking care of people who work at the same time is called **concurrency control**.
+
+It has a gap that you should know. Asha reads the booking, then Ben changes it and saves, and only then Asha writes:
+
+<Example id="a-save-in-between" />
+
+<Claim id="a-save-in-between-can-be-overwritten" />
+
+With the normal level, Ben’s change is lost and nobody is told. You close the gap by asking for a stricter level. A later lesson, <LessonLink id="the-two-isolation-levels-and-what-can-still-go-wrong" />, explains both.
+
+## The morning after a crash.
+
+A computer can stop in the middle of a write. For a plain file, that may be the end of it.
+
+ArcadeDB first writes each change into a **log**, a kind of diary. When it starts again after a crash, it goes through the log and repeats what was committed but hadn’t reached the files. A transaction that was never committed is gone. This is called **recovery**.
+
+<Claim id="after-a-crash-the-log-is-replayed" />
+
+A crash of the program is one thing. A power cut is another, and here a default setting matters:
+
+<Claim id="a-commit-does-not-wait-for-the-disk" />
+
+You don’t have to change anything now. A later lesson, <LessonLink id="durability-levels" />, is about this choice.

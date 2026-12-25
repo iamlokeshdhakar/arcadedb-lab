@@ -1,0 +1,11 @@
+id: the-wrong-way-round
+title: "Goa lives in Asha"
+language: sql
+after: an-edge-with-fixed-ends
+database: Travel
+statement: |
+  CREATE EDGE LivesIn FROM (SELECT FROM City WHERE name = 'Goa')
+    TO (SELECT FROM Person WHERE name = 'Asha');
+outcome: error
+expected: |
+  The property 'LivesIn.@out' has been declared as LINK of 'Person' but a link to type 'City' is used. Value: #4:0

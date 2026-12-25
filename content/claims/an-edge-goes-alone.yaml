@@ -1,0 +1,5 @@
+id: an-edge-goes-alone
+statement: "Deleting an edge leaves both of its vertices."
+evidence:
+  - { level: tested, run: delete-an-edge, checkedOn: 2026-12-23 }
+docsDisagree: false

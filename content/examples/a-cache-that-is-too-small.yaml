@@ -1,0 +1,13 @@
+id: a-cache-that-is-too-small
+title: "300,000 purchases, looked up by number"
+language: steps
+script: a-cache-that-is-too-small
+statement: |
+  Store 300,000 purchases with an index on nr. That is about 70 MB.
+  Two clients look up purchases all over the data. Warm up for 8 seconds, then measure for 8.
+  Do it with -Darcadedb.maxPageRAM=8 and with 256.
+measured: true
+expected: |
+  Page cache …
+  8 MB …
+  256 MB …

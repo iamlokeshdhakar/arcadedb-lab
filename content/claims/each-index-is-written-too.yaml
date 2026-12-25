@@ -1,0 +1,7 @@
+id: each-index-is-written-too
+statement: "Each index has to be stored and written as well. Here, three indexes were larger than the records, and the log got almost three times as much."
+kind: measurement
+evidence:
+  - { level: tested, run: what-indexes-cost, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-index-price, checkedOn: 2026-12-23 }
+docsDisagree: false

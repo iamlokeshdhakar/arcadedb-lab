@@ -1,0 +1,6 @@
+id: one-bucket-can-be-read-alone
+statement: "You can read one bucket and leave the others alone, with `FROM BUCKET:` and its name."
+evidence:
+  - { level: tested, run: read-one-bucket, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-one-bucket-query, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-ha-read-levels
+kind: docs
+title: "High availability, read consistency"
+verifies: "The three read levels and the bookmark"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/high-availability.adoc
+lines: "91-99"
+contains: "When a client sends a read request to a replica, ArcadeDB supports three"

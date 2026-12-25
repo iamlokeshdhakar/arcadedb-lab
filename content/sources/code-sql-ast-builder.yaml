@@ -1,0 +1,9 @@
+id: code-sql-ast-builder
+kind: source-code
+title: "SQLASTBuilder.java, the class"
+verifies: "That the parsed text becomes objects"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/antlr/SQLASTBuilder.java
+lines: "241"
+contains: "public class SQLASTBuilder"

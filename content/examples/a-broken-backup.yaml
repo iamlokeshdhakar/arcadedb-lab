@@ -1,0 +1,11 @@
+id: a-broken-backup
+title: "Try a file that was cut off"
+language: bash
+after: restore-it-beside-the-old-one
+statement: |
+  head -c 1000 "backups/Shop/$FILE" > backups/Shop/cut-off.zip
+  server "restore backup Shop cut-off.zip as ShopTest"
+  server "list databases"
+expected: |
+  {"error":…}
+  {…"result":["Shop"]}

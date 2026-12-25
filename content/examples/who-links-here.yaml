@@ -1,0 +1,12 @@
+id: who-links-here
+title: "Who links to this hotel?"
+language: sql
+after: rename-the-hotel
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE hotel IN (SELECT FROM Hotel WHERE name = 'Taj Resort') ORDER BY title;
+expected: |
+  [
+    { "title": "Sun" },
+    { "title": "Surf" }
+  ]

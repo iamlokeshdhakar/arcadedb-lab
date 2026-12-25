@@ -1,0 +1,9 @@
+id: code-connect-edge-step
+kind: source-code
+title: "ConnectEdgeStep.java, ConnectEdgeStep"
+verifies: "That CREATE EDGE in SQL calls the same methods for the lists"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/ConnectEdgeStep.java
+lines: "34"
+contains: "public class ConnectEdgeStep"

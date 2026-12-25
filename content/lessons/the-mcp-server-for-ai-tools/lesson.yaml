@@ -1,0 +1,41 @@
+id: the-mcp-server-for-ai-tools
+title: "The MCP server for AI tools"
+audience: intermediate
+status: published
+prerequisites: [the-http-api-in-depth, users-permissions-secrets-and-tokens]
+outcomes:
+  - "Expose a database to an AI tool with few rights"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [mcp-is-off-at-first, two-locks-for-an-ai-tool]
+examples: [switch-mcp-on, what-the-ai-tool-may-do, connect-an-ai-tool]
+question: "How do you let an AI assistant ask your database without opening too much?"
+limits:
+  - "The settings are stored in `config/mcp-config.json` and survive a restart."
+  - "A tool that may read can still fetch files from the network with Cypher’s `LOAD CSV`. [TLS, network limits and risky features](/learn/production/tls-network-limits-and-risky-features) shows how to switch that off."
+furtherReading: [docs-mcp-clients, docs-mcp-open-world]
+selfCheck:
+  - question: "allowDelete is on. The assistant signs in as a user of the group readonly and sends a DELETE. What happens?"
+    options:
+      - text: "The record is deleted"
+        explanation: "The MCP setting is only one of two locks."
+      - text: "Only its own records are deleted"
+        explanation: "Rights hold for types, not for single records. And readonly may delete none."
+      - text: "It is refused"
+        correct: true
+        explanation: "The user has no right to delete."
+  - question: "Which user should the assistant get?"
+    options:
+      - text: "One of its own that can only read"
+        correct: true
+        explanation: "You can see what it did, and take its access away alone."
+      - text: "root, so that nothing gets in its way"
+        explanation: "Then a misunderstanding can cost you the database."
+      - text: "Your own, so it sees what you see"
+        explanation: "Then it may do all that you may, and you can’t take away its access alone."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

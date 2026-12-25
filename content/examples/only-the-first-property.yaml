@@ -1,0 +1,17 @@
+id: only-the-first-property
+title: "Only the country"
+language: sql
+after: both-properties
+database: Travel
+statement: |
+  EXPLAIN SELECT name FROM City WHERE country = 'IN';
+expected: |
+  + FETCH FROM INDEX City[country,people] ()
+    country = 'IN'
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + DISTINCT ()
+  + FILTER ITEMS BY TYPE () 
+    City
+  + CALCULATE PROJECTIONS ()
+    name

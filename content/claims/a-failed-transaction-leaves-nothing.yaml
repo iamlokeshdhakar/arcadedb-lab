@@ -1,0 +1,7 @@
+id: a-failed-transaction-leaves-nothing
+statement: "When one statement of such a script fails, none of the records it wrote are kept."
+evidence:
+  - { level: tested, run: two-seats-or-none, checkedOn: 2026-12-23 }
+  - { level: tested, run: neither-seat-was-kept, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-transactions-atomicity, checkedOn: 2026-12-23 }
+docsDisagree: false

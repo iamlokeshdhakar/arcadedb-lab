@@ -1,0 +1,47 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-sql-plan-of-eli
+writtenBy: example-harness
+example: a-sql-plan-of-eli
+exampleHash: 741a396e1ee773a1eb19b2d725d2e0408dbe870845e3878b1e92627f1ce81727
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:25:35.834Z
+endedAt: 2026-12-23T07:25:36.344Z
+result: pass
+output: |-
+  + PREFETCH a
+    + FETCH FROM TYPE Person ()
+      + FETCH FROM BUCKET 1 (Person_0) ASC = 0 RECORDS ()
+  + PREFETCH b
+    + FETCH FROM INDEX Person[name] ()
+      name = 'Eli'
+    + EXTRACT VALUE FROM INDEX ENTRY ()
+      filtering buckets [1]
+    + FILTER ITEMS BY TYPE () 
+      Person
+  + SET 
+     b
+    AS
+    + FETCH FROM INDEX Person[name] ()
+      name = 'Eli'
+    + EXTRACT VALUE FROM INDEX ENTRY ()
+      filtering buckets [1]
+    + FILTER ITEMS BY TYPE () 
+      Person
+  + MATCH      <----
+    {a}.out('Knows'){b}
+  + BIND $matched ()
+  + CALCULATE PROJECTIONS ()
+    a.name AS name

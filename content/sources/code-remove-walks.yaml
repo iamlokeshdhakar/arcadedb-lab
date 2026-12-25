@@ -1,0 +1,9 @@
+id: code-remove-walks
+kind: source-code
+title: "EdgeLinkedList.java, removeEdge"
+verifies: "That removing an edge walks along the list"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/EdgeLinkedList.java
+lines: "624"
+contains: "removeEdge("

@@ -1,0 +1,10 @@
+id: a-name-with-a-trick
+title: "A name with a trick inside"
+language: bash
+after: ask-with-a-parameter
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hello \
+    -d '{ "language": "sql",
+      "command": "SELECT guest, seats FROM Booking WHERE guest = \"x\" OR \"a\" = \"a\"" }'
+expected: |
+  {"user":"root","result":[{"guest":"Asha","seats":2},{"guest":"Ben","seats":1},{"guest":"Chen","seats":4}],"limit":20000,"returned":3,"truncated":false}

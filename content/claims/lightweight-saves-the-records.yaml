@@ -1,0 +1,6 @@
+id: lightweight-saves-the-records
+statement: "Lightweight edges need no space for records. The lists of the vertices are about as large as with regular edges."
+kind: measurement
+evidence:
+  - { level: tested, run: light-edges-save-space, checkedOn: 2026-12-23 }
+docsDisagree: false

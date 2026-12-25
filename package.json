@@ -1,0 +1,42 @@
+{
+  "name": "arcadedb-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @lab/web dev",
+    "build": "pnpm check:content && pnpm --filter @lab/web build",
+    "start": "pnpm --filter @lab/web start",
+    "check": "pnpm run \"/^check:(content|runs|types|lint|format)$/\"",
+    "check:content": "node packages/content-schema/src/cli.ts",
+    "check:types": "pnpm -r --parallel check:types",
+    "check:lint": "eslint . --max-warnings 0",
+    "check:format": "prettier --check .",
+    "check:sources": "node packages/content-schema/scripts/check-sources.ts",
+    "check:runs": "node tools/example-harness/src/cli.ts --check",
+    "labs": "node services/lab-runner/src/cli.ts",
+    "labs:setup": "node services/lab-runner/src/setup.ts",
+    "labs:record": "node services/lab-runner/src/record.ts",
+    "labs:test": "vitest run --config services/lab-runner/vitest.config.ts",
+    "examples": "node tools/example-harness/src/cli.ts",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:build-failures": "node apps/web/test/build-failures.ts",
+    "test:e2e": "pnpm --filter @lab/web test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.3",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,42 @@
+id: graphql-mongodb-and-redis-queries
+title: "GraphQL, MongoDB and Redis queries"
+audience: intermediate
+status: published
+prerequisites: [filter-sort-and-page]
+outcomes:
+  - "Tell compatibility interfaces from native features"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-1, QL-5]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [mongo-queries-work, graphql-types-are-not-saved, graphql-is-a-subset, simple-redis-values-live-in-memory]
+examples: [ask-in-mongo, describe-in-graphql, ask-in-graphql, count-in-redis]
+question: "Can ArcadeDB answer questions written for other systems?"
+limits:
+  - "ArcadeDB can also speak to MongoDB and Redis programs over their own network protocols. [Choose an interface and a driver](/learn/server-and-interfaces/choose-an-interface-and-a-driver) says when that helps."
+  - "Test each query of your old program. A part that isn’t supported can give an error or be ignored."
+furtherReading: []
+selfCheck:
+  - question: "Your website counts visits with INCR. What happens to the number when the server restarts?"
+    options:
+      - text: "It starts again"
+        correct: true
+        explanation: "Such values live in memory only."
+      - text: "It stays, because ArcadeDB is a database"
+        explanation: "Records stay. The simple Redis values don’t."
+      - text: "It stays, if you stop the server properly"
+        explanation: "It makes no difference how the server stops. The value was never on the disk."
+  - question: "GraphQL worked yesterday. After a restart it says that the type is not defined. Why?"
+    options:
+      - text: "The records were deleted"
+        explanation: "The records are still there."
+      - text: "The types have to be sent again"
+        correct: true
+        explanation: "They aren’t stored in the database."
+      - text: "The vertex type Book is gone, too"
+        explanation: "Vertex types stay. Only the description for GraphQL is lost."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,9 @@
+id: code-rights-in-the-engine
+kind: source-code
+title: "LocalDatabase.java, checkPermissionsOnFile"
+verifies: "That the engine checks the rights on a type while it works"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "1321-1330"
+contains: "requestAccessOnFile(fileId, access)"

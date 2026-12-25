@@ -1,0 +1,33 @@
+id: no-answer-at-all
+lab: cluster-simulator
+order: 2
+group: Servers that stop
+title: No answer at all
+goal: The leader stops in the middle of your write, and no answer comes. Is your order stored?
+steps:
+  - title: Write, and the leader stops
+    text: A copies order 2 to the others, and stops before it can tell the client.
+    cluster: { do: write-and-die }
+    note: "The connection just ends. For the client, that’s the same as a 504: it doesn’t know whether order 2 is stored."
+    expect: { answer: { status: none } }
+  - title: Write to B
+    text: The client sends another order. B still believes that A leads, and tries to hand it on.
+    cluster: { do: write, at: B }
+    note: "503 is a clear no. This order wasn’t written. Meanwhile B and C have elected a new leader, which takes 5 to 10 seconds or a little more. If a real cluster is done before B gives up, the client gets a 200 here."
+    expect: { answer: { status: 503 } }
+  - title: Once more
+    text: After a 503, the same request can simply go again.
+    cluster: { do: write, at: B }
+    note: The new leader takes it. It is order 3.
+    expect: { answer: { status: 200 } }
+  - title: Look
+    text: Now find out about the first order.
+    cluster: { do: read, at: B, level: linearizable }
+    predict:
+      question: "Is order 2 there, the one without an answer?"
+      options: ["Yes", "No"]
+      answer: "Yes"
+    note: It was stored, because B and C had it before A stopped. The client couldn’t know. So give every order a number of its own, with a unique index. Then sending it twice can’t store it twice.
+    expect: { answer: { status: 200, orders: [1, 2, 3] } }
+lessons: [elections-failover-and-partitions, retry-correctly]
+basis: [HA-6, HA-7]

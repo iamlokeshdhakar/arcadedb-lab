@@ -1,0 +1,51 @@
+## Questions about the whole graph.
+
+So far you started at one vertex. Some questions have no start: who is important? Which groups are there? For these, ArcadeDB has ready-made **algorithms**.
+
+<Claim id="algorithms-are-called-from-cypher" />
+
+Cypher is another query language, and <LessonLink id="opencypher" /> teaches it. Here, two words are enough: `CALL` starts the algorithm, and `YIELD` names what you want from it, the vertex and its score.
+
+Two people are new, Fay and Gita. Fay knows Gita, and neither knows any of the others.
+
+## Who is important?
+
+**PageRank** gives each vertex a score. You get a high score if many point to you, and even more if those who point to you have a high score:
+
+<Example id="who-is-important" />
+
+Eli is first, though only one person knows him. But that person is Dita, who is known by two.
+
+Look at the order more than at the numbers:
+
+<Claim id="scores-compare-only-within-one-graph" />
+
+## Which groups are there?
+
+**Weakly connected components** are groups that have no connection to each other. The direction doesn’t matter here:
+
+<Example id="which-groups-are-there" />
+
+This is a good first look at real data. If you expect one large group and find a hundred small ones, connections are missing.
+
+## Who holds it together?
+
+**Betweenness** asks: how many of the shortest ways between others go through you? It follows the arrows, and 1 would mean all of them.
+
+<Example id="who-is-a-bridge" />
+
+Why 0.1 for Dita? The six others make 30 pairs of a start and an end. Dita is in between for three of them: Asha, Ben and Chen all need her to get to Eli. 3 of 30 is 0.1. Eli himself has 0: he is at the end, not in between.
+
+## Which one for which question?
+
+| Question                                     | Algorithm          |
+| -------------------------------------------- | ------------------ |
+| Who gets the most attention?                 | `algo.pagerank`    |
+| What hangs together at all?                  | `algo.wcc`         |
+| Who connects parts that are otherwise apart? | `algo.betweenness` |
+
+The official documentation lists many more.
+
+<Insight>
+  An algorithm answers one precise question. Say that question in your own words before you trust the score.
+</Insight>

@@ -1,0 +1,9 @@
+id: insert-goa
+title: Insert a second record with one more property
+language: sql
+after: insert-pune
+database: Travel
+statement: |
+  INSERT INTO City SET name = 'Goa', visits = 1, coast = true;
+expected: |
+  [{ "@rid": "#1:1", "@type": "City", "@cat": "d", "name": "Goa", "visits": 1, "coast": true }]

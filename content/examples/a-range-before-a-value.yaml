@@ -1,0 +1,31 @@
+id: a-range-before-a-value
+title: "One value and one range"
+language: sql
+database: Hotels
+setup: |
+  CREATE DOCUMENT TYPE Room;
+  CREATE PROPERTY Room.hotel INTEGER;
+  CREATE PROPERTY Room.floor INTEGER;
+  CREATE PROPERTY Room.price INTEGER;
+  CREATE PROPERTY Room.code STRING;
+  CREATE INDEX ON Room (hotel) NOTUNIQUE;
+  CREATE INDEX ON Room (price) NOTUNIQUE;
+  CREATE INDEX ON Room (hotel, floor) NOTUNIQUE;
+  CREATE INDEX ON Room (code) UNIQUE;
+  CREATE PROPERTY Room.city STRING;
+  CREATE PROPERTY Room.stars INTEGER;
+  CREATE INDEX ON Room (stars) NOTUNIQUE;
+  CREATE INDEX ON Room (city) NOTUNIQUE;
+  INSERT INTO Room SET hotel = 7, floor = 2, price = 90, code = 'G-201', city = 'Goa', stars = 4
+statement: |
+  EXPLAIN SELECT FROM Room WHERE price > 1 AND stars = 4
+expected: |
+  + FETCH FROM INDEX Room[stars] ()
+    stars = 4
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+    intersected with index Room[price] price > 1
+  + FILTER ITEMS WHERE  ()
+    price > 1
+  + FILTER ITEMS BY TYPE () 
+    Room

@@ -1,0 +1,8 @@
+id: a-columnar-index-counts
+statement: "A columnar index keeps a copy of one property for counting, with `FACETS` and in some cases with `GROUP BY`. The planner never uses it for `WHERE` or `ORDER BY`."
+evidence:
+  - { level: tested, run: count-with-facets, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-columnar-index-is-not-for-where, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-columnar, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-group-by-columnar, checkedOn: 2026-12-23 }
+docsDisagree: false

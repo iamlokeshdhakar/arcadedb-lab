@@ -1,0 +1,10 @@
+id: sign-in-to-studio
+title: Sign in and look at the bar on the left
+language: steps
+script: sign-in-to-studio
+statement: |
+  Open http://localhost:2480 in your browser.
+  Type root and your password, then press Sign In.
+  Read the names in the bar on the left.
+expected: |
+  Query, Database, Server, Profiler, Security, Cluster, API, Info, Support, Sponsor, Settings, Logout

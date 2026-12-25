@@ -1,0 +1,6 @@
+id: a-write-that-breaks-a-rule-is-refused
+statement: "A property can carry rules, such as a smallest and a largest value. ArcadeDB refuses a write that breaks one."
+evidence:
+  - { level: tested, run: a-rule-refuses-seat-nine, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-property-rules, checkedOn: 2026-12-23 }
+docsDisagree: false

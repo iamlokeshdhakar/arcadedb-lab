@@ -1,0 +1,49 @@
+id: delete-records
+title: "Delete records"
+audience: beginner
+status: published
+prerequisites: [create-and-read-records]
+outcomes:
+  - "Delete records and vertices with the right statement"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [delete-from-takes-the-edges-too, an-edge-goes-alone, delete-vertex-guards-documents]
+examples:
+  [
+    look-before-you-delete,
+    delete-what-you-saw,
+    delete-a-person,
+    his-edges-are-gone,
+    delete-an-edge,
+    the-wrong-word-new,
+    delete-without-a-condition,
+  ]
+question: "How do you delete exactly what you mean?"
+limits:
+  - "Links to a deleted record stay behind. [Links and embedded documents](/learn/data-organization/links-and-embedded-documents) shows the result."
+furtherReading: []
+selfCheck:
+  - question: "Ben has three edges. You delete Ben. How many records are gone?"
+    options:
+      - text: "4"
+        correct: true
+        explanation: "Ben and his three edges."
+      - text: "1"
+        explanation: "Edges are records too, and they can’t stay without both ends."
+      - text: "3"
+        explanation: "These are only the edges. Ben is a record too."
+  - question: "What is the safest first step before a DELETE?"
+    options:
+      - text: "The DELETE itself, and then its count"
+        explanation: "The count comes when the records are gone, and there is no recycle bin."
+      - text: "DELETE VERTEX in place of DELETE"
+        explanation: "It refuses a type of documents, but the vertices it finds are gone."
+      - text: "A SELECT with the same WHERE"
+        correct: true
+        explanation: "It shows the records that would be deleted."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

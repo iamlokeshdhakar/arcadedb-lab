@@ -1,0 +1,9 @@
+id: docs-as-set
+kind: docs
+title: "SQL, asSet()"
+verifies: "That a set holds no duplicates"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-methods.adoc
+lines: "468-470"
+contains: "Transforms the value in a Set."

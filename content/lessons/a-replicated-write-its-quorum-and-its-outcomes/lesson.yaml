@@ -1,0 +1,48 @@
+id: a-replicated-write-its-quorum-and-its-outcomes
+title: "A replicated write, its quorum and its outcomes"
+audience: advanced
+status: published
+prerequisites: [why-replicate-and-the-roles-in-a-cluster, inside-a-commit-with-group-commit, retry-correctly]
+outcomes:
+  - "Order the steps from client to answer"
+  - "React to each answer correctly"
+labs: [{ lab: cluster-simulator }]
+basis:
+  findings: [HA-2, HA-4, HA-6]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    copied-first-stored-second,
+    503-means-nothing-happened,
+    504-means-look-first,
+    409-from-a-cluster-means-stored,
+  ]
+examples: [was-it-written, all-of-them]
+question: "How safe is a write in a cluster, and what do you do when no 200 comes?"
+limits:
+  - "Nodes were killed here, but no computer lost its power. What a power failure on several nodes at once does was not tested."
+  - "The nodes ran on one computer, so their network never lost or delayed anything."
+furtherReading: []
+selfCheck:
+  - question: "An order gets a 504. When is it safe to send it again?"
+    options:
+      - text: "When you have looked and it isn’t there"
+        explanation: "It may still arrive a moment later."
+      - text: "After a pause of ten seconds"
+        explanation: "No pause is long enough to be sure. It may still arrive later."
+      - text: "When it has a UNIQUE number"
+        correct: true
+        explanation: "Then it can’t be stored twice."
+  - question: "Three nodes, quorum majority, one follower is off. Does a write still get a 200?"
+    options:
+      - text: "Yes, two of three have it"
+        correct: true
+        explanation: "The leader and the other follower are more than half."
+      - text: "No, a copy is missing"
+        explanation: "More than half is enough. The missing node catches up later."
+      - text: "No, it gets a 504"
+        explanation: "That comes when the leader can’t get a second vote. Here it still gets one."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

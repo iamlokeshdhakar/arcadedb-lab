@@ -1,0 +1,43 @@
+id: find-and-fix-a-bottleneck
+title: "Find and fix a bottleneck"
+audience: advanced
+status: published
+prerequisites:
+  [measure-honestly, the-page-cache-and-flushing, how-the-sql-planner-picks-an-index, durability-levels]
+outcomes:
+  - "Tell plan, memory, disk and concurrency limits apart"
+  - "Tune one workload, one change at a time"
+labs: [{ lab: performance-playground }]
+basis:
+  findings: [ST-7]
+  needsResearch: false
+  generalTheory: false
+claims: [memory-does-not-help-a-busy-processor, the-server-counts-for-you]
+examples: [tune-a-shop, signs-of-a-limit]
+question: "Something is slow. How do you find out what holds it up?"
+limits:
+  - "The last column of the example counts only the server. The program that asked needed part of the four cores too."
+  - "The operating system keeps files in memory as well. So “read from the file” was quick here. On a busy computer with much more data, it can be far slower."
+furtherReading: []
+selfCheck:
+  - question: "All cores are busy, and pagesRead doesn’t grow. Will more memory help?"
+    options:
+      - text: "Yes, more memory always helps"
+        explanation: "The pages are in memory already."
+      - text: "No, the processor is the limit"
+        correct: true
+        explanation: "Look at the plans of the busiest queries."
+      - text: "Yes, but only for the page cache"
+        explanation: "No page is missing from it, so a larger one changes nothing."
+  - question: "You added an index, and nothing got faster. What now?"
+    options:
+      - text: "Add a second one"
+        explanation: "Without a sign, you are guessing."
+      - text: "Leave it, it can’t do any harm"
+        explanation: "It can. Every write has to keep it up to date too."
+      - text: "Take it away and look further"
+        correct: true
+        explanation: "An index that doesn’t help only slows down writing."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

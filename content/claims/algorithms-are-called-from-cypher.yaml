@@ -1,0 +1,8 @@
+id: algorithms-are-called-from-cypher
+statement: "Graph algorithms are procedures that you call from Cypher with `CALL algo.…`."
+evidence:
+  - { level: tested, run: who-is-important, checkedOn: 2026-12-23 }
+  - { level: tested, run: which-groups-are-there, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-pagerank, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-wcc, checkedOn: 2026-12-23 }
+docsDisagree: false

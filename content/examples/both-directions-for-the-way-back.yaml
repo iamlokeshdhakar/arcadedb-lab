@@ -1,0 +1,13 @@
+id: both-directions-for-the-way-back
+title: "Roads go both ways"
+language: sql
+after: no-way-back
+database: Travel
+statement: |
+  SELECT dijkstra(
+    (SELECT FROM Town WHERE name = 'Goa'),
+    (SELECT FROM Town WHERE name = 'Mumbai'),
+    'km', 'BOTH'
+  ).name AS way;
+expected: |
+  [{ "way": ["Goa", "Kolhapur", "Pune", "Mumbai"] }]

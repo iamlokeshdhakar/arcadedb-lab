@@ -1,0 +1,9 @@
+id: code-isolation-contract
+kind: source-code
+title: "Database.java, isolation levels"
+verifies: "That only two writers of the same page are noticed, so write skew and phantoms are possible at both levels"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/Database.java
+lines: "44-56"
+contains: "* Transaction isolation levels. ArcadeDB implements isolation"

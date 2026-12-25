@@ -1,0 +1,10 @@
+id: one-word-but-not-the-other
+title: "One word, but not the other"
+language: sql
+after: both-words-wanted
+database: Travel
+statement: |
+  SELECT place FROM Review WHERE SEARCH_INDEX('Review[text]', 'beach -quiet')
+  ORDER BY place;
+expected: |
+  [{ "place": "Rocky Bay" }]

@@ -1,0 +1,6 @@
+id: a-deleted-vertex-takes-its-edges-along
+statement: "When a vertex is deleted, its edges are deleted too."
+evidence:
+  - { level: tested, run: a-vertex-takes-its-edges-along, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-edges-keep-both-ends, checkedOn: 2026-12-23 }
+docsDisagree: false

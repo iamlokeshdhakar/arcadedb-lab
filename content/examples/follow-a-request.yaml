@@ -1,0 +1,11 @@
+id: follow-a-request
+title: "From an answer to the log"
+language: steps
+settings:
+  - "-Darcadedb.server.logFormat=json"
+script: follow-a-request
+statement: |
+  Send a query to a database that doesn’t exist. Take the number from the header X-Request-Id and look for it in the log.
+expected: |
+  The answer: 404, X-Request-Id: …
+  In the log:  INFO <ArcadeDB_0> Error on command execution (PostQueryHandler): Database 'Nowhere' does not exist

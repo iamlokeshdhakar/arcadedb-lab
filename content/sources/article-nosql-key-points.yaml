@@ -1,0 +1,6 @@
+id: article-nosql-key-points
+kind: article
+title: "Martin Fowler, Key Points from NoSQL Distilled"
+verifies: "The families of data models and what separates them"
+url: https://martinfowler.com/articles/nosqlKeyPoints.html
+readOn: 2026-12-23

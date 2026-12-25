@@ -1,0 +1,9 @@
+id: code-type-index
+kind: source-code
+title: "TypeIndex.java, the class"
+verifies: "That an index on a type is made of one index for each bucket"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/TypeIndex.java
+lines: "56-61"
+contains: "It represent an index on a type."

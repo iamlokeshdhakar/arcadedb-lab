@@ -1,0 +1,13 @@
+id: no-way-back
+title: "And back?"
+language: sql
+after: the-fewest-kilometers
+database: Travel
+statement: |
+  SELECT dijkstra(
+    (SELECT FROM Town WHERE name = 'Goa'),
+    (SELECT FROM Town WHERE name = 'Mumbai'),
+    'km'
+  ).name AS way;
+expected: |
+  [{ "way": [] }]

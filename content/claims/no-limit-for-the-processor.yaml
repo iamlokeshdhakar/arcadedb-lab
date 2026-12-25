@@ -1,0 +1,5 @@
+id: no-limit-for-the-processor
+statement: "Set a limit for memory, but none for the processor. Kubernetes would stop the program again and again for short moments."
+evidence:
+  - { level: documented, source: docs-k8s-no-cpu-limit, checkedOn: 2026-12-23 }
+docsDisagree: false

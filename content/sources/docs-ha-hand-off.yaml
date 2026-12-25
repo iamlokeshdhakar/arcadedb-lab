@@ -1,0 +1,9 @@
+id: docs-ha-hand-off
+kind: docs
+title: "HA settings, hand-off at shutdown"
+verifies: "That a leader that is stopped hands over first"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "262"
+contains: "|`ha.leaderHandOffOnShutdown`"

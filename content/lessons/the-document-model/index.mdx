@@ -1,0 +1,69 @@
+## A record that looks like the thing itself.
+
+A travel club keeps its trips. A trip has a title, a traveller and some stops. On paper you would write all of it on one page. In the **document model** you do the same: one trip, one record.
+
+<Example id="two-trips-as-documents" />
+
+Look at the shape. `traveller` is a record inside the record, and `stops` is a list of small records. The second trip has no `home` for its traveller, and that is fine.
+
+<Claim id="an-embedded-record-has-no-address" />
+
+## Reach inside.
+
+A dot leads into the record. It also works on a list, and then you get a list back.
+
+<Example id="reach-into-a-trip" />
+
+Ben’s home is `null`: the question is allowed, there is just no answer.
+
+You can also search inside. `CONTAINS` asks whether a list holds something:
+
+<Example id="trips-through-goa" />
+
+## Two conditions, one trap.
+
+Who stayed in Goa for exactly 2 nights? In our data, nobody: it was 2 nights in Pune and 3 in Goa. This query says otherwise:
+
+<Example id="two-conditions-apart" />
+
+Each condition looks at the whole list. Goa is in there, and so is a 2. They only belong to different stops. Put both conditions into one pair of parentheses, and they have to hold for the same stop:
+
+<Example id="two-conditions-on-one-stop" />
+
+<Claim id="conditions-on-one-item" />
+
+## Take a list apart.
+
+Sometimes you want one row for each stop. `UNWIND` makes them:
+
+<Example id="one-row-for-each-stop" />
+
+## Change a part.
+
+Adding to a list is short:
+
+<Example id="add-a-stop" />
+
+You can also change one part of the record inside, here only the home of the traveller:
+
+<Example id="change-a-part-of-a-trip" />
+
+<Claim id="a-part-can-change-alone" />
+
+The name of the traveller is still there. You didn’t have to write it again.
+
+## One record, or two?
+
+The document model is at its best when you read things together. It gets uncomfortable when many records share the same thing.
+
+| The question                                  | Yes                                | No                          |
+| --------------------------------------------- | ---------------------------------- | --------------------------- |
+| Do you always read it together with the trip? | Put it inside                      | Give it a record of its own |
+| Do other records need it too?                 | Give it a record of its own        | Put it inside               |
+| Can the list grow without an end?             | Give each item a record of its own | Put it inside               |
+
+A stop belongs to its trip, so it lives inside. A city is shared by many trips. If its name changes, you would have to find and change every copy. The next lesson, <LessonLink id="the-graph-model" />, solves exactly this.
+
+<Insight>
+  Put inside what belongs to one record and is read with it. Give everything else a record of its own.
+</Insight>

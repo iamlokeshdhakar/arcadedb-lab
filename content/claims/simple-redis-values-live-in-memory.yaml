@@ -1,0 +1,6 @@
+id: simple-redis-values-live-in-memory
+statement: "Simple Redis values live in memory. They are gone after a restart."
+evidence:
+  - { level: tested, run: redis-values-and-a-restart, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-redis-in-memory, checkedOn: 2026-12-23 }
+docsDisagree: false

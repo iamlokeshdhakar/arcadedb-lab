@@ -1,0 +1,9 @@
+id: insert-pune
+title: Insert the first record
+language: sql
+after: create-the-type-city
+database: Travel
+statement: |
+  INSERT INTO City SET name = 'Pune', visits = 3;
+expected: |
+  [{ "@rid": "#1:0", "@type": "City", "@cat": "d", "name": "Pune", "visits": 3 }]

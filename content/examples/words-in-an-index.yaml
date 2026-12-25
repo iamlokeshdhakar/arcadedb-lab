@@ -1,0 +1,11 @@
+id: words-in-an-index
+title: "What an index keeps of a text and a place"
+language: steps
+script: words-in-an-index
+statement: |
+  INSERT INTO Note SET text = 'Walking to the old temples'
+  INSERT INTO Place SET at = 'POINT(73.8553 18.5195)'
+  Stop the server, and read the texts in the files of the two indexes.
+expected: |
+  ["walk","templ","old"]
+  ["tek92e7gcjp"]

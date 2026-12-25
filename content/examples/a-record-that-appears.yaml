@@ -1,0 +1,13 @@
+id: a-record-that-appears
+title: "A new record during REPEATABLE_READ"
+language: steps
+script: a-record-that-appears
+statement: |
+  Store one booking.
+  Asha begins with REPEATABLE_READ and searches the bookings.
+  Ben inserts another booking.
+  Asha searches again.
+  Do this once with one bucket and once with two.
+expected: |
+  One bucket: 1 booking, then 1
+  Two buckets: 1 booking, then 2

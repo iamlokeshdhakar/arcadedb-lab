@@ -1,0 +1,6 @@
+id: a-hash-index-goes-straight
+statement: "A hash index computes from the key which page to read. It doesn’t get slower because the index has grown."
+evidence:
+  - { level: tested, run: two-kinds-of-index, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-hash-index, checkedOn: 2026-12-23 }
+docsDisagree: false

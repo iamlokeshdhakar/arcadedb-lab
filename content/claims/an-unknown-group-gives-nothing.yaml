@@ -1,0 +1,6 @@
+id: an-unknown-group-gives-nothing
+statement: "A user with a group that doesn’t exist is created without a warning, and may do nothing."
+evidence:
+  - { level: tested, run: a-typo-in-the-group, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-groups-default, checkedOn: 2026-12-23 }
+docsDisagree: false

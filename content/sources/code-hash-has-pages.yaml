@@ -1,0 +1,9 @@
+id: code-hash-has-pages
+kind: source-code
+title: "HashIndexBucket.java, the class"
+verifies: "That a hash index is made of pages too"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/hash/HashIndexBucket.java
+lines: "75"
+contains: "extends PaginatedComponent"

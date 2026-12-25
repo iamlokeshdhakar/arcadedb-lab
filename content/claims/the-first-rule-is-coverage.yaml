@@ -1,0 +1,7 @@
+id: the-first-rule-is-coverage
+statement: "The planner prefers the index that covers the most conditions."
+evidence:
+  - { level: tested, run: more-conditions-win, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-planner-rules, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-choice-of-an-index, checkedOn: 2026-12-23 }
+docsDisagree: false

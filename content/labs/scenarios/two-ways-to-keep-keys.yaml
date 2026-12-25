@@ -1,0 +1,54 @@
+id: two-ways-to-keep-keys
+lab: index-visualizer
+order: 1
+group: Find a key
+title: Two ways to keep keys
+goal: One index sorts its keys, the other scatters them. Which one is good for a single key, and which one for a range?
+seed:
+  - statement: CREATE DOCUMENT TYPE Part BUCKETS 1
+  - statement: CREATE PROPERTY Part.code INTEGER
+  - statement: CREATE PROPERTY Part.serial INTEGER
+  - statement: CREATE INDEX ON Part (code) UNIQUE
+  - statement: CREATE INDEX ON Part (serial) UNIQUE_HASH
+  - language: sqlscript
+    statement: |-
+      LET $i = 1;
+      WHILE ($i <= 3000) {
+        INSERT INTO Part SET code = $i, serial = $i;
+        LET $i = $i + 1;
+      }
+steps:
+  - title: One key, sorted
+    text: "There are 3,000 parts, and you want the one with code 1234. The index on `code` is an LSM tree, the kind that you get by default."
+    statement: SELECT FROM Part WHERE code = 1234
+    mode: profile
+    look: { index: "Part[code]", key: "1234" }
+    note: "The picture shows the way: ArcadeDB opens a page, and the key is there. Its keys stand in order, so it finds one like you find a word in a dictionary."
+    expect: { contains: ["FETCH FROM INDEX Part[code]"] }
+  - title: One key, scattered
+    text: "The same part by its serial number. This is a hash index: a calculation turns each key into the number of a bucket."
+    statement: SELECT FROM Part WHERE serial = 1234
+    mode: profile
+    look: { index: "Part[serial]", key: "1234" }
+    note: The key led straight to one bucket. The others stay closed. A bucket is a page with keys here, and not the file with the records.
+    expect: { contains: ["FETCH FROM INDEX Part[serial]"] }
+  - title: A range, sorted
+    text: Now ten codes that follow each other, 1231 to 1240.
+    statement: SELECT code FROM Part WHERE code > 1230 AND code <= 1240
+    mode: profile
+    look: { index: "Part[code]", key: "1231" }
+    note: ArcadeDB finds 1231 and reads on from there. In a sorted index, the next keys stand right behind it.
+    expect: { contains: ["FETCH FROM INDEX Part[code]"] }
+  - title: A range, scattered
+    text: The same range, by the serial number.
+    statement: SELECT serial FROM Part WHERE serial > 1230 AND serial <= 1240
+    mode: profile
+    look: { index: "Part[serial]", key: "1231" }
+    predict:
+      question: Does the hash index help?
+      options: ["Yes", "No, it reads every part"]
+      answer: "No, it reads every part"
+    note: "The picture shows why: 1231 is in another bucket than 1234 was, so there is nothing to read on. A hash index only helps when you know the whole key. For ranges and sorting, take the sorted one."
+    expect: { contains: [SCAN WITH FILTER BUCKET], absent: [FETCH FROM INDEX] }
+lessons: [equality-and-range-lookups, hash-index]
+basis: [IX-2, IX-4]

@@ -1,0 +1,7 @@
+id: the-schema-comes-before-the-replay
+statement: "At the start, ArcadeDB first looks for the lock file, then loads the schema, and only then replays the log."
+evidence:
+  - { level: source-verified, source: code-open-internal, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-prepare-recovery, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-perform-recovery, checkedOn: 2026-12-23 }
+docsDisagree: false

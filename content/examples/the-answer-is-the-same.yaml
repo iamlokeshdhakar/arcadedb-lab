@@ -1,0 +1,10 @@
+id: the-answer-is-the-same
+title: "The answer is the same"
+language: sql
+after: a-pattern-from-the-right
+database: Travel
+statement: |
+  MATCH {type: Person, as: a} -Knows-> {type: Person, as: b, where: (name = 'Eli')}
+  RETURN a.name AS name;
+expected: |
+  [{ "name": "Dita" }]

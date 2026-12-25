@@ -1,0 +1,9 @@
+id: code-one-process
+kind: source-code
+title: "LocalDatabase.java, lockDatabase"
+verifies: "That a second process is refused"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "4678-4687"
+contains: "private void lockDatabase() {"

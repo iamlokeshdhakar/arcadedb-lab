@@ -1,0 +1,49 @@
+id: scripts
+title: "Scripts"
+audience: intermediate
+status: published
+prerequisites: [parameters, transactions-in-brief]
+outcomes:
+  - "Run several statements in one transaction"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [TX-8]
+  needsResearch: false
+  generalTheory: false
+claims: [a-script-answers-with-the-last-result, commit-can-retry, a-begin-needs-its-commit]
+examples:
+  [
+    remember-in-a-script,
+    decide-in-a-script,
+    try-again-by-itself,
+    a-script-that-rolls-back,
+    what-the-rollback-left,
+    a-forgotten-commit-new,
+  ]
+question: "How do several statements share results and make decisions?"
+limits:
+  - "Send values from outside as parameters here, too."
+  - "Keep a script short. The longer it runs, the more likely someone else changes the same records, and it has to start again."
+furtherReading: []
+selfCheck:
+  - question: "You create a person and want to connect her to a city in the same script. How do you get hold of her?"
+    options:
+      - text: "Search for her by name"
+        explanation: "It works, but there could be two with the same name."
+      - text: "LET $p = CREATE VERTEX …"
+        correct: true
+        explanation: "$p is exactly the new record."
+      - text: "RETURN her, then connect her"
+        explanation: "RETURN gives the answer of the script. The next step needs her before that."
+  - question: "A script inserts a line between BEGIN and ROLLBACK, and another line after that. What is stored?"
+    options:
+      - text: "Neither of them"
+        explanation: "ROLLBACK only takes back what came before it."
+      - text: "Both of them"
+        explanation: "The first one came after BEGIN, so ROLLBACK takes it back."
+      - text: "Only the second line"
+        correct: true
+        explanation: "ROLLBACK takes back what happened since BEGIN, and the script goes on."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

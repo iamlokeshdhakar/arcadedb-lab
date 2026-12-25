@@ -1,0 +1,13 @@
+id: reach-into-a-trip
+title: "Reach into a record"
+language: sql
+after: two-trips-as-documents
+database: Travel
+statement: |
+  SELECT title, traveller.name AS who, traveller.home AS home, stops.city AS cities
+  FROM Trip;
+expected: |
+  [
+    { "title": "Two cities", "who": "Asha", "home": "Mumbai", "cities": ["Pune", "Goa"] },
+    { "title": "Hills", "who": "Ben", "home": null, "cities": ["Manali"] }
+  ]

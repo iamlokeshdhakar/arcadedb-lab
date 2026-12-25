@@ -1,0 +1,35 @@
+## Where does it begin?
+
+A pattern has several vertices. The database has to start at one of them, and that choice decides how much work it is.
+
+Who knows Eli? There are two ways to find out. Look at everybody and ask whether they know Eli. Or go to Eli and look who points to him. The second way is much shorter.
+
+## The type decides.
+
+In this pattern, only `a` has a type:
+
+<Example id="a-pattern-from-the-left" />
+
+The arrow in the line `MATCH ---->` shows the direction. It starts at `a`, with every person, and checks at the end whether it was Eli.
+
+Now the same question, but `b` has a type too:
+
+<Example id="a-pattern-from-the-right" />
+
+The arrow is turned: `<----`. Because of the condition, it expects fewer records for `b` than for `a`. So it begins with Eli, found by the index, and goes backwards along the edge.
+
+<Claim id="sql-match-starts-at-a-typed-vertex" />
+
+The answer is the same:
+
+<Example id="the-answer-is-the-same" />
+
+## What you can do.
+
+- Write the `type` on every vertex, above all on the one with the condition.
+- Give the property in that condition an index.
+- Then check the arrow in the plan.
+
+`PREFETCH` in the plan means that a small number of records is loaded beforehand. With five people, it doesn’t matter.
+
+<Insight>Write the type on every vertex. Then the search can begin where there is least to do.</Insight>

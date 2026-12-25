@@ -1,0 +1,55 @@
+## Which ones?
+
+Conditions go after `WHERE`. Put brackets around an `OR`, so that it is clear what belongs together:
+
+<Example id="several-conditions" />
+
+`BETWEEN` includes both ends: a trip for exactly 50 would count.
+
+## Search in a text.
+
+`%` stands for any number of characters:
+
+<Example id="search-by-the-beginning" />
+
+There are Sun and Surf, but they begin with a capital S. `ILIKE` doesn’t care:
+
+<Example id="upper-or-lower-case" />
+
+<Claim id="like-is-case-sensitive" />
+
+## When a value is missing.
+
+The trip Quiet has no price yet. Is its price “not above 50”?
+
+<Example id="a-not-and-a-missing-price" />
+
+The same goes for `<>`. You saw it in <LessonLink id="constraints-defaults-and-null" />.
+
+<Claim id="not-and-a-missing-value" />
+
+If you want the trips without a price, ask for them with `price IS NULL`.
+
+It matters for sorting too:
+
+<Example id="where-null-goes" />
+
+<Claim id="null-comes-first" />
+
+## Page by page.
+
+A list with thousands of rows is shown in pages. Here a page has two titles, and this is the second one:
+
+<Example id="the-second-page" />
+
+<Claim id="skip-and-offset" />
+
+Always sort when you use pages. Otherwise the order can change between two pages, and you miss something.
+
+For page 5,000, the database still has to go through everything before it. It is faster to remember the last title you showed and continue after it:
+
+<Example id="the-page-after-a-title" />
+
+This is worth it if the property has an index and no two records share the same value.
+
+<Insight>Filter, sort, then cut. Without a sort order, pages mean nothing.</Insight>

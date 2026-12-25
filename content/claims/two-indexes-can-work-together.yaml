@@ -1,0 +1,6 @@
+id: two-indexes-can-work-together
+statement: "ArcadeDB can read a second index as well and load only the records that both of them match."
+evidence:
+  - { level: tested, run: a-range-before-a-value, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-intersection, checkedOn: 2026-12-23 }
+docsDisagree: false

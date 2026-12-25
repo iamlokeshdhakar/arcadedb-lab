@@ -1,0 +1,18 @@
+id: look-before-you-delete
+title: "Look first"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+  INSERT INTO City (name, visits) VALUES ('Pune', 3), ('Goa', 5), ('Agra', 1);
+  CREATE VERTEX TYPE Person;
+  CREATE EDGE TYPE Knows;
+  CREATE VERTEX Person SET name = 'Asha';
+  CREATE VERTEX Person SET name = 'Ben';
+  CREATE VERTEX Person SET name = 'Chen';
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM Person WHERE name = 'Ben');
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Ben') TO (SELECT FROM Person WHERE name = 'Chen');
+statement: |
+  SELECT name FROM City WHERE visits < 2;
+expected: |
+  [{ "name": "Agra" }]

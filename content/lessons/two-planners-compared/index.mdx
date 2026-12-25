@@ -1,0 +1,37 @@
+## One question, two plans.
+
+The part of a database that turns a question into a plan is its **planner**. SQL has one, and Cypher has another. So the same question can run in two ways, and you should be able to read both plans.
+
+Who knows Eli? There is an index on the name. First in SQL:
+
+<Example id="a-sql-plan-of-eli" />
+
+You know this plan from <LessonLink id="how-match-is-planned" />: it begins with Eli and goes backwards. Now the same question in Cypher:
+
+<Example id="a-cypher-plan" />
+
+Read this plan **from the bottom up**. The line at the bottom runs first: `NodeIndexSeek` finds Eli in the index. Then `ExpandAll` follows the edge backwards. It is the same way, found by another method.
+
+## SQL follows rules, Cypher estimates.
+
+This is how SQL decides:
+
+<Claim id="sql-plans-by-rules" />
+
+And this is how Cypher does it:
+
+<Claim id="cypher-plans-by-cost" />
+
+In the plan, `cost` is such an estimate. It isn’t a time. It only helps to compare Cypher plans with each other. `rows` is a guess too: the plan says 10, but only Dita comes back.
+
+## What it means for you.
+
+|                        | SQL                                              | Cypher             |
+| ---------------------- | ------------------------------------------------ | ------------------ |
+| Which index to use     | Mostly by fixed rules                            | By estimated costs |
+| Where a pattern starts | Where a typed vertex promises the fewest records | By estimated costs |
+| If the plan is bad     | Write the query in another way, or add an index  | The same           |
+
+<Insight>
+  SQL mostly follows rules that you can learn. Cypher compares estimates. Check both with `EXPLAIN`.
+</Insight>

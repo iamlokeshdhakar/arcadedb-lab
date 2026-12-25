@@ -1,0 +1,40 @@
+id: geospatial-data
+title: "Geospatial data"
+audience: intermediate
+status: published
+prerequisites: [the-document-model]
+outcomes:
+  - "Query shapes and explain why a distance search starts with a box"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [IX-1]
+  needsResearch: false
+  generalTheory: false
+claims: [a-place-is-a-text, distance-reads-everything, a-bad-point-is-refused]
+examples: [places-inside-a-box, how-far-is-it, north-and-east-swapped, a-point-with-a-comma]
+question: "How can a database answer “what is near here?”"
+limits:
+  - "Distances are calculated on a round earth. The real earth is slightly flat, so they are close, but not exact to the meter."
+furtherReading: []
+selfCheck:
+  - question: "Pune lies at 18.5 degrees north and 73.9 degrees east. How do you write it?"
+    options:
+      - text: "POINT(18.5 73.9)"
+        explanation: "This is north first. ArcadeDB reads it as 18.5 degrees east."
+      - text: "POINT(73.9 18.5)"
+        correct: true
+        explanation: "East first, then north, with a space."
+      - text: "POINT(73.9, 18.5)"
+        explanation: "The comma doesn’t belong there."
+  - question: "You need everything within 2 km among a million places. What is a good start?"
+    options:
+      - text: "geo.distance for all, the nearest first"
+        explanation: "The order would be right, but this measures all of the million places."
+      - text: "geo.dWithin alone"
+        explanation: "It finds the right places if you give the distance in degrees (2 km is about 0.018), but it looks at all of them."
+      - text: "A box around the point first, then the distance"
+        correct: true
+        explanation: "The box can use the index, and only a few places are left to measure."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

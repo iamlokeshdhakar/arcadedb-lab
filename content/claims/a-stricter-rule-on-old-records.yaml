@@ -1,0 +1,6 @@
+id: a-stricter-rule-on-old-records
+statement: "ArcadeDB refuses a new rule that a stored record breaks."
+evidence:
+  - { level: tested, run: a-stricter-rule-later-new, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-rules-meet-stored-records, checkedOn: 2026-12-23 }
+docsDisagree: false

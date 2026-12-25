@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: an-index-grows
+writtenBy: example-harness
+example: an-index-grows
+exampleHash: a50759fdea3639d5c74cd79bfadbd52d494f35835f1cf4244b3b832a2fd86de1
+scriptHash: 03e88d5e82394c0e52a0e48f1a46d6566894805ef07a503f300c9aabb2680305
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:34:45.512Z
+endedAt: 2026-12-23T09:35:02.375Z
+result: pass
+output: |-
+  After 240,000 inserts: new entries 12 pages
+    looking for one number that isn’t there: 11 pages read
+  After one more insert and a moment: compacted 12 pages, filter 34 pages, new entries 2 pages
+    looking for one number that isn’t there: 2 pages read

@@ -1,0 +1,7 @@
+id: a-delete-wipes-the-bytes
+statement: "A delete frees the place and, by default, overwrites the bytes that the record has at that moment."
+evidence:
+  - { level: tested, run: one-record-on-its-page, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-wipe-on-delete, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-wipe-on-delete, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: code-page-version
+kind: source-code
+title: "PageManager.java, checkPageVersion"
+verifies: "That a commit compares the version of each page it changed"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/PageManager.java
+lines: "1993-2022"
+contains: "public void checkPageVersion(final MutablePage page"

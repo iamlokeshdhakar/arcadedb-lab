@@ -1,0 +1,6 @@
+id: a-save-in-between-can-be-overwritten
+statement: "With the normal level, a program that reads over the network and writes later can replace a change that was saved in between. With `REPEATABLE_READ` it is refused."
+evidence:
+  - { level: tested, run: a-save-in-between, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-remote-read-and-write, checkedOn: 2026-12-23 }
+docsDisagree: false

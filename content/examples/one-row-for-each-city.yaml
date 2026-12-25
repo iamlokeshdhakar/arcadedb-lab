@@ -1,0 +1,14 @@
+id: one-row-for-each-city
+title: "One row for each city"
+language: sql
+after: one-row-for-everything
+database: Travel
+statement: |
+  SELECT city, count(*) AS trips, max(price) AS dearest FROM Trip
+  GROUP BY city ORDER BY city;
+expected: |
+  [
+    { "city": "Goa", "trips": 2, "dearest": 120 },
+    { "city": "Kochi", "trips": 1, "dearest": null },
+    { "city": "Pune", "trips": 2, "dearest": 60 }
+  ]

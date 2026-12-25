@@ -1,0 +1,5 @@
+id: a-whole-index-before-a-part
+statement: "If two indexes cover the same conditions, the planner prefers the one whose properties are all used."
+evidence:
+  - { level: source-verified, source: code-planner-rules, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,22 @@
+id: a-damaged-record
+title: "Damage a record and repair the database"
+language: steps
+script: a-damaged-record
+statement: |
+  Insert Goa, Pune, Leh and Agra. Stop the server.
+  In the file, let the place of Pune point outside of the page, and overwrite 6 bytes of Leh.
+  Start, read, check, repair and check again.
+expected: |
+  SELECT name FROM City: Goa, Pune, Leh, Agra
+  CHECK DATABASE: 0 errors
+  Now the file is damaged.
+  SELECT name FROM City: Goa, null, Agra
+  CHECK DATABASE: 2 errors
+    invalid record offset 70000 in page for record #1:1
+    record #1:2 cannot be decoded (…): restore it from its source
+  CHECK DATABASE FIX: 2 errors, deleted #1:1
+    invalid record offset 70000 in page for record #1:1
+    record #1:2 cannot be decoded (…): restore it from its source
+  CHECK DATABASE: 1 errors
+    record #1:2 cannot be decoded (…): restore it from its source
+  SELECT name FROM City: Goa, null, Agra

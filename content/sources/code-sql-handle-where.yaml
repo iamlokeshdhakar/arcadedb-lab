@@ -1,0 +1,9 @@
+id: code-sql-handle-where
+kind: source-code
+title: "SelectExecutionPlanner.java, handleWhere"
+verifies: "That a filter step is added"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java
+lines: "2738"
+contains: "void handleWhere("

@@ -1,0 +1,48 @@
+id: upgrade-arcadedb-safely
+title: "Upgrade ArcadeDB safely"
+audience: advanced
+status: published
+prerequisites: [backup-restore-and-recovery, the-files-of-a-database]
+outcomes:
+  - "Upgrade with a tested way back"
+labs: []
+basis:
+  findings: [ST-11]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    three-numbers,
+    opening-changes-the-files,
+    the-way-back-may-be-closed,
+    one-node-after-the-other,
+    a-node-does-not-go-back,
+  ]
+examples: [try-it-on-a-copy]
+question: "How do you upgrade so that you can still go back?"
+limits:
+  - "Only one release was used here, on both sides. A real step from one version to the next was not run."
+  - "Export and import as a way back were not tested here."
+furtherReading: [docs-breaking-changes]
+selfCheck:
+  - question: "The upgrade went wrong after five minutes. What brings you back?"
+    options:
+      - text: "The old program with the new folder"
+        explanation: "The new version may have changed the files, so the old one could refuse them."
+      - text: "The new program with the backup"
+        explanation: "The new program is what went wrong. The backup alone doesn’t change that."
+      - text: "The old program with the old folder"
+        correct: true
+        explanation: "The new one only ever saw a copy."
+  - question: "Why copy the folder while nothing runs?"
+    options:
+      - text: "Because it is quicker"
+        explanation: "Speed isn’t the point."
+      - text: "Because a running server changes them"
+        correct: true
+        explanation: "A copy made at different moments doesn’t fit together."
+      - text: "So that nobody can sign in"
+        explanation: "That is only a side effect. The files are the reason."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

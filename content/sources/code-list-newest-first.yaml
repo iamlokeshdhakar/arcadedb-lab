@@ -1,0 +1,9 @@
+id: code-list-newest-first
+kind: source-code
+title: "EdgeLinkedList.java"
+verifies: "That the list is kept with the newest edge first"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/EdgeLinkedList.java
+lines: "49"
+contains: "in reverse order from insertion"

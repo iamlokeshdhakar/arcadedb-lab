@@ -1,0 +1,5 @@
+id: compact-only-merges
+statement: "`COMPACT INDEX` only merges what is there, so it is much less work than a rebuild. It helps after a large import."
+evidence:
+  - { level: documented, source: docs-compact-index, checkedOn: 2026-12-23 }
+docsDisagree: false

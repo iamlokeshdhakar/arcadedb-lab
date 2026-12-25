@@ -1,0 +1,10 @@
+id: a-record-dies
+title: "The first one is deleted"
+language: sql
+after: a-record-grows
+database: Travel
+statement: |
+  DELETE FROM City WHERE name = 'Goa';
+  SELECT @rid, name FROM City;
+expected: |
+  [{ "@rid": "#1:1", "name": "Pune" }]

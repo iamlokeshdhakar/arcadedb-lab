@@ -1,0 +1,6 @@
+id: a-key-waits-in-the-transaction
+statement: "Inside a transaction, a new key is only noted. It reaches the pages of the index at the commit."
+evidence:
+  - { level: source-verified, source: code-lsm-put, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-index-commit, checkedOn: 2026-12-23 }
+docsDisagree: false

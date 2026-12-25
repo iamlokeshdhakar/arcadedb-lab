@@ -1,0 +1,65 @@
+id: connect-over-http
+title: "Connect over HTTP"
+audience: beginner
+status: published
+prerequisites: [install-and-run-arcadedb-locally]
+outcomes:
+  - "Send a query and a command, and say how they differ"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [SV-1, SV-3]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    every-request-carries-the-login,
+    an-answer-has-a-row-limit,
+    a-query-cannot-write,
+    a-command-can-read-too,
+    a-wrong-password-gets-401,
+  ]
+examples:
+  [
+    set-the-password,
+    ask-without-a-password,
+    create-the-database-hello,
+    send-two-commands,
+    send-a-query,
+    a-query-cannot-write,
+  ]
+question: How does a program talk to ArcadeDB, and why are there two addresses?
+limits:
+  - HTTP sends the login without encryption. That is fine on your own computer. Over a network, use HTTPS.
+  - The commands are written for a Linux or macOS shell and were run on Linux. `read`, `printf` and the quotation marks don’t work like this in Windows PowerShell.
+furtherReading: []
+selfCheck:
+  - question: A report should only read data. Which address do you give it?
+    options:
+      - text: /api/v1/command
+        explanation: It would work, but a mistake in the report could then change data.
+      - text: Either one, there is no difference
+        explanation: Both can read. Only one of them refuses to write.
+      - text: /api/v1/query
+        correct: true
+        explanation: Even if a write slips into the report, ArcadeDB refuses it there.
+  - question: You send an INSERT to /query. What happens?
+    options:
+      - text: The record is stored, with a warning
+        explanation: Nothing is stored. The answer is an error.
+      - text: ArcadeDB refuses it and nothing changes
+        correct: true
+        explanation: The message says that the query isn’t idempotent.
+      - text: The server passes it on to /command
+        explanation: It leaves that decision to you.
+  - question: The answer says "truncated":true. What does that tell you?
+    options:
+      - text: The statement had a typo
+        explanation: Then you would get an error and no result.
+      - text: The data is damaged
+        explanation: The data is fine. Only the answer was cut short.
+      - text: There were more rows than the limit
+        correct: true
+        explanation: You see only the first part. Ask for another limit or a smaller question.
+revision: 4
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

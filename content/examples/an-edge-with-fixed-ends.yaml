@@ -1,0 +1,17 @@
+id: an-edge-with-fixed-ends
+title: "Asha lives in Goa"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE VERTEX TYPE City;
+  CREATE EDGE TYPE LivesIn;
+  CREATE PROPERTY LivesIn.`@out` LINK OF Person;
+  CREATE PROPERTY LivesIn.`@in` LINK OF City;
+  CREATE VERTEX Person SET name = 'Asha';
+  CREATE VERTEX City SET name = 'Goa';
+statement: |
+  CREATE EDGE LivesIn FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM City WHERE name = 'Goa');
+expected: |
+  [{ "@rid": "#7:0", "@type": "LivesIn", "@cat": "e", "@in": "#4:0", "@out": "#1:0" }]

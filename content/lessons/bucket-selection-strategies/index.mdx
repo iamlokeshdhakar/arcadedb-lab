@@ -1,0 +1,68 @@
+## Most of the time, leave it alone.
+
+If a type has several buckets, each new record has to go into one of them. ArcadeDB chooses by itself, and usually that is fine. It pays to choose the rule yourself in two cases: many programs write at once, or you nearly always look records up by the same key.
+
+This rule is called the **bucket selection strategy**. Imagine a supermarket with four checkouts. You can send the customers to them in turn. You can give each cashier their own line. Or you sort by the first letter of the name, and then you always know where to find someone.
+
+## In turn: `round-robin`.
+
+Without any setting, records go round in a circle:
+
+<Example id="one-after-the-other" />
+
+<Claim id="round-robin-is-the-default" />
+
+All buckets grow evenly. But if you look for `C1`, the place says nothing. It could be in any bucket.
+
+## One line for each writer: `thread`.
+
+A **thread** is a worker inside the server. If two workers never touch the same file, they never have to wait for each other. That helps when many programs write at the same time:
+
+<Claim id="one-bucket-for-each-thread" />
+
+The buckets can grow unevenly.
+
+## Sorted by a key: `partitioned`.
+
+Here ArcadeDB calculates the bucket from a property. The same code always leads to the same bucket. First declare the key and give it a unique index:
+
+<Claim id="a-partition-needs-a-unique-index" />
+
+Then `ALTER TYPE` sets the strategy. The setup shows all three lines:
+
+<Example id="partition-by-the-key" />
+
+Each code can occur only once, because the index is unique. So a country or a status can’t be the key.
+
+`C1` is in bucket 7 because of its name, not because of its turn. Now ask for it, and let ArcadeDB show its plan with `EXPLAIN`:
+
+<Example id="one-bucket-is-enough" />
+
+Read the line with `filtering buckets`. Of four buckets, one is enough.
+
+<Claim id="the-key-decides-the-bucket" />
+
+The price: the key can’t change any more, because then the record would be in the wrong bucket.
+
+<Example id="the-key-cannot-change" />
+
+<Claim id="a-partition-key-stays" />
+
+## Which one?
+
+| Your situation                                                           | Strategy             |
+| ------------------------------------------------------------------------ | -------------------- |
+| You don’t know yet, or nothing here fits                                 | `round-robin`        |
+| Many programs insert at the same time                                    | `thread`             |
+| You nearly always look things up by one unique key, and it never changes | `partitioned('key')` |
+
+Decide before the first record is stored:
+
+<Claim id="choose-the-buckets-before-the-records" />
+
+And if the type has only one bucket, there is nothing to choose.
+
+<Insight>
+  In turn is a good start. Sort by a key only if you know the question you will ask most, and if the key never
+  changes.
+</Insight>

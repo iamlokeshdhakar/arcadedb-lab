@@ -1,0 +1,22 @@
+id: a-booking-with-defaults
+title: "Only the guest is given"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Booking;
+  CREATE PROPERTY Booking.guest STRING (mandatory true, notnull true);
+  CREATE PROPERTY Booking.seats INTEGER (min 1, max 4, default 1);
+  CREATE PROPERTY Booking.status STRING (default 'open', regexp 'open|paid');
+statement: |
+  INSERT INTO Booking SET guest = 'Asha';
+expected: |
+  [
+    {
+      "@rid": "#1:0",
+      "@type": "Booking",
+      "@cat": "d",
+      "guest": "Asha",
+      "seats": 1,
+      "status": "open"
+    }
+  ]

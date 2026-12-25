@@ -1,0 +1,6 @@
+id: java-tries-three-times
+statement: "In Java, `db.transaction(…)` runs your code up to three times."
+evidence:
+  - { level: tested, run: java-tries-three-times, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-retry-attempts, checkedOn: 2026-12-23 }
+docsDisagree: false

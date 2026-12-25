@@ -1,0 +1,9 @@
+id: docs-betweenness
+kind: docs
+title: "Graph algorithms, betweenness"
+verifies: "What the score means"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/graph-algorithms/centrality.adoc
+lines: "132"
+contains: "Measures how often a vertex lies on the shortest path"

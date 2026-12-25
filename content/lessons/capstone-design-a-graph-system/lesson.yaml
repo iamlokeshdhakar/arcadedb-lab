@@ -1,0 +1,48 @@
+id: capstone-design-a-graph-system
+title: "Capstone: design a graph system"
+audience: advanced
+status: published
+prerequisites:
+  [
+    plan-capacity-and-test-the-load,
+    upgrade-arcadedb-safely,
+    tls-network-limits-and-risky-features,
+    supernodes-striping-and-deleting-edges,
+    configure-a-cluster-and-change-its-members,
+  ]
+outcomes:
+  - "Defend a full design with evidence"
+labs: [{ lab: graph-visualizer }, { lab: performance-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: true
+claims: [from-the-small-side, a-unique-index-allows-one-edge-for-a-pair, a-majority-must-run]
+examples: [the-model-of-the-concerts, the-question-of-the-concerts, from-both-sides]
+question: "Can you plan a whole system and give a reason for each part?"
+limits:
+  - "Our plan is an example on paper. Only the model, the question and the comparison of the two directions were run here, on one computer."
+  - "The numbers of people and concerts are made up."
+furtherReading: []
+selfCheck:
+  - question: "Somebody proposes five nodes “to be safe”. What do you ask?"
+    options:
+      - text: "How much faster will writing be?"
+        explanation: "It won’t be. With more nodes, each write waits for more of them."
+      - text: "Do we still need backups then?"
+        explanation: "You do in any case. A wrong DELETE reaches all five."
+      - text: "Which failure do three not cover?"
+        correct: true
+        explanation: "Two nodes failing at once. If nobody needs that, three are enough."
+  - question: "Which line of a plan is the weakest?"
+    options:
+      - text: "The one without evidence"
+        correct: true
+        explanation: "It may be right, but nobody knows."
+      - text: "The one with the largest number"
+        explanation: "A large number that was measured is fine."
+      - text: "The one that differs from ours"
+        explanation: "There is no single right answer. What counts is why, and how you know."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

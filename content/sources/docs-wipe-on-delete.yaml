@@ -1,0 +1,9 @@
+id: docs-wipe-on-delete
+kind: docs
+title: "Settings, bucketWipeOutOnDelete"
+verifies: "That the bytes of a deleted record are overwritten"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "504"
+contains: "|`bucketWipeOutOnDelete`|"

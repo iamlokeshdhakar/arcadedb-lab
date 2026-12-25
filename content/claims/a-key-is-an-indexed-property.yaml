@@ -1,0 +1,7 @@
+id: a-key-is-an-indexed-property
+statement: "Key-value access in ArcadeDB is a lookup by record id or by a property with a unique index. The values are ordinary records."
+evidence:
+  - { level: tested, run: a-cart-by-its-key, checkedOn: 2026-12-23 }
+  - { level: tested, run: ask-for-the-content, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-indexed-keys, checkedOn: 2026-12-23 }
+docsDisagree: false

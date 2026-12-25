@@ -1,0 +1,9 @@
+id: docs-vertex-and-edge
+kind: docs
+title: "Basic concepts, vertex and edge"
+verifies: "That vertices and edges are documents and can hold properties"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "37-46"
+contains: "Vertices are themselves documents with some additional features."

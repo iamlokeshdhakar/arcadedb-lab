@@ -1,0 +1,6 @@
+id: restore-under-a-new-name
+statement: "You restore into a database with a new name. Over an existing one, the server refuses, unless you ask it to overwrite."
+evidence:
+  - { level: tested, run: restore-it-beside-the-old-one, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-restore-new-name, checkedOn: 2026-12-23 }
+docsDisagree: false

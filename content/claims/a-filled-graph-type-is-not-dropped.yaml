@@ -1,0 +1,7 @@
+id: a-filled-graph-type-is-not-dropped
+statement: "`DROP TYPE` is refused while a type of vertices or edges still has records. A type of documents is dropped with its records."
+evidence:
+  - { level: tested, run: a-type-with-records, checkedOn: 2026-12-23 }
+  - { level: tested, run: drop-a-type-of-documents, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-drop-type-guard, checkedOn: 2026-12-23 }
+docsDisagree: false

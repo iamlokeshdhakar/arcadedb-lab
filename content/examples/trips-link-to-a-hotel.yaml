@@ -1,0 +1,20 @@
+id: trips-link-to-a-hotel
+title: "Two trips link to one hotel"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Address;
+  CREATE DOCUMENT TYPE Hotel;
+  CREATE PROPERTY Hotel.address EMBEDDED OF Address;
+  CREATE DOCUMENT TYPE Trip;
+  CREATE PROPERTY Trip.hotel LINK OF Hotel;
+  INSERT INTO Hotel SET name = 'Taj', address = { "city": "Goa", "street": "Beach Road" };
+  INSERT INTO Trip SET title = 'Sun', hotel = (SELECT FROM Hotel WHERE name = 'Taj');
+  INSERT INTO Trip SET title = 'Surf', hotel = (SELECT FROM Hotel WHERE name = 'Taj');
+statement: |
+  SELECT title, hotel FROM Trip ORDER BY title;
+expected: |
+  [
+    { "title": "Sun", "hotel": "#2:0" },
+    { "title": "Surf", "hotel": "#2:0" }
+  ]

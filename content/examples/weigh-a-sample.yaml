@@ -1,0 +1,8 @@
+id: weigh-a-sample
+title: "Weigh 100,000 purchases"
+language: steps
+script: weigh-a-sample
+statement: |
+  Store 100,000 purchases, each with a note of 200 characters. Close the database and look at the size of its folder.
+  Add two indexes and look again.
+measured: true

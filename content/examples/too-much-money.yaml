@@ -1,0 +1,13 @@
+id: too-much-money
+title: "Move 500, first to Ben, then from Asha"
+language: sqlscript
+after: the-money-moved
+database: Travel
+statement: |
+  BEGIN;
+  UPDATE Account SET money = money + 500 WHERE owner = 'Ben';
+  UPDATE Account SET money = money - 500 WHERE owner = 'Asha';
+  COMMIT;
+outcome: error
+expected: |
+  The property 'Account.money' value -430 is less than 0

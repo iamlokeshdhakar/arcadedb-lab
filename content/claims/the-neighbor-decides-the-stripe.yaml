@@ -1,0 +1,6 @@
+id: the-neighbor-decides-the-stripe
+statement: "The stripe is computed from the record id of the neighbor. So the same neighbor is always in the same stripe."
+evidence:
+  - { level: source-verified, source: code-edge-stripe-of, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-supernodes, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,276 @@
+{
+  "scenario": "try-again-with-care",
+  "hash": "10275bfac371e2d457a6a74b75b667725757ecbaf22434e6266b315a03878538",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 10
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 10
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#2:0",
+          "@type": "Mail",
+          "@cat": "d",
+          "text": "Your mug is on its way"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 10
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 7
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": false,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": {
+        "kind": "conflict",
+        "message": "Slot rebase not possible on page PageId(lab/1/0) slot 0 (concurrent change to the same record). Please retry the operation"
+      },
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 7
+          }
+        ],
+        "open": []
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 7
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 7
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#2:1",
+          "@type": "Mail",
+          "@cat": "d",
+          "text": "Your mug is on its way"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 7
+          }
+        ],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 6
+          }
+        ],
+        "open": []
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "mails": 2
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [
+          {
+            "@rid": "#1:0",
+            "@type": "Stock",
+            "@cat": "d",
+            "name": "Mug",
+            "left": 6
+          }
+        ],
+        "open": []
+      }
+    }
+  ],
+  "graph": null
+}

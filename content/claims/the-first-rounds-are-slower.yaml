@@ -1,0 +1,6 @@
+id: the-first-rounds-are-slower
+statement: "After a start, the same query gets faster round by round, mostly because Java translates the busy parts of the program and the pages come into memory."
+kind: measurement
+evidence:
+  - { level: tested, run: the-first-rounds, checkedOn: 2026-12-23 }
+docsDisagree: false

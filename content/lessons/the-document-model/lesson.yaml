@@ -1,0 +1,59 @@
+id: the-document-model
+title: "The document model"
+audience: beginner
+status: published
+prerequisites: [create-a-database-and-run-your-first-query]
+outcomes:
+  - "Model a small domain as documents"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [an-embedded-record-has-no-address, conditions-on-one-item, a-part-can-change-alone]
+examples:
+  [
+    two-trips-as-documents,
+    reach-into-a-trip,
+    trips-through-goa,
+    two-conditions-apart,
+    two-conditions-on-one-stop,
+    one-row-for-each-stop,
+    add-a-stop,
+    change-a-part-of-a-trip,
+  ]
+question: "When does it make sense to keep everything about one thing in one record?"
+limits:
+  - "A record inside a record can’t be the end of an edge or a link, because it has no record id."
+furtherReading: []
+selfCheck:
+  - question: "A trip has the stops Pune (2 nights) and Goa (3 nights). Which condition finds only trips with 2 nights in Goa?"
+    options:
+      - text: "stops.city CONTAINS 'Goa' AND stops.nights CONTAINS 2"
+        explanation: "This also finds the trip above, because the 2 may come from Pune."
+      - text: "stops CONTAINS (city = 'Goa' AND nights = 2)"
+        correct: true
+        explanation: "Both conditions have to hold for the same stop."
+      - text: "stops CONTAINS (city = 'Goa') AND stops CONTAINS (nights = 2)"
+        explanation: "These are still two separate questions. Goa can answer the first one, and Pune the second."
+  - question: "Forty trips mention the same hotel, and its phone number changes often. Where does the hotel belong?"
+    options:
+      - text: "In a record of its own"
+        correct: true
+        explanation: "It is shared and it changes, so it should exist once."
+      - text: "Inside one trip, and the others point to it"
+        explanation: "A record inside another one has no record id, so nothing can point to it."
+      - text: "Inside each trip"
+        explanation: "Then every change has to reach forty records."
+  - question: "An order has a few lines. You always read them together with the order, and no other record needs them. Where do they belong?"
+    options:
+      - text: "Each in a record of its own"
+        explanation: "That pays off when other records need them too, or when the list can grow without an end."
+      - text: "In the record of the customer"
+        explanation: "You read them with the order. And the list of a customer can grow without an end."
+      - text: "Inside the order"
+        correct: true
+        explanation: "They belong to this one order, so one record can hold everything."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

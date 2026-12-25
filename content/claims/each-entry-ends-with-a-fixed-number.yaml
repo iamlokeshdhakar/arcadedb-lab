@@ -1,0 +1,6 @@
+id: each-entry-ends-with-a-fixed-number
+statement: "Each entry of the log ends with a fixed number. If it isn’t there, the entry isn’t complete."
+evidence:
+  - { level: source-verified, source: code-wal-magic, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-wal-read, checkedOn: 2026-12-23 }
+docsDisagree: false

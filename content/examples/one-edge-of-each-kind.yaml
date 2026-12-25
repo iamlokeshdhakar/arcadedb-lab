@@ -1,0 +1,20 @@
+id: one-edge-of-each-kind
+title: "Connect the same two people twice"
+language: sql
+database: People
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE EDGE TYPE Knows;
+  CREATE EDGE TYPE Follows LIGHTWEIGHT;
+  CREATE VERTEX Person SET name = 'Asha';
+  CREATE VERTEX Person SET name = 'Ben';
+  CREATE VERTEX Person SET name = 'Chitra'
+statement: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM Person WHERE name = 'Ben');
+  CREATE EDGE Follows FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM Person WHERE name = 'Ben');
+  SELECT expand(outE()) FROM Person WHERE name = 'Asha'
+expected: |
+  [
+    { "@rid": "#5:-1", "@type": "Follows", "@cat": "e", "@in": "#1:1", "@out": "#1:0" },
+    { "@rid": "#4:0", "@type": "Knows", "@cat": "e", "@in": "#1:1", "@out": "#1:0" }
+  ]

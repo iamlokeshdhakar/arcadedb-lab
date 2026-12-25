@@ -1,0 +1,6 @@
+id: two-locks-for-an-ai-tool
+statement: "An AI tool may do only what both allow: the MCP settings and the rights of its user."
+evidence:
+  - { level: documented, source: docs-mcp-intersection, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-mcp-profile-grants-nothing, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-health-and-ready
+kind: docs
+title: "Observability, health probes"
+verifies: "What the two addresses answer"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/observability.adoc
+lines: "319-325"
+contains: "ArcadeDB exposes two complementary"

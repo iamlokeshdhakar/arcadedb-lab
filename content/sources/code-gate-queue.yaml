@@ -1,0 +1,9 @@
+id: code-gate-queue
+kind: source-code
+title: "GlobalConfiguration.java, queryQueueTimeout and queryQueueMaxSize"
+verifies: "That others wait up to 30 seconds, and at most 256 of them"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "1241-1253"
+contains: 'QUERY_QUEUE_TIMEOUT("arcadedb.queryQueueTimeout"'

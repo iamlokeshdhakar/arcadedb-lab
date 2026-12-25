@@ -1,0 +1,34 @@
+## Two numbers name a record.
+
+A record id has two parts. In `#12:5000` the bucket is 12 and the position is 5,000. The position counts slots, not bytes.
+
+<Claim id="rid-is-bucket-and-position" />
+
+With 2,048 slots a page, a few positions work out like this:
+
+| Position | Page |  Slot |
+| -------: | ---: | ----: |
+|        0 |    0 |     0 |
+|    2,047 |    0 | 2,047 |
+|    2,048 |    1 |     0 |
+|    5,000 |    2 |   904 |
+
+<Insight>A record id is an address. It is not a serial number.</Insight>
+
+## A slot can be used again.
+
+<Claim id="deleted-slots-are-reused" />
+
+<Diagram
+  kind="simplified"
+  title="One page before and after"
+  description="Slot 1 holds record A. Record A is deleted and slot 1 is free. Record B is inserted and takes slot 1. The record id is the same, the record is not."
+>
+  <SlotReuse />
+</Diagram>
+
+On 26.12.1 a transaction statement cannot travel alone over HTTP. <Claim id="standalone-begin-is-refused" />
+
+## Read it back.
+
+<Example id="create-and-read-a-record" />

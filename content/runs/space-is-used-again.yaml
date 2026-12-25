@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: space-is-used-again
+writtenBy: example-harness
+example: space-is-used-again
+exampleHash: 628d1eea32c378a66a77a65ff712f5d0c6166e3d762594a63efc83c5aeb296c7
+scriptHash: d007db22cea204843cb6e18eb9c153aee3f1f4449439a29de30bd35dbdbd44b3
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:02:58.468Z
+endedAt: 2026-12-23T09:03:09.679Z
+result: pass
+output: |-
+  20,000 inserted: 20000 records, 10 pages
+  All deleted: 0 records, 10 pages
+  20,000 inserted again: 20000 records, 10 pages
+  Deleted and compressed: 0 records, 10 pages

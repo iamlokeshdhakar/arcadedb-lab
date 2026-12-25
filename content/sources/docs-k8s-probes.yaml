@@ -1,0 +1,9 @@
+id: docs-k8s-probes
+kind: docs
+title: "Kubernetes, probes"
+verifies: "Which address suits which probe"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/kubernetes.adoc
+lines: "498"
+contains: "Prefer the dedicated liveness endpoint"

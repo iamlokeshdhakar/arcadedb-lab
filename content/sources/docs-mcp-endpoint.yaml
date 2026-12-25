@@ -1,0 +1,9 @@
+id: docs-mcp-endpoint
+kind: docs
+title: "MCP Server, endpoint"
+verifies: "That the MCP server is built in and has one address of its own"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/mcp/mcp.adoc
+lines: "4-14"
+contains: "POST /api/v1/mcp"

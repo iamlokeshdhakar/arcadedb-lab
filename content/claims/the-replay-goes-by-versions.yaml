@@ -1,0 +1,6 @@
+id: the-replay-goes-by-versions
+statement: "The recovery takes the entries of all log files, the oldest transaction first. For each page, it compares the version in the entry with the one in the file."
+evidence:
+  - { level: source-verified, source: code-oldest-first, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-compare-on-replay, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,13 @@
+id: which-level-is-on
+title: "Which level is on"
+language: steps
+script: which-level-is-on
+statement: |
+  Ask for arcadedb.txWalFlush on a new server, and then in production mode.
+  Start as at first, run ALTER DATABASE `arcadedb.txWalFlush` 1 and ask again.
+  Restart and ask once more.
+expected: |
+  As installed: 0
+  In production mode: 1
+  After ALTER DATABASE: 1
+  After a restart: 1

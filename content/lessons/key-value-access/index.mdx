@@ -1,0 +1,54 @@
+## You know the key. You want the value.
+
+A shop on the club’s website remembers what is in the cart of each visitor. The question is always the same: here is the key, give me the cart.
+
+Some databases can do only this. ArcadeDB has no special place for it. It uses what you already know: a type, and one property that is the key.
+
+<Example id="a-cart-by-its-key" />
+
+The setup did two things that matter. It declared the property `id`, and it put a **unique index** on it. An index is like the register of a book: it leads to the right page without reading the others. Unique means that each key exists only once:
+
+<Example id="a-key-is-taken-once" />
+
+<Claim id="a-key-is-an-indexed-property" />
+
+There is an even shorter way. Each record has a record id, and with it no index is needed. But ArcadeDB chooses that number, and you can’t. So it is a good key only when your program can remember it.
+
+## Store, whether it exists or not.
+
+A program that saves a cart doesn’t want to ask first whether there is one. `UPSERT` does both, update or insert:
+
+<Example id="store-under-a-key" />
+
+<Claim id="upsert-stores-under-a-key" />
+
+## The value isn’t a black box.
+
+In many key-value stores, the value is only a heap of bytes. Here it is a record, so you can ask what is inside. Whose cart holds a map?
+
+<Example id="ask-for-the-content" />
+
+This works, but it is no longer key-value access. There is no index on `items`, so ArcadeDB looks at every cart. With two carts, nobody notices.
+
+## The language of Redis.
+
+**Redis** is a well-known key-value database. ArcadeDB understands some of its commands, and there are two kinds. You have to know which is which.
+
+`HGET` reads a stored record by its indexed key. In Studio, choose the language “Redis” first:
+
+<Example id="a-cart-with-redis" />
+
+<Claim id="redis-hash-commands-read-records" />
+
+`SET` and `GET` look even simpler, but they don’t touch the database:
+
+<Claim id="simple-redis-values-live-in-memory" />
+
+| Command                            | Works on                 | After a restart |
+| ---------------------------------- | ------------------------ | --------------- |
+| `HSET`, `HGET`, `HDEL` with a type | Records of a type        | Still there     |
+| `SET`, `GET`, `INCR`               | The memory of the server | Gone            |
+
+A counter for the last few minutes can live in memory. A cart with things that someone wants to buy shouldn’t.
+
+<Insight>Key-value isn’t a separate part of ArcadeDB. It is a record with a unique index on its key.</Insight>

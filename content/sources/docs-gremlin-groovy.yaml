@@ -1,0 +1,9 @@
+id: docs-gremlin-groovy
+kind: docs
+title: "Settings, Gremlin"
+verifies: "Why the engine groovy is risky"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "542"
+contains: "|`gremlin.engine`"

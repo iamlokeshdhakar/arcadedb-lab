@@ -1,0 +1,64 @@
+## How much do you want to notice?
+
+While your transaction runs, others commit. The **isolation level** says how much of that you see.
+
+<Claim id="there-are-two-levels" />
+
+Nobody ever sees changes that aren’t committed yet. The difference shows when you read twice:
+
+<Example id="a-second-read" />
+
+<Claim id="a-second-read-can-differ" />
+
+You ask for the stricter level when you begin: `{ "isolationLevel": "REPEATABLE_READ" }` in the body of `/begin`, or `BEGIN ISOLATION REPEATABLE_READ` in a script.
+
+## New records can still appear.
+
+`REPEATABLE_READ` sounds like a photo of the whole database. It isn’t:
+
+<Example id="a-record-that-appears" />
+
+ArcadeDB keeps each page that you have read. The second bucket was empty at the first search, so there was no page to keep.
+
+<Claim id="new-records-can-appear" />
+
+This is called a **phantom**. Don’t build on a search that has to give the same answer twice.
+
+## Two right decisions, one wrong result.
+
+This one is more dangerous, because no transaction does anything wrong:
+
+<Example id="two-doctors" />
+
+Nobody is on call. Each of them counted two and changed only their own record, so there was no conflict to find.
+
+<Claim id="write-skew-is-possible" />
+
+This is called **write skew**. It threatens every rule that spans several records: at least one doctor, at most 100 guests, a sum that must not go below zero.
+
+## Close the gap.
+
+Take a lock first, and only then look:
+
+<Example id="two-doctors-and-a-lock" />
+
+<Claim id="a-lock-prevents-write-skew" />
+
+Name every type that you will write, and lock before the first read. A lock that comes after the count is too late: the number can already be out of date. By default, if the lock isn’t free after five seconds, you get an error and try again. More in <LessonLink id="locks-and-unique-keys-under-concurrency" />.
+
+The price is that the transactions wait for each other. So use it only where a rule needs it.
+
+| What can happen                                       | `READ_COMMITTED` | `REPEATABLE_READ` | With `LOCK TYPE` |
+| ----------------------------------------------------- | ---------------- | ----------------- | ---------------- |
+| You see changes that aren’t committed                 | No               | No                | No               |
+| A second read gives another value                     | Yes              | No                | No               |
+| You overwrite a change made after you read, over HTTP | Yes              | No, `503`         | No               |
+| New records appear                                    | Yes              | Yes               | No               |
+| Write skew                                            | Yes              | Yes               | No               |
+
+The third row is the example from <LessonLink id="what-a-database-does">the very first lesson</LessonLink>.
+
+<Insight>
+  The default level is fine for most work. Take `REPEATABLE_READ` when you read a value and write it back.
+  Take a lock when a rule spans several records.
+</Insight>

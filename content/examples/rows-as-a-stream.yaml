@@ -1,0 +1,11 @@
+id: rows-as-a-stream
+title: "The same as a stream"
+language: bash
+after: a-limit-in-the-request
+statement: |
+  ask query/Cafe '{ "language": "sql", "command": "SELECT nr, cups FROM Purchase" }' -H 'Accept: application/x-ndjson'
+expected: |
+  {"record":{"nr":1,"cups":2}}
+  {"record":{"nr":2,"cups":1}}
+  {"record":{"nr":3,"cups":4}}
+  {"stats":{"limit":20000,"returned":3,"truncated":false}}

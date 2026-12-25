@@ -1,0 +1,11 @@
+id: graph-visualizer
+letter: B
+title: Graph Visualizer
+tagline: Follow an edge, count the hops
+teaches: "Vertices, edges, and walks along them"
+learn: "How vertices and edges connect, and how direction and depth decide whom a walk reaches"
+mode: real
+modeNote: null
+phase: 3
+status: available
+limits: The picture shows a sample when the graph is large.

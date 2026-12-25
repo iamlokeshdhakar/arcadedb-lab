@@ -1,0 +1,9 @@
+id: code-routes
+kind: source-code
+title: "HttpServer.java, the routes"
+verifies: "Which class answers which address"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/http/HttpServer.java
+lines: "398-415"
+contains: '.post("/command/{database}"'

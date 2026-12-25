@@ -1,0 +1,9 @@
+id: docs-strategy-partitioned
+kind: docs
+title: "Basic concepts, partitioned"
+verifies: "That the key decides the bucket, and what a lookup gains"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "407-409"
+contains: "The bucket is chosen by hashing the value of a named property"

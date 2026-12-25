@@ -1,0 +1,9 @@
+id: docs-groups-default
+kind: docs
+title: "Groups, the default group"
+verifies: "That a user without a known group has no access"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/groups.adoc
+lines: "6"
+contains: "By default, such a group has no access to the database in read and write"

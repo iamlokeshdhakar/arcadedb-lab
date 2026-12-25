@@ -1,0 +1,15 @@
+id: a-sort-that-is-too-large
+title: "Sort more than the queries may hold"
+language: steps
+settings:
+  - "-Darcadedb.queryMaxHeapRAM=16"
+script: a-sort-that-is-too-large
+statement: |
+  Start the server with a small budget for queries.
+  SELECT nr, note FROM Purchase ORDER BY price
+  SELECT nr, note FROM Purchase ORDER BY price LIMIT 10
+expected: |
+  SELECT nr, note FROM Purchase ORDER BY price
+    500 Cannot execute command. Query heap budget exceeded: the in-heap ORDER BY needs … more, and its query would hold more than the whole budget of 16.00MB …
+  SELECT nr, note FROM Purchase ORDER BY price LIMIT 10
+    200 10 rows

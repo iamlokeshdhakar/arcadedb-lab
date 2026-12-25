@@ -1,0 +1,9 @@
+id: docs-server-commands
+kind: docs
+title: "HTTP API, server commands"
+verifies: "The commands that create and drop a database"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "665-666"
+contains: "* `create database <dbname>`"

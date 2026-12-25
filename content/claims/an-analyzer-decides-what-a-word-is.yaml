@@ -1,0 +1,7 @@
+id: an-analyzer-decides-what-a-word-is
+statement: "The analyzer of the index decides what counts as the same word. The one for English treats “walking” like “walk”."
+evidence:
+  - { level: tested, run: walk-is-not-walking, checkedOn: 2026-12-23 }
+  - { level: tested, run: an-analyzer-for-english, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-analyzers, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,7 @@
+id: closed-is-not-gone
+statement: "`close database` takes a database out of use and leaves its files alone. Requests get `503` until you open it again or restart the server."
+evidence:
+  - { level: tested, run: closed-stays-closed, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-close-database, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-database-states, checkedOn: 2026-12-23 }
+docsDisagree: false

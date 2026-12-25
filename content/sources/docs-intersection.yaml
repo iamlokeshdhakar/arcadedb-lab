@@ -1,0 +1,9 @@
+id: docs-intersection
+kind: docs
+title: "Indexes, combining several indexes in one query"
+verifies: "When a second index is read as well"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/indexes.adoc
+lines: "391"
+contains: "When the conditions the chosen index leaves behind have indexes of their own"

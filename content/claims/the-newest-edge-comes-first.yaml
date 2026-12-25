@@ -1,0 +1,6 @@
+id: the-newest-edge-comes-first
+statement: "A new edge goes to the front of the list. So the newest neighbors come back first. Don’t rely on it: use `ORDER BY` if the order matters."
+evidence:
+  - { level: tested, run: a-hub-gets-stripes, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-list-newest-first, checkedOn: 2026-12-23 }
+docsDisagree: false

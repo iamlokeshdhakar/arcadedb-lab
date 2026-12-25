@@ -1,0 +1,5 @@
+id: a-document-holds-lists-and-records
+statement: "One document can hold a list of smaller records, and one query brings back the whole of it."
+evidence:
+  - { level: tested, run: a-trip-as-one-document, checkedOn: 2026-12-23 }
+docsDisagree: false

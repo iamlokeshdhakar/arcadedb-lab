@@ -1,0 +1,9 @@
+id: code-cypher-grammar
+kind: source-code
+title: "Cypher25Parser.g4"
+verifies: "The grammar of openCypher"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/antlr4/com/arcadedb/query/opencypher/grammar/Cypher25Parser.g4
+lines: "17"
+contains: "parser grammar Cypher25Parser"

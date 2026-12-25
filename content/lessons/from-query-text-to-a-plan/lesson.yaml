@@ -1,0 +1,40 @@
+id: from-query-text-to-a-plan
+title: "From query text to a plan"
+audience: intermediate
+status: published
+prerequisites: [aggregate]
+outcomes:
+  - "Name the stages of a SQL query"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-1]
+  needsResearch: false
+  generalTheory: false
+claims: [a-query-becomes-a-plan]
+examples: [a-plan-before-it-runs, the-answer-of-the-plan]
+question: "What happens between your query and the answer?"
+limits:
+  - "The steps are the same idea in every language, but Cypher shows its plans in another form."
+furtherReading: []
+selfCheck:
+  - question: "You wrote SELEC instead of SELECT. At which stage does it end?"
+    options:
+      - text: "When the text is read"
+        correct: true
+        explanation: "There is no plan for a text that can’t be read."
+      - text: "When the plan is made"
+        explanation: "A plan is made from a text that was understood. This one wasn’t."
+      - text: "When the plan runs"
+        explanation: "It never gets that far."
+  - question: "Where is it decided whether an index is used?"
+    options:
+      - text: "In your SELECT"
+        explanation: "You say what you want. How to find it is up to the database."
+      - text: "While the steps run"
+        explanation: "By then it is settled. The steps only do what the plan says."
+      - text: "In the plan"
+        correct: true
+        explanation: "The first step of the plan says where the records come from."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

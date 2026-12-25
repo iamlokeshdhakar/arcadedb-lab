@@ -1,0 +1,6 @@
+id: group-commit-shows-early
+statement: "With group commit, others can see a change shortly before its log is written. If the server crashes in that moment, they have seen something that is gone."
+evidence:
+  - { level: documented, source: docs-group-commit-visible, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-group-commit-queue, checkedOn: 2026-12-23 }
+docsDisagree: false

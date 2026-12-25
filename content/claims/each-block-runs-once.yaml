@@ -1,0 +1,6 @@
+id: each-block-runs-once
+statement: "A SQL script can hold several `BEGIN … COMMIT` blocks. Each one is a transaction of its own."
+evidence:
+  - { level: tested, run: two-blocks-in-one-script, checkedOn: 2026-12-23 }
+  - { level: tested, run: one-of-them-ran-twice, checkedOn: 2026-12-23 }
+docsDisagree: false

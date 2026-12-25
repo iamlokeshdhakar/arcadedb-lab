@@ -1,0 +1,48 @@
+id: with-and-without-an-index
+lab: query-playground
+order: 1
+group: Plans
+title: With and without an index
+goal: You look for one book among 2,000. Does ArcadeDB read them all? The plan tells you.
+seed:
+  - statement: CREATE DOCUMENT TYPE Book
+  - statement: CREATE PROPERTY Book.isbn STRING
+  - language: sqlscript
+    statement: |-
+      LET $i = 1;
+      WHILE ($i <= 2000) {
+        INSERT INTO Book SET isbn = 'B' + $i, title = 'Book ' + $i, year = 1950 + ($i % 75);
+        LET $i = $i + 1;
+      }
+steps:
+  - title: Ask for the plan
+    text: A plan lists the steps of a query. EXPLAIN shows it without running the query.
+    statement: "SELECT FROM Book WHERE isbn = :isbn"
+    parameters: { isbn: B1500 }
+    mode: explain
+    note: There is one step, and it would read all 2,000 books to find one. ArcadeDB calls that a SCAN.
+    expect: { contains: [SCAN WITH FILTER BUCKET], absent: [FETCH FROM INDEX] }
+  - title: Create an index
+    text: "An index is like the one at the end of a printed book: it leads to the right place. This one covers `isbn`."
+    statement: CREATE INDEX ON Book (isbn) UNIQUE
+    note: "`totalIndexed` is 2000: every book has its entry. Later books get theirs by themselves."
+    expect: { rows: 1, contains: ["Book[isbn]"] }
+  - title: Ask again
+    text: The question is the same. Look at the first step of the plan.
+    statement: "SELECT FROM Book WHERE isbn = :isbn"
+    parameters: { isbn: B1500 }
+    mode: explain
+    note: FETCH FROM INDEX looks up the number in the index. The second step loads the one book that it leads to. The other 1,999 aren’t read.
+    expect: { contains: [FETCH FROM INDEX], absent: [SCAN WITH FILTER BUCKET] }
+  - title: Ask for a year
+    text: "Now a question about the year. The index covers `isbn`."
+    statement: SELECT count(*) AS books FROM Book WHERE year = 2000
+    mode: explain
+    predict:
+      question: Will the index help here?
+      options: ["Yes", "No"]
+      answer: "No"
+    note: "It would read every book again. An index only helps with a question about what it covers. Here, `year` would need its own."
+    expect: { contains: [SCAN WITH FILTER BUCKET], absent: [FETCH FROM INDEX] }
+lessons: [read-an-explain-plan]
+basis: [IX-5, QL-7]

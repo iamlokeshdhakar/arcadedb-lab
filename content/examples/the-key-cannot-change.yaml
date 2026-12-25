@@ -1,0 +1,10 @@
+id: the-key-cannot-change
+title: "Change the key"
+language: sql
+after: one-bucket-is-enough
+database: Travel
+statement: |
+  UPDATE Ticket SET code = 'Z9' WHERE code = 'A1';
+outcome: error
+expected: |
+  Cannot modify the partition key [code] of a record of type 'Ticket': its bucket selection is partitioned on it, so the record cannot move to another bucket. Delete it and insert it again

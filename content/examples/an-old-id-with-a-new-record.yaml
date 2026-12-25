@@ -1,0 +1,10 @@
+id: an-old-id-with-a-new-record
+title: "Add a hotel, and read the old id"
+language: sql
+after: delete-the-first-hotel
+database: Travel
+statement: |
+  INSERT INTO Hotel SET name = 'Newcomer';
+  SELECT @rid, name FROM #1:0;
+expected: |
+  [{ "@rid": "#1:0", "name": "Newcomer" }]

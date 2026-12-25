@@ -1,0 +1,9 @@
+id: docs-out
+kind: docs
+title: "SQL, out()"
+verifies: "That out() gives the vertices that outgoing edges lead to"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-functions.adoc
+lines: "989"
+contains: "Get the adjacent outgoing vertices starting from the current record as vertex."

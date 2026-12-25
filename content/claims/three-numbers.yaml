@@ -1,0 +1,5 @@
+id: three-numbers
+statement: "The version is the year, the month and a counter. `26.12.1` is the first release of December 2026."
+evidence:
+  - { level: documented, source: docs-version-numbers, checkedOn: 2026-12-23 }
+docsDisagree: false

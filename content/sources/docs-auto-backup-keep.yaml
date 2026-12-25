@@ -1,0 +1,9 @@
+id: docs-auto-backup-keep
+kind: docs
+title: "Automatic backups, example"
+verifies: "How to choose the time and how many to keep"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/auto-backup.adoc
+lines: "54-61"
+contains: '"databases": {'

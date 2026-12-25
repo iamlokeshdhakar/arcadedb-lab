@@ -1,0 +1,9 @@
+id: code-unique-check
+kind: source-code
+title: "TransactionIndexContext.java, checkUniqueIndexKeys"
+verifies: "That a taken key is refused at the commit"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionIndexContext.java
+lines: "1557"
+contains: "private void checkUniqueIndexKeys("

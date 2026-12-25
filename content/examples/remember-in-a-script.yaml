@@ -1,0 +1,15 @@
+id: remember-in-a-script
+title: "Create two people and connect them"
+language: sqlscript
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE EDGE TYPE Knows;
+  CREATE DOCUMENT TYPE Log;
+statement: |
+  LET $asha = CREATE VERTEX Person SET name = 'Asha';
+  LET $ben = CREATE VERTEX Person SET name = 'Ben';
+  CREATE EDGE Knows FROM $asha TO $ben SET since = 2019;
+  RETURN $ben.name;
+expected: |
+  [{ "value": "Ben" }]

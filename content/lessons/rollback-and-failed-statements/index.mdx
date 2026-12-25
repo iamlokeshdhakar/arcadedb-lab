@@ -1,0 +1,44 @@
+## A rollback forgets.
+
+`ROLLBACK`, or `/rollback` over HTTP, throws away what the transaction has done. That is cheap, because nothing had left the memory.
+
+The interesting question is another one. A statement fails in the middle. What about the ones before it?
+
+## Over HTTP, one error ends everything.
+
+<Example id="an-error-in-the-middle" />
+
+Seat 1 was fine, and still it is gone:
+
+<Claim id="an-error-ends-the-whole-transaction" />
+
+Seat 2 gets `404`, and so does the commit:
+
+<Claim id="a-session-ends-with-an-error" />
+
+So the rule is short:
+
+1. Look at the answer of every request.
+2. If one is an error, stop. Send no other statement.
+3. Start the whole transaction again, with a new `/begin`.
+
+## In a script, too.
+
+A SQL script stops at the first error, and everything since `BEGIN` is undone. You saw it in <LessonLink id="transactions-in-brief" />.
+
+## In Java, you decide.
+
+A Java program that has the database inside can catch the error and go on:
+
+<Example id="a-failed-statement-in-java" />
+
+Seat 2 belongs to the statement that failed.
+
+<Claim id="a-failed-statement-alone-is-undone" />
+
+If you don’t want to go on, roll back and start again.
+
+<Insight>
+  After an error, the safe answer is always the same: start the whole transaction again. Only a Java program
+  can choose to go on.
+</Insight>

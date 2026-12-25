@@ -1,0 +1,29 @@
+id: bring-them-back
+title: "Bring back only the missing ones"
+language: bash
+after: set-the-password
+statement: |
+  server() { curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server -d "{ \"command\": \"$1\" }"; echo; }
+
+  sql() { curl -s -u "root:$ARCADEDB_PASSWORD" "http://localhost:2480/api/v1/command/$1" -d "{ \"language\": \"sql\", \"command\": \"$2\", \"params\": ${3:-{\}} }"; echo; }
+
+  server "create database Shop"
+  sql Shop "CREATE DOCUMENT TYPE Customer" > /dev/null
+  sql Shop "INSERT INTO Customer (name, city) VALUES ('Ana', 'Rome'), ('Ben', 'Oslo'), ('Cem', 'Rome')" > /dev/null
+  server "trigger backup Shop" > /dev/null
+  sql Shop "INSERT INTO Customer (name, city) VALUES ('Dora', 'Oslo')" > /dev/null
+  sql Shop "DELETE FROM Customer WHERE city = 'Rome'"
+
+  server "restore backup Shop $(ls backups/Shop | tail -1) as ShopBefore"
+  LOST=$(sql ShopBefore "SELECT name, city FROM Customer WHERE city = 'Rome'" | sed -E 's/.*"result":(\[.*\]),"limit".*/\1/')
+  echo "$LOST"
+  sql Shop "INSERT INTO Customer CONTENT :rows" "{ \"rows\": $LOST }" > /dev/null
+  sql Shop "SELECT name, city FROM Customer ORDER BY name"
+  server "drop database ShopBefore"
+expected: |
+  {"result":"ok"}
+  {…"count":2…}
+  {"result":"ok"}
+  [{"name":"Ana","city":"Rome"},{"name":"Cem","city":"Rome"}]
+  {…"result":[{"name":"Ana","city":"Rome"},{"name":"Ben","city":"Oslo"},{"name":"Cem","city":"Rome"},{"name":"Dora","city":"Oslo"}]…}
+  {"result":"ok"}

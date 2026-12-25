@@ -1,0 +1,5 @@
+id: an-unknown-type-is-an-error
+statement: "A query on a type that does not exist is refused, and the message names the type."
+evidence:
+  - { level: tested, run: a-typo-in-the-type, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,10 @@
+id: the-default-directions-differ
+statement: "Without a direction, `shortestPath` follows edges both ways, and `dijkstra` only forwards."
+evidence:
+  - { level: tested, run: no-direction-given, checkedOn: 2026-12-23 }
+  - { level: tested, run: no-way-back, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-shortest-path, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "The pages of the documentation name different defaults for both functions."
+  codeShows: "`shortestPath` went against the direction of the roads, and `dijkstra` did not."

@@ -1,0 +1,19 @@
+id: a-join-by-link
+title: "With a link"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Hotel;
+  CREATE DOCUMENT TYPE Trip;
+  CREATE PROPERTY Trip.hotel LINK OF Hotel;
+  INSERT INTO Hotel SET code = 'H1', name = 'Taj', city = 'Goa';
+  INSERT INTO Hotel SET code = 'H2', name = 'Inn', city = 'Pune';
+  INSERT INTO Trip SET title = 'Sun', hotel_code = 'H1', hotel = (SELECT FROM Hotel WHERE code = 'H1');
+  INSERT INTO Trip SET title = 'Fort', hotel_code = 'H2', hotel = (SELECT FROM Hotel WHERE code = 'H2');
+statement: |
+  SELECT title, hotel.name AS hotel, hotel.city AS city FROM Trip ORDER BY title;
+expected: |
+  [
+    { "title": "Fort", "hotel": "Inn", "city": "Pune" },
+    { "title": "Sun", "hotel": "Taj", "city": "Goa" }
+  ]

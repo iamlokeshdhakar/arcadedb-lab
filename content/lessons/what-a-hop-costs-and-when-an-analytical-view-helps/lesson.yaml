@@ -1,0 +1,44 @@
+id: what-a-hop-costs-and-when-an-analytical-view-helps
+title: "What a hop costs, and when an analytical view helps"
+audience: advanced
+status: published
+prerequisites: [how-a-vertex-stores-its-edges-and-how-the-lists-grow, graph-algorithms]
+outcomes:
+  - "Explain why a hop depends on degree and not on database size"
+  - "Decide when a second, in-memory form of the graph is worth it"
+labs: [{ lab: graph-visualizer }, { lab: performance-playground }]
+basis:
+  findings: [GR-2, GR-6]
+  needsResearch: false
+  generalTheory: false
+claims: [a-hop-costs-its-neighbors, a-view-is-a-second-form, the-planner-can-use-a-view]
+examples: [one-hop-in-two-sizes]
+question: "What does one step in the graph cost, and when is another form of the graph better?"
+limits:
+  - "The example counts pages, and one page holds many lines. It shows that the size of the database doesn’t matter, not how many milliseconds a hop takes."
+  - "Asha’s friends were stored side by side. Friends that are scattered over the file need more pages. The added people have no name, so the index on the name didn’t grow."
+  - "The first step, finding Asha, does depend on an index. Without one, all people are read."
+  - "The docs name large gains in speed for views. We didn’t measure them."
+furtherReading: []
+selfCheck:
+  - question: "A social network grows from 1 to 100 million users. Average users keep 200 friends. What happens to “show my friends”?"
+    options:
+      - text: "It gets 100 times slower"
+        explanation: "That would be so if ArcadeDB searched all edges."
+      - text: "It needs an analytical view to stay fast"
+        explanation: "A view is for questions about most of the graph. This one starts at one vertex."
+      - text: "It costs about the same"
+        correct: true
+        explanation: "The hop reads one list, and that list is as long as before."
+  - question: "A nightly job ranks all users with PageRank. What could help?"
+    options:
+      - text: "An analytical view"
+        correct: true
+        explanation: "It keeps the edges packed in memory for exactly this kind of work."
+      - text: "An index on the edge type"
+        explanation: "The job needs all edges anyway, so there is nothing to look up."
+      - text: "A limit for the depth"
+        explanation: "That helps a walk from one vertex. This job needs the whole graph."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

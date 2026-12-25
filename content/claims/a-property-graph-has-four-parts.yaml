@@ -1,0 +1,6 @@
+id: a-property-graph-has-four-parts
+statement: "A property graph has vertices and edges. Both have a type and can hold properties."
+evidence:
+  - { level: tested, run: who-works-where, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-vertex-and-edge, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,59 @@
+## Draw with brackets and arrows.
+
+Cypher is a language made for graphs. Many graph databases know it, so there are many books and tools. In ArcadeDB, it sees the same vertices and edges as SQL, but no documents.
+
+A round bracket is a vertex, a square bracket is an edge:
+
+<Example id="friends-in-cypher" />
+
+`a:Person` is a vertex of the type `Person` that you call `a`. The curly brackets hold the condition: its `name` is Asha. `k` is the edge, so you can ask for the year.
+
+To use it, send the language `cypher` or `opencypher` instead of `sql`. In Studio, choose it next to the query.
+
+## Two things it does well.
+
+**Several steps** need only a small addition. `*1..3` means one to three steps:
+
+<Example id="several-steps-in-cypher" />
+
+**What is missing** reads almost like a sentence. The empty brackets stand for anybody:
+
+<Example id="nobody-known-in-cypher" />
+
+## Write with it.
+
+Find Eli, and create Fay together with the edge:
+
+<Example id="write-in-cypher" />
+
+If you don’t know whether Fay is already there, use `MERGE`:
+
+<Example id="merge-in-cypher" />
+
+She was there, so only her age changed.
+
+<Claim id="merge-finds-or-creates" />
+
+## Delete with it.
+
+Now Fay should go again:
+
+<Example id="delete-a-connected-vertex" />
+
+She still has an edge, the one from Eli. In SQL, `DELETE` would take it along. In Cypher, you have to say so with `DETACH`:
+
+<Example id="delete-with-the-edges" />
+
+<Claim id="delete-needs-detach" />
+
+## End a question with RETURN.
+
+`MATCH` only finds. If you don’t say what to do with it, you get an error:
+
+<Example id="a-match-without-a-return-new" />
+
+<Claim id="cypher-has-to-end-with-something" />
+
+<Insight>
+  Same data, another language. Use Cypher when your question is a drawing, and SQL when it is a list.
+</Insight>

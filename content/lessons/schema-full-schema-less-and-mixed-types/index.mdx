@@ -1,0 +1,64 @@
+## How strict do you want to be?
+
+Think of a form at the doctor’s and an empty sheet of paper. The form makes sure that nothing is forgotten. The paper takes everything. In ArcadeDB a type can be like the paper, like the form, or a bit of both.
+
+## The empty sheet.
+
+This type declares nothing:
+
+<Example id="a-type-without-properties" />
+
+A text, a yes or no, a list: all of it was taken as it came. This is called **schema-less**. It is handy when you don’t know yet what you will store.
+
+## Some lines printed, the rest free.
+
+Here two properties are declared, and the insert brings a third one along:
+
+<Example id="a-declared-type-takes-more" />
+
+`weather` isn’t declared, and it is stored anyway. This is the **mixed** style.
+
+<Claim id="undeclared-properties-are-accepted" />
+
+So declaring properties doesn’t lock the door. It only says how the declared ones must look.
+
+## What the freedom costs.
+
+Find the mistake before you read on:
+
+<Example id="a-typo-is-a-new-property" />
+
+We wrote `saets`. ArcadeDB can’t know that this is a typo. It stored a new property, and Pune has no `seats`.
+
+## The form.
+
+If `seats` must be there, say so. `mandatory true` turns the line of the form into a required one:
+
+<Example id="mandatory-catches-the-typo" />
+
+<Claim id="mandatory-finds-a-typo" />
+
+A type whose properties are all declared, with the important ones mandatory, is often called **schema-full**. In ArcadeDB that means: everything important is there and has the right type. Extra properties still get in.
+
+## Start free, get strict later.
+
+You can declare a property when records already exist. ArcadeDB then checks whether they fit. `weather` holds the text `sunny`, and we declare it as a number:
+
+<Example id="declare-it-later-new" />
+
+The message names the first record that doesn’t fit. Fix it, and declare again.
+
+<Claim id="a-new-declaration-meets-old-records" />
+
+## Which one for you?
+
+- **You are trying something out:** declare nothing.
+- **An app that others rely on:** declare what you know, and make mandatory what must not be missing.
+- **Data from outside with changing fields:** declare the few properties you search by, and let the rest be free.
+
+You can choose for each type separately.
+
+<Insight>
+  Declared properties are checked, all others are welcome. If something must not be missing, make it
+  mandatory, and typos show up at once.
+</Insight>

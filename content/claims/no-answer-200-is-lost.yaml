@@ -1,0 +1,5 @@
+id: no-answer-200-is-lost
+statement: "A single `UPDATE … SET n = n + 1` that was answered with `200` is never overwritten by another client."
+evidence:
+  - { level: tested, run: many-clients-one-counter, checkedOn: 2026-12-23 }
+docsDisagree: false

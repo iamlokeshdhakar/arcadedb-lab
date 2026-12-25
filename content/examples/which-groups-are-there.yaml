@@ -1,0 +1,14 @@
+id: which-groups-are-there
+title: "Groups without a connection"
+language: cypher
+after: who-is-important
+database: Travel
+statement: |
+  CALL algo.wcc() YIELD node, componentId
+  WITH componentId, node ORDER BY node.name
+  RETURN componentId AS group, collect(node.name) AS members ORDER BY group;
+expected: |
+  [
+    { "group": 0, "members": ["Asha", "Ben", "Chen", "Dita", "Eli"] },
+    { "group": 1, "members": ["Fay", "Gita"] }
+  ]

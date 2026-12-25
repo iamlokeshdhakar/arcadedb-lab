@@ -1,0 +1,56 @@
+id: a-tour-of-studio
+title: "A tour of Studio"
+audience: beginner
+status: published
+prerequisites: [install-and-run-arcadedb-locally]
+outcomes:
+  - "Find the query, database and server tabs"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    studio-comes-with-the-server,
+    studio-shows-one-result-in-several-views,
+    studio-asks-for-twenty-rows,
+    the-list-of-types-waits-for-you,
+    the-tabs-of-studio,
+  ]
+examples: [sign-in-to-studio, create-a-database-in-studio, query-in-studio, look-around-in-studio]
+question: What can you do in the browser, without writing a program?
+limits:
+  - You are signed in as root here, and root may do everything. The Drop button on the Database tab deletes a whole database, after you have typed its name.
+furtherReading: []
+selfCheck:
+  - question: You created the type City in the Query tab, but the Database tab doesn’t show it. What do you try first?
+    options:
+      - text: Create it again
+        explanation: It already exists, so ArcadeDB would refuse.
+      - text: Restart the server
+        explanation: The server knows City already. Only the list in your browser is old.
+      - text: Press the round arrows beside Types
+        correct: true
+        explanation: The list was read before City existed, and it isn’t read again by itself.
+  - question: Where do you see which version the server has?
+    options:
+      - text: On the Query tab
+        explanation: That tab shows the database, the statement and the result.
+      - text: On the Server tab
+        correct: true
+        explanation: The version stands at the top, beside the name of the server.
+      - text: On the Cluster tab
+        explanation: That one is about several servers that work together.
+  - question: A query in Studio brings back 20 rows, and you expected 300. What is the likely reason?
+    options:
+      - text: Auto Limit is set to 20
+        correct: true
+        explanation: Studio adds this limit until you choose another one.
+      - text: The other rows were lost
+        explanation: They are still there. You just don’t see them.
+      - text: SQL never returns more than 20 rows
+        explanation: The limit belongs to Studio, not to SQL.
+revision: 3
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

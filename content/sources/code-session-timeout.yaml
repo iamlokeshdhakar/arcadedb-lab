@@ -1,0 +1,9 @@
+id: code-session-timeout
+kind: source-code
+title: "GlobalConfiguration.java, httpSessionExpireTimeout"
+verifies: "That the default is 5 seconds"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "2267-2269"
+contains: 'SERVER_HTTP_SESSION_EXPIRE_TIMEOUT("arcadedb.server.httpSessionExpireTimeout"'

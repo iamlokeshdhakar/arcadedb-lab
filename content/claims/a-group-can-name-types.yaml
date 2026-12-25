@@ -1,0 +1,6 @@
+id: a-group-can-name-types
+statement: "A group can say for each type what is allowed: create, read, update and delete. It can also limit the rows and the time of a read."
+evidence:
+  - { level: tested, run: a-group-of-your-own, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-group-permissions, checkedOn: 2026-12-23 }
+docsDisagree: false

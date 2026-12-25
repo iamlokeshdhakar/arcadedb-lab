@@ -1,0 +1,6 @@
+id: a-broken-backup-is-refused
+statement: "A damaged or cut-off backup is refused. No half database is left behind."
+evidence:
+  - { level: tested, run: a-broken-backup, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-restore-refuses-broken, checkedOn: 2026-12-23 }
+docsDisagree: false

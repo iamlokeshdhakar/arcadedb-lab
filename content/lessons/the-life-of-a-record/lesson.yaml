@@ -1,0 +1,41 @@
+id: the-life-of-a-record
+title: "The life of a record"
+audience: intermediate
+status: published
+prerequisites: [record-identifiers, delete-records, transactions-in-brief]
+outcomes:
+  - "Tell the story of a record from insert to reuse of its slot"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [ST-4, ST-5]
+  needsResearch: false
+  generalTheory: false
+claims: [a-record-keeps-its-id-while-it-grows, a-free-place-is-filled-again]
+examples: [a-record-is-born, a-record-grows, a-record-dies, its-place-is-free]
+question: "What happens to the place of a record from its first day to its last?"
+limits:
+  - "A free place isn’t always filled at once."
+  - "`MOVE VERTEX` moves a vertex to another type or bucket on purpose. Then it does get a new address."
+furtherReading: []
+selfCheck:
+  - question: "A small record at #4:7 grows to 1 MB. What is its record id now?"
+    options:
+      - text: "#4:8, the next position"
+        explanation: "The record doesn’t move to another position. Its first piece stays where it was."
+      - text: "#4:7"
+        correct: true
+        explanation: "The first piece stays at the old address."
+      - text: "A new one, on a page with more space"
+        explanation: "Then every link and edge to it would break."
+  - question: "Why does Pune not move to position 0 when Goa is deleted?"
+    options:
+      - text: "Position 0 is blocked from then on"
+        explanation: "It is free. In the next step of the lesson, Agra gets it."
+      - text: "It would take too long"
+        explanation: "Time isn’t the reason. As long as a record lives, it keeps its address."
+      - text: "Its address would change"
+        correct: true
+        explanation: "Everything that points to Pune would then be wrong."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

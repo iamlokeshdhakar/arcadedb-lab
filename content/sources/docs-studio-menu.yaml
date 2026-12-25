@@ -1,0 +1,9 @@
+id: docs-studio-menu
+kind: docs
+title: "Studio, main menu"
+verifies: "The tabs the docs list"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/tools/studio/main.adoc
+lines: "19-36"
+contains: "==== Main menu"

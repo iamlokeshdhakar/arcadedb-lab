@@ -1,0 +1,5 @@
+id: one-node-after-the-other
+statement: "A cluster is upgraded node by node, the leader last. It goes on working as long as a majority runs."
+evidence:
+  - { level: documented, source: docs-upgrade-a-cluster, checkedOn: 2026-12-23 }
+docsDisagree: false

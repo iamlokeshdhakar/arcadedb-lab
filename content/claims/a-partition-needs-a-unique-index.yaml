@@ -1,0 +1,8 @@
+id: a-partition-needs-a-unique-index
+statement: "`partitioned` needs a declared key with a unique index on exactly that key."
+evidence:
+  - { level: tested, run: partition-needs-a-unique-index, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: Choose `partitioned` with the key of a customer or a tenant.
+  codeShows: Such a key is refused, because it has no unique index. With one, each customer could have only one record.

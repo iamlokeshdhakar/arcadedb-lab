@@ -1,0 +1,7 @@
+id: 409-from-a-cluster-means-stored
+statement: "`409` with `TransactionCommittedRemotely…` or `MajorityCommittedAllFailed…` means that the write **is** stored. Don’t send it again."
+evidence:
+  - { level: tested, run: all-of-them, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-ha-majority-all-failed, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-409, checkedOn: 2026-12-23 }
+docsDisagree: false

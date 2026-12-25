@@ -1,0 +1,12 @@
+id: ben-has-nothing-extra
+title: "Did Ben keep the 500?"
+language: sql
+after: too-much-money
+database: Travel
+statement: |
+  SELECT owner, money FROM Account ORDER BY owner;
+expected: |
+  [
+    { "owner": "Asha", "money": 70 },
+    { "owner": "Ben", "money": 50 }
+  ]

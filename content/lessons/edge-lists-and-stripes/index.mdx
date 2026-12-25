@@ -1,0 +1,51 @@
+## Follow one new edge.
+
+Asha follows Star. Asha has a few edges, and Star has thousands.
+
+1. <SourceLink id="code-edge-new">createEdge</SourceLink> in `GraphEngine`, which `newEdge` calls, checks both
+   ends and creates the record of the edge.
+2. <SourceLink id="code-edge-out">connectOutgoingEdge</SourceLink> puts it into Asha’s list of outgoing edges.
+3. <SourceLink id="code-edge-in">connectIncomingEdge</SourceLink> puts it into Star’s list of incoming edges,
+   unless the type goes one way only.
+
+This is the way from Java. `CREATE EDGE` in SQL creates the record in steps of its own, and then <SourceLink id="code-connect-edge-step">ConnectEdgeStep</SourceLink> calls the same two methods.
+
+<Claim id="a-vertex-has-two-pointers" />
+
+## Into the list.
+
+<SourceLink id="code-edge-list-add">add</SourceLink> in `EdgeLinkedList` has the whole life of a list in a few
+lines:
+
+1. Try to put the line into the newest piece. <SourceLink id="code-edge-segment-add">add</SourceLink> in `MutableEdgeSegment` says no if there is no room.
+2. If there is no room, ask if this list should get stripes.
+3. If not, make a new piece. <SourceLink id="code-chunk-doubles">computeBestSize</SourceLink> makes it larger than the last one. The new piece points to the old one, and the vertex points to the new piece.
+
+<Claim id="lists-grow-in-pieces" />
+
+## Too many edges for one list.
+
+Step 2 is <SourceLink id="code-edge-promote">tryPromoteToSuperNode</SourceLink>. It estimates the number of edges from the size of the pieces, because nobody has counted them. Above <SourceLink id="code-supernode-threshold">the limit</SourceLink>, it writes a small directory and lets the vertex point to that.
+
+From then on, <SourceLink id="code-edge-stripe-of">stripeOf</SourceLink> decides where a new edge goes:
+
+<Claim id="the-neighbor-decides-the-stripe" />
+
+So “does Asha follow Star?” doesn’t need all 16 stripes. ArcadeDB computes the one where Asha must be, and looks there and in the old list.
+
+## Two clients at once.
+
+Two people follow Star at the same moment. Both transactions have added a line to the same piece, and the second commit finds a newer page. For this case, <SourceLink id="code-edge-append-merge">rebaseEdgeAppends</SourceLink> in `TransactionContext` takes the newer page and adds its own line again. An added line doesn’t disturb another one.
+
+<Claim id="new-edges-are-put-together" />
+
+Removing a line is something else. It can’t be repeated so simply, and there the answer is `503`.
+
+## Try it.
+
+Read the comment on <SourceLink id="code-stripe-hash-version">HASH_VERSION</SourceLink> in `StripeDirectory`. It explains why the rule for choosing a stripe can’t simply be changed: every edge has to be found again where it was put.
+
+<Insight>
+  Creating an edge is adding a line at the front of two lists. Everything else in these classes is about lists
+  that become long, or that everybody wants at once.
+</Insight>

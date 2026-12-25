@@ -1,0 +1,25 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: switch-mcp-on
+writtenBy: example-harness
+example: switch-mcp-on
+exampleHash: 3f6046fc6f19c63779c6874fd862fd933a1dcc58c8b8bc384510348ea3154f27
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T10:26:31.268Z
+endedAt: 2026-12-23T10:26:31.289Z
+result: pass
+output: |-
+  {"jsonrpc":"2.0","id":1,"error":{"code":-32600,"message":"MCP server is disabled"}}
+  {"enabled":true,"allowReads":true,"allowInsert":false,"allowUpdate":false,"allowDelete":false,"allowSchemaChange":false,"allowAdmin":false,"profile":"rag","allowedUsers":["report"],"allowedOrigins":[]}

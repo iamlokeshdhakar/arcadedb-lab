@@ -1,0 +1,12 @@
+id: a-view-and-the-same-question
+title: "The same question with and without a view"
+language: steps
+script: a-view-and-the-same-question
+statement: |
+  Asha knows Chitra, and Ben knows Chitra. Who knows the same person?
+  MATCH (a:Person)-[:Knows]->(b:Person)<-[:Knows]-(c:Person) RETURN a.name AS a, c.name AS c
+  CREATE GRAPH ANALYTICAL VIEW people VERTEX TYPES (Person) EDGE TYPES (Knows) UPDATE MODE SYNCHRONOUS
+  Ask again when the view is ready.
+expected: |
+  Without a view: follows the edges, Asha and Ben, Ben and Asha
+  With the view: uses the view, Asha and Ben, Ben and Asha

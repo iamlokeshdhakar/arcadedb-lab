@@ -1,0 +1,9 @@
+id: docs-k8s-resources
+kind: docs
+title: "Kubernetes, resources"
+verifies: "That no memory limit is set"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/kubernetes.adoc
+lines: "410-413"
+contains: "Container resource requests and limits are deliberately left unset"

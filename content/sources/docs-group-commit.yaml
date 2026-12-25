@@ -1,0 +1,9 @@
+id: docs-group-commit
+kind: docs
+title: "Transactions, group commit"
+verifies: "That commits at the same moment share one flush"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "400-403"
+contains: "concurrent commits share one WAL flush instead of each"

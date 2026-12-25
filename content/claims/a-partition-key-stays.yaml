@@ -1,0 +1,5 @@
+id: a-partition-key-stays
+statement: "The key of a partitioned type can’t be changed in a stored record."
+evidence:
+  - { level: tested, run: the-key-cannot-change, checkedOn: 2026-12-23 }
+docsDisagree: false

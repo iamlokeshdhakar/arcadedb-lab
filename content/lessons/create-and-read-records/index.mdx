@@ -1,0 +1,55 @@
+## Put something in.
+
+You wrote your first record in <LessonLink id="create-a-database-and-run-your-first-query" />. Now you learn the ways to do it faster, and how to read back exactly what you want.
+
+Several records fit into one statement. Name the properties once, then give the values of each record:
+
+<Example id="two-cities-in-one-insert" />
+
+If your data is JSON already, use it as it is:
+
+<Example id="insert-a-json-record" />
+
+And there is the short form with `SET`. Here we ask for nothing but the new record id:
+
+<Example id="only-the-new-id" />
+
+<Claim id="three-ways-to-write-an-insert" />
+
+| Form      | Good for                                       |
+| --------- | ---------------------------------------------- |
+| `SET`     | One record that you type by hand               |
+| `VALUES`  | Several records with the same properties       |
+| `CONTENT` | Data that is JSON, also with lists and records |
+
+## Take something out.
+
+`SELECT` reads. The simplest question needs only an address. If you know the record id, you don’t even need the type:
+
+<Example id="read-by-id" />
+
+Most of the time you ask by what the records say. Read this query like a sentence:
+
+<Example id="calculate-while-reading" />
+
+- `SELECT` says **what** you want to see. You can calculate, and `AS` gives the result a name.
+- `FROM` says **where** to look.
+- `WHERE` says **which** records count.
+- `ORDER BY` says in **what order**. `DESC` starts with the largest.
+
+If you leave out what comes after `SELECT`, as in `SELECT FROM City`, you get the whole record.
+
+## Ask for something that isn’t there.
+
+No city has a `country`:
+
+<Example id="a-missing-property-reads-as-null" />
+
+<Claim id="a-missing-property-is-null-in-a-query" />
+
+That is friendly, because records of one type may differ. But it hides typing mistakes. If a column is empty and shouldn’t be, look at the spelling first.
+
+<Insight>
+  Insert with SET, VALUES or CONTENT, whichever fits your data. Read with a sentence: what, from where, which
+  ones, in what order.
+</Insight>

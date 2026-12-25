@@ -1,0 +1,9 @@
+id: look-for-lightweight-edges
+title: "Ask the edge type itself"
+language: sql
+after: one-edge-of-each-kind
+database: People
+statement: |
+  SELECT FROM Follows
+expected: |
+  [{ "@rid": "#5:-1", "@type": "Follows", "@cat": "e", "@in": "#1:1", "@out": "#1:0" }]

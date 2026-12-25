@@ -1,0 +1,9 @@
+id: docs-lsm-default
+kind: docs
+title: "LSM-Tree Algorithm, overview"
+verifies: "That the LSM tree is the default index, and that writing to it is cheap"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/lsm-tree.adoc
+lines: "4-8"
+contains: "default index algorithm is the LSM Tree"

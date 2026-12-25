@@ -1,0 +1,13 @@
+id: look-at-the-files
+title: The folder of the database
+language: bash
+after: one-city-on-disk
+statement: ls -1 databases/Travel
+expected: |
+  City_0.1.65536.v0.bucket
+  configuration.json
+  database.lck
+  dictionary.0.65536.v2.dict
+  schema.json
+  schema.prev.json
+  ….wal

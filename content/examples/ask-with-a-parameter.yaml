@@ -1,0 +1,10 @@
+id: ask-with-a-parameter
+title: "The name as a parameter"
+language: bash
+after: three-guests
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hello \
+    -d '{ "language": "sql", "command": "SELECT seats FROM Booking WHERE guest = :name",
+      "params": { "name": "Asha" } }'
+expected: |
+  {"user":"root","result":[{"seats":2}],"limit":20000,"returned":1,"truncated":false}

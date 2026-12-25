@@ -1,0 +1,9 @@
+id: docs-transactions-versions
+kind: docs
+title: "Transactions, Consistency"
+verifies: "That ArcadeDB gives a page a version and compares it when a transaction ends"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "37-51"
+contains: "by versioning the page where the record are stored"

@@ -1,0 +1,6 @@
+id: every-record-is-one-of-three
+statement: "Every record is a document, a vertex or an edge. The kind comes from its type."
+evidence:
+  - { level: tested, run: the-types-of-a-database, checkedOn: 2026-12-23 }
+  - { level: tested, run: three-kinds-of-records, checkedOn: 2026-12-23 }
+docsDisagree: false

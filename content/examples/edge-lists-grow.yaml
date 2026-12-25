@@ -1,0 +1,14 @@
+id: edge-lists-grow
+title: "The list of one vertex, from 1 to 1,000 edges"
+language: steps
+script: edge-lists-grow
+statement: |
+  Give Asha 1, 10, 100 and 1,000 outgoing edges. Stop the server each time.
+  Read the pieces of the list from the file Person_0_out_edges.
+expected: |
+  1 edges: 1 pieces, 64 bytes
+  10 edges: 1 pieces, 64 bytes
+  100 edges: 4 pieces, 64 + 128 + 256 + 512 bytes
+  1000 edges: 7 pieces, 64 + 128 + 256 + 512 + 1024 + 2048 + 4096 bytes
+  Person_0_in_edges.3.65536.v0.bucket
+  Person_0_out_edges.2.65536.v0.bucket

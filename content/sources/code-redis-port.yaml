@@ -1,0 +1,9 @@
+id: code-redis-port
+kind: source-code
+title: "GlobalConfiguration.java, the port for Redis"
+verifies: "The default port 6379"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "3785-3786"
+contains: "6379"

@@ -1,0 +1,14 @@
+id: explain-that-creates-an-index
+title: "EXPLAIN in Cypher, in front of CREATE INDEX"
+language: cypher
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE PROPERTY Person.name STRING;
+statement: |
+  EXPLAIN CREATE INDEX person_name IF NOT EXISTS FOR (p:Person) ON (p.name);
+expected: |
+  OpenCypher Query Plan
+  =====================
+  DDL CREATE_INDEX
+  The command is described, not executed: EXPLAIN runs nothing.

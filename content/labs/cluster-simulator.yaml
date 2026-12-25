@@ -1,0 +1,11 @@
+id: cluster-simulator
+letter: H
+title: Cluster Simulator
+tagline: Stop a server, watch the client
+teaches: "Replication, failover, consistency"
+learn: "What a cluster guarantees, what a client sees during a failure and why a majority matters"
+mode: simulation
+modeNote: The rules come from the docs and the source code, and stand beside the simulation.
+phase: 5
+status: available
+limits: Three servers and one client. Times are rounded, and disks, slow networks and changes of the members are left out.

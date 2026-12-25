@@ -1,0 +1,42 @@
+id: vector-indexes-dense-and-sparse
+title: "Vector indexes, dense and sparse"
+audience: advanced
+status: published
+prerequisites: [vector-search, create-inspect-and-drop-an-index]
+outcomes:
+  - "Explain graph search and its accuracy trade-off"
+  - "Explain when sparse vectors fit"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [IX-7, IX-1]
+  needsResearch: false
+  generalTheory: false
+claims: [a-wider-search-finds-more, the-chosen-width, sparse-counts-only-shared-entries]
+examples: [close-enough, two-sparse-notes, search-with-sparse-vectors]
+question: "How does a vector index find similar things, and when do sparse vectors fit?"
+limits:
+  - "The percentages come from random numbers. Real vectors have groups, and the result can be better or worse. Test with your own data."
+  - "ArcadeDB doesn’t make the vectors. A model outside of it does, for dense and for sparse ones."
+furtherReading: []
+selfCheck:
+  - question: "A vector search misses a record that you know is close. What do you try first?"
+    options:
+      - text: "A sparse index instead"
+        explanation: "That one adds up shared entries. It isn’t a more careful way to do the same search."
+      - text: "A larger efSearch for this search"
+        correct: true
+        explanation: "The walk then keeps more candidates and is less likely to go past it."
+      - text: "A larger limit"
+        explanation: "It can make the walk wider too, but you get records that you didn’t ask for."
+  - question: "Each text has weights for 30,000 possible words, and about 50 of them are used. Which index?"
+    options:
+      - text: "FULL_TEXT on the text"
+        explanation: "It holds the words of the text, but not your weights."
+      - text: "LSM_VECTOR with 30,000 dimensions"
+        explanation: "That is nearly all zeros, and more than the 16,384 dimensions that ArcadeDB allows by default."
+      - text: "LSM_SPARSE_VECTOR"
+        correct: true
+        explanation: "It stores only the 50 that count."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

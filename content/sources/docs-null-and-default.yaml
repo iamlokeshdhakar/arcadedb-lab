@@ -1,0 +1,9 @@
+id: docs-null-and-default
+kind: docs
+title: "SQL, create property, default"
+verifies: "That an explicit NULL is stored"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-properties.adoc
+lines: "50-51"
+contains: "A property set to `NULL` on purpose is present"

@@ -1,0 +1,5 @@
+id: a-part-can-change-alone
+statement: "An update can change a single part inside a record."
+evidence:
+  - { level: tested, run: change-a-part-of-a-trip, checkedOn: 2026-12-23 }
+docsDisagree: false

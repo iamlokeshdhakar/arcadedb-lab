@@ -1,0 +1,6 @@
+id: new-edges-are-put-together
+statement: "Several clients can add edges to the same vertex at the same moment, and ArcadeDB puts them together. A `503` can still happen."
+evidence:
+  - { level: tested, run: many-followers-at-once, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-append-merge, checkedOn: 2026-12-23 }
+docsDisagree: false

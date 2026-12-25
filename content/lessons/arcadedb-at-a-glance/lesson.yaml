@@ -1,0 +1,55 @@
+id: arcadedb-at-a-glance
+title: "ArcadeDB at a glance"
+audience: beginner
+status: published
+prerequisites: [why-multi-model-databases-exist]
+outcomes:
+  - "Name the models, languages and ways to run ArcadeDB"
+labs: []
+basis:
+  findings: [QL-1, SV-2]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    models-languages-and-license,
+    one-record-two-languages,
+    inside-a-program-or-as-a-server,
+    only-http-is-open-by-default,
+  ]
+examples: [written-in-sql, read-in-cypher]
+question: What is ArcadeDB, and how do you reach it?
+limits:
+  - The languages can’t all do the same things. Later lessons say what each one leaves out.
+furtherReading: []
+selfCheck:
+  - question: You wrote a city with SQL. Can you read it with Cypher?
+    options:
+      - text: Yes, both work on the same records
+        correct: true
+        explanation: The language is only the way to ask. The record is stored once.
+      - text: Only after you copy it into a graph
+        explanation: There is no copy. The city was created as a vertex, and Cypher sees it at once.
+      - text: No, each language has its own data
+        explanation: The example in this lesson shows the opposite.
+  - question: Three programs on different computers want to use the same database. Which way fits?
+    options:
+      - text: Embedded in each of them
+        explanation: Only one program at a time can open the files for writing.
+      - text: A server for all of them
+        correct: true
+        explanation: The server opens the files once, and all programs talk to it over the network.
+      - text: Embedded in one of them
+        explanation: Then the engine and the files belong to one program. The others couldn’t open them.
+  - question: You start a new server with its default settings and try to connect with a PostgreSQL tool. What happens?
+    options:
+      - text: Nothing answers on that port
+        correct: true
+        explanation: The plugin for PostgreSQL isn’t loaded by default. You add it when you need it.
+      - text: It works, because ArcadeDB speaks that protocol
+        explanation: It can speak it, but the plugin for it isn’t loaded by default.
+      - text: It works, but only for reading
+        explanation: The port is closed, so nothing gets through, not even a read.
+revision: 4
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

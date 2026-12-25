@@ -1,0 +1,9 @@
+id: code-lsm-put
+kind: source-code
+title: "LSMTreeIndex.java, put"
+verifies: "That a key waits in the transaction until the commit"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndex.java
+lines: "1110"
+contains: "public void put(final Object[] keys, final RID[] rids) {"

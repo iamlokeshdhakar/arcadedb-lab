@@ -1,0 +1,56 @@
+## Gone is gone.
+
+There is no recycle bin. So the first step of deleting is looking:
+
+<Example id="look-before-you-delete" />
+
+This is the one we mean. Keep the condition and change the beginning:
+
+<Example id="delete-what-you-saw" />
+
+The answer says how many matching records were deleted. Compare it with what you saw before.
+
+## Delete a thing that has connections.
+
+Asha knows Ben, and Ben knows Chen. Delete Ben. What happens to the two edges?
+
+<Example id="delete-a-person" />
+
+The answer counts only Ben. Look for the edges:
+
+<Example id="his-edges-are-gone" />
+
+An edge needs two ends, so both went with him.
+
+<Claim id="delete-from-takes-the-edges-too" />
+
+## Delete only the connection.
+
+The other way round is gentler. We connect Asha and Chen, and then delete the edge:
+
+<Example id="delete-an-edge" />
+
+<Claim id="an-edge-goes-alone" />
+
+`@in.name` goes to the vertex at the end of the edge and reads its name.
+
+## A word that protects you.
+
+There is also `DELETE VERTEX FROM`. It says: this is only for vertices. `City` is a type of documents, so the word is wrong here:
+
+<Example id="the-wrong-word-new" />
+
+<Claim id="delete-vertex-guards-documents" />
+
+## Everything at once.
+
+Without a condition, all records of the type go:
+
+<Example id="delete-without-a-condition" />
+
+That can be what you want. If it isn’t, only a backup helps. The type itself stays, with no records in it.
+
+<Insight>
+  Select first, delete second, with the same condition. A vertex takes its edges along, but an edge leaves its
+  vertices alone.
+</Insight>

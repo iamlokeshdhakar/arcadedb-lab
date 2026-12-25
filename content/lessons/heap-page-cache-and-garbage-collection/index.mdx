@@ -1,0 +1,62 @@
+## Why the size matters.
+
+With too little memory, the server refuses large queries, or even ends. If it gets everything, the operating system has none left. You have to choose.
+
+## Where the memory goes.
+
+Java programs keep their data in the **heap**. You choose its size before the start, here 4 GB:
+
+```bash
+export ARCADEDB_OPTS_MEMORY="-Xmx4G"
+bin/server.sh
+```
+
+Two large parts live in it. The **page cache** keeps pieces of the data files. The other part holds the rows that queries sort or group:
+
+<Example id="how-the-heap-is-shared" />
+
+<Claim id="the-heap-has-two-large-parts" />
+
+The rest is for commits, indexes and the server itself. Outside the heap, the operating system needs memory too, because it keeps files in there.
+
+## How large should the heap be?
+
+<Claim id="the-cache-can-have-more" />
+
+Does the cache matter? Here every lookup goes to another place in the data:
+
+<Example id="a-cache-that-is-too-small" />
+
+Look at the last column. The small cache had to read pages all the time. Still, it wasn’t much slower, because the operating system had the files in **its** memory. When the data is larger than all the memory of the computer, a page has to come from the disk, and then it hurts.
+
+So for a computer that does nothing else:
+
+- **Heap:** begin with half of the memory. The Docker image takes three quarters.
+- **Page cache:** a quarter of the heap to begin with. Give it more only when `pagesRead` keeps growing after the server has warmed up.
+
+In a container, the limit counts for everything together, not only for the heap.
+
+## When a query wants too much.
+
+Sorting or grouping keeps rows in memory. There is a limit, so that one query can’t bring the server down:
+
+<Example id="a-sort-that-is-too-large" />
+
+<Claim id="a-query-has-a-memory-limit" />
+
+With `LIMIT 10`, only ten rows have to stay in memory. An index on the property of `ORDER BY` helps too. A larger budget is the last thing to try.
+
+## The garbage collector.
+
+Java cleans up memory that nobody needs any more. While it does, the program can pause for a moment. You notice it as a few slow answers among many fast ones.
+
+If the heap is nearly full, it has to clean up all the time. The counter `gcTime` from <LessonLink id="find-and-fix-a-bottleneck" /> then grows quickly. A larger heap helps, or queries that hold less.
+
+The collector itself is rarely the problem. Java’s own choice is a good start. The official Docker image takes ZGC, which is made for short pauses. You can choose it in `ARCADEDB_OPTS_GC`, for example `-XX:+UseZGC`. Name only one, or Java won’t start.
+
+<Claim id="out-of-memory-ends-the-server" />
+
+<Insight>
+  Half of the computer for the heap, a quarter of the heap for pages. Change that only when a counter tells
+  you to.
+</Insight>

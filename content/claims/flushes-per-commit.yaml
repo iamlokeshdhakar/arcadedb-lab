@@ -1,0 +1,8 @@
+id: flushes-per-commit
+statement: "With `txWalFlush` 0, no commit forces the log to the disk. With 1 or 2, every commit does, and commits at the same moment can share one flush."
+kind: measurement
+evidence:
+  - { level: tested, run: count-the-flushes, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-commit-and-disk, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-group-commit, checkedOn: 2026-12-23 }
+docsDisagree: false

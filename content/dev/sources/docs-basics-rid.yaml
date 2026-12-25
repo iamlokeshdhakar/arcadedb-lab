@@ -1,0 +1,9 @@
+id: docs-basics-rid
+kind: docs
+title: "Basic concepts, record identifiers"
+verifies: "The two parts of a RID and the 2,048 slots of a page"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "76-78"
+contains: "by default `2048`"

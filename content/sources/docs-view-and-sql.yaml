@@ -1,0 +1,9 @@
+id: docs-view-and-sql
+kind: docs
+title: "Graph OLAP, views over some of the vertex types"
+verifies: "That SQL can use an analytical view too"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/graph-olap.adoc
+lines: "589-593"
+contains: "a view is used for SQL `out()`, `in()`"

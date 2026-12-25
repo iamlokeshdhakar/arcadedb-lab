@@ -1,0 +1,5 @@
+id: a-power-failure-can-damage
+statement: "With `txWalFlush` 0, a power failure can do more than cost the last commits. It can leave some pages new and others old, with nothing in the log to repair them."
+evidence:
+  - { level: documented, source: docs-structural-damage, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,47 @@
+id: heap-page-cache-and-garbage-collection
+title: "Heap, page cache and garbage collection"
+audience: advanced
+status: published
+prerequisites: [the-page-cache-and-flushing, measure-honestly]
+outcomes:
+  - "Split memory between the page cache and queries"
+labs: [{ lab: performance-playground }]
+basis:
+  findings: [ST-10, SV-7]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    the-heap-has-two-large-parts,
+    the-cache-can-have-more,
+    a-query-has-a-memory-limit,
+    out-of-memory-ends-the-server,
+  ]
+examples: [how-the-heap-is-shared, a-cache-that-is-too-small, a-sort-that-is-too-large]
+question: "How do you share out the memory of a server?"
+limits:
+  - "We measured with a heap of 1 GB and about 70 MB of data. A database that is larger than the memory of the computer wasn’t tested."
+  - "We didn’t compare garbage collectors."
+furtherReading: [docs-memory-in-a-container, docs-choose-a-collector]
+selfCheck:
+  - question: "The computer has 32 GB and runs only ArcadeDB. What heap do you begin with?"
+    options:
+      - text: "32 GB, so that nothing is wasted"
+        explanation: "The operating system needs memory too, also for keeping files."
+      - text: "About 16 GB"
+        correct: true
+        explanation: "Then measure, and change it if a counter says so."
+      - text: "About 24 GB"
+        explanation: "Three quarters is what the Docker image takes. For a whole computer, begin with half."
+  - question: "A report is refused: “Query heap budget exceeded”. What do you try first?"
+    options:
+      - text: "Raise the budget for queries"
+        explanation: "That can take the memory away from everybody else."
+      - text: "Give the page cache more memory"
+        explanation: "That is another part of the heap. The report needs room for its rows."
+      - text: "Return less: a filter, or a LIMIT"
+        correct: true
+        explanation: "Then the query holds fewer rows."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

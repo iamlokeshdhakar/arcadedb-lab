@@ -1,0 +1,11 @@
+id: look-for-null
+title: "Two ways to look for NULL"
+language: sql
+after: an-update-ignores-the-default
+database: Travel
+statement: |
+  INSERT INTO Booking SET guest = 'Chen', phone = NULL;
+  INSERT INTO Booking SET guest = 'Dita', phone = '555';
+  SELECT guest FROM Booking WHERE phone = NULL;
+expected: |
+  []

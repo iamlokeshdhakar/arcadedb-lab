@@ -1,0 +1,9 @@
+id: docs-samples-stay
+kind: docs
+title: "Time series, deleting samples"
+verifies: "That a delete removes the samples"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/timeseries.adoc
+lines: "356-358"
+contains: "remove the samples."

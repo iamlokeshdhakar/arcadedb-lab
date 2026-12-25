@@ -1,0 +1,67 @@
+## First: keep calm and keep the evidence.
+
+Something is wrong, and people are waiting. The first idea is often to restart the server. That can help, but it also wipes out what you need to find the cause. So go in this order:
+
+1. **What do people see,** and since when? What changed around that time?
+2. **Look before you touch:** health, metrics, log, running queries. Copy them.
+3. **One guess, one check.** If the check says no, take the next guess.
+4. **Stop the damage** first, repair the cause afterwards.
+5. **Make sure that it can’t come back.**
+
+The three stories are made up. The commands and the answers are real.
+
+## Everything is slow since nine.
+
+**What people see:** every page takes seconds. **What changed:** nothing was installed.
+
+**The guess:** one request takes everything for itself. **The check:** what is the server doing right now?
+
+<Example id="stop-the-report" />
+
+<Claim id="see-and-stop-what-runs" />
+
+A new report compared everything with everything. Stopping it helps at once, and nobody else is disturbed. A restart would have thrown out all the users, and the report would have been back at ten.
+
+**So that it stays away:** a time limit for every command, and for reports a login and a time of their own. See <LessonLink id="tls-network-limits-and-risky-features" />.
+
+## Some orders exist twice.
+
+**What people see:** a customer was charged twice last night. **What changed:** at that time, the leader of the cluster failed, and another node took over.
+
+**The guess:** the program sent orders again whose answer was lost. **The check:** is there more than one order for a cart?
+
+<Example id="orders-that-exist-twice" />
+
+The log of the shop shows a `504` for `c-17`, and a second try right after it. The database did what it was told, twice. The mistake is in the program: after a `504`, an order may be sent again only if a second one can’t be stored, as in <LessonLink id="a-replicated-write-its-quorum-and-its-outcomes" />.
+
+**So that it stays away:** let the database count the carts.
+
+<Example id="every-order-once" />
+
+<Claim id="an-index-shows-what-is-double" />
+
+## The customers in Rome are gone.
+
+**What people see:** nobody from Rome can log in. **What changed:** somebody “tidied up” an hour ago.
+
+**The guess:** a `DELETE` with the wrong condition. **The check:** are they in last night’s backup? Restore it **beside** the real database, look, and bring back only what is missing:
+
+<Example id="bring-them-back" />
+
+<Claim id="bring-back-only-the-missing" />
+
+Dora came after the backup, and she is still there. If you had restored over the database, she would be gone now.
+
+Here, all of Rome was gone. If some were still there, leave them out, or they are there twice.
+
+In a graph, the edges are lost too. Bring back the vertices first, then the edges between them.
+
+**So that it stays away:** people who only look get a login that can only read. And before each large `DELETE`, a `SELECT count(*)` with the same condition.
+
+## Write it down.
+
+One page for each incident: what people saw, what the cause was, what helped, and what you changed. Not who did it. If people are afraid, you will hear about the next mistake too late.
+
+<Insight>
+  Look first, then stop the damage, then repair. And at the end always ask: why can’t it happen again?
+</Insight>

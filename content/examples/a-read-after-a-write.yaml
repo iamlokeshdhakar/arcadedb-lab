@@ -1,0 +1,12 @@
+id: a-read-after-a-write
+title: "Write one record, then read its neighbor"
+language: steps
+script: a-read-after-a-write
+statement: |
+  Store two seats for 10 each.
+  Asha begins a transaction and sets the window seat to 12.
+  Ben sets the aisle seat to 99. His change is committed.
+  Asha reads the price of the aisle seat, and commits.
+expected: |
+  Asha reads the price 10
+  Her commit: 503

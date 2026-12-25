@@ -1,0 +1,9 @@
+id: docs-inheritance-inherits
+kind: docs
+title: "Multi-model, type inheritance"
+verifies: "That properties, indexes and rules are inherited"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/multi-model.adoc
+lines: "350-354"
+contains: "A type can extend another type, inheriting all"

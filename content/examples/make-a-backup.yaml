@@ -1,0 +1,20 @@
+id: make-a-backup
+title: "Make a backup"
+language: bash
+after: set-the-password
+statement: |
+  server() { curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server -d "{ \"command\": \"$1\" }"; echo; }
+  sql() { curl -s -u "root:$ARCADEDB_PASSWORD" "http://localhost:2480/api/v1/command/$1" -d "{ \"language\": \"sql\", \"command\": \"$2\" }"; echo; }
+
+  server "create database Shop"
+  sql Shop "CREATE DOCUMENT TYPE Purchase"
+  sql Shop "INSERT INTO Purchase (product) VALUES ('Lamp'), ('Chair'), ('Desk')"
+
+  server "trigger backup Shop"
+  ls backups/Shop
+expected: |
+  {"result":"ok"}
+  …
+  {…"product":"Desk"…}
+  {"result":"ok","backupFile":"Shop-backup-…zip"}
+  Shop-backup-…zip

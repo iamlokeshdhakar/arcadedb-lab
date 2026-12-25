@@ -1,0 +1,9 @@
+id: two-steps-in-gremlin
+title: "Two steps, each person once"
+language: gremlin
+after: friends-in-gremlin
+database: Travel
+statement: |
+  g.V().has('Person', 'name', 'Asha').out('Knows').out('Knows').dedup().values('name')
+expected: |
+  [{ "result": "Dita" }]

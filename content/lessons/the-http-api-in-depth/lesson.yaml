@@ -1,0 +1,56 @@
+id: the-http-api-in-depth
+title: "The HTTP API in depth"
+audience: intermediate
+status: published
+prerequisites: [transactions-over-http, start-stop-and-manage-databases-on-a-server]
+outcomes:
+  - "Use parameters, limits and error codes"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [SV-1, SV-3]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    an-answer-has-a-row-limit,
+    a-stream-has-a-last-line,
+    too-many-rows-are-refused,
+    production-hides-the-detail,
+    one-request-number-runs-once,
+  ]
+examples:
+  [
+    a-short-way-to-ask,
+    a-limit-in-the-request,
+    rows-as-a-stream,
+    five-ways-to-fail,
+    an-error-in-production,
+    send-it-twice,
+  ]
+question: "What does a program need to know about the answers of the server?"
+limits:
+  - "The second try is also run again when the first one was part of an open transaction, or a stream."
+  - "In a cluster, `409` and `504` can mean more. [A replicated write, its quorum and its outcomes](/learn/high-availability/a-replicated-write-its-quorum-and-its-outcomes) explains it."
+furtherReading: [docs-request-id-limits]
+selfCheck:
+  - question: "Your report shows exactly 20,000 customers. What do you check?"
+    options:
+      - text: "Whether truncated is true"
+        correct: true
+        explanation: "20,000 is the limit of an answer. There may be more customers."
+      - text: "Whether the server is overloaded"
+        explanation: "Then you would get a 503, not a round number."
+      - text: "Whether the answer was a 413"
+        explanation: "That comes above 1,000,000 rows, and then you have no report at all."
+  - question: "Your program looks for the word “Duplicated” in detail. Why is that a bad idea?"
+    options:
+      - text: "The word could be translated"
+        explanation: "It isn’t translated, it is left out."
+      - text: "In production mode, it is missing"
+        correct: true
+        explanation: "The number stays, and for a failed statement the field exception too."
+      - text: "The number 409 says enough"
+        explanation: "It doesn’t. RequestStillInFlightException is a 409 too. Read the field exception as well."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

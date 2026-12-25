@@ -1,0 +1,5 @@
+id: no-path-is-an-empty-list
+statement: "If there is no way, the answer is an empty list and not an error."
+evidence:
+  - { level: tested, run: no-way-back, checkedOn: 2026-12-23 }
+docsDisagree: false

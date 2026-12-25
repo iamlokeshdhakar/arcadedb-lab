@@ -1,0 +1,9 @@
+id: docs-level-two
+kind: docs
+title: "Transactions, technical notes"
+verifies: "That level 2 adds nothing for the recovery, and level 0 survives a killed process"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "373-376"
+contains: "* `txWalFlush=1` (`fdatasync`-class) is sufficient"

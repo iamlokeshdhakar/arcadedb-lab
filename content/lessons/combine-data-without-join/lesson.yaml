@@ -1,0 +1,41 @@
+id: combine-data-without-join
+title: "Combine data without `JOIN`"
+audience: intermediate
+status: published
+prerequisites: [filter-sort-and-page, links-and-embedded-documents, walking-the-graph-with-sql]
+outcomes:
+  - "Replace a join with a link, an edge or `MATCH`"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-3]
+  needsResearch: false
+  generalTheory: false
+claims: [a-link-replaces-a-join, keys-can-become-links]
+examples: [a-join-by-link, who-works-where, a-join-by-a-key, make-links-from-keys, group-across-a-link]
+question: "How do you combine two types if there is no JOIN?"
+limits:
+  - "A link can point to a record that was deleted. [Links and embedded documents](/learn/data-organization/links-and-embedded-documents) shows what happens then."
+  - "Before you turn keys into links, declare the property as a `LINK`, and make sure that each key fits only one record. A key without a partner leaves the link empty."
+furtherReading: []
+selfCheck:
+  - question: "A trip has a link called hotel, and the hotel has a city. How do you show it?"
+    options:
+      - text: "SELECT city FROM Trip JOIN Hotel"
+        explanation: "There is no JOIN in ArcadeDB’s SQL."
+      - text: "SELECT city FROM Trip"
+        explanation: "The city belongs to the hotel. The trip itself has no such property."
+      - text: "SELECT hotel.city FROM Trip"
+        correct: true
+        explanation: "The dot follows the link."
+  - question: "You import 50,000 orders with a customer number. What is a good next step?"
+    options:
+      - text: "Use LET in every query"
+        explanation: "Then the customer is looked up again each time."
+      - text: "Turn the numbers into links or edges once"
+        correct: true
+        explanation: "Then every later query just follows them."
+      - text: "Copy the customer into each order"
+        explanation: "Then you change every copy when a customer moves. A link needs one change."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

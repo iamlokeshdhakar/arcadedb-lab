@@ -1,0 +1,6 @@
+id: walking-is-not-faster
+statement: "Walking over lightweight edges isn’t faster. `out()` reads the neighbor from the list with both kinds."
+evidence:
+  - { level: source-verified, source: code-hop, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lightweight-speed, checkedOn: 2026-12-23 }
+docsDisagree: false

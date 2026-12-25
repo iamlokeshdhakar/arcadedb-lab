@@ -1,0 +1,9 @@
+id: docs-k8s-three
+kind: docs
+title: "Kubernetes, replicas"
+verifies: "That three is the smallest useful cluster"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/kubernetes.adoc
+lines: "181"
+contains: "A single replica (`1`) gives a standalone instance"

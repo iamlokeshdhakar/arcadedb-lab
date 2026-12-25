@@ -1,0 +1,13 @@
+id: rows-in-one-commit
+title: "The same rows in larger and larger pieces"
+language: steps
+script: rows-in-one-commit
+statement: |
+  Start the server with -Darcadedb.txWalFlush=1, so that each commit waits for the disk.
+  One client sends INSERT INTO Reading (nr, celsius) VALUES (…), (…), … into a type with a UNIQUE index on nr.
+  Raise the number of rows in one statement. Measure each size for 5 seconds.
+measured: true
+expected: |
+  Rows in one commit …
+  1 …
+  20,000 …

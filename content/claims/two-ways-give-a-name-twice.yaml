@@ -1,0 +1,7 @@
+id: two-ways-give-a-name-twice
+statement: "If two ways lead to the same vertex, it comes back twice. `asSet()` keeps it once."
+evidence:
+  - { level: tested, run: friends-of-friends, checkedOn: 2026-12-23 }
+  - { level: tested, run: each-friend-once, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-as-set, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-ha-start
+kind: docs
+title: "HA, quick start"
+verifies: "Which settings a cluster needs"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "13-19"
+contains: "To start an ArcadeDB server with HA enabled"

@@ -1,0 +1,17 @@
+id: several-conditions
+title: "Several conditions"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Trip;
+  INSERT INTO Trip (title, city, price)
+    VALUES ('Sun', 'Goa', 120), ('Surf', 'Goa', 90), ('Fort', 'Pune', 40), ('Hills', 'Pune', 60), ('Quiet', 'Kochi', NULL);
+statement: |
+  SELECT title, price FROM Trip
+  WHERE (city = 'Goa' OR city = 'Pune') AND price BETWEEN 50 AND 100
+  ORDER BY price;
+expected: |
+  [
+    { "title": "Hills", "price": 60 },
+    { "title": "Surf", "price": 90 }
+  ]

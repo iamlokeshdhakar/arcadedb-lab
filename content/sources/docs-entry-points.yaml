@@ -1,0 +1,9 @@
+id: docs-entry-points
+kind: docs
+title: "Databases, entry points"
+verifies: "That a database is opened from Java or through a server"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/databases.adoc
+lines: "14-15"
+contains: "In an embedded scenario you open it directly from Java"

@@ -1,0 +1,6 @@
+id: only-root-sends-server-commands
+statement: "Only `root` may create, close or drop a database."
+evidence:
+  - { level: tested, run: what-the-reader-may-do, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-only-root, checkedOn: 2026-12-23 }
+docsDisagree: false

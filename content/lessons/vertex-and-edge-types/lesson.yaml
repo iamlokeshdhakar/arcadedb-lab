@@ -1,0 +1,40 @@
+id: vertex-and-edge-types
+title: "Vertex and edge types"
+audience: beginner
+status: published
+prerequisites: [property-graphs, properties-and-data-types]
+outcomes:
+  - "Define a graph schema"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: [GR-1]
+  needsResearch: false
+  generalTheory: false
+claims: [an-edge-type-can-fix-its-ends, a-unique-index-allows-one-edge-for-a-pair]
+examples: [an-edge-with-fixed-ends, the-wrong-way-round, only-one-edge-for-a-pair]
+question: "How do you describe a graph so that wrong connections are refused?"
+limits:
+  - "Add the two lines for the ends before the first edge. Later, ArcadeDB refuses them if an old edge breaks the rule."
+furtherReading: []
+selfCheck:
+  - question: "What does CREATE PROPERTY LivesIn.`@in` LINK OF City say?"
+    options:
+      - text: "An edge of this type must end at a city"
+        correct: true
+        explanation: "@in is where the edge arrives."
+      - text: "Every city must have an edge of this type"
+        explanation: "Nobody has to live there. The rule is about edges, not about cities."
+      - text: "A person can have only one edge to a city"
+        explanation: "That takes a unique index. This line only says what is at the end."
+  - question: "For which edge type would a unique index on both ends be wrong?"
+    options:
+      - text: "IsMarriedTo"
+        explanation: "Once is enough for each pair."
+      - text: "LivesIn"
+        explanation: "Asha lives in Goa once, not twice."
+      - text: "Paid"
+        correct: true
+        explanation: "The same person can pay the same shop many times."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

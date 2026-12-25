@@ -1,0 +1,9 @@
+id: code-one-login-bolt
+kind: source-code
+title: "BoltNetworkExecutor.java, the login"
+verifies: "That Bolt checks the login with the users of the server"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: bolt/src/main/java/com/arcadedb/bolt/BoltNetworkExecutor.java
+lines: "2556"
+contains: "server.getSecurity().authenticate("

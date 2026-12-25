@@ -1,0 +1,9 @@
+id: docs-supernodes
+kind: docs
+title: "Super-nodes, the striped edge list"
+verifies: "When a vertex gets stripes, and how an edge finds its stripe"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/supernodes.adoc
+lines: "30"
+contains: "When a vertex's edge list (per direction) grows past"

@@ -1,0 +1,9 @@
+id: in-a-subquery
+title: "The same with IN"
+language: sql
+after: compare-with-a-subquery
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE price IN (SELECT max(price) FROM Trip);
+expected: |
+  [{ "title": "Sun" }]

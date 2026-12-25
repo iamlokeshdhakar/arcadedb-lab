@@ -1,0 +1,10 @@
+id: no-having
+title: "Only cities with more than one trip"
+language: sql
+after: collect-the-titles
+database: Travel
+statement: |
+  SELECT city, count(*) AS trips FROM Trip GROUP BY city HAVING trips > 1;
+outcome: error
+expected: |
+  SQL syntax error at line 1, column 55: mismatched input 'HAVING' …

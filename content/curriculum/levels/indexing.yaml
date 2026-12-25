@@ -1,0 +1,27 @@
+id: indexing
+title: "Indexing architecture"
+tagline: "Find it without reading it all"
+outcome: "Pick, inspect and maintain the right index."
+buildsOn: [data-models, data-organization, sql-and-query-execution]
+completionCheck: "Choose indexes for a workload and predict the planner’s choice."
+modules:
+  - id: index-basics
+    title: "Index basics"
+    lessons:
+      - why-indexes-exist
+      - create-inspect-and-drop-an-index
+      - unique-and-composite-indexes
+      - equality-and-range-lookups
+  - id: index-types
+    title: "Index types"
+    lessons:
+      - the-lsm-tree-from-write-to-compaction
+      - hash-index
+      - vector-indexes-dense-and-sparse
+      - full-text-geospatial-and-columnar-indexes
+  - id: indexes-in-use
+    title: "Indexes in use"
+    lessons:
+      - how-the-sql-planner-picks-an-index
+      - what-an-index-costs-and-which-one-to-choose
+      - rebuild-and-compact

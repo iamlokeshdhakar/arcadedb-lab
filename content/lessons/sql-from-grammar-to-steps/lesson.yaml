@@ -1,0 +1,41 @@
+id: sql-from-grammar-to-steps
+title: "SQL from grammar to steps"
+audience: advanced
+status: published
+prerequisites: [map-of-the-repository-and-how-a-database-opens, read-an-explain-plan]
+outcomes:
+  - "Follow a statement to its plan"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [IX-5]
+  needsResearch: false
+  generalTheory: false
+claims: [a-statement-is-parsed-once, steps-ask-the-step-before]
+examples: []
+question: "What happens between a SQL text and its first row?"
+limits:
+  - "Cypher has its own grammar, its own planner and its own steps. They are in the folder `query/opencypher`."
+  - "Not every `LIMIT` stops early. A sort has to see all rows before it can give you the first."
+furtherReading: []
+selfCheck:
+  - question: "A plan has the steps “fetch from type”, “filter” and “limit 5”. Which one is asked for rows first?"
+    options:
+      - text: "“fetch from type”"
+        explanation: "It does the reading, but only when the step after it asks."
+      - text: "“filter”"
+        explanation: "It waits too. It asks “fetch from type” only when “limit 5” has asked it."
+      - text: "“limit 5”"
+        correct: true
+        explanation: "The rows are pulled from the end of the chain."
+  - question: "You want to know if SQL allows a certain word at a certain place. Which file answers that?"
+    options:
+      - text: "SelectExecutionPlanner.java"
+        explanation: "The planner sees only statements that were already understood."
+      - text: "SQLParser.g4"
+        correct: true
+        explanation: "The grammar defines what is allowed."
+      - text: "StatementCache.java"
+        explanation: "It only keeps statements that were already understood."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

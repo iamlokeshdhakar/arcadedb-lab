@@ -1,0 +1,81 @@
+## An empty room first.
+
+A **database** is a room of its own for your data. A server can have many, and they don’t see each other.
+
+You need a running server and your password in a variable, as in <LessonLink id="connect-over-http" />. Then create the database `Travel`:
+
+<Example id="set-the-password" />
+
+<Example id="create-the-database-travel" />
+
+<Claim id="a-server-command-creates-a-database" />
+
+You can also do this in Studio, on the Database tab.
+
+From here on, the examples show only the SQL. The easiest way to run it is the Query tab of Studio, with `Travel` chosen at the top. Run one statement at a time.
+
+## A type, then the records.
+
+Records of the same kind belong to a **type**. A type is like a labelled drawer: `City` for cities, `Trip` for trips. It comes first.
+
+<Example id="create-the-type-city" />
+
+Now put a city in:
+
+<Example id="insert-pune" />
+
+The answer is the record as it was stored. The names that start with `@` come from ArcadeDB: `@rid` is its address, `@type` is its type, and `@cat` is its kind. `d` stands for document.
+
+<Claim id="an-insert-answers-with-the-record" />
+
+The next city has a property that the first one doesn’t have:
+
+<Example id="insert-goa" />
+
+Nobody told ArcadeDB about `coast`, and it is fine with that:
+
+<Claim id="a-type-comes-before-its-records" />
+
+## Read it back.
+
+`SELECT` names the properties you want, `FROM` names the type, and `ORDER BY` sorts the answer. `DESC` puts the largest number first.
+
+<Example id="read-the-cities" />
+
+`WHERE` keeps only the records that fit. If you name no properties, you get the whole record.
+
+<Example id="read-one-city" />
+
+That was your first query with a condition. Most of what you will ever ask is made of these four words.
+
+## When something is wrong.
+
+Sooner or later you will mistype a name. Do it once on purpose, so that you know what it looks like:
+
+<Example id="a-typo-in-the-type" />
+
+<Claim id="an-unknown-type-is-an-error" />
+
+The message says which name it didn’t find. Read it before you change anything. The answer is usually in there.
+
+## Is it really stored?
+
+An answer on the screen could come from memory. So stop the server, start it again and ask once more:
+
+<Example id="after-a-restart" />
+
+<Claim id="data-survives-a-normal-restart" />
+
+## Clean up.
+
+When you don’t need the database any more, drop it. Be careful with this one:
+
+<Example id="drop-the-database-travel" />
+
+<Claim id="drop-database-removes-everything" />
+
+Studio is more careful. It makes you type the name of the database first.
+
+If you want to go on playing, keep it. You now have everything you need: a server, a database, a type and a first answer.
+
+<Insight>Create a type, insert, select. Everything else in SQL adds to these three.</Insight>

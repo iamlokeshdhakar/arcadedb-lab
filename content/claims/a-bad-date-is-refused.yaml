@@ -1,0 +1,5 @@
+id: a-bad-date-is-refused
+statement: "ArcadeDB refuses a date in a form it can’t read."
+evidence:
+  - { level: tested, run: a-date-in-another-form, checkedOn: 2026-12-23 }
+docsDisagree: false

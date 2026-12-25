@@ -1,0 +1,42 @@
+id: acid-and-the-life-of-a-transaction
+title: "ACID and the life of a transaction"
+audience: intermediate
+status: published
+prerequisites: [transactions-in-brief]
+outcomes:
+  - "Map each letter to a mechanism and to its limits"
+  - "Name who begins and ends a transaction in each interface"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-1, ST-7, TX-8]
+  needsResearch: false
+  generalTheory: false
+claims: [a-statement-is-a-transaction]
+examples: [two-rows-or-none, seat-two-is-free]
+question: "What does a transaction promise, and where do the promises end?"
+limits:
+  - "Changes to types and indexes take effect at once. A rollback doesn’t take them back."
+  - "A rule such as “at least one doctor stays on call” spans several records. ArcadeDB can’t check it for you. [The two isolation levels](/learn/transactions/the-two-isolation-levels-and-what-can-still-go-wrong) shows what can happen."
+furtherReading: []
+selfCheck:
+  - question: "One INSERT holds 100 rows, and row 60 breaks a rule. How many rows are stored?"
+    options:
+      - text: "99"
+        explanation: "The row that breaks the rule takes all the others with it."
+      - text: "None"
+        correct: true
+        explanation: "One statement is all or nothing."
+      - text: "59"
+        explanation: "The statement is one transaction, so the first 59 go too."
+  - question: "Your program begins a transaction, asks another service for a price, and then writes. What is wrong with that?"
+    options:
+      - text: "The transaction stays open while it waits"
+        correct: true
+        explanation: "Ask for the price first, then begin."
+      - text: "The question should come after the write"
+        explanation: "Then the transaction would still be open while it waits."
+      - text: "Nothing"
+        explanation: "The longer it is open, the more often others get in the way. Over HTTP, it may even end by itself."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

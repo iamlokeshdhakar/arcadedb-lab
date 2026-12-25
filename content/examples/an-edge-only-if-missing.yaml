@@ -1,0 +1,11 @@
+id: an-edge-only-if-missing
+title: "Only if it isn’t there yet"
+language: sql
+after: an-edge-to-nobody
+database: Travel
+statement: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Ben') IF NOT EXISTS;
+  SELECT count(*) AS edges FROM Knows;
+expected: |
+  [{ "edges": 1 }]

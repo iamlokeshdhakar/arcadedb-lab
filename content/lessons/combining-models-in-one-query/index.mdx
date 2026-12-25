@@ -1,0 +1,69 @@
+## One question, two models.
+
+Who wrote about something quiet, and which place was it? The word is in a text. The person and the place are connected to it. With two databases, you would ask the first one, collect the results and ask the second one.
+
+Here the reviews are vertices with a full-text index. So the word search and the graph work on the same records:
+
+<Example id="from-a-word-to-a-person" />
+
+Read it from the bottom. The index finds the review. From there, `in('Wrote')` goes back to the person, and `out('About')` goes on to the place.
+
+<Diagram
+  title="From the word to the person"
+  kind="simplified"
+  description="The word quiet leads to a review through the full-text index. From the review, one edge leads back to Asha, and one leads on to Palm Beach."
+>
+  <Network
+    height={190}
+    nodes={[
+      { id: "word", text: "“quiet”", x: 160, y: 26 },
+      { id: "review", text: "Review", x: 160, y: 100, tone: "strong" },
+      { id: "asha", text: "Asha", x: 48, y: 164 },
+      { id: "place", text: "Palm Beach", x: 272, y: 164 },
+    ]}
+    edges={[
+      { from: "word", to: "review", text: "index" },
+      { from: "asha", to: "review", text: "Wrote" },
+      { from: "review", to: "place", text: "About" },
+    ]}
+  />
+</Diagram>
+
+## The same as a drawing.
+
+`MATCH` lets you draw the path instead. Vertices are in braces, and edges are arrows:
+
+<Example id="the-same-as-a-pattern" />
+
+The names come back as single values here, not as lists, because each row is one path. If you like Cypher better:
+
+<Example id="the-same-in-cypher" />
+
+<Claim id="one-statement-can-cross-models" />
+
+## Where do you start?
+
+You can also go the other way: take everything that Ben wrote, and keep the texts that contain “loud”.
+
+<Example id="from-the-graph-to-the-word" />
+
+Be careful, this isn’t the same search. Without the index, `CONTAINSTEXT` compares letters and not words. It would also find “cloudy”, and it would miss “Loud”.
+
+The two ways also differ in how much they have to look at. Start with the condition that leaves the least:
+
+| You know…                                    | Start with      |
+| -------------------------------------------- | --------------- |
+| A rare word, but not the person              | The word search |
+| The person, who has written only a few texts | The person      |
+
+## Bring in a value from outside.
+
+Some models have no edges. A sample of the weather can’t be connected to a place. But a subquery can fetch it:
+
+<Example id="places-first-then-weather" />
+
+<Claim id="a-subquery-brings-in-samples" />
+
+The answer stands in brackets, because a subquery always returns a list, even if it holds one value.
+
+<Insight>Let one model find the starting point and another one lead on from there.</Insight>

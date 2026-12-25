@@ -1,0 +1,18 @@
+id: high-availability
+title: "High availability and distributed architecture"
+tagline: "When a node stops"
+outcome: "Predict what a cluster does when something fails."
+buildsOn: [transactions, server-and-interfaces]
+completionCheck: "Predict the client’s answer in five failure scenarios."
+modules:
+  - id: writes-and-reads
+    title: "Writes and reads"
+    lessons:
+      - why-replicate-and-the-roles-in-a-cluster
+      - a-replicated-write-its-quorum-and-its-outcomes
+      - read-consistency-and-where-a-query-runs
+  - id: failures-and-operation
+    title: "Failures and operation"
+    lessons:
+      - elections-failover-and-partitions
+      - configure-a-cluster-and-change-its-members

@@ -1,0 +1,16 @@
+id: make-links-from-keys
+title: "Turn keys into links"
+language: sql
+after: a-join-by-a-key
+database: Travel
+setup: |
+  INSERT INTO Trip SET title = 'Hills', hotel_code = 'H2';
+statement: |
+  UPDATE Trip SET hotel = (SELECT FROM Hotel WHERE code = $parent.$current.hotel_code);
+  SELECT title, hotel.name AS hotel FROM Trip ORDER BY title;
+expected: |
+  [
+    { "title": "Fort", "hotel": "Inn" },
+    { "title": "Hills", "hotel": "Inn" },
+    { "title": "Sun", "hotel": "Taj" }
+  ]

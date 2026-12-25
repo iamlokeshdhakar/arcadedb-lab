@@ -1,0 +1,7 @@
+id: match-can-say-not-and-optional
+statement: "`NOT` keeps the matches without a pattern. `optional: true` keeps a row even if the last part is missing."
+evidence:
+  - { level: tested, run: a-pattern-with-a-not, checkedOn: 2026-12-23 }
+  - { level: tested, run: an-optional-part, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-match-optional, checkedOn: 2026-12-23 }
+docsDisagree: false

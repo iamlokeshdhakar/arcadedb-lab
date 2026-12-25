@@ -1,0 +1,9 @@
+id: read-one-city
+title: Read only what you need
+language: sql
+after: read-the-cities
+database: Travel
+statement: |
+  SELECT FROM City WHERE visits > 2;
+expected: |
+  [{ "@rid": "#1:0", "@type": "City", "@cat": "d", "name": "Pune", "visits": 3 }]

@@ -1,0 +1,6 @@
+id: a-large-record-is-cut-into-pieces
+statement: "A record that doesn’t fit on one page is cut into pieces on several pages. Its record id leads to the first piece."
+evidence:
+  - { level: tested, run: a-record-in-pieces, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-write-pieces, checkedOn: 2026-12-23 }
+docsDisagree: false

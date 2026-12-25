@@ -1,0 +1,17 @@
+# Order decides the numbers. Add a level here and create its file in levels/.
+levels:
+  - fundamentals
+  - data-models
+  - data-organization
+  - graph
+  - sql-and-query-execution
+  - indexing
+  - storage-engine
+  - transactions
+  - performance
+  - server-and-interfaces
+  - high-availability
+  - production
+tracks:
+  - id: source-code
+    letter: S

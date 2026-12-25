@@ -1,0 +1,9 @@
+id: docs-insert-forms
+kind: docs
+title: "SQL, insert"
+verifies: "The forms SET, VALUES and CONTENT, and RETURN"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-insert.adoc
+lines: "10-26"
+contains: "INSERT INTO [TYPE:]<type>|BUCKET"

@@ -1,0 +1,9 @@
+id: code-oldest-first
+kind: source-code
+title: "TransactionManager.java, the replay"
+verifies: "That the entries are applied in the order of their transactions"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/TransactionManager.java
+lines: "1411-1418"
+contains: "long lowerTxId = -1"

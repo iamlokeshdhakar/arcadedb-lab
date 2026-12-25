@@ -1,0 +1,21 @@
+id: the-question-of-the-concerts
+title: "The most important question"
+language: cypher
+after: the-model-of-the-concerts
+database: Concerts
+setup: |
+  CREATE VERTEX Person SET id = 'mia';
+  CREATE VERTEX Artist SET name = 'Nils';
+  CREATE VERTEX Artist SET name = 'Vera';
+  CREATE VERTEX Concert SET city = 'Oslo', day = '2027-02-03';
+  CREATE VERTEX Concert SET city = 'Rome', day = '2027-02-05';
+  CREATE VERTEX Concert SET city = 'Oslo', day = '2027-03-01';
+  CREATE EDGE FOLLOWS FROM (SELECT FROM Person) TO (SELECT FROM Artist WHERE name = 'Nils');
+  CREATE EDGE PLAYS FROM (SELECT FROM Artist WHERE name = 'Nils') TO (SELECT FROM Concert WHERE day < '2027-02-28');
+  CREATE EDGE PLAYS FROM (SELECT FROM Artist WHERE name = 'Vera') TO (SELECT FROM Concert WHERE day > '2027-02-28');
+statement: |
+  MATCH (:Person {id: 'mia'})-[:FOLLOWS]->(a:Artist)-[:PLAYS]->(c:Concert)
+  WHERE c.city = 'Oslo' AND c.day >= date('2027-01-01')
+  RETURN a.name AS artist, toString(c.day) AS day ORDER BY day LIMIT 20
+expected: |
+  [{ "artist": "Nils", "day": "2027-02-03" }]

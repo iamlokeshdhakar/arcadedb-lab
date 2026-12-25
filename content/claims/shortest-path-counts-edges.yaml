@@ -1,0 +1,8 @@
+id: shortest-path-counts-edges
+statement: "`shortestPath` finds the way with the fewest edges. `dijkstra` adds up a property of the edges and finds the smallest sum."
+evidence:
+  - { level: tested, run: the-fewest-roads, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-fewest-kilometers, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-shortest-path, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-dijkstra, checkedOn: 2026-12-23 }
+docsDisagree: false

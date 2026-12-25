@@ -1,0 +1,9 @@
+id: docs-setting-levels
+kind: docs
+title: "Settings, two levels"
+verifies: "Where settings are kept and which one wins"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "8-13"
+contains: "Server/<<embedded-server,Embedded>> (JVM) Level | Database Level"

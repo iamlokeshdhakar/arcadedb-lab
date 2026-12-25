@@ -1,0 +1,9 @@
+id: code-edge-stripe-of
+kind: source-code
+title: "StripeDirectory.java, stripeOf"
+verifies: "That the neighbor decides the stripe"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/StripeDirectory.java
+lines: "141"
+contains: "public static int stripeOf(final RID neighbour, final int stripes) {"

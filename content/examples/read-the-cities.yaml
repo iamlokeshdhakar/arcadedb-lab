@@ -1,0 +1,12 @@
+id: read-the-cities
+title: Read them back
+language: sql
+after: insert-goa
+database: Travel
+statement: |
+  SELECT name, visits FROM City ORDER BY visits DESC;
+expected: |
+  [
+    { "name": "Pune", "visits": 3 },
+    { "name": "Goa", "visits": 1 }
+  ]

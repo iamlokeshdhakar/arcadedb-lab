@@ -1,0 +1,41 @@
+id: the-files-of-a-database
+title: "The files of a database"
+audience: advanced
+status: published
+prerequisites: [how-types-buckets-records-and-indexes-fit-together]
+outcomes:
+  - "Identify every file in a database directory"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-1]
+  needsResearch: false
+  generalTheory: false
+claims: [a-lock-file-marks-an-open-database, statistics-come-at-the-stop, a-backup-while-it-runs]
+examples: [files-while-it-runs]
+question: "What is each file in the folder of a database for?"
+limits:
+  - "One setting, `arcadedb.externalPropertyBucketPath`, can put part of the records outside of the folder. Then the folder alone isn’t the whole database."
+  - "After a quiet minute, a running database has no log file, and `last-tx-id.bin` is there already."
+furtherReading: []
+selfCheck:
+  - question: "The server isn’t running, but the folder holds `database.lck` and a `.wal` file. What do you do?"
+    options:
+      - text: "Delete both, they are left over"
+        explanation: "The log can hold commits that aren’t in the data files yet."
+      - text: "Delete only the lock file"
+        explanation: "ArcadeDB needs both files to put things right."
+      - text: "Start the server and read its messages"
+        correct: true
+        explanation: "It sees the lock file and repairs the database from the log."
+  - question: "A record has the id `#7:12`. Which file holds it?"
+    options:
+      - text: "The seventh file in the folder"
+        explanation: "The order in the folder says nothing. The number in the name counts."
+      - text: "The bucket file with the number 7 in its name"
+        correct: true
+        explanation: "The first part of a record id is the number of the file."
+      - text: "The bucket file with the number 12 in its name"
+        explanation: "12 is the position in the file. The number of the file comes first."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

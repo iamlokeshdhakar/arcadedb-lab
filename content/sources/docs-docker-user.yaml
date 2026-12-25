@@ -1,0 +1,9 @@
+id: docs-docker-user
+kind: docs
+title: "Docker, image user"
+verifies: "That the program in the image has the number 1000"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/docker.adoc
+lines: "158-159"
+contains: "_(Since v26.11.1)_ The JVM image"

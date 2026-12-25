@@ -1,0 +1,9 @@
+id: check-the-download
+title: Compare the checksum
+language: bash
+needs: nothing
+after: download-the-release
+statement: |
+  echo "$(cat arcadedb-{{version}}.tar.gz.sha256)  arcadedb-{{version}}.tar.gz" | sha256sum -c
+expected: |
+  arcadedb-{{version}}.tar.gz: OK

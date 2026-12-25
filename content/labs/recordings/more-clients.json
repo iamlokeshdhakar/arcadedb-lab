@@ -1,0 +1,71 @@
+{
+  "scenario": "more-clients",
+  "hash": "d4ec638fcfc1209d540e44092a48715118aa65c5796867eca923d1dcbb35621f",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "measured": {
+        "work": "crowd",
+        "points": [
+          {
+            "at": 1,
+            "answers": 434,
+            "median": 4.68,
+            "between": [4.66, 4.71],
+            "perSecond": 206,
+            "cpus": 0.92
+          },
+          {
+            "at": 2,
+            "answers": 714,
+            "median": 4.68,
+            "between": [4.65, 4.69],
+            "perSecond": 339,
+            "cpus": 1.6
+          },
+          {
+            "at": 4,
+            "answers": 881,
+            "median": 6.17,
+            "between": [6.06, 6.26],
+            "perSecond": 404,
+            "cpus": 1.95
+          },
+          {
+            "at": 8,
+            "answers": 859,
+            "median": 14.41,
+            "between": [14.21, 14.89],
+            "perSecond": 391,
+            "cpus": 2.04
+          }
+        ],
+        "rounds": 3,
+        "seed": 2612,
+        "statement": "SELECT count(*) AS books FROM Shelf WHERE year = :year",
+        "trip": 0.46,
+        "limits": {
+          "cpus": 2,
+          "memoryMb": 768,
+          "heapMb": 320
+        },
+        "computer": {
+          "system": "Linux",
+          "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+          "cpus": 4,
+          "memoryGb": 16
+        },
+        "measuredAt": "2026-12-23T10:46:57.362Z"
+      }
+    }
+  ],
+  "graph": null
+}

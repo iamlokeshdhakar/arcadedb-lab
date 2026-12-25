@@ -1,0 +1,9 @@
+id: code-compaction-pages
+kind: source-code
+title: "GlobalConfiguration.java, indexCompactionMinPagesSchedule"
+verifies: "That 10 pages start a compaction"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "1485"
+contains: 'INDEX_COMPACTION_MIN_PAGES_SCHEDULE("arcadedb.indexCompactionMinPagesSchedule"'

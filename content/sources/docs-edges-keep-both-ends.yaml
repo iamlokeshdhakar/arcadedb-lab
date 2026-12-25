@@ -1,0 +1,9 @@
+id: docs-edges-keep-both-ends
+kind: docs
+title: "Basic concepts, edges"
+verifies: "That edges can be followed both ways and are kept consistent"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "752-754"
+contains: "In ArcadeDB, all edges in the graph model are bidirectional"

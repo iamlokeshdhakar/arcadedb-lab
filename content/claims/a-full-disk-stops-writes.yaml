@@ -1,0 +1,5 @@
+id: a-full-disk-stops-writes
+statement: "When the disk is full, ArcadeDB takes no more writes. So watch the free space, and act long before."
+evidence:
+  - { level: documented, source: docs-full-disk, checkedOn: 2026-12-23 }
+docsDisagree: false

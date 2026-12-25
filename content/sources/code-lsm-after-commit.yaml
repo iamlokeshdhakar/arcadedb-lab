@@ -1,0 +1,9 @@
+id: code-lsm-after-commit
+kind: source-code
+title: "LSMTreeIndexMutable.java, onAfterCommit"
+verifies: "That a commit starts the compaction when there are enough pages"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndexMutable.java
+lines: "249"
+contains: "public void onAfterCommit() {"

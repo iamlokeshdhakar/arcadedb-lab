@@ -1,0 +1,11 @@
+id: orders-that-exist-twice
+title: "Which orders are there twice?"
+language: sql
+database: Shop
+setup: |
+  CREATE DOCUMENT TYPE Purchase;
+  INSERT INTO Purchase (cart, product) VALUES ('c-16', 'Lamp'), ('c-17', 'Chair'), ('c-17', 'Chair'), ('c-18', 'Desk');
+statement: |
+  SELECT FROM (SELECT cart, count(*) AS n FROM Purchase GROUP BY cart) WHERE n > 1
+expected: |
+  [{ "cart": "c-17", "n": 2 }]

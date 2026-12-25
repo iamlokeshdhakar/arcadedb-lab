@@ -1,0 +1,9 @@
+id: docs-downgrade-a-node
+kind: docs
+title: "Downgrade, a node of a cluster"
+verifies: "Why a node must not simply go back"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/upgrade.adoc
+lines: "2334-2335"
+contains: "*A node of a cluster must not be rolled back"

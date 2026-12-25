@@ -1,0 +1,9 @@
+id: docs-csv-remote
+kind: docs
+title: "Settings, LOAD CSV from the internet"
+verifies: "That it is allowed by default, but not to private addresses"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "514-515"
+contains: "|`opencypher.loadCsv.allowRemoteUrls`"

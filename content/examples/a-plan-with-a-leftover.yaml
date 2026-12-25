@@ -1,0 +1,18 @@
+id: a-plan-with-a-leftover
+title: "A condition that the index can’t answer"
+language: sql
+after: a-plan-with-an-index
+database: Travel
+statement: |
+  EXPLAIN SELECT people FROM City WHERE name > 'G' AND country = 'IN';
+expected: |
+  + FETCH FROM INDEX City[name] ()
+    name > 'G'
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + FILTER ITEMS WHERE  ()
+    country = 'IN'
+  + FILTER ITEMS BY TYPE () 
+    City
+  + CALCULATE PROJECTIONS ()
+    people

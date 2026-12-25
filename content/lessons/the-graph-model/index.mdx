@@ -1,0 +1,88 @@
+## Things, and what connects them.
+
+The last lesson ended with a problem: many trips share the same city. In the **graph model**, Goa exists once, and everything that has to do with Goa points to it.
+
+There are two kinds of records:
+
+- A **vertex** is a thing: a person, a city.
+- An **edge** is a connection between two vertices: Asha visited Goa.
+
+This is the club as a graph. The setup creates two people, two cities and three visits.
+
+<Example id="the-club-as-a-graph" />
+
+`out('Visited')` starts at a person, follows the edges of the type `Visited` and arrives at the cities.
+
+<Diagram
+  title="The club as a graph"
+  kind="simplified"
+  description="Asha has an edge to Pune with 2 nights and an edge to Goa with 3 nights. Ben has an edge to Goa with 1 night."
+>
+  <Network
+    nodes={[
+      { id: "asha", text: "Asha", x: 60, y: 45 },
+      { id: "ben", text: "Ben", x: 60, y: 155 },
+      { id: "pune", text: "Pune", x: 260, y: 45, tone: "strong" },
+      { id: "goa", text: "Goa", x: 260, y: 155, tone: "strong" },
+    ]}
+    edges={[
+      { from: "asha", to: "pune", text: "2 nights" },
+      { from: "asha", to: "goa", text: "3 nights" },
+      { from: "ben", to: "goa", text: "1 night" },
+    ]}
+  />
+</Diagram>
+
+## The same edge, from the other end.
+
+Who was in Goa? You don’t need another list for that. Start at the city and follow the edges backwards with `in`:
+
+<Example id="who-was-in-goa" />
+
+<Claim id="an-edge-serves-both-ends" />
+
+In the last lesson, a question like this had to look into every trip. Here, once Goa is found, only its own edges are followed.
+
+## An edge is a record too.
+
+An edge can hold data. The number of nights belongs neither to Asha nor to Goa. It belongs to the visit.
+
+<Example id="what-an-edge-knows" />
+
+`@out` is where the edge starts, and `@in` is where it ends.
+
+<Claim id="an-edge-can-hold-data" />
+
+## Change it once.
+
+Goa’s city is called Panaji. Rename it, and ask the first question again:
+
+<Example id="rename-a-city-once" />
+
+Nobody touched Asha or Ben. The name was stored in one place only.
+
+## The same edge can exist twice.
+
+Create an edge that is already there, and you have two:
+
+<Example id="the-same-edge-twice" />
+
+<Claim id="the-same-edge-can-exist-twice" />
+
+That is right for visits, because Ben may go to Goa twice. For “knows” or “is married to”, it isn’t. <LessonLink id="unique-and-composite-indexes" /> shows how to prevent it.
+
+## When a vertex goes, its edges go too.
+
+Delete Panaji, and count the edges that are left:
+
+<Example id="a-vertex-takes-its-edges-along" />
+
+<Claim id="a-deleted-vertex-takes-its-edges-along" />
+
+An edge without an end would lead nowhere, so ArcadeDB removes it. There were four edges, and three of them ended in Panaji.
+
+## Document or graph?
+
+You don’t have to decide for the whole database. A vertex can hold lists and records inside, like any document. Use an edge where the connection itself matters.
+
+<Insight>If you often ask “what is connected to this?”, make the connection a record.</Insight>

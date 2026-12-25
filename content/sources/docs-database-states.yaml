@@ -1,0 +1,9 @@
+id: docs-database-states
+kind: docs
+title: "HTTP API, databases that can’t serve"
+verifies: "Which answers mean closed, restoring or dropped"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "744-756"
+contains: "there and cannot serve the request now answers `503`"

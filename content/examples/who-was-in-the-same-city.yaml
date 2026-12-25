@@ -1,0 +1,18 @@
+id: who-was-in-the-same-city
+title: Who else was in a city that Asha visited?
+language: cypher
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Traveller;
+  CREATE VERTEX TYPE City;
+  CREATE EDGE TYPE Visited;
+  CREATE VERTEX Traveller SET name = 'Asha';
+  CREATE VERTEX Traveller SET name = 'Ben';
+  CREATE VERTEX City SET name = 'Goa';
+  CREATE EDGE Visited FROM (SELECT FROM Traveller WHERE name = 'Asha') TO (SELECT FROM City WHERE name = 'Goa');
+  CREATE EDGE Visited FROM (SELECT FROM Traveller WHERE name = 'Ben') TO (SELECT FROM City WHERE name = 'Goa');
+statement: |
+  MATCH (:Traveller {name: 'Asha'})-[:Visited]->(city:City)<-[:Visited]-(other:Traveller)
+  RETURN other.name AS traveller, city.name AS city
+expected: |
+  [{ "traveller": "Ben", "city": "Goa" }]

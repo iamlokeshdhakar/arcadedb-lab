@@ -1,0 +1,5 @@
+id: a-subquery-brings-in-samples
+statement: "A subquery can add time-series values to records of another model."
+evidence:
+  - { level: tested, run: places-first-then-weather, checkedOn: 2026-12-23 }
+docsDisagree: false

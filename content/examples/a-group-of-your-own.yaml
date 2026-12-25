@@ -1,0 +1,15 @@
+id: a-group-of-your-own
+title: "Add purchases, but never change them"
+language: bash
+after: a-typo-in-the-group
+statement: |
+  ask server/groups '{ "database": "Cafe", "name": "till", "access": [], "resultSetLimit": 100, "readTimeout": 2000,
+    "types": { "Purchase": { "access": ["createRecord", "readRecord"] } } }'
+  ask server/users '{ "name": "till-1", "password": "'"$REPORT_PASSWORD"'", "databases": { "Cafe": ["till"] } }'
+  ask command/Cafe '{ "language": "sql", "command": "INSERT INTO Purchase SET nr = 4" }' -u "till-1:$REPORT_PASSWORD" -o /dev/null -w '%{http_code}'
+  ask command/Cafe '{ "language": "sql", "command": "DELETE FROM Purchase WHERE nr = 4" }' -u "till-1:$REPORT_PASSWORD" -o /dev/null -w '%{http_code}'
+expected: |
+  {"result":"Group 'till' saved for database 'Cafe'"}
+  {"result":"User 'till-1' created"}
+  200
+  403

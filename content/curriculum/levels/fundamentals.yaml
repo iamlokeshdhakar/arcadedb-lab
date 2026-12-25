@@ -1,0 +1,26 @@
+id: fundamentals
+title: "Database and ArcadeDB fundamentals"
+tagline: "What it is, and how to start"
+outcome: "Understand what ArcadeDB is, which problems it addresses and how to start using it."
+buildsOn: []
+completionCheck: "Start a server, create a database and read back a record."
+modules:
+  - id: databases-and-models
+    title: "Databases and models"
+    lessons:
+      - what-a-database-does
+      - relational-document-graph-and-key-value-models
+      - why-multi-model-databases-exist
+  - id: meeting-arcadedb
+    title: "Meeting ArcadeDB"
+    lessons:
+      - arcadedb-at-a-glance
+      - the-big-picture-server-engine-and-files
+      - how-to-read-the-evidence
+  - id: first-session
+    title: "First session"
+    lessons:
+      - install-and-run-arcadedb-locally
+      - a-tour-of-studio
+      - connect-over-http
+      - create-a-database-and-run-your-first-query

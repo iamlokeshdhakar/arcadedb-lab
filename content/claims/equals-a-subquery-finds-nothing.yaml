@@ -1,0 +1,6 @@
+id: equals-a-subquery-finds-nothing
+statement: "`=` with a subquery finds nothing, because a subquery gives a list. Use `IN`."
+evidence:
+  - { level: tested, run: compare-with-a-subquery, checkedOn: 2026-12-23 }
+  - { level: tested, run: in-a-subquery, checkedOn: 2026-12-23 }
+docsDisagree: false

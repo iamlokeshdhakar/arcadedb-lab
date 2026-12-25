@@ -1,0 +1,9 @@
+id: code-commit-and-disk
+kind: source-code
+title: "GlobalConfiguration.java, TX_WAL_FLUSH"
+verifies: "The default value 0"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "229-237"
+contains: 'TX_WAL_FLUSH("arcadedb.txWalFlush"'

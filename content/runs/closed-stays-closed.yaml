@@ -1,0 +1,27 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: closed-stays-closed
+writtenBy: example-harness
+example: closed-stays-closed
+exampleHash: c479e3ef84d75bf1128fd26656b73338bf68a873d97d2275993f6a06dfdaee49
+scriptHash: 7b1c4c8626fed1e021e4c21215517f098a3922f7300bcfe564ad47bdaeb0b270
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:59:56.089Z
+endedAt: 2026-12-23T11:59:58.431Z
+result: pass
+output: |-
+  After close database: 503 Database is closed
+  After open database: 200
+  Closed, then the server restarted: 200

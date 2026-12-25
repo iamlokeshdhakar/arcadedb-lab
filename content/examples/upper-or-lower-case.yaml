@@ -1,0 +1,12 @@
+id: upper-or-lower-case
+title: "The same with ILIKE"
+language: sql
+after: search-by-the-beginning
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE title ILIKE 's%' ORDER BY title;
+expected: |
+  [
+    { "title": "Sun" },
+    { "title": "Surf" }
+  ]

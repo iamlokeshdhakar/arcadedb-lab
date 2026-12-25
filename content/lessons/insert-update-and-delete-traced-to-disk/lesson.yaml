@@ -1,0 +1,47 @@
+id: insert-update-and-delete-traced-to-disk
+title: "Insert, update and delete, traced to disk"
+audience: advanced
+status: published
+prerequisites: [inside-a-page-records-encoding-and-overflow, the-wal-and-why-it-has-no-checkpoint-record]
+outcomes:
+  - "Follow each operation through cache, WAL and file"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-5, ST-6]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    an-update-keeps-the-place,
+    a-delete-wipes-the-bytes,
+    a-deleted-word-can-stay-elsewhere,
+    the-end-of-an-old-value-can-stay,
+  ]
+examples: [one-record-on-its-page, where-a-deleted-word-stays, what-an-update-leaves]
+question: "What do the three basic writes do to the files?"
+limits:
+  - "We searched the files of the database. The disk itself, or a copy that a file system keeps, can hold old bytes for longer."
+  - "A record with edges touches more pages than this one. [How a vertex stores its edges](/learn/graph/how-a-vertex-stores-its-edges-and-how-the-lists-grow) shows them."
+furtherReading: []
+selfCheck:
+  - question: "A record grows until its page is full. What happens to its record id?"
+    options:
+      - text: "It stays the same"
+        correct: true
+        explanation: "The place in the list stays, and it leads to the rest."
+      - text: "It gets a new one"
+        explanation: "Then every link to it would break."
+      - text: "It gets a second one for the rest"
+        explanation: "The rest lies on another page, but the first id leads there."
+  - question: "A customer asks you to delete their data. Is `DELETE` enough?"
+    options:
+      - text: "Yes, ArcadeDB overwrites the bytes"
+        explanation: "It does that in the bucket, and the value can also be elsewhere."
+      - text: "Yes, after a normal restart"
+        explanation: "That removes the log. In the example, the name was still in the file of the index."
+      - text: "No, other files can still hold it"
+        correct: true
+        explanation: "An index, the log and your backups can. The example shows where the name was still found."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

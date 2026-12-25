@@ -1,0 +1,6 @@
+id: an-error-only-in-the-log
+statement: "If such a write fails, you don’t hear of it. The error is only in the log of the server."
+evidence:
+  - { level: tested, run: accepted-and-refused, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-await-response, checkedOn: 2026-12-23 }
+docsDisagree: false

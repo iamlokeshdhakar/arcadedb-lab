@@ -1,0 +1,13 @@
+id: filter-the-groups
+title: "Filter the groups from outside"
+language: sql
+after: no-having
+database: Travel
+statement: |
+  SELECT FROM (SELECT city, count(*) AS trips FROM Trip GROUP BY city)
+  WHERE trips > 1 ORDER BY city;
+expected: |
+  [
+    { "city": "Goa", "trips": 2 },
+    { "city": "Pune", "trips": 2 }
+  ]

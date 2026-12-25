@@ -1,0 +1,9 @@
+id: docs-auto-backup-file
+kind: docs
+title: "Automatic backups"
+verifies: "That the file backup.json switches them on"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/auto-backup.adoc
+lines: "7"
+contains: "The auto-backup scheduler is activated when a `backup.json`"

@@ -1,0 +1,31 @@
+id: data-organization
+title: "Data organization"
+tagline: "Types, buckets, records"
+outcome: "Explain how types, buckets, records and indexes relate, and change data safely."
+buildsOn: [fundamentals]
+completionCheck: "Given a schema, draw its types, buckets and indexes and explain one RID."
+modules:
+  - id: structure
+    title: "Structure"
+    lessons:
+      - databases-types-and-records
+      - buckets
+      - record-identifiers
+      - how-types-buckets-records-and-indexes-fit-together
+  - id: schema
+    title: "Schema"
+    lessons:
+      - properties-and-data-types
+      - schema-full-schema-less-and-mixed-types
+      - constraints-defaults-and-null
+      - type-inheritance
+      - bucket-selection-strategies
+  - id: working-with-data
+    title: "Working with data"
+    lessons:
+      - create-and-read-records
+      - update-records
+      - delete-records
+      - links-and-embedded-documents
+      - transactions-in-brief
+      - the-life-of-a-record

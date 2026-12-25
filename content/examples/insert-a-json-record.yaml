@@ -1,0 +1,20 @@
+id: insert-a-json-record
+title: "The same as JSON"
+language: sql
+after: two-cities-in-one-insert
+database: Travel
+statement: |
+  INSERT INTO City CONTENT { "name": "Agra", "visits": 1, "seen": ["Taj Mahal"] };
+expected: |
+  [
+    {
+      "@rid": "#1:2",
+      "@type": "City",
+      "@cat": "d",
+      "visits": 1,
+      "name": "Agra",
+      "seen": [
+        "Taj Mahal"
+      ]
+    }
+  ]

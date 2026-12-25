@@ -1,0 +1,9 @@
+id: code-shutdown-hook
+kind: source-code
+title: "ArcadeDBServer.java, installShutdownHook"
+verifies: "That a normal end of the process also stops the server in order"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/ArcadeDBServer.java
+lines: "1029-1039"
+contains: "void installShutdownHook() {"

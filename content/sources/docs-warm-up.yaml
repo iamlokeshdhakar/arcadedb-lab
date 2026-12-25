@@ -1,0 +1,9 @@
+id: docs-warm-up
+kind: docs
+title: "Settings, server.queryWarmUp"
+verifies: "That the first queries after a start pay for loading the program"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "414"
+contains: "|`server.queryWarmUp`|"

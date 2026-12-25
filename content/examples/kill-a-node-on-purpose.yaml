@@ -1,0 +1,9 @@
+id: kill-a-node-on-purpose
+title: "Look at it, then take a node away"
+language: bash
+needs: nothing
+statement: |
+  kubectl -n shop get pods,pvc
+  kubectl -n shop delete pod shop-db-arcadedb-0
+  kubectl -n shop get pods -w
+notRun: "There was no Kubernetes on the machine that records the runs, so nothing here was run. It follows the official docs and the files of the chart."

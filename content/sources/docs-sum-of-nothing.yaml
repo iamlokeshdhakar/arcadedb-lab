@@ -1,0 +1,9 @@
+id: docs-sum-of-nothing
+kind: docs
+title: "SQL, sum()"
+verifies: "What the sum of an empty group is"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-functions.adoc
+lines: "1374"
+contains: "Over an empty group, or a group where every value is `NULL`"

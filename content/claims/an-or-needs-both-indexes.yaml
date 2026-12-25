@@ -1,0 +1,6 @@
+id: an-or-needs-both-indexes
+statement: "In an `OR`, every part needs an index. If one has none, all records are read."
+evidence:
+  - { level: tested, run: an-or-without-an-index, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-or-needs-every-index, checkedOn: 2026-12-23 }
+docsDisagree: false

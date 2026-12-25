@@ -1,0 +1,13 @@
+id: no-index-for-not-equal
+title: "Everything but Goa"
+language: sql
+after: an-index-for-a-beginning
+database: Travel
+statement: |
+  EXPLAIN SELECT people FROM City WHERE name <> 'Goa';
+expected: |
+  + FETCH FROM TYPE City WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (City_0) ()
+      name <> 'Goa'
+  + CALCULATE PROJECTIONS ()
+    people

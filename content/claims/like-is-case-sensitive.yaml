@@ -1,0 +1,6 @@
+id: like-is-case-sensitive
+statement: "`LIKE` is case sensitive. `ILIKE` isn’t."
+evidence:
+  - { level: tested, run: search-by-the-beginning, checkedOn: 2026-12-23 }
+  - { level: tested, run: upper-or-lower-case, checkedOn: 2026-12-23 }
+docsDisagree: false

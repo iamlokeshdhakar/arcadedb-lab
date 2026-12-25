@@ -1,0 +1,9 @@
+id: code-point-of-no-return
+kind: source-code
+title: "TransactionContext.java, second phase of a commit"
+verifies: "That the versions are checked, then the log is written, then the pages are published"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionContext.java
+lines: "5338-5382"
+contains: "final List<MutablePage> pagesToPublish = database.getPageManager().validateAndBumpVersions"

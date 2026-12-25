@@ -1,0 +1,9 @@
+id: see-the-record-after-the-update
+title: "Update and see the result at once"
+language: sql
+after: count-one-more-visit
+database: Travel
+statement: |
+  UPDATE City SET visits = visits + 1 RETURN AFTER name, visits WHERE name = 'Goa';
+expected: |
+  [{ "name": "Goa", "visits": 7 }]

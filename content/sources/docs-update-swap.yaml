@@ -1,0 +1,9 @@
+id: docs-update-swap
+kind: docs
+title: "SQL, update, SET"
+verifies: "That every right side reads the old record"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-update.adoc
+lines: "30-32"
+contains: "Every right-hand side reads the record as it was before the statement"

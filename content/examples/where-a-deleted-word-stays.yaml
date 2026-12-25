@@ -1,0 +1,13 @@
+id: where-a-deleted-word-stays
+title: "Look for a deleted name in the files"
+language: steps
+script: where-a-deleted-word-stays
+statement: |
+  INSERT INTO Guest SET name = 'Zubeida'
+  DELETE FROM Guest WHERE name = 'Zubeida'
+  Search all files of the database for the word, before and after a normal stop.
+  Then run REBUILD INDEX `Guest[name]` and search again.
+expected: |
+  After the delete: Guest_0_….2.262144.v1.numtidx, txlog_….wal
+  After a normal stop: Guest_0_….2.262144.v1.numtidx
+  After REBUILD INDEX: none

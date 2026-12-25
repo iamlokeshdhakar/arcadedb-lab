@@ -1,0 +1,10 @@
+id: a-typo-in-the-type
+title: A name with a typo
+language: sql
+after: read-one-city
+database: Travel
+statement: |
+  SELECT FROM Cty;
+outcome: error
+expected: |
+  Type with name 'Cty' was not found

@@ -1,0 +1,9 @@
+id: docs-read-own-page
+kind: docs
+title: "Transactions, reads of a page the transaction has written"
+verifies: "That such a commit is refused if a neighbor changed"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "207-211"
+contains: "*Reads of a page the transaction has written.*"

@@ -1,0 +1,9 @@
+id: docs-docker-heap
+kind: docs
+title: "Docker, tuning"
+verifies: "That the heap follows the limit of the container"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/docker.adoc
+lines: "211-213"
+contains: "The image sizes the JVM heap as a share"

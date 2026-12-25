@@ -1,0 +1,13 @@
+id: only-the-second-property
+title: "Only the people"
+language: sql
+after: only-the-first-property
+database: Travel
+statement: |
+  EXPLAIN SELECT name FROM City WHERE people > 3;
+expected: |
+  + FETCH FROM TYPE City WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (City_0) ()
+      people > 3
+  + CALCULATE PROJECTIONS ()
+    name

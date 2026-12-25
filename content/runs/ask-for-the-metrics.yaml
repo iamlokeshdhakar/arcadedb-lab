@@ -1,0 +1,36 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: ask-for-the-metrics
+writtenBy: example-harness
+example: ask-for-the-metrics
+exampleHash: c216a2c66582eb967797638248c34b635838afd5e49267073921d1c3a8369cce
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:44:32.817Z
+endedAt: 2026-12-23T11:44:32.879Z
+result: pass
+output: >-
+  arcadedb_engine_mvcc_conflicts_total 0.0
+
+  arcadedb_query_admission_waited_total 0.0
+
+  jvm_gc_pause_seconds_sum{action="end of minor GC",cause="G1 Evacuation Pause",gc="G1 Young Generation"} 0.0
+
+  jvm_gc_pause_seconds_sum{action="end of minor GC",cause="GCLocker Initiated GC",gc="G1 Young Generation"}
+  0.0
+
+  jvm_gc_pause_seconds_sum{action="end of minor GC",cause="Metadata GC Threshold",gc="G1 Young Generation"}
+  0.008
+
+  process_cpu_usage 0.5

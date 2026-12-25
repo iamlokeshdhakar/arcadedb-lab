@@ -1,0 +1,15 @@
+id: where-null-goes
+title: "Sort by a price that can be missing"
+language: sql
+after: a-not-and-a-missing-price
+database: Travel
+statement: |
+  SELECT title, price FROM Trip ORDER BY price;
+expected: |
+  [
+    { "title": "Quiet", "price": null },
+    { "title": "Fort", "price": 40 },
+    { "title": "Hills", "price": 60 },
+    { "title": "Surf", "price": 90 },
+    { "title": "Sun", "price": 120 }
+  ]

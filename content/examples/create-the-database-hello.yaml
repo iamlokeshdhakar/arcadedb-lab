@@ -1,0 +1,9 @@
+id: create-the-database-hello
+title: Create a database with a server command
+language: bash
+after: ask-without-a-password
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server \
+    -d '{ "command": "create database Hello" }'
+expected: |
+  {"result":"ok"}

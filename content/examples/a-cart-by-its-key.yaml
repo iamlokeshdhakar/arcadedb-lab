@@ -1,0 +1,13 @@
+id: a-cart-by-its-key
+title: "Get a cart by its key"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Cart;
+  CREATE PROPERTY Cart.id STRING;
+  CREATE INDEX ON Cart (id) UNIQUE;
+  INSERT INTO Cart SET id = 'asha', items = ['tent', 'lamp'];
+statement: |
+  SELECT id, items FROM Cart WHERE id = 'asha';
+expected: |
+  [{ "id": "asha", "items": ["tent", "lamp"] }]

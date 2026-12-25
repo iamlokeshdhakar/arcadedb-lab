@@ -1,0 +1,9 @@
+id: docs-find-references
+kind: docs
+title: "SQL, find references"
+verifies: "That a statement finds the records that hold a link"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-find-references.adoc
+lines: "4"
+contains: "Searches the database for records that contain a link"

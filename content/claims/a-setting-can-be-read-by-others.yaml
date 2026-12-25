@@ -1,0 +1,6 @@
+id: a-setting-can-be-read-by-others
+statement: "A password that is given as a setting shows in the list of running programs. Give the server a file instead, with `arcadedb.server.rootPasswordPath`."
+evidence:
+  - { level: documented, source: docs-secrets-visible, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-secret-file, checkedOn: 2026-12-23 }
+docsDisagree: false

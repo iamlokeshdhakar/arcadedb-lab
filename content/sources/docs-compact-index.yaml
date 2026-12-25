@@ -1,0 +1,9 @@
+id: docs-compact-index
+kind: docs
+title: "SQL, COMPACT INDEX"
+verifies: "What it does, and when it helps"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-indexes.adoc
+lines: "655"
+contains: "ArcadeDB compacts indexes automatically in the background."

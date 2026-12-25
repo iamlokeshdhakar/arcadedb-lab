@@ -1,0 +1,9 @@
+id: docs-unknown-is-not-true
+kind: docs
+title: "SQL, where, missing values"
+verifies: "That a comparison with a missing value is unknown, also after NOT"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-where.adoc
+lines: "147"
+contains: "Comparing with a missing or `+NULL+` value is neither true nor false"

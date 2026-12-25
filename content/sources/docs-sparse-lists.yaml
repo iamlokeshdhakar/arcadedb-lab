@@ -1,0 +1,9 @@
+id: docs-sparse-lists
+kind: docs
+title: "Vector search, the sparse index"
+verifies: "That a sparse index works with lists"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/vector-search.adoc
+lines: "711"
+contains: "The index uses a posting-list inverted structure"

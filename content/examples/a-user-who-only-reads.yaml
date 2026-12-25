@@ -1,0 +1,8 @@
+id: a-user-who-only-reads
+title: "Create a user for reports"
+language: bash
+after: a-password-for-report
+statement: |
+  ask server/users '{ "name": "report", "password": "'"$REPORT_PASSWORD"'", "databases": { "Cafe": ["readonly"] } }'
+expected: |
+  {"result":"User 'report' created"}

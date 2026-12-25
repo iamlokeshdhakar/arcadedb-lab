@@ -1,0 +1,7 @@
+id: the-cache-gets-a-quarter
+statement: "Unless you set `arcadedb.maxPageRAM`, the page cache may use a quarter of the memory that Java has. All databases of a server share it."
+evidence:
+  - { level: source-verified, source: code-cache-size, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-one-cache, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-cache-size, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,6 @@
+id: the-log-holds-changed-bytes
+statement: "For each commit, the log gets one entry: which pages changed, and the new bytes. The old bytes aren’t in it. A read leaves nothing."
+evidence:
+  - { level: tested, run: what-the-log-holds, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-log-entry, checkedOn: 2026-12-23 }
+docsDisagree: false

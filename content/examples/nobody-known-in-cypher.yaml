@@ -1,0 +1,10 @@
+id: nobody-known-in-cypher
+title: "Who knows nobody?"
+language: cypher
+after: several-steps-in-cypher
+database: Travel
+statement: |
+  MATCH (a:Person) WHERE NOT (a)-[:Knows]->()
+  RETURN a.name AS name;
+expected: |
+  [{ "name": "Eli" }]

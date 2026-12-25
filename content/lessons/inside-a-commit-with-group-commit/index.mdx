@@ -1,0 +1,58 @@
+## What happens in that moment?
+
+You send `COMMIT`, and a moment later you have an answer. In between, a commit goes through these steps, in this order:
+
+<Diagram
+  title="The steps of a commit, without group commit"
+  kind="simplified"
+  description="First, the commit locks the files that it will write. Second, it compares page versions and unique keys. Third, it writes the log. This is the point of no return. Fourth, the changed pages become visible to others. Fifth, the locks are released and the answer goes out. Later, in the background, the pages are written into the data files."
+>
+  <Layers
+    rows={[
+      { label: "1. Lock", boxes: ["The files that it writes"] },
+      { label: "2. Check", boxes: ["Page versions", "Unique keys"] },
+      { label: "3. No way back", boxes: [{ text: "Write the log", tone: "strong" }] },
+      { label: "4. Show", boxes: ["Others see the new pages"] },
+      { label: "5. Answer", boxes: ["Locks off, 204"] },
+      { label: "Later", boxes: ["Pages go into the data files"] },
+    ]}
+  />
+</Diagram>
+
+<Claim id="the-log-is-the-point-of-no-return" />
+
+This explains two things that you have met:
+
+- A `503` or `409` comes from the first two steps. Nothing was written, so you can safely try again.
+- The data files are written later. If only the server process is killed, the log has everything that was answered. A power failure is another matter, and the next section is about it.
+
+## The slow step.
+
+A log that only the operating system has is lost when the power fails. Writing the log is quick as long as it only goes to the operating system. Forcing it onto the disk takes longer, and only then a power failure can’t take it. The setting `txWalFlush` decides, and <LessonLink id="durability-levels" /> is about the choice.
+
+We counted how often it happens:
+
+<Example id="count-the-flushes" />
+
+<Claim id="flushes-per-commit" />
+
+## One trip for many.
+
+Look at the numbers for 16 clients with `txWalFlush` 1 and 2. Their 400 commits needed fewer than 400 trips to the disk. Commits that arrive while the disk is busy wait together and share the next trip. This is called **group commit**.
+
+You don’t have to switch it on. It works by itself when `txWalFlush` is 1 or 2. A single client gains nothing, because it is never at the disk with somebody else.
+
+## What it costs.
+
+To share a trip, the order changes: **show** comes before **write the log**. The one who commits still waits until the log is on the disk. But others can already read:
+
+<Claim id="group-commit-shows-early" />
+
+A killed process is enough for that, because the log isn’t written yet. The one who committed had no answer, so nobody was promised anything.
+
+If that isn’t acceptable, for example because another system acts on what it reads, set `arcadedb.txWalGroupCommit` to `false`. Then every commit makes its own trip.
+
+<Insight>
+  An answered commit is in the log. Everything else is about how far the log has come: to the operating
+  system, or to the disk.
+</Insight>

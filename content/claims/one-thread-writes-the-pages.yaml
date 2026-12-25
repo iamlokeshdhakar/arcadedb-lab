@@ -1,0 +1,6 @@
+id: one-thread-writes-the-pages
+statement: "After the commit, a thread in the background writes the changed pages into the files. By default, the commit doesn’t wait for it."
+evidence:
+  - { level: source-verified, source: code-flush-thread, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-log-first, checkedOn: 2026-12-23 }
+docsDisagree: false

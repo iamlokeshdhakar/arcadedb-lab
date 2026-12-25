@@ -1,0 +1,6 @@
+id: two-writers-are-told-apart-by-versions
+statement: "When two open transactions have changed the same record, the second commit is refused with the number `503`, and the program can try again."
+evidence:
+  - { level: tested, run: two-saves-at-once, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-transactions-versions, checkedOn: 2026-12-23 }
+docsDisagree: false

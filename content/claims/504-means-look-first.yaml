@@ -1,0 +1,7 @@
+id: 504-means-look-first
+statement: "`504` with “Transaction outcome unknown” means that the write may be stored or not, and that it may still arrive. Don’t just send it again."
+evidence:
+  - { level: tested, run: was-it-written, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-ha-may-still-arrive, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-504, checkedOn: 2026-12-23 }
+docsDisagree: false

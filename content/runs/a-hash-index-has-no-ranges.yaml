@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-hash-index-has-no-ranges
+writtenBy: example-harness
+example: a-hash-index-has-no-ranges
+exampleHash: d0f7dc9d58a3714ef5d64952df0d32fda95e4f81477b18c06c74925e101f290b
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:23:39.283Z
+endedAt: 2026-12-23T09:23:39.308Z
+result: pass
+output: |-
+  + FETCH FROM TYPE Item WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (Item_0) ()
+      code > 7

@@ -1,0 +1,7 @@
+id: a-sample-is-stored-at-once
+statement: "Over HTTP, a sample is stored at once, and a rollback of the surrounding transaction doesn’t remove it."
+evidence:
+  - { level: tested, run: five-models-one-rollback, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-sample-transaction, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-samples-and-transactions, checkedOn: 2026-12-23 }
+docsDisagree: false

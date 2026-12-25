@@ -1,0 +1,9 @@
+id: code-edge-new
+kind: source-code
+title: "GraphEngine.java, newEdge"
+verifies: "Where an edge is created"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/GraphEngine.java
+lines: "490"
+contains: "private MutableEdge createEdge(final VertexInternal fromVertex, "

@@ -1,0 +1,9 @@
+id: docs-lock-rules
+kind: docs
+title: "SQL script, the rules of LOCK"
+verifies: "That a lock comes first, only once, and names every type that is written"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-script.adoc
+lines: "237-239"
+contains: "A `LOCK` has to come before the first modification"

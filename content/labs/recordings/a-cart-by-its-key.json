@@ -1,0 +1,44 @@
+{
+  "scenario": "a-cart-by-its-key",
+  "hash": "260252ae5e578a00d41a47a54f85469255668936dc93d6828b294504395263cf",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "id": "asha",
+          "items": ["tent"]
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": false,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": {
+        "kind": "statement",
+        "message": "Duplicated key [asha] found on index 'Cart[id]' already assigned to record #1:0"
+      }
+    }
+  ],
+  "graph": null
+}

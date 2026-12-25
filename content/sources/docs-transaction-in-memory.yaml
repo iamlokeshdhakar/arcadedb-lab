@@ -1,0 +1,9 @@
+id: docs-transaction-in-memory
+kind: docs
+title: "Transactions, note on memory"
+verifies: "That the whole transaction is held in memory"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "17-18"
+contains: "NOTE: ArcadeDB keeps the transaction in the host's RAM"

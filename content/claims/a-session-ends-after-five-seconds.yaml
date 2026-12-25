@@ -1,0 +1,7 @@
+id: a-session-ends-after-five-seconds
+statement: "By default, a transaction over HTTP is thrown away when it gets no request for 5 seconds. You can change the time with `arcadedb.server.httpSessionExpireTimeout`."
+evidence:
+  - { level: tested, run: a-session-that-waits-too-long, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-session-timeout, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-session-expires, checkedOn: 2026-12-23 }
+docsDisagree: false

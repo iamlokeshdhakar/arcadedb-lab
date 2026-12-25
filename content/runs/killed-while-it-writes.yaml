@@ -1,0 +1,31 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: killed-while-it-writes
+writtenBy: example-harness
+example: killed-while-it-writes
+exampleHash: b2db6d8e9b29c32c4378e4c39323ae2e11e37e517d537b94f08e859b99163af2
+scriptHash: 04b5309e57983af43a3f639e39ab43cfb1344446665cba39f022d716c658250d
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:02:35.094Z
+endedAt: 2026-12-23T09:02:40.322Z
+result: pass
+output: |-
+  Left in the folder: database.lck, log files
+  Database 'Crash' was not closed properly last time
+  Started recovery of database 'Crash'
+  Recovery of database 'Crash' completed
+  Commits that were answered, then missing: 0
+  Pairs of which only half is there: 0
+  Seat of the open transaction: not there

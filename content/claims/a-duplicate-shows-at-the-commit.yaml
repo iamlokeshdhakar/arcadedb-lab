@@ -1,0 +1,5 @@
+id: a-duplicate-shows-at-the-commit
+statement: "Inside a transaction, an insert with a key that is already taken can be answered with `200`. The commit then fails with `409`."
+evidence:
+  - { level: tested, run: one-key-twice, checkedOn: 2026-12-23 }
+docsDisagree: false

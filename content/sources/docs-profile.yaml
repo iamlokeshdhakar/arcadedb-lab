@@ -1,0 +1,9 @@
+id: docs-profile
+kind: docs
+title: "SQL, PROFILE"
+verifies: "That the statement is executed"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-inspection.adoc
+lines: "62"
+contains: "The statement is actually executed to provide the execution stats."

@@ -1,0 +1,6 @@
+id: a-stale-neighbor-is-refused
+statement: "After a write, the transaction reads that page from its own copy. If a neighbor on it has changed since and you read it, the commit is refused with `503` at the default level."
+evidence:
+  - { level: tested, run: a-read-after-a-write, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-read-own-page, checkedOn: 2026-12-23 }
+docsDisagree: false

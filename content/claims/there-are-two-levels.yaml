@@ -1,0 +1,7 @@
+id: there-are-two-levels
+statement: "ArcadeDB has two isolation levels: `READ_COMMITTED`, the default, and `REPEATABLE_READ`. There is no `SERIALIZABLE`."
+evidence:
+  - { level: source-verified, source: code-isolation-contract, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-isolation-levels, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-no-serializable, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,14 @@
+id: one-bucket-is-enough
+title: "The plan of a lookup"
+language: sql
+after: partition-by-the-key
+database: Travel
+statement: |
+  EXPLAIN SELECT FROM Ticket WHERE code = 'C1';
+expected: |
+  + FETCH FROM INDEX Ticket[code] ()
+    code = 'C1'
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [7]
+  + FILTER ITEMS BY TYPE () 
+    Ticket

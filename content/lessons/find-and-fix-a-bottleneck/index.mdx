@@ -1,0 +1,58 @@
+## Something is always the limit.
+
+A server has a processor, memory, a disk and a network. At any moment, one of them holds up the others. That one is the **bottleneck**. If you improve anything else, little changes.
+
+So the order is: first find the limit, then change something.
+
+## A shop is slow.
+
+A page shows the last ten purchases of a customer. It takes too long, and somebody says: “Give the server more memory.” Let’s see:
+
+<Example id="tune-a-shop" />
+
+Read it line by line.
+
+- **None:** nearly all cores are busy, and each answer reads pages from the files. Two suspects.
+- **1:** with the larger cache, no pages are read any more. And yet the time hardly moved.
+- **2:** the index changed everything.
+- **3:** back to the small cache, and it stays far faster than at the start. So the memory was not the main limit. It counts a little, now that the index is there.
+
+“Pages read” is for one answer, from the files. “Cores busy” counts the server alone.
+
+<Claim id="memory-does-not-help-a-busy-processor" />
+
+Without an index, the server looked at all 200,000 purchases for each answer. `EXPLAIN` would have shown that `SCAN` in a second, as in <LessonLink id="find-why-a-query-is-slow" />. So look at the plan **before** you look at the server.
+
+## The signs.
+
+<Claim id="the-server-counts-for-you" />
+
+<Example id="signs-of-a-limit" />
+
+| You see                                                     | The limit is                          | What helps                                                                                              |
+| ----------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `SCAN` in the plan, or many more records read than returned | The query                             | An index, or another query                                                                              |
+| All cores busy, `pagesRead` hardly grows                    | The processor                         | Less work for each query. Only then more cores                                                          |
+| `pagesRead` grows quickly, and the cores wait               | Memory or disk                        | A larger page cache, as in <LessonLink id="heap-page-cache-and-garbage-collection" />                   |
+| `pageFlushQueueLength` stays high while you write           | The disk                              | Fewer and larger commits, a faster disk, as in <LessonLink id="write-speed-batches-and-bulk-loading" /> |
+| `concurrentModificationExceptions` grows, clients get `503` | A few records that all want to change | Spread the writes, as in <LessonLink id="how-conflicts-are-found-and-when-pages-merge" />               |
+| `queryAdmissionQueued` is above zero for long               | Too many at once                      | Shorter queries, as in <LessonLink id="read-speed-under-concurrent-load" />                             |
+| Writes are slow, the cores wait, the queue is short         | The log                               | More rows in one commit, or a faster disk                                                               |
+| None of this, but users wait                                | Perhaps outside                       | The network, or the application itself                                                                  |
+
+A counter alone says little. Read it twice, some seconds apart, and look at the difference.
+
+## The loop.
+
+1. Measure, and write it down.
+2. Look for a sign, and guess the limit.
+3. Change one thing.
+4. Measure again. If nothing changed, take the change back.
+5. When it is fast enough, stop.
+
+After each fix, another part becomes the limit. That is normal, and you don’t have to follow it to the end.
+
+<Insight>
+  Look at the plan first, then at the processor, the memory and the disk. A change that doesn’t help goes away
+  again.
+</Insight>

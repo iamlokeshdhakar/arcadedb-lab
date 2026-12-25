@@ -1,0 +1,14 @@
+id: two-blocks-in-one-script
+title: "Two transactions in one script"
+language: sqlscript
+after: ben-still-has-fifty
+database: Travel
+statement: |
+  BEGIN;
+  UPDATE Account SET money = money + 1 WHERE owner = 'Asha';
+  COMMIT;
+  BEGIN;
+  UPDATE Account SET money = money + 1 WHERE owner = 'Ben';
+  COMMIT;
+expected: |
+  [{ "operation": "commit" }]

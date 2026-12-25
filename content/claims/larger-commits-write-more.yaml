@@ -1,0 +1,6 @@
+id: larger-commits-write-more
+statement: "Up to a point, more rows in one commit mean more rows each second. In this test, with all the rows in one statement, the speed fell again beyond 1,000 rows, and each answer took long."
+kind: measurement
+evidence:
+  - { level: tested, run: rows-in-one-commit, checkedOn: 2026-12-23 }
+docsDisagree: false

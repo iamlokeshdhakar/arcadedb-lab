@@ -1,0 +1,6 @@
+id: mongo-queries-work
+statement: "You can send a MongoDB query over HTTP, with the language `mongo`."
+evidence:
+  - { level: tested, run: ask-in-mongo, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-mongo, checkedOn: 2026-12-23 }
+docsDisagree: false

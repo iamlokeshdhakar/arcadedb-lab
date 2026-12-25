@@ -1,0 +1,16 @@
+id: close-open-drop
+title: "Close it, open it, drop it"
+language: bash
+after: a-short-way-to-the-server
+statement: |
+  server "close database Shop"
+  server "list databases"
+  server "open database Shop"
+  server "drop database Shop"
+  server "drop database Shop"
+expected: |
+  {"result":"ok"}
+  {…"result":[]}
+  {"result":"ok"}
+  {"result":"ok"}
+  {"error":"Cannot execute command",…"detail":"Database 'Shop' does not exist"}

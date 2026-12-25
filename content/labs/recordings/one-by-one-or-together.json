@@ -1,0 +1,71 @@
+{
+  "scenario": "one-by-one-or-together",
+  "hash": "eeb05577aa3db3fab163639e2f532b355fd31eb1907dea376d86cd7263a84546",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "measured": {
+        "work": "store",
+        "points": [
+          {
+            "at": 1,
+            "answers": 2788,
+            "median": 0.65,
+            "between": [0.61, 0.71],
+            "perSecond": 1316,
+            "cpus": 0.65
+          },
+          {
+            "at": 10,
+            "answers": 2203,
+            "median": 0.77,
+            "between": [0.72, 0.84],
+            "perSecond": 10487,
+            "cpus": 0.69
+          },
+          {
+            "at": 100,
+            "answers": 600,
+            "median": 1.55,
+            "between": [1.5, 1.57],
+            "perSecond": 61689,
+            "cpus": 0.72
+          },
+          {
+            "at": 1000,
+            "answers": 60,
+            "median": 7.02,
+            "between": [6.96, 7.14],
+            "perSecond": 135484,
+            "cpus": 0.88
+          }
+        ],
+        "rounds": 3,
+        "seed": 2612,
+        "statement": "INSERT INTO Reading_1000 (sensor, value) VALUES (7, 512), (31, 88), …",
+        "trip": 0.48,
+        "limits": {
+          "cpus": 2,
+          "memoryMb": 768,
+          "heapMb": 320
+        },
+        "computer": {
+          "system": "Linux",
+          "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+          "cpus": 4,
+          "memoryGb": 16
+        },
+        "measuredAt": "2026-12-23T10:46:39.240Z"
+      }
+    }
+  ],
+  "graph": null
+}

@@ -1,0 +1,7 @@
+id: a-script-answers-with-the-last-result
+statement: "A script answers with what `RETURN` names, or else with the result of its last statement."
+evidence:
+  - { level: tested, run: remember-in-a-script, checkedOn: 2026-12-23 }
+  - { level: tested, run: decide-in-a-script, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-script-parts, checkedOn: 2026-12-23 }
+docsDisagree: false

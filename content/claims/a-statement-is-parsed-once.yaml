@@ -1,0 +1,5 @@
+id: a-statement-is-parsed-once
+statement: "A statement that was parsed is kept for a while, so the same statement doesn’t have to be parsed again."
+evidence:
+  - { level: source-verified, source: code-sql-statement-cache, checkedOn: 2026-12-23 }
+docsDisagree: false

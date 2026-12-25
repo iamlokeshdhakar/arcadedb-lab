@@ -1,0 +1,9 @@
+id: docs-facet-scan
+kind: docs
+title: "SQL, facets, with and without an index"
+verifies: "That a facet also works without a columnar index, by reading the matched records"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-facets.adoc
+lines: "32"
+contains: "by scanning the matched records"

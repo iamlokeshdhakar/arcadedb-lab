@@ -1,0 +1,20 @@
+id: source-code
+title: "Source-code track"
+tagline: "Pinned to one commit"
+outcome: "Read the implementation with confidence. Every lesson is pinned to a commit."
+buildsOn: [fundamentals, graph, sql-and-query-execution, indexing, storage-engine, transactions]
+completionCheck: "Trace one write from its record to the WAL in the code."
+modules:
+  - id: storage-and-transactions
+    title: "Storage and transactions"
+    lessons:
+      - map-of-the-repository-and-how-a-database-opens
+      - pages-in-localbucket-and-pagemanager
+      - the-commit-in-transactioncontext
+      - wal-and-recovery-in-transactionmanager
+  - id: indexes-and-queries
+    title: "Indexes and queries"
+    lessons:
+      - the-lsm-tree-and-hash-index-classes
+      - sql-from-grammar-to-steps
+      - edge-lists-and-stripes

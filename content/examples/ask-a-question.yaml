@@ -1,0 +1,22 @@
+id: ask-a-question
+title: How many bookings does each trip have?
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Booking;
+  CREATE PROPERTY Booking.city STRING;
+  CREATE PROPERTY Booking.seat INTEGER (mandatory true, min 1, max 4);
+  CREATE INDEX ON Booking (city, seat) UNIQUE;
+  INSERT INTO Booking SET guest = 'Asha', city = 'Pune', seat = 1;
+  INSERT INTO Booking SET guest = 'Ben', city = 'Pune', seat = 2;
+  INSERT INTO Booking SET guest = 'Chen', city = 'Goa', seat = 1;
+statement: |
+  SELECT city, count(*) AS bookings
+  FROM Booking
+  GROUP BY city
+  ORDER BY bookings DESC;
+expected: |
+  [
+    { "city": "Pune", "bookings": 2 },
+    { "city": "Goa", "bookings": 1 }
+  ]

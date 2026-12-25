@@ -1,0 +1,5 @@
+id: a-filter-says-not-here
+statement: "A compacted part comes with a filter. It can say “surely not here” without reading the entries. It may be wrong the other way in about 1 of 100 cases."
+evidence:
+  - { level: source-verified, source: code-bloom-rate, checkedOn: 2026-12-23 }
+docsDisagree: false

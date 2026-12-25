@@ -1,0 +1,88 @@
+## Know the path, and you know where to look.
+
+A login is refused. A statement isn’t understood. A database is locked. Each of these happens at a different place.
+
+A request passes four stations on its way to the disk. This lesson follows it from the top to the bottom. To press every part yourself, open the [map of the architecture](/architecture).
+
+<Diagram
+  title="The path of a request"
+  kind="simplified"
+  description="Your program sends a request to the server. The server checks who you are and hands the statement to the engine. The engine works out what to do, reads and changes pages, and writes them to the files of the database."
+>
+  <Layers
+    rows={[
+      { label: "Client", boxes: ["Your program", "Studio"] },
+      { label: "Server", boxes: ["Reads the request", "Checks the login"] },
+      {
+        label: "Engine",
+        boxes: [
+          { text: "Understands the statement", tone: "strong" },
+          { text: "Works on pages", tone: "strong" },
+        ],
+      },
+      { label: "Files", boxes: ["The log", "The buckets"] },
+    ]}
+  />
+</Diagram>
+
+## The server takes the request.
+
+The server reads the address of the request, checks the login and passes the statement on. If the login is wrong, the request ends here. Two addresses matter most:
+
+| Address                      | For                              |
+| ---------------------------- | -------------------------------- |
+| `/api/v1/query/{database}`   | Statements that only read        |
+| `/api/v1/command/{database}` | Statements that change something |
+
+<Claim id="two-addresses-two-sides" />
+
+## The engine does the work.
+
+The engine reads the statement and works out how to answer it. A typo in your SQL is noticed here. Then the engine needs the data.
+
+It never fetches a single record from disk. It fetches a whole **page**, a piece of a file with a fixed size, and the records are inside.
+
+<Claim id="a-page-is-64-kilobytes" />
+
+A file of records is called a **bucket**. A new type such as `City` starts with one bucket unless you ask for more, and a bucket is a row of pages.
+
+## The log first, the files later.
+
+When a transaction changes something, the engine first changes the pages in memory. At `COMMIT`, it writes what changed on them into the **log**. Only after that do the pages go into the bucket files.
+
+Why the detour? If the program stops halfway, the log still knows what the change was. The engine can then finish the job at the next start.
+
+<Claim id="the-log-comes-first" />
+
+“Written to the log” isn’t always “safely on the disk”, as you saw in <LessonLink id="what-a-database-does" />.
+
+## What you find on the disk.
+
+Take a database with one type and one record:
+
+<Example id="one-city-on-disk" />
+
+This is its folder:
+
+<Example id="look-at-the-files" />
+
+<Claim id="a-database-is-a-directory" />
+
+| File                       | What it is                                                             |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `City_0.1.65536.v0.bucket` | The records of `City`                                                  |
+| `dictionary…dict`          | The names of types and properties, so that records needn’t repeat them |
+| `schema.json`              | The types and their rules                                              |
+| `….wal`                    | The log. WAL stands for write-ahead log                                |
+| `database.lck`             | The lock, see below                                                    |
+
+The first name tells you a lot: `City_0` is the bucket, `1` is its number, and `65536` is the size of a page.
+
+The lock keeps a second program out. Two engines that write to the same files would destroy them.
+
+<Claim id="one-process-at-a-time" />
+
+<Insight>
+  Don’t change, move or delete these files while the server runs. The engine believes that it is alone with
+  them.
+</Insight>

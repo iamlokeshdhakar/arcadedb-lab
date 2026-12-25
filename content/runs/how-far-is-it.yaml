@@ -1,0 +1,41 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: how-far-is-it
+writtenBy: example-harness
+example: how-far-is-it
+exampleHash: a6da111a00406842a0e92cc9ccb3cc6e8955e1a7c17a200f2066cd55830b37a0
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:05:04.820Z
+endedAt: 2026-12-23T07:05:04.843Z
+result: pass
+output: |-
+  [
+    {
+      "name": "Shaniwar Wada",
+      "km": "0.2"
+    },
+    {
+      "name": "Pune Station",
+      "km": "2.1"
+    },
+    {
+      "name": "Gateway of India",
+      "km": "116.5"
+    },
+    {
+      "name": "Marine Drive",
+      "km": "118.5"
+    }
+  ]

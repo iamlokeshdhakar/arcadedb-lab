@@ -1,0 +1,11 @@
+id: compact-by-hand
+title: "Compact and rebuild by hand"
+language: steps
+script: compact-by-hand
+statement: |
+  Insert 60,000 readings with an index on n, and then send two statements.
+  COMPACT INDEX `Reading[n]`
+  REBUILD INDEX `Reading[n]`
+expected: |
+  COMPACT INDEX `Reading[n]`: 200
+  REBUILD INDEX `Reading[n]`: 200

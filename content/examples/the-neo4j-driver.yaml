@@ -1,0 +1,13 @@
+id: the-neo4j-driver
+title: "With the Neo4j driver for JavaScript"
+language: javascript
+statement: |
+  import neo4j from "neo4j-driver";
+
+  const driver = neo4j.driver("bolt://localhost:7687", neo4j.auth.basic("root", process.env.ARCADEDB_PASSWORD));
+  const session = driver.session({ database: "Travel" });
+  const { records } = await session.run("MATCH (c:City) WHERE c.visits > $n RETURN c.name AS name", { n: 2 });
+  console.log(records.map((record) => record.get("name")));
+  await session.close();
+  await driver.close();
+notRun: "The driver isn’t installed on the machine that records the runs. The code follows the official docs. The example above sends the same query over the same protocol."

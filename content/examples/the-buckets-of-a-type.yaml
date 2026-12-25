@@ -1,0 +1,13 @@
+id: the-buckets-of-a-type
+title: "Which buckets are there?"
+language: sql
+after: a-type-with-three-buckets
+database: Travel
+statement: |
+  SELECT name, fileId, records FROM schema:buckets ORDER BY fileId;
+expected: |
+  [
+    { "name": "City_0", "fileId": 1, "records": 2 },
+    { "name": "City_1", "fileId": 2, "records": 2 },
+    { "name": "City_2", "fileId": 3, "records": 2 }
+  ]

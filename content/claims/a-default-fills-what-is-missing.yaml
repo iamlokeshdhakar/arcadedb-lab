@@ -1,0 +1,6 @@
+id: a-default-fills-what-is-missing
+statement: "A default is stored when the property is left out."
+evidence:
+  - { level: tested, run: a-booking-with-defaults, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-all-property-rules, checkedOn: 2026-12-23 }
+docsDisagree: false

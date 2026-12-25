@@ -1,0 +1,9 @@
+id: docs-update-return
+kind: docs
+title: "SQL, update, RETURN"
+verifies: "That COUNT is the default answer and what AFTER gives"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-update.adoc
+lines: "53-55"
+contains: "** `COUNT` Returns the number of updated records"

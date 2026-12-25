@@ -1,0 +1,9 @@
+id: code-ha-may-still-arrive
+kind: source-code
+title: "ReplicationDispatchedTimeoutException.java"
+verifies: "That the write may still be stored after the answer"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: ha-raft/src/main/java/com/arcadedb/server/ha/raft/ReplicationDispatchedTimeoutException.java
+lines: "33"
+contains: "Ratis may still reach quorum and commit the entry on the followers"

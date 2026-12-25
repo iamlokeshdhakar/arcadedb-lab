@@ -1,0 +1,63 @@
+id: the-graph-model
+title: "The graph model"
+audience: beginner
+status: published
+prerequisites: [create-a-database-and-run-your-first-query]
+outcomes:
+  - "Model the same domain as vertices and edges"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: [GR-1]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    an-edge-serves-both-ends,
+    an-edge-can-hold-data,
+    the-same-edge-can-exist-twice,
+    a-deleted-vertex-takes-its-edges-along,
+  ]
+examples:
+  [
+    the-club-as-a-graph,
+    who-was-in-goa,
+    what-an-edge-knows,
+    rename-a-city-once,
+    the-same-edge-twice,
+    a-vertex-takes-its-edges-along,
+  ]
+question: "What if the connections matter as much as the things?"
+limits:
+  - "A graph costs something when you write: each edge is a record, and both ends have to know about it."
+furtherReading: [article-graph-concepts]
+selfCheck:
+  - question: "Asha stayed 3 nights in Goa. Where does the 3 belong?"
+    options:
+      - text: "To the edge between them"
+        correct: true
+        explanation: "It describes this one visit."
+      - text: "To Asha"
+        explanation: "Then you couldn’t say how long she stayed in Pune."
+      - text: "To Goa"
+        explanation: "Then it would hold for every guest."
+  - question: "You stored the edge from Asha to Goa. What do you have to do so that you can also ask “who was in Goa?”"
+    options:
+      - text: "Create a second edge back"
+        explanation: "Then the visit would exist twice."
+      - text: "Nothing"
+        correct: true
+        explanation: "The same edge can be followed from the other end with `in`."
+      - text: "Store a list of guests in Goa"
+        explanation: "That would be a second place to keep right. The edge already knows both of its ends."
+  - question: "You delete the vertex Panaji. What happens to the visits that end there?"
+    options:
+      - text: "Nothing, because Panaji can’t be deleted"
+        explanation: "The deletion in the example went through, and three edges went with it."
+      - text: "They stay and point to nothing"
+        explanation: "ArcadeDB removes them, so that no edge leads nowhere."
+      - text: "They are deleted too"
+        correct: true
+        explanation: "The example shows it: one edge of four is left."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

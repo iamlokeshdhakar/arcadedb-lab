@@ -1,0 +1,49 @@
+## Two things and a connection.
+
+An edge connects two vertices, so both have to be there first. Create Asha and Ben:
+
+<Example id="two-people" />
+
+You see only Ben, because the answer belongs to the last statement. Asha is stored too.
+
+Now connect them. Two small queries say who: `FROM` finds the start of the edge, and `TO` finds its end:
+
+<Example id="connect-two-people" />
+
+The answer shows the new edge. `@out` is Asha, `@in` is Ben, and `since` is a property of the edge.
+
+## A wrong name gives no error.
+
+Here, Ben’s name has a typing mistake:
+
+<Example id="an-edge-to-nobody" />
+
+<Claim id="an-edge-to-nobody-is-no-error" />
+
+So always look at the answer. An empty list means that nothing was connected.
+
+## Don’t connect twice.
+
+If your program runs again, it creates the same edge again. `IF NOT EXISTS` prevents it. The second line counts the edges:
+
+<Example id="an-edge-only-if-missing" />
+
+<Claim id="if-not-exists-creates-an-edge-once" />
+
+There is still only one. Without the count, you would see the edge that was already there.
+
+## Many at once.
+
+If a query finds several vertices, each of them gets an edge. Here `TO` finds Chen and Dita:
+
+<Example id="many-edges-at-once" />
+
+With Ben, Asha now has three friends.
+
+<Claim id="one-statement-can-create-many-edges" />
+
+That is handy, and dangerous too. Without a `WHERE`, you would connect everybody with everybody.
+
+<Insight>
+  Vertices first, then edges. Read the answer each time: an empty list means that no edge was created.
+</Insight>

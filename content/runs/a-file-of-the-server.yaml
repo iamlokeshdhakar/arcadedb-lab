@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-file-of-the-server
+writtenBy: example-harness
+example: a-file-of-the-server
+exampleHash: 3aaafec3b9dfa0724adc3b63181575a07775ed26ecdcf07d6f54ace7174101fd
+scriptHash: cfcd96a628b41998fa06d3c13232bf2eba136e4922af9c0fe84bf9695e50cfc1
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:41:57.734Z
+endedAt: 2026-12-23T11:42:00.142Z
+result: pass
+output: |-
+  Development: 200 nobody should read this
+  Production: 403 Security error

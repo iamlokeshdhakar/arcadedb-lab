@@ -1,0 +1,7 @@
+id: five-settings-make-a-cluster
+statement: "Each node needs a name of its own, the same list of all nodes, and the same password for `root`. From the password, the nodes make the token by which they recognize each other."
+evidence:
+  - { level: tested, run: start-three-nodes, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-start, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-token, checkedOn: 2026-12-23 }
+docsDisagree: false

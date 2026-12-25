@@ -1,0 +1,9 @@
+id: docs-type-like-a-table
+kind: docs
+title: "Types"
+verifies: "That a type is closest to a table in a relational database"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "94-96"
+contains: 'closest to the concept of a "Table"'

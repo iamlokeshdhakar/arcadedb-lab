@@ -1,0 +1,9 @@
+id: code-create-record
+kind: source-code
+title: "LocalBucket.java, createRecordInternal"
+verifies: "How a new record gets its place"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/LocalBucket.java
+lines: "3434"
+contains: "private RID createRecordInternal(final Record record"

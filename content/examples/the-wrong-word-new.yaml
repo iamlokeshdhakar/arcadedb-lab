@@ -1,0 +1,10 @@
+id: the-wrong-word-new
+title: "DELETE VERTEX on documents"
+language: sql
+after: delete-an-edge
+database: Travel
+statement: |
+  DELETE VERTEX FROM City WHERE name = 'Pune';
+outcome: error
+expected: |
+  DELETE VERTEX cannot delete from the type 'City': it is not a vertex type. Use DELETE FROM to delete its records

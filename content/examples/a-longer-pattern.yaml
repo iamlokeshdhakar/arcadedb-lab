@@ -1,0 +1,13 @@
+id: a-longer-pattern
+title: "Who could introduce Asha to whom?"
+language: sql
+after: a-first-pattern
+database: Travel
+statement: |
+  MATCH {type: Person, as: a, where: (name = 'Asha')} -Knows-> {as: b} -Knows-> {as: c}
+  RETURN b.name AS through, c.name AS new_friend ORDER BY through;
+expected: |
+  [
+    { "through": "Ben", "new_friend": "Dita" },
+    { "through": "Chen", "new_friend": "Dita" }
+  ]

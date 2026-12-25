@@ -1,0 +1,9 @@
+id: docs-mcp-profile-grants-nothing
+kind: docs
+title: "MCP server, profiles"
+verifies: "That the permissions of the settings are checked too"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/mcp/mcp.adoc
+lines: "81-82"
+contains: "A profile never grants an operation"

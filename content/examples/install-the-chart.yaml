@@ -1,0 +1,13 @@
+id: install-the-chart
+title: "Install three nodes"
+language: bash
+needs: nothing
+statement: |
+  kubectl create namespace shop
+  kubectl -n shop create secret generic shop-db-root --from-file=rootPassword=root-password
+
+  helm repo add arcadedb https://helm.arcadedb.com/
+  helm repo update
+  helm show values arcadedb/arcadedb --version 26.12.1 > all-values.yaml
+  helm install shop-db arcadedb/arcadedb --version 26.12.1 -n shop -f values.yaml --wait
+notRun: "There was no Kubernetes on the machine that records the runs, so nothing here was run. It follows the official docs and the files of the chart."

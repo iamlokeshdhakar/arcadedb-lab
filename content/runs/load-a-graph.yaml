@@ -1,0 +1,29 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: load-a-graph
+writtenBy: example-harness
+example: load-a-graph
+exampleHash: 5c60525edf35f140e612a186e7556bd0659638a852cd57d72cd063164d6bd648
+scriptHash: edb7db44f7caa74a2d3bded2307b11d925a7098b2417b3437febcda1d50e5c66
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T12:00:14.456Z
+endedAt: 2026-12-23T12:00:32.750Z
+result: pass
+output: |-
+  Way                                  Edges   Edges each second
+  One statement for each request       5,000                 573
+  500 statements in one script        40,000              12,100
+  The address /batch                 100,000             202,000
+  The address /batch, with the log   100,000             188,000

@@ -1,0 +1,9 @@
+id: docs-rebuild-index
+kind: docs
+title: "SQL, rebuild index"
+verifies: "What REBUILD INDEX does"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-indexes.adoc
+lines: "579-588"
+contains: "===== SQL - `REBUILD INDEX`"

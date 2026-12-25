@@ -1,0 +1,7 @@
+id: an-index-spares-reading
+statement: "Without an index, every record of the type is read. With one, ArcadeDB goes straight to those that fit."
+evidence:
+  - { level: tested, run: find-without-an-index, checkedOn: 2026-12-23 }
+  - { level: tested, run: find-with-an-index, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-what-an-index-is, checkedOn: 2026-12-23 }
+docsDisagree: false

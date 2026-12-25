@@ -1,0 +1,5 @@
+id: grpc-is-for-streams
+statement: "The docs recommend HTTP as the default, and gRPC between servers for very large answers and bulk inserts."
+evidence:
+  - { level: documented, source: docs-http-or-grpc, checkedOn: 2026-12-23 }
+docsDisagree: false

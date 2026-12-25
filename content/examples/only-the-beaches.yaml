@@ -1,0 +1,9 @@
+id: only-the-beaches
+title: "Only the beaches"
+language: sql
+after: places-of-every-kind
+database: Travel
+statement: |
+  SELECT name FROM Beach;
+expected: |
+  [{ "name": "Palm Beach" }]

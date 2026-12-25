@@ -1,0 +1,9 @@
+id: docs-embedded-box
+kind: docs
+title: "Embedded Server"
+verifies: "That a program can hold the engine and a server at once"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/tutorials/embed-server.adoc
+lines: "4"
+contains: "Embedding the server in your JVM allows"

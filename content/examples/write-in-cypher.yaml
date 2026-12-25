@@ -1,0 +1,11 @@
+id: write-in-cypher
+title: "Add someone, and connect them"
+language: cypher
+after: nobody-known-in-cypher
+database: Travel
+statement: |
+  MATCH (e:Person {name: 'Eli'})
+  CREATE (e)-[:Knows {since: 2026}]->(f:Person {name: 'Fay', age: 22})
+  RETURN f.name AS name;
+expected: |
+  [{ "name": "Fay" }]

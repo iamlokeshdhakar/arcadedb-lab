@@ -1,0 +1,9 @@
+id: docs-supernodes-tradeoffs
+kind: docs
+title: "Super-nodes, trade-offs"
+verifies: "That there is no way back, and that the order is lost"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/supernodes.adoc
+lines: "60-63"
+contains: "*Forward incompatibility (one-way)*"

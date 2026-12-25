@@ -1,0 +1,11 @@
+id: try-again-by-itself
+title: "Try again up to three times"
+language: sqlscript
+after: what-the-rollback-left
+database: Travel
+statement: |
+  BEGIN;
+  UPDATE Person SET visits = 1 WHERE name = 'Asha';
+  COMMIT RETRY 3;
+expected: |
+  []

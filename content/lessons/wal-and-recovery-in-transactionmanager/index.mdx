@@ -1,0 +1,48 @@
+## Two classes again.
+
+`WALFile` knows what an entry looks like. `TransactionManager` knows which file to write to, and what to do after a crash.
+
+## Writing an entry.
+
+1. <SourceLink id="code-wal-buffer">writeTransactionToBuffer</SourceLink> puts the entry together. First the
+   number of the transaction, the time and the number of pieces. Then each piece: file, page, from which byte
+   to which, the new version, and the bytes.
+2. At the end, it adds a fixed number, <SourceLink id="code-wal-magic">MAGIC_NUMBER</SourceLink>.
+3. <SourceLink id="code-wal-append">writeTransactionToWAL</SourceLink> chooses one of the log files and
+   appends the entry.
+
+<Claim id="each-entry-ends-with-a-fixed-number" />
+
+Now you can read the example of <LessonLink id="the-wal-and-why-it-has-no-checkpoint-record" /> with other eyes: each line there is one such entry.
+
+## Tidying up.
+
+Once a second, a small job calls <SourceLink id="code-wal-rotation">checkWALFiles</SourceLink>. It takes files out of use that have grown too large. <SourceLink id="code-log-dropped">cleanWALFiles</SourceLink> deletes them later, but only when all their pages are safe.
+
+<Claim id="a-log-file-goes-when-its-pages-are-safe" />
+
+## Replaying.
+
+After a crash, the way goes from `performRecovery` over `checkIntegrity` to <SourceLink id="code-check-integrity">recoverWALFiles</SourceLink>:
+
+1. Open every file that ends with `.wal`.
+2. Read the first entry of each. <SourceLink id="code-wal-read">getTransaction</SourceLink> checks its lengths and the fixed number.
+3. <SourceLink id="code-oldest-first">Take the one with the lowest number</SourceLink>, and read the next
+   entry of that file. Repeat until nothing is left.
+4. For each entry, <SourceLink id="code-apply-changes">applyChanges</SourceLink> goes through its pages.
+5. There, <SourceLink id="code-compare-on-replay">the versions are compared</SourceLink>: skip, write or stop.
+
+<Claim id="the-replay-goes-by-versions" />
+
+Skipping has an exception here. If the log has every version of a page up to the one in the file, ArcadeDB writes the older bytes again too, to repair a page that was only half written.
+
+Why the lowest number first? Several log files are written side by side. Only their numbers together give the right order.
+
+## The most interesting comment.
+
+Open step 5 and read the long comment there. It explains why an entry is written again although the page already has its version: the power can fail in the middle of writing a page. Then the beginning is new and the rest is old. ArcadeDB can’t see that, so it writes the bytes once more, to be sure.
+
+<Insight>
+  Writing the log is simple: append and go on. All the thinking is in the replay, and it starts with a
+  comparison of two versions.
+</Insight>

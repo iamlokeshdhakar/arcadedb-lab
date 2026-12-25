@@ -1,0 +1,5 @@
+id: a-transaction-lives-in-memory
+statement: "Until it is committed, a transaction is kept in memory. Very large ones should be split."
+evidence:
+  - { level: documented, source: docs-transaction-in-memory, checkedOn: 2026-12-23 }
+docsDisagree: false

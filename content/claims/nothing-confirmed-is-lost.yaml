@@ -1,0 +1,5 @@
+id: nothing-confirmed-is-lost
+statement: "No write that had got its `200` was missing afterwards."
+evidence:
+  - { level: tested, run: the-leader-goes, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,57 @@
+{
+  "scenario": "instead-of-a-join",
+  "hash": "f5cf0a3e51deb8e28405380fd18e0d76d1f001d259f645fb0f7119cdd5ae2529",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": false,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": {
+        "kind": "statement",
+        "message": "SQL syntax error at line 1, column 38: mismatched input 'JOIN' expecting {<EOF>, ';'} SELECT p.item, c.name FROM Purchase p JOIN Customer c ON p.customerCode = c.code                                       ^"
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "item": "Tent",
+          "customer": ["Asha"]
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "item": "Tent",
+          "customer": "Asha"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "item": "Tent",
+          "customer": ["Asha"]
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

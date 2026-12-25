@@ -1,0 +1,5 @@
+id: bolt-takes-cypher-only
+statement: "Over Bolt, you ask in Cypher. SQL is refused."
+evidence:
+  - { level: tested, run: ask-over-bolt, checkedOn: 2026-12-23 }
+docsDisagree: false

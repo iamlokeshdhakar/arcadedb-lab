@@ -1,0 +1,6 @@
+id: studio-comes-with-the-server
+statement: "Studio comes with the packages `full` and `minimal`. The packages `headless` and `base` don’t have it. It opens at the same address and port as the HTTP API."
+evidence:
+  - { level: tested, run: sign-in-to-studio, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-four-packages, checkedOn: 2026-12-23 }
+docsDisagree: false

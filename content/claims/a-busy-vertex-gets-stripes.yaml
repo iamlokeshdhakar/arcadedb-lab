@@ -1,0 +1,7 @@
+id: a-busy-vertex-gets-stripes
+statement: "By default, once a list has about 4,096 edges in one direction, ArcadeDB splits what follows over 16 lists in files of their own. These are the stripes."
+evidence:
+  - { level: tested, run: a-hub-gets-stripes, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-supernode-threshold, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-supernodes, checkedOn: 2026-12-23 }
+docsDisagree: false

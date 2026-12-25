@@ -1,0 +1,13 @@
+id: two-records-on-one-page
+title: "Two writers, one page"
+language: steps
+script: two-records-on-one-page
+statement: |
+  Store two seats, one after the other.
+  Asha and Ben each begin a transaction.
+  Asha books the window seat. Ben books the aisle seat.
+  Both commit.
+expected: |
+  The records are #1:0 and #1:1, on the same page
+  Asha’s commit: 204. Ben’s commit: 204
+  window: Asha, aisle: Ben

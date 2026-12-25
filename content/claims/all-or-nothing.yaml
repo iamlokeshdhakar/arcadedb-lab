@@ -1,0 +1,8 @@
+id: all-or-nothing
+statement: "The statements between `BEGIN` and `COMMIT` belong together. If one of them fails, the script stops, and none of its changes to records are kept."
+evidence:
+  - { level: tested, run: the-money-moved, checkedOn: 2026-12-23 }
+  - { level: tested, run: too-much-money, checkedOn: 2026-12-23 }
+  - { level: tested, run: ben-has-nothing-extra, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-atomicity, checkedOn: 2026-12-23 }
+docsDisagree: false

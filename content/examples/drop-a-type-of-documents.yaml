@@ -1,0 +1,14 @@
+id: drop-a-type-of-documents
+title: "A type of documents with a record"
+language: sql
+after: a-type-with-records
+database: Travel
+statement: |
+  DROP TYPE Booking;
+  SELECT name FROM schema:types ORDER BY name;
+expected: |
+  [
+    { "name": "City" },
+    { "name": "Person" },
+    { "name": "Visited" }
+  ]

@@ -1,0 +1,9 @@
+id: not-equal-and-null
+title: "Everyone whose phone isn’t 777"
+language: sql
+after: is-null-finds-both
+database: Travel
+statement: |
+  SELECT guest FROM Booking WHERE phone <> '777' ORDER BY guest;
+expected: |
+  [{ "guest": "Dita" }]

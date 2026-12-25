@@ -1,0 +1,5 @@
+id: the-planner-does-not-count
+statement: "The SQL planner keeps no count of how many records have which value. It goes by the form of your conditions."
+evidence:
+  - { level: source-verified, source: code-no-statistics, checkedOn: 2026-12-23 }
+docsDisagree: false

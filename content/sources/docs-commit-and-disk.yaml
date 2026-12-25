@@ -1,0 +1,9 @@
+id: docs-commit-and-disk
+kind: docs
+title: "Transactions, the WAL and the disk"
+verifies: "The default of `arcadedb.txWalFlush` and what it risks"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "345-352"
+contains: "controls whether the WAL is flushed"

@@ -1,0 +1,6 @@
+id: a-record-id-has-two-parts
+statement: "A record id is `#`, the number of the bucket, a colon and a position in that bucket."
+evidence:
+  - { level: tested, run: three-hotels, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-record-id-parts, checkedOn: 2026-12-23 }
+docsDisagree: false

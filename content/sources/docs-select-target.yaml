@@ -1,0 +1,9 @@
+id: docs-select-target
+kind: docs
+title: "SQL, select, what follows FROM"
+verifies: "That a query can start from a type, a bucket or a record id"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-select.adoc
+lines: "29-31"
+contains: "When querying a type"

@@ -1,0 +1,12 @@
+id: ben-still-has-fifty
+title: "And Ben?"
+language: sql
+after: a-script-without-begin
+database: Travel
+statement: |
+  SELECT owner, money FROM Account ORDER BY owner;
+expected: |
+  [
+    { "owner": "Asha", "money": 70 },
+    { "owner": "Ben", "money": 50 }
+  ]

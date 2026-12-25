@@ -1,0 +1,9 @@
+id: code-log-entry
+kind: source-code
+title: "WALFile.java, the entry of a transaction"
+verifies: "What an entry of the log holds"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/WALFile.java
+lines: "56-61"
+contains: "private static final int TX_HEADER_SIZE"

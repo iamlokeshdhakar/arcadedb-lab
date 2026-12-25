@@ -1,0 +1,42 @@
+id: patterns-with-match
+title: "Patterns with `MATCH`"
+audience: intermediate
+status: published
+prerequisites: [walking-the-graph-with-sql]
+outcomes:
+  - "Express a pattern with `MATCH`"
+labs: [{ lab: graph-visualizer }, { lab: query-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [match-finds-every-way, match-can-say-not-and-optional]
+examples:
+  [a-first-pattern, a-longer-pattern, a-pattern-with-a-condition, a-pattern-with-a-not, an-optional-part]
+question: "How do you ask for a shape in the graph?"
+limits:
+  - "The openCypher language also has a `MATCH`, with round brackets. [openCypher](/learn/sql-and-query-execution/opencypher) covers it."
+  - "`optional` works only at the end of a pattern. On a vertex in the middle it is ignored without an error."
+furtherReading: []
+selfCheck:
+  - question: "MATCH {as: a} -Knows-> {as: b} -Knows-> {as: c} finds Dita twice. Is that a mistake?"
+    options:
+      - text: "No, there are two ways to her"
+        correct: true
+        explanation: "One row for each way. DISTINCT keeps each person once."
+      - text: "Yes, each person should come back once"
+        explanation: "MATCH gives a row for each way, and not for each person."
+      - text: "No, there are two people called Dita"
+        explanation: "It is the same person, reached once through Ben and once through Chen."
+  - question: "You want all people, with their friend if they have one. What do you need?"
+    options:
+      - text: "NOT in front of the friend"
+        explanation: "That keeps only those without one."
+      - text: "optional: true on the friend"
+        correct: true
+        explanation: "People without a friend stay, with an empty friend."
+      - text: "DISTINCT in the RETURN"
+        explanation: "It takes out double rows. It doesn’t bring back people without a friend."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

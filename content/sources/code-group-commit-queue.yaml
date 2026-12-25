@@ -1,0 +1,9 @@
+id: code-group-commit-queue
+kind: source-code
+title: "TransactionManager.java, queueTransactionToWAL"
+verifies: "That the log of a grouped commit is only queued before the pages are shown"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/TransactionManager.java
+lines: "850"
+contains: "public long queueTransactionToWAL("

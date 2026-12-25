@@ -1,0 +1,9 @@
+id: docs-api-token
+kind: docs
+title: "HTTP API, API tokens"
+verifies: "That the token is shown once and only its hash is kept"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1496-1500"
+contains: "Mints a long-lived API token"

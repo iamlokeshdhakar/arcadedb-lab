@@ -1,0 +1,5 @@
+id: if-not-exists-for-an-index
+statement: "`IF NOT EXISTS` leaves an index that is already there alone."
+evidence:
+  - { level: tested, run: an-index-only-once, checkedOn: 2026-12-23 }
+docsDisagree: false

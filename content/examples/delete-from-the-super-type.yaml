@@ -1,0 +1,10 @@
+id: delete-from-the-super-type
+title: "Delete from the super type"
+language: sql
+after: only-the-super-type
+database: Travel
+statement: |
+  DELETE FROM Place WHERE name = 'Old Fort';
+  SELECT count(*) AS forts FROM Fort;
+expected: |
+  [{ "forts": 0 }]

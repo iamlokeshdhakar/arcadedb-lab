@@ -1,0 +1,9 @@
+id: delete-what-you-saw
+title: "Then delete"
+language: sql
+after: look-before-you-delete
+database: Travel
+statement: |
+  DELETE FROM City WHERE visits < 2;
+expected: |
+  [{ "count": 1 }]

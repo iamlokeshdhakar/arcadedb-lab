@@ -1,0 +1,9 @@
+id: code-time-series-columns
+kind: source-code
+title: "TimeSeriesSealedStore.java, the class"
+verifies: "That compacted samples lie in columns"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/timeseries/TimeSeriesSealedStore.java
+lines: "75"
+contains: "Immutable columnar storage"

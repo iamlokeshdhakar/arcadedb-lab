@@ -1,0 +1,51 @@
+id: opencypher
+title: "openCypher"
+audience: intermediate
+status: published
+prerequisites: [filter-sort-and-page, patterns-with-match]
+outcomes:
+  - "Write a valid pattern in Cypher"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-2, QL-8]
+  needsResearch: false
+  generalTheory: false
+claims: [merge-finds-or-creates, delete-needs-detach, cypher-has-to-end-with-something]
+examples:
+  [
+    friends-in-cypher,
+    several-steps-in-cypher,
+    nobody-known-in-cypher,
+    write-in-cypher,
+    merge-in-cypher,
+    delete-a-connected-vertex,
+    delete-with-the-edges,
+    a-match-without-a-return-new,
+  ]
+question: "How do you ask a graph in Cypher?"
+limits:
+  - "Always write a type in `CREATE` and `MERGE`, as in `(f:Person)`. If it doesn’t exist, ArcadeDB creates it. So a typing mistake gives you a new type."
+  - "A property with a wrong name is `null`, as in SQL."
+furtherReading: []
+selfCheck:
+  - question: "What does (a)-[:Knows*1..2]->(b) find?"
+    options:
+      - text: "Everybody one or two steps away"
+        correct: true
+        explanation: "The star gives the number of steps."
+      - text: "Edges with a value between 1 and 2"
+        explanation: "The numbers count steps and not values."
+      - text: "At most two people"
+        explanation: "The numbers limit the steps, not how many people you get."
+  - question: "Your Cypher query is only a MATCH, and ArcadeDB refuses it. What is missing?"
+    options:
+      - text: "A type in the pattern"
+        explanation: "The example had one, and it was refused, too."
+      - text: "A semicolon"
+        explanation: "It isn’t needed."
+      - text: "A RETURN at the end"
+        correct: true
+        explanation: "ArcadeDB wants to know what to do with the result."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

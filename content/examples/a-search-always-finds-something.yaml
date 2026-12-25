@@ -1,0 +1,16 @@
+id: a-search-always-finds-something
+title: "Ask for all five"
+language: sql
+after: photos-like-this-one
+database: Travel
+statement: |
+  SELECT title, distance.format('%.4f') AS distance
+  FROM (SELECT expand(vector.neighbors('Photo[features]', [0.85, 0.2, 0.05], 5)));
+expected: |
+  [
+    { "title": "Sunset at the beach", "distance": "0.0089" },
+    { "title": "Waves at noon", "distance": "0.0098" },
+    { "title": "Old market", "distance": "0.4752" },
+    { "title": "Mountain hut", "distance": "0.7396" },
+    { "title": "Snow on the pass", "distance": "0.8946" }
+  ]

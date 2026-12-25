@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: is-it-ready
+writtenBy: example-harness
+example: is-it-ready
+exampleHash: dba142941525d7abf19427cd60944914f39fb5c2e62358564dfd27ddab8f2848
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:45.819Z
+endedAt: 2026-12-23T07:07:45.879Z
+result: pass
+output: |-
+  HTTP/1.1 204 No Content
+  X-Request-Id: 3c67a4ae18ac1476-1
+  X-ArcadeDB-Replay-Protection: 7a5f5c58-3b6f-4fd8-90e2-d1a6af8aae3e
+  Content-Type: application/json
+  Date: Wed, 23 Dec 2026 07:07:45 GMT

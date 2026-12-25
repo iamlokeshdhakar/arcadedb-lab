@@ -1,0 +1,49 @@
+id: filter-sort-and-page
+title: "Filter, sort and page"
+audience: beginner
+status: published
+prerequisites: [how-arcadedb-sql-differs-from-standard-sql]
+outcomes:
+  - "Write filters, also for missing values, and show a result page by page"
+labs: [{ lab: query-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [like-is-case-sensitive, not-and-a-missing-value, null-comes-first, skip-and-offset]
+examples:
+  [
+    several-conditions,
+    search-by-the-beginning,
+    upper-or-lower-case,
+    a-not-and-a-missing-price,
+    where-null-goes,
+    the-second-page,
+    the-page-after-a-title,
+  ]
+question: "How do you get the right records, in the right order, a page at a time?"
+limits:
+  - "`LIKE` can be slow on many texts. To search for words, use [Full-text search](/learn/data-models/full-text-search)."
+furtherReading: []
+selfCheck:
+  - question: "You want the third page with 20 rows each. What do you write?"
+    options:
+      - text: "SKIP 3 LIMIT 20"
+        explanation: "SKIP counts rows, not pages."
+      - text: "SKIP 40 LIMIT 20"
+        correct: true
+        explanation: "Two pages of 20 come before it."
+      - text: "SKIP 60 LIMIT 20"
+        explanation: "That leaves out three pages, so you get the fourth."
+  - question: "A trip has no price yet. Does WHERE NOT (price > 50) find it?"
+    options:
+      - text: "Yes, because its price isn’t above 50"
+        explanation: "A missing price is neither above 50 nor below it."
+      - text: "Yes, a missing price counts as 0"
+        explanation: "Missing isn’t 0. In the example, Quiet didn’t come back."
+      - text: "No, you have to ask with price IS NULL"
+        correct: true
+        explanation: "NOT leaves out records whose value is missing."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,46 @@
+id: where-a-record-lives
+lab: storage-explorer
+order: 1
+group: Files and pages
+title: Where a record lives
+goal: You store one short note. Which files appear, and how large are they?
+steps:
+  - title: Nothing yet
+    text: The database is new. This asks for all its types.
+    statement: SELECT FROM schema:types
+    note: "There are none. But look at the list of files: the schema, the settings and the log are there already."
+    expect: { rows: 0 }
+  - title: Create a type
+    text: A type needs a place for its records. Look for the files that are marked as new.
+    statement: CREATE DOCUMENT TYPE Note BUCKETS 1
+    note: "Two new files. `Note_0` is the bucket, where all records of the type will go. It has 0 bytes. The other one, `schema.prev.json`, keeps the schema from before this change."
+    expect: { rows: 1 }
+  - title: Store a record
+    text: One short note goes into the empty bucket.
+    statement: INSERT INTO Note SET title = 'Milk', body = 'Two bottles'
+    look: { bucket: Note_0 }
+    predict:
+      question: How large is the file of the bucket now?
+      options: [As large as the note, "One page of 65,536 bytes"]
+      answer: "One page of 65,536 bytes"
+    note: "The note takes only 30 bytes. But ArcadeDB reads and writes whole pages, and the rest of this one is free for more notes. The log, `txlog_0.wal`, has grown too: it was written first."
+    expect: { rows: 1 }
+  - title: Add an index
+    text: You will search by title, so you add an index. Where is it kept?
+    language: sqlscript
+    statement: |-
+      CREATE PROPERTY Note.title STRING;
+      CREATE INDEX ON Note (title) NOTUNIQUE;
+    note: "In a file of its own, with the ending `numtidx`. It costs space, and each new note now changes two files."
+    expect: { rows: 1 }
+  - title: Add a vertex type
+    text: A vertex is a record that can have edges.
+    statement: CREATE VERTEX TYPE Person BUCKETS 1
+    predict:
+      question: How many files does the new type add?
+      options: ["1", "2", "3"]
+      answer: "3"
+    note: "One for the persons, one for the lists of their outgoing edges and one for the incoming ones. Buckets, indexes, lists of edges: each has files of its own in this folder."
+    expect: { rows: 1 }
+lessons: [the-files-of-a-database]
+basis: [ST-1, ST-3]

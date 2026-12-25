@@ -1,0 +1,42 @@
+id: create-inspect-and-drop-an-index
+title: "Create, inspect and drop an index"
+audience: beginner
+status: published
+prerequisites: [why-indexes-exist]
+outcomes:
+  - "Manage an index with SQL"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: [IX-1]
+  needsResearch: false
+  generalTheory: false
+claims: [create-index-covers-old-records, if-not-exists-for-an-index]
+examples: [create-an-index, list-the-indexes, an-index-only-once, drop-an-index]
+question: "How do you create an index, see it and get rid of it?"
+limits:
+  - "On a large type, creating an index takes a while."
+  - "If you drop a `UNIQUE` index, the rule that forbids duplicates goes with it."
+  - "An index can also be built again from the records. You rarely need that. [Rebuild and compact](/learn/indexing/rebuild-and-compact) shows when."
+furtherReading: [docs-rebuild-index]
+selfCheck:
+  - question: "You drop the index City[country]. What happens to the cities?"
+    options:
+      - text: "Their country is gone"
+        explanation: "The property belongs to the record, not to the index."
+      - text: "They can’t be found by country"
+        explanation: "They can. The search reads every city again, so it only takes longer."
+      - text: "Nothing"
+        correct: true
+        explanation: "The index only helps to find them."
+  - question: "CREATE INDEX says that the property doesn’t exist. But every city has a country. Why?"
+    options:
+      - text: "The property wasn’t declared"
+        correct: true
+        explanation: "CREATE PROPERTY City.country STRING comes first."
+      - text: "The index needs a name first"
+        explanation: "ArcadeDB makes the name itself, from the type and the property."
+      - text: "The type is empty"
+        explanation: "An empty type can have an index."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

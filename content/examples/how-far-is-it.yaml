@@ -1,0 +1,16 @@
+id: how-far-is-it
+title: "How far is it from the center of Pune?"
+language: sql
+after: places-inside-a-box
+database: Travel
+statement: |
+  SELECT name, geo.distance(coords, geo.point(73.8567, 18.5204), 'km').format('%.1f') AS km
+  FROM Place
+  ORDER BY geo.distance(coords, geo.point(73.8567, 18.5204), 'km');
+expected: |
+  [
+    { "name": "Shaniwar Wada", "km": "0.2" },
+    { "name": "Pune Station", "km": "2.1" },
+    { "name": "Gateway of India", "km": "116.5" },
+    { "name": "Marine Drive", "km": "118.5" }
+  ]

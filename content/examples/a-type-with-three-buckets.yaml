@@ -1,0 +1,23 @@
+id: a-type-with-three-buckets
+title: "Six cities, three buckets"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City BUCKETS 3;
+  INSERT INTO City SET name = 'Agra';
+  INSERT INTO City SET name = 'Delhi';
+  INSERT INTO City SET name = 'Goa';
+  INSERT INTO City SET name = 'Kochi';
+  INSERT INTO City SET name = 'Pune';
+  INSERT INTO City SET name = 'Surat';
+statement: |
+  SELECT @rid, name FROM City;
+expected: |
+  [
+    { "@rid": "#1:0", "name": "Agra" },
+    { "@rid": "#1:1", "name": "Kochi" },
+    { "@rid": "#2:0", "name": "Delhi" },
+    { "@rid": "#2:1", "name": "Pune" },
+    { "@rid": "#3:0", "name": "Goa" },
+    { "@rid": "#3:1", "name": "Surat" }
+  ]

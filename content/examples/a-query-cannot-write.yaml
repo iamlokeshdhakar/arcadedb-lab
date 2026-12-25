@@ -1,0 +1,9 @@
+id: a-query-cannot-write
+title: Send a write to the query address
+language: bash
+after: send-a-query
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hello \
+    -d '{ "language": "sql", "command": "INSERT INTO City SET visits = 9" }'
+expected: |
+  {"error":"Query is not idempotent",…,"detail":"Query 'INSERT INTO City SET visits = 9' is not idempotent"}

@@ -1,0 +1,12 @@
+id: one-of-them-ran-twice
+title: "Both should have one more"
+language: sql
+after: two-blocks-in-one-script
+database: Travel
+statement: |
+  SELECT owner, money FROM Account ORDER BY owner;
+expected: |
+  [
+    { "owner": "Asha", "money": 71 },
+    { "owner": "Ben", "money": 51 }
+  ]

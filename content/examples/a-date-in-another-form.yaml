@@ -1,0 +1,10 @@
+id: a-date-in-another-form
+title: "A date in another form"
+language: sql
+after: a-number-loses-its-rest
+database: Travel
+statement: |
+  INSERT INTO Trip SET title = 'Agra', day = '15.01.2026';
+outcome: error
+expected: |
+  Cannot convert type 'class java.lang.String' to 'DATE' found in property 'day' …

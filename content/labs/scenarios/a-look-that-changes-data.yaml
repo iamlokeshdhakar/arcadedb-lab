@@ -1,0 +1,43 @@
+id: a-look-that-changes-data
+lab: query-playground
+order: 3
+group: Plans
+title: Is PROFILE only a look?
+goal: You want to know how long a statement takes, so you use PROFILE. What happens to your data?
+seed:
+  - statement: CREATE VERTEX TYPE Note BUCKETS 1
+  - statement: CREATE VERTEX Note SET title = 'Milk', done = false
+steps:
+  - title: Profile an INSERT
+    text: There is one note, Milk. How long does it take to store another one?
+    statement: INSERT INTO Note SET title = 'Bread', done = false
+    mode: profile
+    note: You see the steps and their times, but no record. So was the note stored?
+    expect: {}
+  - title: Count
+    text: Count the notes to find out.
+    statement: SELECT count(*) AS notes FROM Note
+    predict:
+      question: How many notes are there now?
+      options: ["1", "2"]
+      answer: "2"
+    note: Bread is stored, because PROFILE runs the statement. If you only want the plan, use EXPLAIN. It runs nothing.
+    expect: { contains: ['"notes":2'] }
+  - title: Profile a Cypher change
+    text: "Now in Cypher: set every note to done, again with PROFILE."
+    language: opencypher
+    statement: MATCH (n:Note) SET n.done = true
+    mode: profile
+    note: Again you see the steps, and no notes.
+    expect: {}
+  - title: Look
+    text: Read both notes.
+    statement: SELECT title, done FROM Note
+    predict:
+      question: Are they done?
+      options: ["Yes", "No"]
+      answer: "Yes"
+    note: Both are. PROFILE runs the statement in both languages. Use it on a write only where the data may change.
+    expect: { rows: 2, contains: ['"done":true'], absent: ['"done":false'] }
+lessons: [use-profile-safely]
+basis: [QL-7]

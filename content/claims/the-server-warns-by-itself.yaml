@@ -1,0 +1,5 @@
+id: the-server-warns-by-itself
+statement: "Every ten seconds, the server looks at the free space on the disk, the free heap and long pauses. If one gets critical, it writes a warning."
+evidence:
+  - { level: documented, source: docs-server-warnings, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: two-signs-that-differ
+title: "Text and numbers"
+language: sql
+after: in-a-subquery
+database: Travel
+statement: |
+  SELECT 'a' + 'b' AS plus, 'a' || 'b' AS bars, 7 / 2 AS half;
+expected: |
+  [{ "plus": "ab", "bars": ["a", "b"], "half": 3.5 }]

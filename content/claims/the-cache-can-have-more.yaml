@@ -1,0 +1,5 @@
+id: the-cache-can-have-more
+statement: "You can give the page cache more with `arcadedb.maxPageRAM`, in megabytes. The docs suggest up to 40 or 50 percent of the heap when the database is much larger than the cache."
+evidence:
+  - { level: documented, source: docs-larger-page-cache, checkedOn: 2026-12-23 }
+docsDisagree: false

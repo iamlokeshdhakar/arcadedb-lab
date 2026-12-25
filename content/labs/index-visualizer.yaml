@@ -1,0 +1,11 @@
+id: index-visualizer
+letter: D
+title: Index Visualizer
+tagline: Watch a key being found
+teaches: "Index structure, lookups, costs"
+learn: "How each index finds a key, which index ArcadeDB takes, and what an index costs to keep"
+mode: hybrid
+modeNote: Pages and keys are read from the index files. The way to a key follows the source code.
+phase: 4
+status: available
+limits: The lab reads sorted and hash indexes over whole numbers and texts. Vector, full-text and other indexes are not drawn.

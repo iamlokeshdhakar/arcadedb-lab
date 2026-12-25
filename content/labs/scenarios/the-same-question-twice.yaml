@@ -1,0 +1,81 @@
+id: the-same-question-twice
+lab: transaction-simulator
+order: 2
+group: The basics
+title: The same question twice
+goal: You read a price twice in one transaction. Can the second answer be another one?
+seed:
+  - statement: CREATE DOCUMENT TYPE Item BUCKETS 1
+  - statement: INSERT INTO Item SET name = 'Mug', price = 10
+  - statement: INSERT INTO Item SET name = 'Lamp', price = 40
+board: { type: Item, name: name, value: price, start: { Mug: "10", Lamp: "40" } }
+steps:
+  - title: Begin
+    text: "The isolation level says how much a transaction notices of others. A uses `READ_COMMITTED`, the default."
+    client: A
+    action: { do: begin, isolation: READ_COMMITTED }
+    expect: {}
+  - title: Read
+    text: A asks for the price of the mug.
+    client: A
+    statement: SELECT price FROM Item WHERE name = 'Mug'
+    effect: { do: read }
+    expect: { contains: ['[{"price":10}]'] }
+  - title: B changes it
+    text: "B makes the mug more expensive: 11. A single statement needs no Begin. It is a transaction of its own."
+    client: B
+    statement: UPDATE Item SET price = 11 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "11" }
+    expect: { contains: ['"price":11'] }
+  - title: Read again
+    text: A asks the same question, still in its transaction.
+    client: A
+    statement: SELECT price FROM Item WHERE name = 'Mug'
+    effect: { do: read }
+    predict:
+      question: Which price does A get now?
+      options: ["10", "11"]
+      answer: "11"
+    note: "First 10, then 11, in one transaction. `READ_COMMITTED` reads what is stored at that moment."
+    expect: { contains: ['[{"price":11}]'] }
+  - title: End it
+    text: A only read, so there is nothing to store.
+    client: A
+    action: { do: commit }
+    expect: {}
+  - title: Begin, stricter
+    text: "The same again, now with the stricter level `REPEATABLE_READ`."
+    client: A
+    action: { do: begin, isolation: REPEATABLE_READ }
+    expect: {}
+  - title: Read, stricter
+    text: A asks for the price. It is 11 by now.
+    client: A
+    statement: SELECT price FROM Item WHERE name = 'Mug'
+    effect: { do: read }
+    expect: { contains: ['[{"price":11}]'] }
+  - title: B changes it again
+    text: B makes it 12. B doesn’t have to wait for A.
+    client: B
+    statement: UPDATE Item SET price = 12 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "12" }
+    expect: { contains: ['"price":12'] }
+  - title: Read once more
+    text: A asks the same question for the last time.
+    client: A
+    statement: SELECT price FROM Item WHERE name = 'Mug'
+    effect: { do: read }
+    predict:
+      question: Which price does A get now?
+      options: ["11", "12"]
+      answer: "11"
+    note: Stored is 12, but A still reads 11, from its own copy. It keeps something from the first time it reads it, not from the start of the transaction.
+    expect: { contains: ['[{"price":11}]'] }
+  - title: End this one too
+    text: A lets its copy go.
+    client: A
+    action: { do: rollback }
+    note: "From now on, A would read 12. The default level is fine for most work. Take `REPEATABLE_READ` when you read a value and write it back later."
+    expect: {}
+lessons: [the-two-isolation-levels-and-what-can-still-go-wrong]
+basis: [TX-1, TX-2]

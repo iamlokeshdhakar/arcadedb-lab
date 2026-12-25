@@ -1,0 +1,49 @@
+## Send it and forget it?
+
+Sometimes you don’t want to wait for each write. ArcadeDB can take a statement and carry it out later. Add one field to the request:
+
+```json
+{ "language": "sql", "command": "INSERT …", "awaitResponse": false }
+```
+
+The answer comes at once. But what does it say?
+
+<Claim id="accepted-is-not-stored" />
+
+And if the write is refused?
+
+<Example id="accepted-and-refused" />
+
+<Claim id="an-error-only-in-the-log" />
+
+<Claim id="one-failed-write-takes-others" />
+
+So this fits statements that may get lost, and nothing else.
+
+## In Java, two signals.
+
+A Java program can write many records with `db.async()`. Each record gets a callback. It is easy to take that for “stored”:
+
+<Example id="a-callback-that-came-too-early" />
+
+<Claim id="the-callback-comes-too-early" />
+
+| Signal                | It means                                      |
+| --------------------- | --------------------------------------------- |
+| The record’s callback | It is in the current batch                    |
+| `onOk`                | A batch has been committed                    |
+| `onError`             | A batch, or a record in it, has failed        |
+| `waitCompletion()`    | Everything sent so far is committed or failed |
+
+Always set `onError`, and count what is stored at the end.
+
+## The calm alternative.
+
+Often you want speed, not silence. Put many rows into one transaction, and wait for the answer:
+
+- one `INSERT` with many rows, or
+- one SQL script with many statements.
+
+The commit is the slow part, and now you pay for it once. If a row is wrong, you hear of it, and nothing is half done. How large such a batch should be is a question for measuring, and Level 9 takes it up.
+
+<Insight>`202` is a receipt, not a promise. If the data matters, wait for `200`.</Insight>

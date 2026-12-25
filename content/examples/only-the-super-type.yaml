@@ -1,0 +1,9 @@
+id: only-the-super-type
+title: "Places that are nothing more special"
+language: sql
+after: one-name-for-all-places
+database: Travel
+statement: |
+  SELECT name FROM Place WHERE @type = 'Place';
+expected: |
+  [{ "name": "Station" }]

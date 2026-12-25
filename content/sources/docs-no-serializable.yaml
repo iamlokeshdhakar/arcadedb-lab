@@ -1,0 +1,9 @@
+id: docs-no-serializable
+kind: docs
+title: "Transactions, isolation levels"
+verifies: "That there is no third level"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "76"
+contains: "The SQL `SERIALIZABLE` level is not supported by ArcadeDB"

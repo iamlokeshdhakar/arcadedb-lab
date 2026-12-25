@@ -1,0 +1,5 @@
+id: the-index-returns-candidates
+statement: "A geospatial index returns everything that may fit. ArcadeDB then checks each record exactly."
+evidence:
+  - { level: source-verified, source: code-geo-superset, checkedOn: 2026-12-23 }
+docsDisagree: false

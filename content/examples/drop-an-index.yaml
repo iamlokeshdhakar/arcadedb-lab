@@ -1,0 +1,9 @@
+id: drop-an-index
+title: "Take it away"
+language: sql
+after: an-index-only-once
+database: Travel
+statement: |
+  DROP INDEX `City[country]`;
+expected: |
+  [{ "operation": "drop index", "indexName": "City[country]" }]

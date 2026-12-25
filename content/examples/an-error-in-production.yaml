@@ -1,0 +1,10 @@
+id: an-error-in-production
+title: "One mistake in two modes"
+language: steps
+script: an-error-in-production
+statement: |
+  Send SELECT FROM Nobody to a new server.
+  Restart the server in production mode and send it again.
+expected: |
+  Development: Schema error. Type with name 'Nobody' was not found
+  Production: Schema error. No detail

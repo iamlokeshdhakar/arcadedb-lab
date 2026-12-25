@@ -1,0 +1,15 @@
+id: places-on-a-page
+title: "Three places on a page"
+language: steps
+script: places-on-a-page
+statement: |
+  INSERT INTO City SET name = 'Goa'
+  INSERT INTO City SET name = 'Pune'
+  INSERT INTO City SET name = 'Leh'
+  DELETE FROM City WHERE name = 'Pune'
+  Stop the server and read the first page of City_0 from the file.
+expected: |
+  Page 0, version 4
+    place 0: byte 8194, 13 bytes, Goa
+    place 1: free
+    place 2: byte 8208, 13 bytes, Leh

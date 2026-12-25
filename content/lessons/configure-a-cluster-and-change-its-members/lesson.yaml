@@ -1,0 +1,50 @@
+id: configure-a-cluster-and-change-its-members
+title: "Configure a cluster and change its members"
+audience: advanced
+status: published
+prerequisites:
+  [read-consistency-and-where-a-query-runs, elections-failover-and-partitions, configuration-and-its-scopes]
+outcomes:
+  - "Start and check a three-node cluster"
+  - "Add, replace and remove a node safely"
+labs: [{ lab: cluster-simulator }]
+basis:
+  findings: [HA-4, HA-7]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    five-settings-make-a-cluster,
+    a-node-catches-up,
+    verify-compares-the-copies,
+    connect-cluster-lets-a-node-in,
+    nodes-talk-in-the-clear,
+    keep-the-log-of-a-node,
+  ]
+examples: [start-three-nodes, look-at-the-cluster, away-and-back, add-a-fourth-node]
+question: "How do you start a cluster, and how do you change it while it runs?"
+limits:
+  - "All nodes ran on one computer. Several computers, encrypted connections between nodes and a very long absence were not tested."
+furtherReading: []
+selfCheck:
+  - question: "You update three nodes. When may you stop the second one?"
+    options:
+      - text: "As soon as the first one has started"
+        explanation: "A started node may still be catching up. If you stop another one now, you may lose the majority."
+      - text: "Ten minutes later, to be safe"
+        explanation: "A fixed time proves nothing. Ask /api/v1/ready."
+      - text: "When the first one is ready again"
+        correct: true
+        explanation: "Until then, only two of three run, and both are needed."
+  - question: "A node is broken for good. What do you do?"
+    options:
+      - text: "Take it out, then add a new one"
+        correct: true
+        explanation: "So the dead one no longer counts as a missing vote."
+      - text: "Copy the folder of another node to it"
+        explanation: "Let the node fetch its data from the leader. It knows what is missing."
+      - text: "Only add a new one"
+        explanation: "The dead one stays in the list and goes on counting as a missing vote."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,5 @@
+id: too-many-rows-are-refused
+statement: "By default, an answer can have up to 1,000,000 rows. More than that is refused with `413`. A stream has already begun with `200` by then, so it sends the rows up to the limit and ends with an `error` line."
+evidence:
+  - { level: documented, source: docs-http-ceiling, checkedOn: 2026-12-23 }
+docsDisagree: false

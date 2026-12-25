@@ -1,0 +1,9 @@
+id: docs-view-out-of-date
+kind: docs
+title: "Graph OLAP Engine, update modes"
+verifies: "That a view becomes stale when the graph changes, unless you choose another mode"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/graph-olap.adoc
+lines: "246-251"
+contains: "Marks view STALE on commit; requires manual rebuild"

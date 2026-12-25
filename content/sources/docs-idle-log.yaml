@@ -1,0 +1,9 @@
+id: docs-idle-log
+kind: docs
+title: "Transactions, WAL files opened on demand"
+verifies: "That a log file without new entries is removed after 60 seconds"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "436-440"
+contains: "Since v26.11.1 a database no longer opens its whole pool of WAL files"

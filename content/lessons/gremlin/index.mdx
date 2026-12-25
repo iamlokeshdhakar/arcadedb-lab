@@ -1,0 +1,39 @@
+## Step by step.
+
+Gremlin describes a walk. You start somewhere, and each step takes you further:
+
+<Example id="friends-in-gremlin" />
+
+Read it from left to right: take the graph `g`, all vertices `V()`, those of the type `Person` with the name Asha, go out along `Knows`, take the names, sort.
+
+If you know <LessonLink id="walking-the-graph-with-sql" />, you know the idea.
+
+Two steps, and each person once:
+
+<Example id="two-steps-in-gremlin" />
+
+With a condition on the edge. `P.gte` means “greater than or equal”:
+
+<Example id="an-edge-in-gremlin" />
+
+## Is it in your package?
+
+The language is called `gremlin`, but it isn’t part of every ArcadeDB:
+
+<Claim id="gremlin-is-not-in-every-package" />
+
+<LessonLink id="arcadedb-at-a-glance" /> shows how to find out which languages your server knows.
+
+## One setting to leave alone.
+
+ArcadeDB has two engines for Gremlin. The normal one is safe.
+
+<Claim id="groovy-is-dangerous" />
+
+## Should you use it?
+
+Use Gremlin if you already have queries in it, or a tool that needs it. If you start from nothing, SQL or Cypher are easier to read, and they are in every package.
+
+<Insight>
+  Gremlin is a walk written as a chain. Good for what you already have, rarely needed for something new.
+</Insight>

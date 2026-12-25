@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-point-with-a-comma
+writtenBy: example-harness
+example: a-point-with-a-comma
+exampleHash: bbfc30a9bc3e2b4d87928f78b3a34e4bef17d434d4aef560f26cb732c7d504e6
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:05:04.961Z
+endedAt: 2026-12-23T07:05:04.970Z
+result: pass
+output: >-
+  HTTP 500
+
+  Geospatial index 'Place_0_4729517418918' cannot index [#1:5]: Cannot parse geometry from: POINT(73.8567,
+  18.5204) (Expected a number) -> Cannot parse geometry from: POINT(73.8567, 18.5204) (Expected a number) ->
+  Expected a number

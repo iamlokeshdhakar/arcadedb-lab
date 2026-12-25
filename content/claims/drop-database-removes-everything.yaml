@@ -1,0 +1,6 @@
+id: drop-database-removes-everything
+statement: "Over HTTP, `drop database` deletes the database at once. Nothing asks whether you are sure."
+evidence:
+  - { level: tested, run: drop-the-database-travel, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-server-commands, checkedOn: 2026-12-23 }
+docsDisagree: false

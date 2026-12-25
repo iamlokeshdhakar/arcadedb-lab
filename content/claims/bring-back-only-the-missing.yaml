@@ -1,0 +1,5 @@
+id: bring-back-only-the-missing
+statement: "From a restored copy you can bring back only what is missing. What was written since the backup stays."
+evidence:
+  - { level: tested, run: bring-them-back, checkedOn: 2026-12-23 }
+docsDisagree: false

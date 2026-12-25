@@ -1,0 +1,6 @@
+id: article-graph-concepts
+kind: article
+title: "Neo4j, Graph database concepts"
+verifies: "Nodes, relationships and labels in a graph database"
+url: https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/
+readOn: 2026-12-23

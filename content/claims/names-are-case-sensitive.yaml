@@ -1,0 +1,6 @@
+id: names-are-case-sensitive
+statement: "The names of types and properties are case sensitive. A property in the wrong case is `null`, not an error."
+evidence:
+  - { level: tested, run: upper-and-lower-case-count, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-names-are-case-sensitive, checkedOn: 2026-12-23 }
+docsDisagree: false

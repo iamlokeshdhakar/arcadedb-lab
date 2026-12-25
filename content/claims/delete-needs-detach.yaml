@@ -1,0 +1,6 @@
+id: delete-needs-detach
+statement: "Cypher’s `DELETE` refuses a vertex that still has edges. `DETACH DELETE` deletes them too."
+evidence:
+  - { level: tested, run: delete-a-connected-vertex, checkedOn: 2026-12-23 }
+  - { level: tested, run: delete-with-the-edges, checkedOn: 2026-12-23 }
+docsDisagree: false

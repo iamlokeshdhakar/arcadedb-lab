@@ -1,0 +1,8 @@
+id: start-it-again
+title: Start it again. It asks for nothing
+language: bash
+needs: nothing
+after: stop-the-server
+statement: bin/server.sh -Darcadedb.server.httpIncomingHost=127.0.0.1
+keepsRunning:
+  until: Studio web tool available at

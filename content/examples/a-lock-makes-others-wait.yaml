@@ -1,0 +1,13 @@
+id: a-lock-makes-others-wait
+title: "Lock a type"
+language: steps
+script: a-lock-makes-others-wait
+statement: |
+  Store one booking with seat 1.
+  Asha begins a transaction with LOCK TYPE Booking.
+  Ben sends a change: seat = seat + 1. It gets no answer yet.
+  Asha sets the seat to 10 and commits.
+expected: |
+  Ben can read while Asha holds the lock: seat 1
+  Ben’s change waited for Asha’s commit: yes. Its answer: 200
+  The seat is now 11

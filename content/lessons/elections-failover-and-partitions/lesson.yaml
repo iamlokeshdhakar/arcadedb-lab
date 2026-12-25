@@ -1,0 +1,42 @@
+id: elections-failover-and-partitions
+title: "Elections, failover and partitions"
+audience: advanced
+status: published
+prerequisites: [a-replicated-write-its-quorum-and-its-outcomes]
+outcomes:
+  - "Predict what happens when the leader stops or the network splits"
+labs: [{ lab: cluster-simulator }]
+basis:
+  findings: [HA-4, HA-5, HA-7]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [a-new-leader-comes-by-itself, nothing-confirmed-is-lost, a-hand-over-is-short, an-old-leader-steps-back]
+examples: [the-leader-goes, a-leader-that-sleeps]
+question: "What happens when the leader dies or the network breaks?"
+limits:
+  - "For “cut off”, the leader’s process was frozen. A real network split between computers was not tested."
+  - "The time after a crash depends on chance and on your network. It was measured with three nodes on one computer."
+furtherReading: [docs-ha-failover]
+selfCheck:
+  - question: "The network splits five nodes into three and two. The old leader is among the two. Who can write?"
+    options:
+      - text: "Both sides, until the network is back"
+        explanation: "The two get no majority, so their writes aren’t confirmed."
+      - text: "Nobody, until all five are back"
+        explanation: "More than half is enough, and three of five is more than half."
+      - text: "Only the three, after an election"
+        correct: true
+        explanation: "Three of five is more than half."
+  - question: "How do you update the leader’s computer with the shortest pause?"
+    options:
+      - text: "Kill it, the others take over anyway"
+        explanation: "They do, but only after they have waited for a sign of life in vain."
+      - text: "Stop the server in the normal way"
+        correct: true
+        explanation: "It hands over first."
+      - text: "Stop the followers first"
+        explanation: "Then the majority is gone, and nobody can write."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

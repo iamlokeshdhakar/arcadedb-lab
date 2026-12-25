@@ -1,0 +1,9 @@
+id: docs-request-id
+kind: docs
+title: "HTTP API, retrying safely"
+verifies: "What a repeated request with the same number gets"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "456-464"
+contains: "Every request can carry an `X-Request-Id` header"

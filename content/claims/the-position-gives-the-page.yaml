@@ -1,0 +1,5 @@
+id: the-position-gives-the-page
+statement: "The position tells where the record is in the file. That is why reading by record id needs no search."
+evidence:
+  - { level: documented, source: docs-record-id-arithmetic, checkedOn: 2026-12-23 }
+docsDisagree: false

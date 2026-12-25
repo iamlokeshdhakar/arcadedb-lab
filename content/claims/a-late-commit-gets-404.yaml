@@ -1,0 +1,5 @@
+id: a-late-commit-gets-404
+statement: "When the session is gone, the commit gets `404`, and nothing is stored."
+evidence:
+  - { level: tested, run: a-session-that-waits-too-long, checkedOn: 2026-12-23 }
+docsDisagree: false

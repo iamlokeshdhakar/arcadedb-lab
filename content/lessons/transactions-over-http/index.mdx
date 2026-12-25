@@ -1,0 +1,54 @@
+## When one request isn’t enough.
+
+Often you don’t need this lesson. If you know all statements in advance, send them as one SQL script, as in <LessonLink id="transactions-in-brief" />.
+
+But sometimes your program has to look at an answer before it knows the next step. Then the transaction spans several requests, and the server has to know which ones belong together.
+
+## Begin.
+
+We need a small database. Then `/begin` opens a transaction, and the server gives it a number:
+
+<Example id="a-database-for-seats" />
+
+<Example id="begin-over-http" />
+
+This is called a **session**. The number comes back in a header, `arcadedb-session-id`.
+
+## Work in it.
+
+Send the number with every request that belongs to the transaction:
+
+<Example id="insert-in-the-session" />
+
+Now there are two views of the same database. Without the number, you are somebody else:
+
+<Example id="ask-from-outside" />
+
+<Example id="ask-from-inside" />
+
+## Commit.
+
+<Example id="commit-over-http" />
+
+<Example id="ask-after-the-commit" />
+
+`204` means that it worked. `/rollback` instead of `/commit` throws everything away.
+
+<Claim id="changes-stay-inside-until-the-commit" />
+
+## Five seconds of silence.
+
+A program can crash and leave its transaction open. So the server cleans up:
+
+<Example id="a-session-that-waits-too-long" />
+
+<Claim id="a-session-ends-after-five-seconds" />
+
+The commit in the example came too late:
+
+<Claim id="a-late-commit-gets-404" />
+
+<Insight>
+  Begin, send your statements without a pause, commit, and look at the answer. If you forget the number once,
+  that statement runs outside of the transaction.
+</Insight>

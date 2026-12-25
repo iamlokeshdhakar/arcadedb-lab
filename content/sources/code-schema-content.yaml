@@ -1,0 +1,9 @@
+id: code-schema-content
+kind: source-code
+title: "LocalSchema.java, what the file holds"
+verifies: "That `schema.json` names the types with their buckets, properties and indexes"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/schema/LocalSchema.java
+lines: "5235-5386"
+contains: 'schemaType.getJSONObject("properties")'

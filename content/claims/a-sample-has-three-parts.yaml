@@ -1,0 +1,6 @@
+id: a-sample-has-three-parts
+statement: "A time-series type has one time, any number of tags that say where a value comes from, and fields for the values."
+evidence:
+  - { level: tested, run: a-morning-of-samples, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-time-series-parts, checkedOn: 2026-12-23 }
+docsDisagree: false

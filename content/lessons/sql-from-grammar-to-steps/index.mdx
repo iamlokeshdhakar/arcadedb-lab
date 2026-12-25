@@ -1,0 +1,50 @@
+## From text to rows.
+
+`SELECT FROM City WHERE name = 'Goa'` is only a text at first. Four things happen to it.
+
+## 1. Understand the text.
+
+The rules of the language are in <SourceLink id="code-sql-grammar">SQLParser.g4</SourceLink>, and its words are next to it in <SourceLink id="code-sql-lexer">SQLLexer.g4</SourceLink>. A tool called ANTLR makes a parser from both. You can read the rules even without knowing Java, and it is the best answer to “is this allowed?”.
+
+<SourceLink id="code-sql-parse">parse</SourceLink> runs the parser, and
+<SourceLink id="code-sql-ast-builder">SQLASTBuilder</SourceLink> turns the result into objects: a statement, a
+target, a condition.
+
+<SourceLink id="code-sql-statement-cache">StatementCache</SourceLink> keeps them:
+
+<Claim id="a-statement-is-parsed-once" />
+
+## 2. Make a plan.
+
+<SourceLink id="code-sql-query">query</SourceLink> in `SQLQueryEngine` hands the statement on, and for a
+`SELECT` it ends in <SourceLink id="code-sql-plan">createExecutionPlan</SourceLink>. This method is worth
+reading once. It goes through your statement from top to bottom, and you will recognize the parts:
+
+1. <SourceLink id="code-sql-optimize">optimizeQuery</SourceLink> brings the conditions into a form that is
+   easier to work with.
+2. The target comes first: a type, a bucket, an index or a subquery.
+3. <SourceLink id="code-planner-rules">findBestIndexFor</SourceLink> chooses an index. These are the rules of
+   <LessonLink id="how-the-sql-planner-picks-an-index" />.
+4. What the index didn’t answer becomes a filter right behind it. If a condition is still left after that, <SourceLink id="code-sql-handle-where">handleWhere</SourceLink> adds one more.
+5. Then come grouping, sorting, `SKIP` and `LIMIT`.
+
+## 3. A chain of steps.
+
+Each part adds a step, and <SourceLink id="code-sql-chain">chain</SourceLink> hangs it on the one before. What `EXPLAIN` shows you is exactly this chain, one entry for each step.
+
+## 4. Pull.
+
+Now somebody asks for the result. <SourceLink id="code-sql-pull">fetchNext</SourceLink> asks the last step for some rows. That one asks the step before it, and so on, until a step such as <SourceLink id="code-sql-index-step">FetchFromIndexStep</SourceLink> really reads something.
+
+<Claim id="steps-ask-the-step-before" />
+
+That is why `LIMIT 10` can be so quick. After ten rows, nobody asks any more.
+
+## Try it.
+
+Take a line from one of your own plans, such as `FETCH FROM INDEX`, and search the folder `query/sql/executor` for this text. You land in the class of that step.
+
+<Insight>
+  Text becomes objects, objects become a chain of steps, and the rows are pulled through the chain from its
+  end.
+</Insight>

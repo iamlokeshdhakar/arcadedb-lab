@@ -1,0 +1,9 @@
+id: code-commit-unique-first
+kind: source-code
+title: "TransactionContext.java, keys and versions"
+verifies: "That a commit writes the index entries, with the check of unique keys, before it compares versions"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionContext.java
+lines: "5046-5067"
+contains: "CHECK THE VERSIONS FIRST"

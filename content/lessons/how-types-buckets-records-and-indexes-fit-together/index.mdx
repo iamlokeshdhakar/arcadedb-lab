@@ -1,0 +1,62 @@
+## Four words, one picture.
+
+You know types, buckets and records. The fourth word is **index**. If you have read <LessonLink id="key-value-access" />, you have used one. It is like the register at the end of a book: a list of values, and each value says where its record is.
+
+This small schema has all four:
+
+<Example id="one-schema-two-buckets" />
+
+One type, `City`, with two buckets. And one index, `City[name]`, on the property `name`.
+
+## One index, several parts.
+
+So far it looks like one index for the whole type. Look underneath:
+
+<Example id="an-index-per-bucket" />
+
+There are two entries, one for each bucket.
+
+<Claim id="each-bucket-has-its-own-part-of-an-index" />
+
+<Diagram
+  title="The parts of one type"
+  kind="simplified"
+  description="At the top is the type City with the index City[name]. Below are two buckets, City_0 and City_1. Each bucket holds its own records and has its own part of the index."
+>
+  <Layers
+    arrows={false}
+    rows={[
+      {
+        label: "What you work with",
+        boxes: [
+          { text: "Type City", tone: "strong" },
+          { text: "Index City[name]", tone: "strong" },
+        ],
+      },
+      { label: "The records", boxes: [{ text: "Bucket City_0" }, { text: "Bucket City_1" }] },
+      { label: "The index", boxes: [{ text: "Part for City_0" }, { text: "Part for City_1" }] },
+    ]}
+  />
+</Diagram>
+
+## Follow one question through.
+
+`SELECT FROM City WHERE name = 'Goa'`, step by step:
+
+1. ArcadeDB looks up the **type** `City` and finds the index on `name`.
+2. It looks for `Goa` in the **index**. By default it doesn’t know the bucket, so it asks one part after the other.
+3. One part answers with a **record id**, here `#1:0`.
+4. The record id leads to the **bucket** and the place in it, and there is the **record**.
+
+A record id points into a bucket, and an index holds record ids. That is all that ties the four together.
+
+## What follows from this.
+
+- **Insert a record**, and it goes into one bucket and into the index part of that bucket.
+- **Add a bucket**, and each index of the type gets one more part.
+- **Search by a property without an index**, and ArcadeDB has to read every record in every bucket.
+
+<Insight>
+  You work with types and indexes. Underneath, each bucket has its records and its own part of every index,
+  and record ids connect the two.
+</Insight>

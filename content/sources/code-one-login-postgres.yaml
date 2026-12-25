@@ -1,0 +1,9 @@
+id: code-one-login-postgres
+kind: source-code
+title: "PostgresNetworkExecutor.java, the login"
+verifies: "That the PostgreSQL protocol checks the login with the users of the server"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: postgresw/src/main/java/com/arcadedb/postgres/PostgresNetworkExecutor.java
+lines: "4783"
+contains: "server.getSecurity().authenticate("

@@ -1,0 +1,9 @@
+id: seat-two-is-free
+title: "Is seat 2 there?"
+language: sql
+after: two-rows-or-none
+database: Travel
+statement: |
+  SELECT number FROM Seat;
+expected: |
+  [{ "number": 1 }]

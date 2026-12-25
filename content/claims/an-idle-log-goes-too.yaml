@@ -1,0 +1,5 @@
+id: an-idle-log-goes-too
+statement: "By default, a log file that got nothing new for 60 seconds is removed too, once its pages are safe."
+evidence:
+  - { level: documented, source: docs-idle-log, checkedOn: 2026-12-23 }
+docsDisagree: false

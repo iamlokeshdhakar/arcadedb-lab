@@ -1,0 +1,6 @@
+id: new-keys-go-to-the-last-page
+statement: "A commit writes new keys into the last page of the index, in the right order within that page. When the page is full, a new one begins, and the full one doesn’t change any more."
+evidence:
+  - { level: source-verified, source: code-lsm-new-page, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lsm-append, checkedOn: 2026-12-23 }
+docsDisagree: false

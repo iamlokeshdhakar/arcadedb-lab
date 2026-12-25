@@ -1,0 +1,9 @@
+id: docs-edge-ends
+kind: docs
+title: "Basic concepts, edge constraints"
+verifies: "That an edge type can fix the types at both ends"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "758-766"
+contains: "ArcadeDB supports edge constraints"

@@ -1,0 +1,40 @@
+id: how-types-buckets-records-and-indexes-fit-together
+title: "How types, buckets, records and indexes fit together"
+audience: beginner
+status: published
+prerequisites: [record-identifiers]
+outcomes:
+  - "Draw the relationships for a given schema"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [ST-1, IX-1]
+  needsResearch: false
+  generalTheory: false
+claims: [each-bucket-has-its-own-part-of-an-index]
+examples: [one-schema-two-buckets, an-index-per-bucket]
+question: "How do types, buckets, records and indexes belong together?"
+limits:
+  - "The four steps are simplified. [Read an `EXPLAIN` plan](/learn/sql-and-query-execution/read-an-explain-plan) shows the plan that ArcadeDB really uses."
+furtherReading: []
+selfCheck:
+  - question: "A type has 4 buckets and 2 indexes. How many index parts are there?"
+    options:
+      - text: "2"
+        explanation: "That is the number of indexes you see. Each of them has one part for each bucket."
+      - text: "6"
+        explanation: "This adds the two numbers. But each index has a part for every bucket, so you multiply."
+      - text: "8"
+        correct: true
+        explanation: "Each of the 2 indexes has a part for each of the 4 buckets."
+  - question: "What does an index store for each value?"
+    options:
+      - text: "A copy of the whole record"
+        explanation: "It would be as large as the data. It stores where the record is."
+      - text: "The record id"
+        correct: true
+        explanation: "With it, ArcadeDB goes straight to the bucket and the place."
+      - text: "Only the number of the bucket"
+        explanation: "Then ArcadeDB would still have to search the bucket. The record id also gives the position."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

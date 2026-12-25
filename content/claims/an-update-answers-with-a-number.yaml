@@ -1,0 +1,7 @@
+id: an-update-answers-with-a-number
+statement: "`UPDATE` answers with the number of records it found. Zero is no error."
+evidence:
+  - { level: tested, run: count-one-more-visit, checkedOn: 2026-12-23 }
+  - { level: tested, run: nobody-was-found, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-update-return, checkedOn: 2026-12-23 }
+docsDisagree: false

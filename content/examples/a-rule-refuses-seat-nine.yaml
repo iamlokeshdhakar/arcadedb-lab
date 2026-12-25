@@ -1,0 +1,10 @@
+id: a-rule-refuses-seat-nine
+title: A seat that does not exist
+language: sql
+after: ask-a-question
+database: Travel
+statement: |
+  INSERT INTO Booking SET guest = 'Dita', city = 'Goa', seat = 9;
+outcome: error
+expected: |
+  The property 'Booking.seat' value 9 is greater than 4

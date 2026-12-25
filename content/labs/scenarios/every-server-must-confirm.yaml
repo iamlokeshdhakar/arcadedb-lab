@@ -1,0 +1,28 @@
+id: every-server-must-confirm
+lab: cluster-simulator
+order: 3
+group: Servers that stop
+title: Every server must confirm
+goal: Is it safer when all three servers must confirm an order, and not only two?
+quorum: all
+steps:
+  - title: Stop C
+    text: "This cluster runs with `arcadedb.ha.quorum=all`, so it waits for every server. Now C fails."
+    cluster: { do: stop, at: C }
+    expect: {}
+  - title: Write
+    text: A and B are there. C can’t confirm order 2.
+    cluster: { do: write, at: A }
+    predict:
+      question: "The answer is an error. Is the order stored?"
+      options: ["Yes", "No"]
+      answer: "Yes"
+    note: "409 says that order 2 is committed, and that you must not send it again. Two servers have it. Only the third copy is missing."
+    expect: { answer: { status: 409 } }
+  - title: Look
+    text: Ask B for all orders.
+    cluster: { do: read, at: B, level: linearizable }
+    note: "Order 2 is there. But with `all`, every write waits and ends with a 409 as long as one server is away. The default, `majority`, goes on. Stay with it unless you have a strong reason."
+    expect: { answer: { status: 200, orders: [1, 2] } }
+lessons: [a-replicated-write-its-quorum-and-its-outcomes]
+basis: [HA-4, HA-6]

@@ -1,0 +1,8 @@
+id: gremlin-is-not-in-every-package
+statement: "Gremlin is in the full package. The packages `minimal`, `headless` and `base` don’t have it."
+evidence:
+  - { level: tested, run: friends-in-gremlin, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-minimal-package, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-headless-package, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-base-package, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,42 @@
+id: plan-capacity-and-test-the-load
+title: "Plan capacity and test the load"
+audience: advanced
+status: published
+prerequisites: [read-speed-under-concurrent-load, reuse-space-check-and-repair]
+outcomes:
+  - "Estimate disk and memory from a sample"
+  - "Test with the load that you expect"
+labs: [{ lab: performance-playground }]
+basis:
+  findings: [ST-10]
+  needsResearch: false
+  generalTheory: false
+claims: [weigh-instead-of-guessing, a-full-disk-stops-writes, it-breaks-suddenly]
+examples: [weigh-a-sample, as-many-as-you-expect]
+question: "How large a server do you need?"
+limits:
+  - "The purchases are made up, and their notes hold 200 equal letters. The disk was never the limit here, because all the data fitted into the memory of the computer."
+  - "The test program ran on the same computer as the server and took a part of its power."
+furtherReading: []
+selfCheck:
+  - question: "At 4,000 requests a second everything is quick. Can you count on 8,000?"
+    options:
+      - text: "Yes, only the times double"
+        explanation: "They stay equal for a long time and then jump."
+      - text: "Yes, if the middle answer is low"
+        explanation: "It stays low until shortly before the limit, so it warns you too late."
+      - text: "No, that has to be measured"
+        correct: true
+        explanation: "Above the limit it gets slow all at once."
+  - question: "Why does the clock start when the visitor comes, and not when the request is sent?"
+    options:
+      - text: "Because waiting in line counts too"
+        correct: true
+        explanation: "The visitor doesn’t care where the time is lost."
+      - text: "Because it is easier to measure"
+        explanation: "It is harder, and many tools don’t do it."
+      - text: "So that the network doesn’t count"
+        explanation: "It does count. Everything that the visitor waits for counts."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

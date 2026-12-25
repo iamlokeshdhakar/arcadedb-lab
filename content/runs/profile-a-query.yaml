@@ -1,0 +1,31 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: profile-a-query
+writtenBy: example-harness
+example: profile-a-query
+exampleHash: 054c506e68b143d7b64cc6ee8e6a74bf73240364ff8eefb828c07646b5967298
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:17:59.161Z
+endedAt: 2026-12-23T07:17:59.580Z
+result: pass
+output: |-
+  + FETCH FROM INDEX City[name] (2,244μs)
+    name = 'Goa'
+  + EXTRACT VALUE FROM INDEX ENTRY (3,944μs)
+    filtering buckets [1]
+  + FILTER ITEMS BY TYPE (16μs) 
+    City
+  + CALCULATE PROJECTIONS (159μs)
+    people

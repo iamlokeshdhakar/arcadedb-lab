@@ -1,0 +1,9 @@
+id: docs-forced-before-the-log-goes
+kind: docs
+title: "Transactions, data files and WAL deletion"
+verifies: "When the data files are forced to the disk, and when a log file is deleted"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "381-388"
+contains: "A WAL file is deleted in three places"

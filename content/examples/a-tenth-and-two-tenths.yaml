@@ -1,0 +1,15 @@
+id: a-tenth-and-two-tenths
+title: "Add 0.1 and 0.2"
+language: sql
+after: a-number-loses-its-rest
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Price;
+  CREATE PROPERTY Price.exact DECIMAL;
+  CREATE PROPERTY Price.rough DOUBLE;
+  INSERT INTO Price SET exact = '0.1', rough = 0.1;
+  INSERT INTO Price SET exact = '0.2', rough = 0.2;
+statement: |
+  SELECT sum(exact) AS decimal, sum(rough) AS double FROM Price;
+expected: |
+  [{ "decimal": 0.3, "double": 0.30000000000000004 }]

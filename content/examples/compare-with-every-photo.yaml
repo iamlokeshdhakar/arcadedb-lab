@@ -1,0 +1,15 @@
+id: compare-with-every-photo
+title: "The same question without the index"
+language: sql
+after: only-close-photos
+database: Travel
+statement: |
+  SELECT title, vector.cosineSimilarity(features, [0.85, 0.2, 0.05]).format('%.4f') AS similarity
+  FROM Photo
+  ORDER BY vector.cosineSimilarity(features, [0.85, 0.2, 0.05]) DESC
+  LIMIT 2;
+expected: |
+  [
+    { "title": "Sunset at the beach", "similarity": "0.9911" },
+    { "title": "Waves at noon", "similarity": "0.9902" }
+  ]

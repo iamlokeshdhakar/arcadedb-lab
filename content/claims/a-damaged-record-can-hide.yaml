@@ -1,0 +1,5 @@
+id: a-damaged-record-can-hide
+statement: "A query can pass over a damaged record without an error, or show its values as `null`."
+evidence:
+  - { level: tested, run: a-damaged-record, checkedOn: 2026-12-23 }
+docsDisagree: false

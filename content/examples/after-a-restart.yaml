@@ -1,0 +1,11 @@
+id: after-a-restart
+title: Stop the server, start it and ask again
+language: steps
+after: a-typo-in-the-type
+script: after-a-restart
+statement: |
+  Press Ctrl+C in the window of the server and wait until it says that it is down.
+  Start the server with the same command as before.
+  Read the cities again.
+expected: |
+  Pune 3, Goa 1

@@ -1,0 +1,9 @@
+id: docs-redis-two-kinds
+kind: docs
+title: "Redis, two kinds of commands"
+verifies: "Which data stays and which is lost"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/redis-ql/redis.adoc
+lines: "62-64"
+contains: "- **Transient commands**"

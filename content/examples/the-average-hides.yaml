@@ -1,0 +1,14 @@
+id: the-average-hides
+title: "Two kinds of queries, mixed"
+language: steps
+script: the-average-hides
+statement: |
+  Store 100,000 purchases with an index on nr.
+  Two clients look up purchases by nr. Every 50th query adds up all purchases of a customer instead, without an index.
+  Warm up for 8 seconds, then measure for 15.
+measured: true
+expected: |
+  Average …
+  50 of 100 answers took at most …
+  95 of 100 …
+  99 of 100 …

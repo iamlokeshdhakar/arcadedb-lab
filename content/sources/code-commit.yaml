@@ -1,0 +1,9 @@
+id: code-commit
+kind: source-code
+title: "TransactionContext.java, commit"
+verifies: "That a commit has two phases"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionContext.java
+lines: "685-701"
+contains: "public Binary commit() {"

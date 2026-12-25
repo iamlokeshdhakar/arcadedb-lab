@@ -1,0 +1,5 @@
+id: http-listens-on-every-address
+statement: "Without a setting, the server listens on every network address of your computer, on the first free port from 2480 to 2489."
+evidence:
+  - { level: source-verified, source: code-http-address, checkedOn: 2026-12-23 }
+docsDisagree: false

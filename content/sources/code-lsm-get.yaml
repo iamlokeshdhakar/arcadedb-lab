@@ -1,0 +1,9 @@
+id: code-lsm-get
+kind: source-code
+title: "LSMTreeIndex.java, get"
+verifies: "Where a lookup begins"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndex.java
+lines: "851"
+contains: "public IndexCursor get(final Object[] keys, final int limit) {"

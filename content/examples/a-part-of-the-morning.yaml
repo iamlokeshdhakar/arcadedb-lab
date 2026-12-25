@@ -1,0 +1,13 @@
+id: a-part-of-the-morning
+title: "A part of the morning"
+language: sql
+after: the-hours-of-one-city
+database: Travel
+statement: |
+  SELECT ts, celsius FROM Weather
+  WHERE city = 'Pune' AND ts BETWEEN '2026-01-01T00:00:00Z' AND '2026-01-01T00:59:00Z';
+expected: |
+  [
+    { "ts": "2026-01-01 00:00:00", "celsius": 18.0 },
+    { "ts": "2026-01-01 00:30:00", "celsius": 20.0 }
+  ]

@@ -1,0 +1,6 @@
+id: article-polyglot-persistence
+kind: article
+title: "Martin Fowler, Polyglot Persistence"
+verifies: "The idea of one store for each kind of data, and its cost"
+url: https://martinfowler.com/bliki/PolyglotPersistence.html
+readOn: 2026-12-23

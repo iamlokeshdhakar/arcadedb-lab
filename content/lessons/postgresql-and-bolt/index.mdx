@@ -1,0 +1,60 @@
+## Tools that already exist.
+
+Reports, table viewers and drivers often speak the language of a well-known database. ArcadeDB can answer in two of these: the network protocol of **PostgreSQL**, and **Bolt**, the one of Neo4j. So a tool can connect without knowing ArcadeDB.
+
+Both are plugins. You turn them on at the start of the server:
+
+| Plugin     | Name for `arcadedb.server.plugins`                      | Port   |
+| ---------- | ------------------------------------------------------- | ------ |
+| PostgreSQL | `Postgres:com.arcadedb.postgres.PostgresProtocolPlugin` | `5432` |
+| Bolt       | `Bolt:com.arcadedb.bolt.BoltProtocolPlugin`             | `7687` |
+
+The examples also set `host` to `127.0.0.1`, because otherwise other computers can reach the new port too.
+
+## PostgreSQL.
+
+<Example id="a-server-with-postgresql" />
+
+`psql` is the command-line client of PostgreSQL. To it, a type looks like a table:
+
+<Example id="psql-reads" />
+
+Other languages work too:
+
+<Example id="psql-in-cypher" />
+
+<Claim id="curly-brackets-change-the-language" />
+
+But don’t expect a PostgreSQL behind the door:
+
+<Example id="psql-is-not-postgresql" />
+
+<Claim id="postgres-is-only-the-door" />
+
+So a tool works well when **you** write the statements. A tool that writes its own SQL, with joins and `CREATE TABLE`, will fail at some point. Try it before you build on it.
+
+## Bolt.
+
+If your program uses Neo4j today, you can keep its driver and point it to ArcadeDB:
+
+<Example id="ask-over-bolt" />
+
+<Claim id="bolt-takes-cypher-only" />
+
+In a program, it looks like this:
+
+<Example id="the-neo4j-driver" />
+
+<Claim id="neo4j-drivers-are-tested" />
+
+Your Cypher may still need changes. ArcadeDB has its own Cypher, and <LessonLink id="opencypher" /> shows where it is strict.
+
+## Which one?
+
+- **You have a table tool, or a driver for PostgreSQL:** that plugin.
+- **You come from Neo4j:** Bolt.
+- **You start something new:** neither. HTTP is there already, as in <LessonLink id="choose-an-interface-and-a-driver" />.
+
+<Insight>
+  These two borrow the way in, not the database behind it. You still write ArcadeDB’s SQL and Cypher.
+</Insight>

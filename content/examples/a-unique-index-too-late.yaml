@@ -1,0 +1,10 @@
+id: a-unique-index-too-late
+title: "A rule that the data breaks"
+language: sql
+after: a-second-goa
+database: Travel
+statement: |
+  CREATE INDEX ON City (country) UNIQUE;
+outcome: error
+expected: |
+  …Duplicated key [IN] found on index…

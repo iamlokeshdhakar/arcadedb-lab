@@ -1,0 +1,40 @@
+id: direction-and-edge-properties
+title: "Direction and edge properties"
+audience: beginner
+status: published
+prerequisites: [create-vertices-and-edges]
+outcomes:
+  - "Predict which edges `out`, `in` and `both` follow"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: [GR-1, GR-5]
+  needsResearch: false
+  generalTheory: false
+claims: [out-in-and-both, an-edge-property-can-filter]
+examples: [three-directions, only-the-newer-friends, read-the-edges-themselves]
+question: "Which connections do you follow, and what do they know?"
+limits:
+  - "Store an edge once, in the direction that reads naturally. You don’t need a second one for the way back."
+furtherReading: []
+selfCheck:
+  - question: "Dita has an arrow to Eli. What does in('Knows') give for Eli?"
+    options:
+      - text: "Dita"
+        correct: true
+        explanation: "The arrow arrives at Eli, and it comes from Dita."
+      - text: "Nothing"
+        explanation: "That is what out gives: no arrow leaves Eli."
+      - text: "The edge, with its year"
+        explanation: "For the edge itself you need the E: inE."
+  - question: "You want only friendships from 2022. Which one helps?"
+    options:
+      - text: "out, because it is shorter"
+        explanation: "It jumps to the people and passes the year by."
+      - text: "outE, because the year is on the edge"
+        correct: true
+        explanation: "It stops at the edge, where you can filter."
+      - text: "both, because it misses no arrow"
+        explanation: "It follows more arrows, but it jumps to the people, too."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

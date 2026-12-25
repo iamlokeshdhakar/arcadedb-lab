@@ -1,0 +1,9 @@
+id: code-session-owner
+kind: source-code
+title: "HttpSessionManager.java, whose session it is"
+verifies: "That a session can only be used by the user who opened it"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/http/HttpSessionManager.java
+lines: "142-150"
+contains: "resolvable by the principal that opened it"

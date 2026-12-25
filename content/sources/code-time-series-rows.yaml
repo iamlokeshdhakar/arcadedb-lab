@@ -1,0 +1,9 @@
+id: code-time-series-rows
+kind: source-code
+title: "TimeSeriesBucket.java, the class"
+verifies: "That new samples lie in pages, row by row"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/timeseries/TimeSeriesBucket.java
+lines: "48"
+contains: "row-oriented format within pages"

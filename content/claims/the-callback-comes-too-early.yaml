@@ -1,0 +1,6 @@
+id: the-callback-comes-too-early
+statement: "In Java, the callback of `createRecord` runs before the commit. A later error in the same batch takes the record back."
+evidence:
+  - { level: tested, run: a-callback-that-came-too-early, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-async-onok, checkedOn: 2026-12-23 }
+docsDisagree: false

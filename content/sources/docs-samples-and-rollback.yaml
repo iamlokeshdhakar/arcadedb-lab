@@ -1,0 +1,9 @@
+id: docs-samples-and-rollback
+kind: docs
+title: "SQL insert, the warning about time series"
+verifies: "That a time-series insert is not undone by a rollback"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-insert.adoc
+lines: "39-42"
+contains: "not atomic with the transaction containing"

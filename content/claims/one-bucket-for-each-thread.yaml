@@ -1,0 +1,5 @@
+id: one-bucket-for-each-thread
+statement: "With `thread`, each writing thread of the server keeps to one bucket. Threads with different buckets don’t get in each other’s way. That needs at least as many buckets as writing threads."
+evidence:
+  - { level: documented, source: docs-strategy-thread, checkedOn: 2026-12-23 }
+docsDisagree: false

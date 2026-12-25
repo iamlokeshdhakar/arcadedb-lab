@@ -1,0 +1,10 @@
+id: five-folders-to-keep
+statement: "The image has five folders on volumes: `databases`, `config`, `backups`, `log` and `replication`. In `config` are the users, groups and tokens, so give it a volume with a name too. `replication` is no longer used."
+evidence:
+  - { level: source-verified, source: code-dockerfile-volumes, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-docker-five-volumes, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-raft-folder, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "The page about Docker says that a cluster keeps its state in `replication`. The page about upgrades calls that folder unused."
+  codeShows: "A cluster keeps its log beside the databases, in `databases/.raft-storage`."

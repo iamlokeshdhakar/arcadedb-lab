@@ -1,0 +1,8 @@
+id: a-query-cannot-write
+statement: "A write sent to `/query` is refused, and nothing changes."
+evidence:
+  - { level: tested, run: a-query-cannot-write, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-write-did-not-happen, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-query-refuses, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-query-address, checkedOn: 2026-12-23 }
+docsDisagree: false

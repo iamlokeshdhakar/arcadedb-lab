@@ -1,0 +1,9 @@
+id: code-ha-heartbeat
+kind: source-code
+title: "RaftReplicatedDatabase.java, bookmark"
+verifies: "Why a linearizable read on a quiet cluster waits for the next message of the leader"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: ha-raft/src/main/java/com/arcadedb/server/ha/raft/RaftReplicatedDatabase.java
+lines: "642-643"
+contains: "on a quiet cluster the next heartbeat"

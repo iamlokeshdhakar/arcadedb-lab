@@ -1,0 +1,10 @@
+id: many-followers-at-once
+title: "16 clients connect to the same vertex"
+language: steps
+script: many-followers-at-once
+statement: |
+  Each client creates 50 people and connects each one to the same star.
+  Every script is sent once, without a second try.
+expected: |
+  Answers without a second try: … times 200, … times 503
+  Followers: …

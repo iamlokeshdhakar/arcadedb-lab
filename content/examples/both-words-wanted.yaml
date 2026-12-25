@@ -1,0 +1,13 @@
+id: both-words-wanted
+title: "Both words, please"
+language: sql
+after: the-best-review-first
+database: Travel
+statement: |
+  SELECT place FROM Review WHERE SEARCH_INDEX('Review[text]', '+quiet +beach')
+  ORDER BY place;
+expected: |
+  [
+    { "place": "Palm Beach" },
+    { "place": "Sea View" }
+  ]

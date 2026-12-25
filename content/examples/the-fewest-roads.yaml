@@ -1,0 +1,24 @@
+id: the-fewest-roads
+title: "The fewest roads"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Town;
+  CREATE EDGE TYPE Road;
+  INSERT INTO Town (name) VALUES ('Pune'), ('Mumbai'), ('Goa'), ('Kolhapur');
+  CREATE EDGE Road FROM (SELECT FROM Town WHERE name = 'Mumbai')
+    TO (SELECT FROM Town WHERE name = 'Pune') SET km = 150;
+  CREATE EDGE Road FROM (SELECT FROM Town WHERE name = 'Pune')
+    TO (SELECT FROM Town WHERE name = 'Goa') SET km = 450;
+  CREATE EDGE Road FROM (SELECT FROM Town WHERE name = 'Pune')
+    TO (SELECT FROM Town WHERE name = 'Kolhapur') SET km = 230;
+  CREATE EDGE Road FROM (SELECT FROM Town WHERE name = 'Kolhapur')
+    TO (SELECT FROM Town WHERE name = 'Goa') SET km = 210;
+statement: |
+  SELECT shortestPath(
+    (SELECT FROM Town WHERE name = 'Mumbai'),
+    (SELECT FROM Town WHERE name = 'Goa'),
+    'OUT', 'Road'
+  ).name AS way;
+expected: |
+  [{ "way": ["Mumbai", "Pune", "Goa"] }]

@@ -1,0 +1,11 @@
+id: send-two-commands
+title: Send two commands
+language: bash
+after: create-the-database-hello
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hello \
+    -d '{ "language": "sql", "command": "CREATE DOCUMENT TYPE City" }'
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hello \
+    -d '{ "language": "sql", "command": "INSERT INTO City SET visits = 3" }'
+expected: |
+  {"user":"root","result":[{"operation":"create document type","typeName":"City"…}],…}{"user":"root","result":[{"@rid":"#1:0","@type":"City","@cat":"d","visits":3}],"limit":20000,"returned":1,"truncated":false}

@@ -1,0 +1,6 @@
+id: a-server-command-creates-a-database
+statement: "`create database` goes to the address of the server, because the database does not exist yet."
+evidence:
+  - { level: tested, run: create-the-database-travel, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-server-commands, checkedOn: 2026-12-23 }
+docsDisagree: false

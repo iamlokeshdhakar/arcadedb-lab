@@ -1,0 +1,9 @@
+id: docs-script-parts
+kind: docs
+title: "SQL script, differences between sql and sqlscript"
+verifies: "What a script can do that a statement can’t"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-script.adoc
+lines: "66-71"
+contains: "| Number of statements | Exactly one"

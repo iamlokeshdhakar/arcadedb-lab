@@ -1,0 +1,11 @@
+id: a-forgotten-commit-new
+title: "No COMMIT"
+language: sqlscript
+after: what-the-rollback-left
+database: Travel
+statement: |
+  BEGIN;
+  INSERT INTO Log SET text = 'forgotten';
+outcome: error
+expected: |
+  Found BEGIN statement without a COMMIT or ROLLBACK

@@ -1,0 +1,6 @@
+id: a-second-program-is-refused
+statement: "While a server has a database open, another program can’t open its folder. After the server has stopped, it can."
+evidence:
+  - { level: tested, run: a-second-program-is-refused, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-one-process, checkedOn: 2026-12-23 }
+docsDisagree: false

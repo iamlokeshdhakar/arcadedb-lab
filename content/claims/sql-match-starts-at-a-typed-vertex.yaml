@@ -1,0 +1,8 @@
+id: sql-match-starts-at-a-typed-vertex
+statement: "SQL’s `MATCH` starts where it expects the fewest records. A vertex without a type comes last."
+evidence:
+  - { level: tested, run: a-pattern-from-the-left, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-pattern-from-the-right, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-match-start, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-match-start, checkedOn: 2026-12-23 }
+docsDisagree: false

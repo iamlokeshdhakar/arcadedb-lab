@@ -1,0 +1,6 @@
+id: an-api-token-is-shown-once
+statement: "An API token has rights of its own and is shown only once, when you create it. Deleting it ends its access."
+evidence:
+  - { level: tested, run: a-token-for-a-script, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-api-token, checkedOn: 2026-12-23 }
+docsDisagree: false

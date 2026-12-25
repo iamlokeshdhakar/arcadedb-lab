@@ -1,0 +1,21 @@
+id: who-works-where
+title: "Who has worked for a hotel in Goa?"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE VERTEX TYPE Hotel;
+  CREATE EDGE TYPE WorksAt;
+  CREATE VERTEX Person SET name = 'Asha';
+  CREATE VERTEX Person SET name = 'Ben';
+  CREATE VERTEX Hotel SET name = 'Sea View', city = 'Goa';
+  CREATE VERTEX Hotel SET name = 'Old Mill', city = 'Pune';
+  CREATE EDGE WorksAt FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Hotel WHERE name = 'Sea View') SET since = 2021;
+  CREATE EDGE WorksAt FROM (SELECT FROM Person WHERE name = 'Ben')
+    TO (SELECT FROM Hotel WHERE name = 'Old Mill') SET since = 2023;
+statement: |
+  SELECT @out.name AS person, @in.name AS hotel, since FROM WorksAt
+  WHERE @in.city = 'Goa';
+expected: |
+  [{ "person": "Asha", "hotel": "Sea View", "since": 2021 }]

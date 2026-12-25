@@ -1,0 +1,10 @@
+id: light-edges-save-space
+title: "20,000 edges of each kind"
+language: steps
+script: light-edges-save-space
+statement: |
+  200 people follow 100 others. Do it once with regular and once with lightweight edges.
+  Look at the size of the files.
+expected: |
+  Regular: 20000 edges, records of the edges 640 KB, lists of the vertices 512 KB
+  Lightweight: 20000 edges, records of the edges 0 KB, lists of the vertices 512 KB

@@ -1,0 +1,9 @@
+id: code-mongo-port
+kind: source-code
+title: "GlobalConfiguration.java, the port for MongoDB"
+verifies: "The default port 27017"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "3821-3822"
+contains: "27017"

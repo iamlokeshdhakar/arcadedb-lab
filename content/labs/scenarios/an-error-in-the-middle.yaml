@@ -1,0 +1,46 @@
+id: an-error-in-the-middle
+lab: transaction-simulator
+order: 3
+group: When it goes wrong
+title: An error in the middle
+goal: A program stores three guests in one transaction, and one of them is refused. What becomes of the other two?
+seed:
+  - statement: CREATE DOCUMENT TYPE Guest BUCKETS 1
+  - statement: CREATE PROPERTY Guest.age INTEGER (min 18)
+board: { type: Guest, name: name, value: age, start: {} }
+steps:
+  - title: Begin
+    text: A books a table for three guests. All of them should be stored, or none.
+    client: A
+    action: { do: begin }
+    expect: {}
+  - title: Ana
+    text: A guest must be at least 18. Ana is 30.
+    client: A
+    statement: INSERT INTO Guest SET name = 'Ana', age = 30
+    note: The answer shows Ana with an id. But nothing is committed yet.
+    expect: { rows: 1 }
+  - title: Ben
+    text: Ben is 12, so ArcadeDB will refuse this one.
+    client: A
+    statement: INSERT INTO Guest SET name = 'Ben', age = 12
+    predict:
+      question: What becomes of Ana?
+      options: ["Ana stays in the transaction", "Ana is gone too"]
+      answer: "Ana is gone too"
+    note: "Over HTTP, an error ends the whole transaction. The card of client A says so: “Ended by ArcadeDB”."
+    expect: { error: true, contains: [less than 18] }
+  - title: Cleo
+    text: Cleo is 40, so the age is fine. The program didn’t look at the error, and just goes on.
+    client: A
+    statement: INSERT INTO Guest SET name = 'Cleo', age = 40
+    note: Refused as well. The message says that the transaction was rolled back, and that it can’t run anything more.
+    expect: { error: true, contains: [rolled back after a failed command] }
+  - title: Commit
+    text: The program still believes that all is well.
+    client: A
+    action: { do: commit }
+    note: "“Its changes were not committed”: nobody is stored, not Ana and not Cleo. All or none has held. So look at every answer, stop at the first error, and start again from the beginning."
+    expect: { error: true, contains: [were not committed], absent: [Cleo] }
+lessons: [rollback-and-failed-statements, transactions-over-http]
+basis: [TX-6, "5.17"]

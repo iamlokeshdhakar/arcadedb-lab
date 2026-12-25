@@ -1,0 +1,41 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: at-most-two-steps
+writtenBy: example-harness
+example: at-most-two-steps
+exampleHash: 1675807d7e8ccf0af75e22fd4ca26045f27224f23d568b958bddfee4ba9b2e27
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:08:00.939Z
+endedAt: 2026-12-23T07:08:00.949Z
+result: pass
+output: |-
+  [
+    {
+      "name": "Asha",
+      "steps": 0
+    },
+    {
+      "name": "Ben",
+      "steps": 1
+    },
+    {
+      "name": "Dita",
+      "steps": 2
+    },
+    {
+      "name": "Chen",
+      "steps": 1
+    }
+  ]

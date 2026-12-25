@@ -1,0 +1,48 @@
+id: depth-and-traverse
+title: "Depth and `TRAVERSE`"
+audience: intermediate
+status: published
+prerequisites: [walking-the-graph-with-sql]
+outcomes:
+  - "Limit depth and explain the visiting order"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [maxdepth-limits-the-steps, traverse-visits-each-record-once, depth-is-the-way-it-took]
+examples:
+  [
+    everyone-you-can-reach,
+    at-most-two-steps,
+    nearest-first,
+    a-circle-ends-by-itself,
+    the-way-it-took,
+    the-shortest-way-counts,
+  ]
+question: "How do you follow connections when you don’t know how many steps it takes?"
+limits:
+  - "`TRAVERSE` has no `WHERE`. Put it inside a `SELECT`, as in the examples, and filter there."
+furtherReading: []
+selfCheck:
+  - question: "You need everybody within 2 steps, with the right number of steps. What do you add?"
+    options:
+      - text: "MAXDEPTH 2"
+        explanation: "It limits the walk, but the number can still belong to a detour."
+      - text: "MAXDEPTH 2 STRATEGY BREADTH_FIRST"
+        correct: true
+        explanation: "It limits the walk and goes to the nearest people first."
+      - text: "STRATEGY BREADTH_FIRST"
+        explanation: "The numbers are right, but the walk goes on after two steps."
+  - question: "Asha knows Ben, and Ben knows Asha. What does TRAVERSE from Asha do?"
+    options:
+      - text: "It never ends"
+        explanation: "Each record is visited once, so a circle can’t trap it."
+      - text: "It ends with an error"
+        explanation: "A circle isn’t a mistake. The walk just finds nothing new."
+      - text: "It returns both once and stops"
+        correct: true
+        explanation: "Asha was already visited, so there is nothing new."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

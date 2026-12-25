@@ -1,0 +1,6 @@
+id: sparse-counts-only-shared-entries
+statement: "A sparse search adds up only the entries that the question and the record share. The highest sum comes first."
+evidence:
+  - { level: tested, run: search-with-sparse-vectors, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-sparse-vectors, checkedOn: 2026-12-23 }
+docsDisagree: false

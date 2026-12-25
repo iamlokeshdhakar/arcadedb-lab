@@ -1,0 +1,5 @@
+id: an-answer-has-a-row-limit
+statement: "An answer stops after 20,000 rows unless you ask for another limit, and `truncated` then says `true`."
+evidence:
+  - { level: source-verified, source: code-row-limit, checkedOn: 2026-12-23 }
+docsDisagree: false

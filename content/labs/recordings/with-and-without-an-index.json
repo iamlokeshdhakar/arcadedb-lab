@@ -1,0 +1,101 @@
+{
+  "scenario": "with-and-without-an-index",
+  "hash": "4ebe8a8c924b04e706ee5b6b74f68b30c2a1cc908389819b06daa0648405c2ec",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM TYPE Book WITH FILTER ()\n  + SCAN WITH FILTER BUCKET 1 (Book_0) ()\n    isbn = :isbn",
+        "steps": [
+          {
+            "text": "+ FETCH FROM TYPE Book WITH FILTER ()",
+            "children": [
+              {
+                "text": "+ SCAN WITH FILTER BUCKET 1 (Book_0) ()\nisbn = :isbn",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "operation": "create index",
+          "name": "Book[isbn]",
+          "type": "LSM_TREE",
+          "created": true,
+          "totalIndexed": 2000
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Book[isbn] ()\n  isbn = :isbn\n+ EXTRACT VALUE FROM INDEX ENTRY ()\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE () \n  Book",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Book[isbn] ()\nisbn = :isbn",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY ()\nfiltering buckets [1]",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE ()\nBook",
+            "children": []
+          }
+        ]
+      },
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM TYPE Book WITH FILTER ()\n  + SCAN WITH FILTER BUCKET 1 (Book_0) ()\n    year = 2000\n+ CALCULATE AGGREGATE PROJECTIONS ()\n      count(*) AS _$$$OALIAS$$$_0\n+ GUARANTEE SINGLE ROW FOR EMPTY AGGREGATION \n+ CALCULATE PROJECTIONS ()\n  _$$$OALIAS$$$_0 AS `books`",
+        "steps": [
+          {
+            "text": "+ FETCH FROM TYPE Book WITH FILTER ()",
+            "children": [
+              {
+                "text": "+ SCAN WITH FILTER BUCKET 1 (Book_0) ()\nyear = 2000",
+                "children": []
+              }
+            ]
+          },
+          {
+            "text": "+ CALCULATE AGGREGATE PROJECTIONS ()\ncount(*) AS _$$$OALIAS$$$_0",
+            "children": []
+          },
+          {
+            "text": "+ GUARANTEE SINGLE ROW FOR EMPTY AGGREGATION",
+            "children": []
+          },
+          {
+            "text": "+ CALCULATE PROJECTIONS ()\n_$$$OALIAS$$$_0 AS `books`",
+            "children": []
+          }
+        ]
+      },
+      "failure": null
+    }
+  ],
+  "graph": null
+}

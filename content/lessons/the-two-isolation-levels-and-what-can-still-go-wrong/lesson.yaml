@@ -1,0 +1,50 @@
+id: the-two-isolation-levels-and-what-can-still-go-wrong
+title: "The two isolation levels, and what can still go wrong"
+audience: intermediate
+status: published
+prerequisites: [acid-and-the-life-of-a-transaction]
+outcomes:
+  - "State what each level keeps stable"
+  - "Produce write skew and prevent it"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-1, TX-2]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    there-are-two-levels,
+    a-second-read-can-differ,
+    new-records-can-appear,
+    write-skew-is-possible,
+    a-lock-prevents-write-skew,
+  ]
+examples: [a-second-read, a-record-that-appears, two-doctors, two-doctors-and-a-lock]
+question: "What can go wrong when several transactions run at once, and which level prevents what?"
+limits:
+  - "`REPEATABLE_READ` keeps every page that it reads in memory until the end. Don’t scan a large type with it."
+  - "Neither level shows the whole database at one moment. A long search can see one part of somebody’s commit and miss another. `LOCK TYPE` prevents that."
+  - "`LOCK TYPE` protects only the types that you name."
+furtherReading: []
+selfCheck:
+  - question: "You read a balance over HTTP, compute the new one in your program and write it back. What do you need?"
+    options:
+      - text: "READ_COMMITTED"
+        explanation: "Somebody else’s change in between would be overwritten without an error."
+      - text: "LOCK TYPE right before you write"
+        explanation: "That is too late. The balance that you read can already be out of date."
+      - text: "REPEATABLE_READ, and a new try on 503"
+        correct: true
+        explanation: "The commit is refused if the record changed in between."
+  - question: "An event may have at most 100 guests. Two people sign up for the last place. What protects the rule?"
+    options:
+      - text: "LOCK TYPE before counting"
+        correct: true
+        explanation: "The second one waits, counts 100, and stops."
+      - text: "REPEATABLE_READ"
+        explanation: "Both count 99, and both insert a record of their own. No conflict is found."
+      - text: "A new try on 503"
+        explanation: "There is no 503 here, because the two don’t write the same record."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

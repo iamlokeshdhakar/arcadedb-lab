@@ -1,0 +1,13 @@
+id: two-cities-in-one-insert
+title: "Two records in one statement"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+statement: |
+  INSERT INTO City (name, visits) VALUES ('Pune', 3), ('Goa', 5);
+expected: |
+  [
+    { "@rid": "#1:0", "@type": "City", "@cat": "d", "name": "Pune", "visits": 3 },
+    { "@rid": "#1:1", "@type": "City", "@cat": "d", "name": "Goa", "visits": 5 }
+  ]

@@ -1,0 +1,10 @@
+id: correct-a-sample-now-refused
+title: "Try to correct a sample"
+language: sql
+after: a-part-of-the-morning
+database: Travel
+statement: |
+  UPDATE Weather SET celsius = 19 WHERE city = 'Pune';
+outcome: error
+expected: |
+  Cannot UPDATE the samples of the TIMESERIES type 'Weather': a sample cannot be updated once written. …

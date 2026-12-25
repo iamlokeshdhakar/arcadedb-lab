@@ -1,0 +1,69 @@
+id: create-a-database-and-run-your-first-query
+title: "Create a database and run your first query"
+audience: beginner
+status: published
+prerequisites: [connect-over-http]
+outcomes:
+  - "Create a database and a type, insert a record and read it back"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [SV-1, SV-4]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-server-command-creates-a-database,
+    an-insert-answers-with-the-record,
+    a-type-comes-before-its-records,
+    an-unknown-type-is-an-error,
+    data-survives-a-normal-restart,
+    drop-database-removes-everything,
+  ]
+examples:
+  [
+    set-the-password,
+    create-the-database-travel,
+    create-the-type-city,
+    insert-pune,
+    insert-goa,
+    read-the-cities,
+    read-one-city,
+    a-typo-in-the-type,
+    after-a-restart,
+    drop-the-database-travel,
+  ]
+question: How do you get from an empty server to your first answer?
+limits:
+  - A type without declared properties also accepts a typo such as `vists`. Rules can prevent that, and a later level covers them.
+furtherReading: []
+selfCheck:
+  - question: You insert a city before the type City exists. What do you expect?
+    options:
+      - text: ArcadeDB creates the type on the way
+        explanation: In SQL, a type has to exist before its first record.
+      - text: An error that names the type
+        correct: true
+        explanation: First create the type, then insert.
+      - text: The record is stored without a type
+        explanation: Every record belongs to a type.
+  - question: Goa has the property coast, and Pune doesn’t. Is that a problem?
+    options:
+      - text: No, properties don’t have to be declared
+        correct: true
+        explanation: Each record can have its own, as long as you haven’t set a rule against it.
+      - text: No, ArcadeDB adds coast to Pune as well
+        explanation: Nothing is added. When you read Pune, you see only its name and its visits.
+      - text: Yes, all records of a type need the same properties
+        explanation: That would be so in a table with fixed columns.
+  - question: Which statement shows only cities with more than two visits?
+    options:
+      - text: SELECT FROM City ORDER BY visits
+        explanation: This sorts the cities, but it shows all of them.
+      - text: INSERT INTO City SET visits = 2
+        explanation: This adds another record.
+      - text: SELECT FROM City WHERE visits > 2
+        correct: true
+        explanation: WHERE keeps only the records that fit the condition.
+revision: 3
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

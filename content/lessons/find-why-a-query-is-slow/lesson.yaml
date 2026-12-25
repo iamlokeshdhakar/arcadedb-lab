@@ -1,0 +1,41 @@
+id: find-why-a-query-is-slow
+title: "Find why a query is slow"
+audience: intermediate
+status: published
+prerequisites: [use-profile-safely]
+outcomes:
+  - "Work from symptom to cause with a plan"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-7]
+  needsResearch: false
+  generalTheory: false
+claims: [a-function-hides-the-index, an-or-needs-both-indexes]
+examples: [a-slow-search, the-same-search-with-the-index, an-or-without-an-index]
+question: "A query is slow. Where do you begin?"
+limits:
+  - "For texts where big and small letters don’t matter, there is an index with `COLLATE CI`. With it, `toLowerCase()` does use the index."
+  - "If the plan is good and it is still slow, the reason may be the server: too little memory, a slow disk, or many users. [Find and fix a bottleneck](/learn/performance/find-and-fix-a-bottleneck) goes on from there."
+furtherReading: []
+selfCheck:
+  - question: "There is an index on mail, but WHERE mail.toLowerCase() = 'a@b.c' scans. Why?"
+    options:
+      - text: "The index has to be built again"
+        explanation: "The same index works at once without the function."
+      - text: "The index holds the text as it was stored"
+        correct: true
+        explanation: "An ordinary index can’t look up the result of a function."
+      - text: "The type has too few records for an index"
+        explanation: "With the same few records, the search without the function uses it."
+  - question: "You changed the query and added an index and a LIMIT, and now it is fast. What is wrong with that?"
+    options:
+      - text: "You don’t know what helped"
+        correct: true
+        explanation: "Each index makes writing slower. Keep only what is needed."
+      - text: "Nothing at all"
+        explanation: "It is fast, but maybe you now have an index for nothing."
+      - text: "LIMIT should never be used for speed"
+        explanation: "It is a good cure when you ask for too much. But try it on its own."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

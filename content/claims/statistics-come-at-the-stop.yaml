@@ -1,0 +1,5 @@
+id: statistics-come-at-the-stop
+statement: "A normal stop writes two small files: the number of the last transaction, and the record counts of each bucket."
+evidence:
+  - { level: tested, run: files-while-it-runs, checkedOn: 2026-12-23 }
+docsDisagree: false

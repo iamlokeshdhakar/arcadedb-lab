@@ -1,0 +1,9 @@
+id: code-time-series-two-parts
+kind: source-code
+title: "TimeSeriesShard.java, the class"
+verifies: "That new samples lie in pages first, and are moved into a file of columns later"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/timeseries/TimeSeriesShard.java
+lines: "53-55"
+contains: "Pairs a mutable TimeSeriesBucket with a sealed TimeSeriesSealedStore"

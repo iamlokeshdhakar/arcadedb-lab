@@ -1,0 +1,13 @@
+id: rename-the-hotel
+title: "Rename the hotel"
+language: sql
+after: walk-along-a-link
+database: Travel
+statement: |
+  UPDATE Hotel SET name = 'Taj Resort' WHERE name = 'Taj';
+  SELECT title, hotel.name AS hotel FROM Trip ORDER BY title;
+expected: |
+  [
+    { "title": "Sun", "hotel": "Taj Resort" },
+    { "title": "Surf", "hotel": "Taj Resort" }
+  ]

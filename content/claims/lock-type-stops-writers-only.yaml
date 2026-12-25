@@ -1,0 +1,6 @@
+id: lock-type-stops-writers-only
+statement: "`LOCK TYPE` makes other writers of the type wait. Readers go on."
+evidence:
+  - { level: tested, run: a-lock-makes-others-wait, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lock-type, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-or-needs-every-index
+kind: docs
+title: "SQL, how a SELECT is executed, OR"
+verifies: "That one part without an index makes it a scan"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-select-execution.adoc
+lines: "105"
+contains: "An `OR` is run as one index lookup per branch only when every branch has an index."

@@ -1,0 +1,33 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: ben-has-nothing-extra
+writtenBy: example-harness
+example: ben-has-nothing-extra
+exampleHash: 07fbc81e55b344d3e2b176c4b063f9bdaadaf9f661c7724ff1173d5334fb45c2
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:12.202Z
+endedAt: 2026-12-23T07:07:12.207Z
+result: pass
+output: |-
+  [
+    {
+      "owner": "Asha",
+      "money": 70
+    },
+    {
+      "owner": "Ben",
+      "money": 50
+    }
+  ]

@@ -1,0 +1,11 @@
+id: first-from-the-disk
+title: "The same question twice after a start"
+language: steps
+script: first-from-the-disk
+statement: |
+  Insert 20,000 visits. Stop the server and start it again.
+  SELECT sum(n) AS total FROM Visit
+  SELECT sum(n) AS total FROM Visit
+expected: |
+  First time: total 199990000, 10 pages read from the file
+  Second time: total 199990000, 0 pages read from the file

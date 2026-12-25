@@ -1,0 +1,9 @@
+id: docs-traverse-depth
+kind: docs
+title: "SQL, traverse, a note on $depth"
+verifies: "That the default order can carry the depth of a longer path"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-traverse.adoc
+lines: "56"
+contains: "It is also correct with both strategies, while an outer"

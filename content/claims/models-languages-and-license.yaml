@@ -1,0 +1,5 @@
+id: models-languages-and-license
+statement: "ArcadeDB names six models: graph, document, key-value, full-text, vector and time series. It is free under the Apache 2.0 license."
+evidence:
+  - { level: documented, source: docs-models-and-languages, checkedOn: 2026-12-23 }
+docsDisagree: false

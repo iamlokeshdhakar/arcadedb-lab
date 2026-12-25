@@ -1,0 +1,15 @@
+id: a-short-way-to-the-server
+title: "Write a helper and look around"
+language: bash
+after: set-the-password
+statement: |
+  server() {
+    curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server -d "{ \"command\": \"$1\" }"; echo
+  }
+  server "create database Shop"
+  server "create database Shop"
+  server "list databases"
+expected: |
+  {"result":"ok"}
+  {"error":"Database already exists",…}
+  {…"result":["Shop"]}

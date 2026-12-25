@@ -1,0 +1,43 @@
+id: map-of-the-repository-and-how-a-database-opens
+title: "Map of the repository, and how a database opens"
+audience: advanced
+status: published
+prerequisites: [the-big-picture-server-engine-and-files, the-files-of-a-database]
+outcomes:
+  - "Find the module for a behavior"
+  - "Trace `LocalDatabase` from open to close"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [SV-1, ST-8]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [the-server-is-built-on-the-engine, files-are-found-by-their-endings, the-schema-comes-before-the-replay]
+examples: []
+question: "Where in the code is what, and what happens when a database opens?"
+limits:
+  - "The table names the folders you are most likely to need, not all of them."
+  - "The links lead to one fixed commit, so they always show the right line. The newest code on GitHub can look different."
+furtherReading: []
+selfCheck:
+  - question: "You want to know the default of a setting and what it does. Where do you look?"
+    options:
+      - text: "In the module studio"
+        explanation: "Studio shows settings, but it doesn’t define them."
+      - text: "In the schema.json of a database"
+        explanation: "That one describes types, buckets and indexes, not what a setting means."
+      - text: "In GlobalConfiguration.java"
+        correct: true
+        explanation: "Every setting is defined there, with its default and a description."
+  - question: "A file with an unknown ending lies in the folder of a database. What does ArcadeDB do with it?"
+    options:
+      - text: "Normally, it leaves it alone"
+        correct: true
+        explanation: "Only known endings are opened. The rest is passed over."
+      - text: "It refuses to open the database"
+        explanation: "The scan takes the endings that it knows and passes over the rest."
+      - text: "It deletes it at the next start"
+        explanation: "It does that only with leftovers of its own, such as temporary files."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

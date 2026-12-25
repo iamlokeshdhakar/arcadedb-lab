@@ -1,0 +1,10 @@
+id: walk-is-not-walking
+title: "Search for walk"
+language: sql
+after: one-word-but-not-the-other
+database: Travel
+statement: |
+  SELECT place FROM Review WHERE SEARCH_INDEX('Review[text]', 'walk')
+  ORDER BY place;
+expected: |
+  [{ "place": "Hill House" }]

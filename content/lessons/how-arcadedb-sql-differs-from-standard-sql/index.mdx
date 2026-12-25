@@ -1,0 +1,46 @@
+## Almost the SQL you know.
+
+If you know SQL from another database, most of it works at once. This page lists what doesn’t. If SQL is new to you, read it quickly and come back when something surprises you.
+
+| You are used to      | In ArcadeDB                                                               |
+| -------------------- | ------------------------------------------------------------------------- |
+| `CREATE TABLE`       | `CREATE DOCUMENT TYPE`, or `VERTEX` or `EDGE`                             |
+| `JOIN`               | A link, an edge or `MATCH`: <LessonLink id="combine-data-without-join" /> |
+| `HAVING`             | A query around the query: <LessonLink id="aggregate" />                   |
+| `VARCHAR(50)`        | `STRING`, with a rule for the length if you need one                      |
+| `SELECT * FROM City` | `SELECT FROM City` is enough                                              |
+
+A word that ArcadeDB doesn’t know gives you an error, and that is the harmless case:
+
+<Example id="a-type-is-no-table" />
+
+The rest of this page is about what goes wrong **without** an error.
+
+## Big and small letters count.
+
+<Example id="upper-and-lower-case-count" />
+
+<Claim id="names-are-case-sensitive" />
+
+## One value isn’t a list.
+
+Which trip costs the most? In other databases you would write `=`:
+
+<Example id="compare-with-a-subquery" />
+
+Nothing. Write `IN`:
+
+<Example id="in-a-subquery" />
+
+<Claim id="equals-a-subquery-finds-nothing" />
+
+## Two signs that mean something else.
+
+<Example id="two-signs-that-differ" />
+
+<Claim id="two-signs-mean-something-else" />
+
+<Insight>
+  An unknown word gives an error. A wrong property name and `=` with a subquery don’t. If an answer is empty
+  or `null`, check these two first.
+</Insight>

@@ -1,0 +1,5 @@
+id: all-lists-have-one-length
+statement: "All vectors of an index have the same number of values. ArcadeDB refuses another length."
+evidence:
+  - { level: tested, run: a-list-of-the-wrong-length, checkedOn: 2026-12-23 }
+docsDisagree: false

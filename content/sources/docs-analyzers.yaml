@@ -1,0 +1,9 @@
+id: docs-analyzers
+kind: docs
+title: "Full-text index, analyzers"
+verifies: "Which analyzers exist and what they do with words"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/full-text-index.adoc
+lines: "111-127"
+contains: "====== Common Analyzers"

@@ -1,0 +1,13 @@
+id: where-a-setting-counts
+title: "One setting, two databases"
+language: steps
+script: where-a-setting-counts
+statement: |
+  Ask both databases for arcadedb.typeDefaultBuckets.
+  In Shop: ALTER DATABASE `arcadedb.typeDefaultBuckets` 4
+  Restart the server with -Darcadedb.typeDefaultBuckets=2, then without it.
+expected: |
+  As installed: Shop 1, Blog 1
+  After ALTER DATABASE in Shop: Shop 4, Blog 1
+  Server started with the value 2: Shop 4, Blog 2
+  Server started without it: Shop 4, Blog 1

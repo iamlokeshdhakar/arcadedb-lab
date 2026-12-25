@@ -1,0 +1,6 @@
+id: explain-does-not-run
+statement: "In SQL, `EXPLAIN` shows the plan and doesn’t run the statement."
+evidence:
+  - { level: tested, run: explain-an-insert, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-explain, checkedOn: 2026-12-23 }
+docsDisagree: false

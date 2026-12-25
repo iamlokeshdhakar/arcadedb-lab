@@ -1,0 +1,10 @@
+id: delete-a-connected-vertex
+title: "Delete Fay"
+language: cypher
+after: merge-in-cypher
+database: Travel
+statement: |
+  MATCH (f:Person {name: 'Fay'}) DELETE f;
+outcome: error
+expected: |
+  …Cannot delete node … because it still has relationships…

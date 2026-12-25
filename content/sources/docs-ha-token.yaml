@@ -1,0 +1,9 @@
+id: docs-ha-token
+kind: docs
+title: "HA, cluster token"
+verifies: "That nodes know each other by a token made from the cluster name and the root password"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "1281-1283"
+contains: "*Cluster token*::"

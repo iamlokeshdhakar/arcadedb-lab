@@ -1,0 +1,17 @@
+id: ok-is-not-proof
+title: "Two mistakes that nobody reports"
+language: steps
+script: ok-is-not-proof
+statement: |
+  Send: set server setting arcadedb.typeDefaultBukets 4
+  Send: set server setting arcadedb.typeDefaultBuckets 4
+  Ask Shop for the value.
+  Start the server with -Darcadedb.txWalFlush=9 and -Darcadedb.typeDefaultBukets=4 and read the log.
+expected: |
+  set server setting arcadedb.typeDefaultBukets 4
+    200 {"result":"ok"}
+  set server setting arcadedb.typeDefaultBuckets 4
+    200 {"result":"ok"}
+  In Shop: 1
+  Started with txWalFlush=9 and the wrong name. In the log:
+    Invalid value '9' for setting 'arcadedb.txWalFlush' … Keeping '0'

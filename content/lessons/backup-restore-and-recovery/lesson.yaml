@@ -1,0 +1,48 @@
+id: backup-restore-and-recovery
+title: "Backup, restore and recovery"
+audience: intermediate
+status: published
+prerequisites: [start-stop-and-manage-databases-on-a-server]
+outcomes:
+  - "Restore a backup and check it"
+labs: []
+basis:
+  findings: [OP-1]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-backup-holds-finished-work,
+    restore-under-a-new-name,
+    a-broken-backup-is-refused,
+    a-file-switches-the-schedule-on,
+    backups-lie-beside-the-data,
+  ]
+examples: [make-a-backup, restore-it-beside-the-old-one, a-broken-backup, a-backup-by-itself]
+question: "How do you get your data back when something went wrong?"
+limits:
+  - "The files were small. Measure the time for your own size."
+  - "Copying to another place was not tested here, because it depends on your tools."
+furtherReading: [docs-auto-backup-keep]
+selfCheck:
+  - question: "Your backups run every night without an error. What is still missing?"
+    options:
+      - text: "Nothing"
+        explanation: "A backup shows its worth only when it is restored."
+      - text: "A second copy in the same folder"
+        explanation: "If the computer burns, both copies burn."
+      - text: "A test restore and a copy elsewhere"
+        correct: true
+        explanation: "Without both, you don’t know whether they help."
+  - question: "Somebody deleted 500 customers an hour ago. Do you restore over the database?"
+    options:
+      - text: "No, beside it, and copy the 500 back"
+        correct: true
+        explanation: "Over it, you would lose everything of the last hour."
+      - text: "Yes, that is the quickest"
+        explanation: "It would throw away everything that came after the backup."
+      - text: "No, a cluster still has them"
+        explanation: "Every node has deleted them too, within a moment."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

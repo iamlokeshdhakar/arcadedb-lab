@@ -1,0 +1,13 @@
+id: only-one-edge-for-a-pair
+title: "A second edge between the same two"
+language: sql
+after: the-wrong-way-round
+database: Travel
+setup: |
+  CREATE INDEX ON LivesIn (`@out`, `@in`) UNIQUE;
+statement: |
+  CREATE EDGE LivesIn FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM City WHERE name = 'Goa');
+outcome: error
+expected: |
+  Duplicated key [#1:0, #4:0] found on index 'LivesIn[@out,@in]' already assigned to record #7:0

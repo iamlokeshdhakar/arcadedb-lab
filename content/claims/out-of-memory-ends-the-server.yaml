@@ -1,0 +1,5 @@
+id: out-of-memory-ends-the-server
+statement: "If Java runs out of memory, the server writes its heap into a file in the folder `log` and ends. Something has to start it again. That file can be as large as the heap, and it holds your data, so protect it."
+evidence:
+  - { level: source-verified, source: code-out-of-memory, checkedOn: 2026-12-23 }
+docsDisagree: false

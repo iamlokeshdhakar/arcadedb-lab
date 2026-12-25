@@ -1,0 +1,16 @@
+id: a-small-batch
+title: "People and edges in one request"
+language: bash
+after: set-the-password
+statement: |
+  curl -s -o /dev/null -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server -d '{ "command": "create database Friends" }'
+  curl -s -o /dev/null -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Friends \
+    -d '{ "language": "sqlscript", "command": "CREATE VERTEX TYPE Person; CREATE EDGE TYPE Knows;" }'
+  curl -s -u "root:$ARCADEDB_PASSWORD" -H 'Content-Type: application/x-ndjson' \
+    "http://localhost:2480/api/v1/batch/Friends?wal=true" --data-binary @- <<'END'
+  { "@type": "vertex", "@class": "Person", "@id": "p1", "name": "Asha" }
+  { "@type": "vertex", "@class": "Person", "@id": "p2", "name": "Ben" }
+  { "@type": "edge", "@class": "Knows", "@from": "p1", "@to": "p2", "since": 2021 }
+  END
+expected: |
+  {"verticesCreated":2,"edgesCreated":1,…

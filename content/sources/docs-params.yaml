@@ -1,0 +1,9 @@
+id: docs-params
+kind: docs
+title: "HTTP API, params"
+verifies: "How parameters are sent"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1579"
+contains: "- `params` (optional), is the map of parameters to pass to the query engine via the POST body"

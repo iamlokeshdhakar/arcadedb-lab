@@ -1,0 +1,9 @@
+**/.next*/
+pnpm-lock.yaml
+next-env.d.ts
+docs/phase-0/
+design/
+apps/web/styles/tokens.css
+apps/web/fonts/
+test-results/
+playwright-report/

@@ -1,0 +1,6 @@
+id: a-follower-can-be-a-moment-behind
+statement: "A read on a follower can miss a write that got its `200` a moment ago."
+evidence:
+  - { level: tested, run: read-after-a-write, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-read-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,87 @@
+## Your desk isn’t a server for others.
+
+At your desk, you want quick commits and errors that explain everything. For others, that is a risk: a power failure can take orders, and an error can show your data to a stranger.
+
+<Claim id="development-is-the-default" />
+
+So start it with `-Darcadedb.server.mode=production`. It then prints this list:
+
+<Example id="the-production-checklist" />
+
+Look at the lines without `[OK]`: encryption and a cluster are left for you to decide.
+
+## One setting, four changes.
+
+<Claim id="production-changes-four-things" />
+
+| What changes                 | Why                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| Each commit goes to the disk | A power failure can’t take it any more. See <LessonLink id="durability-levels" /> |
+| No Studio                    | One door less                                                                     |
+| No files with `LOAD CSV`     | A query by `root` could read whatever the server may read                         |
+| Errors without details       | They could give away your data. Failures of the server itself are in the log      |
+
+For the third one, we asked for a file with a query:
+
+<Example id="a-file-of-the-server" />
+
+<Claim id="your-own-setting-wins" />
+
+So an old `txWalFlush=0` in your start script undoes the first line of the table.
+
+## Set the memory.
+
+You know from <LessonLink id="heap-page-cache-and-garbage-collection" /> how the memory is shared. For a computer with 16 GB that does nothing else:
+
+```bash
+export ARCADEDB_OPTS_MEMORY=-Xmx8G
+export ARCADEDB_LOG_DIR=/var/log/arcadedb
+export ARCADEDB_SETTINGS="-Darcadedb.server.mode=production"
+bin/server.sh
+```
+
+Leave out the smallest size, `-Xms`. A fixed heap fills up with rubbish, and then you can’t see any more how much the server really needs.
+
+<Claim id="out-of-memory-ends-the-server" />
+
+So two things have to be there: enough room in the log folder, because that file can be as large as the heap, and something that starts the server again.
+
+## Let something start it again.
+
+On Linux, that is usually `systemd`:
+
+```ini
+# /etc/systemd/system/arcadedb.service
+[Unit]
+After=network-online.target
+
+[Service]
+User=arcadedb
+WorkingDirectory=/opt/arcadedb
+EnvironmentFile=/etc/arcadedb.env
+ExecStart=/opt/arcadedb/bin/server.sh
+Restart=on-failure
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
+```
+
+And the file with the settings, this time without `export`:
+
+```ini
+# /etc/arcadedb.env
+ARCADEDB_OPTS_MEMORY=-Xmx8G
+ARCADEDB_LOG_DIR=/var/log/arcadedb
+ARCADEDB_SETTINGS="-Darcadedb.server.mode=production -Darcadedb.server.rootPasswordPath=/etc/arcadedb-root-password"
+```
+
+A service can’t ask you for the first password, so it takes it from a file. The user `arcadedb` has to be able to read that file and to write into `/opt/arcadedb` and the log folder.
+
+In the service file, three lines matter. `User` is never `root`. `Restart` brings it back after a crash. `TimeoutStopSec` gives it the time to close the databases before the system kills it.
+
+## Can you defend each setting?
+
+Go through your list and say one sentence for each: what is it for, and what did you see that made you change it? If there is no answer, take it out.
+
+<Insight>Production mode first. After that, only settings for which you can say why.</Insight>

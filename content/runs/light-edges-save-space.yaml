@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: light-edges-save-space
+writtenBy: example-harness
+example: light-edges-save-space
+exampleHash: 788a40e8010bf19a476ca574f3200acf796595dcd68fb3491463b5e8cffb76b1
+scriptHash: a8d6dc2bfaffcb5cc0a48b9274a9528a25c52c57d59b6a8a385869df1948495c
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:19:56.578Z
+endedAt: 2026-12-23T09:20:01.635Z
+result: pass
+output: |-
+  Regular: 20000 edges, records of the edges 640 KB, lists of the vertices 512 KB
+  Lightweight: 20000 edges, records of the edges 0 KB, lists of the vertices 512 KB

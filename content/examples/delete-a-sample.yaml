@@ -1,0 +1,10 @@
+id: delete-a-sample
+title: "Delete one sample of six"
+language: sql
+after: a-part-of-the-morning
+database: Travel
+statement: |
+  DELETE FROM Weather WHERE ts = 1767225600000 AND city = 'Goa';
+  SELECT count(*) AS samples FROM Weather;
+expected: |
+  [{ "samples": 5 }]

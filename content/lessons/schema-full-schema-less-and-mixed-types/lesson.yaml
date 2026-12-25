@@ -1,0 +1,47 @@
+id: schema-full-schema-less-and-mixed-types
+title: "Schema-full, schema-less and mixed types"
+audience: beginner
+status: published
+prerequisites: [properties-and-data-types]
+outcomes:
+  - "Choose a schema style and predict what is accepted"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [undeclared-properties-are-accepted, mandatory-finds-a-typo, a-new-declaration-meets-old-records]
+examples:
+  [
+    a-type-without-properties,
+    a-declared-type-takes-more,
+    a-typo-is-a-new-property,
+    mandatory-catches-the-typo,
+    declare-it-later-new,
+  ]
+question: "Should you say beforehand which properties a record has?"
+limits:
+  - "No way was found to make a type refuse undeclared properties."
+furtherReading: [docs-schema-full-rejects]
+selfCheck:
+  - question: "Trip declares title and seats. You insert title, seats and color. What happens?"
+    options:
+      - text: "All three are stored"
+        correct: true
+        explanation: "Undeclared properties are accepted."
+      - text: "The insert is refused"
+        explanation: "Only declared properties are checked. color is not declared, so nothing speaks against it."
+      - text: "title and seats are stored, color is dropped"
+        explanation: "Nothing is dropped. In this lesson, `weather` was stored too."
+  - question: "How do you notice that a program writes emial in place of email?"
+    options:
+      - text: "Declare email as a STRING"
+        explanation: "Then email is checked if it is there. Here it is missing, and that is allowed."
+      - text: "Declare nothing and wait for an error"
+        explanation: "None will come. ArcadeDB takes emial for a new property and stores it."
+      - text: "Declare email and make it mandatory"
+        correct: true
+        explanation: "The record without email is refused."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

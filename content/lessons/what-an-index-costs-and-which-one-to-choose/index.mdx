@@ -1,0 +1,46 @@
+## Nothing is free.
+
+An index makes reading faster and everything else a little slower. How much? We stored the same 20,000 guests three times:
+
+<Example id="what-indexes-cost" />
+
+<Claim id="each-index-is-written-too" />
+
+The records didn’t change. Everything on top is the price for the three indexes: space on the disk, memory in the page cache, and work at each insert.
+
+## Is it worth it?
+
+Ask three questions about each index:
+
+1. **Who asks for it?** Name the query. If you can’t, leave the index out.
+2. **How many records does it leave?** From 20,000 to 5 is a lot. From 20,000 to 10,000 hardly helps.
+3. **How often is it written?** A type that takes thousands of inserts per second feels each index.
+
+## Choose by the question.
+
+| The question                        | The index                                     |
+| ----------------------------------- | --------------------------------------------- |
+| `email = …`, and each one only once | `UNIQUE`                                      |
+| `city = …`                          | `NOTUNIQUE`                                   |
+| `city = … AND price < …`            | `NOTUNIQUE` on `(city, price)`, in this order |
+| `price < …`, or `ORDER BY price`    | `NOTUNIQUE`                                   |
+| Only ever `code = …`, very often    | `UNIQUE_HASH`                                 |
+| Words in a text                     | `FULL_TEXT`                                   |
+| “Similar to this”                   | `LSM_VECTOR` or `LSM_SPARSE_VECTOR`           |
+| “Inside this area”                  | `GEOSPATIAL`                                  |
+| Counts per value, next to a result  | `COLUMNAR`                                    |
+
+## One index can do two jobs.
+
+`(city, price)` also answers a question about `city` alone. So you don’t need a second one on `city`. But it doesn’t help with `price` alone.
+
+## An example.
+
+A hotel site searches rooms by city and price, opens a booking by its code, and shows the newest bookings.
+
+- Room: one index on `(city, price)`.
+- Booking: `UNIQUE` on `code`, and one on `created`.
+
+Three indexes, one for each question. An index on `room.color` can wait until somebody asks for it.
+
+<Insight>Don’t index properties. Index questions. An index without a question only costs.</Insight>

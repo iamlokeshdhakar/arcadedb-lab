@@ -1,0 +1,22 @@
+id: a-type-without-properties
+title: "No properties, no questions"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Note;
+statement: |
+  INSERT INTO Note SET text = 'call the hotel', done = false, tags = ['goa', 'hotel'];
+expected: |
+  [
+    {
+      "@rid": "#1:0",
+      "@type": "Note",
+      "@cat": "d",
+      "text": "call the hotel",
+      "done": false,
+      "tags": [
+        "goa",
+        "hotel"
+      ]
+    }
+  ]

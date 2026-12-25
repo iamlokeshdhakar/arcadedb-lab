@@ -1,0 +1,5 @@
+id: studio-asks-for-twenty-rows
+statement: "The Query tab asks for 20 rows at most, until you choose another number under Auto Limit."
+evidence:
+  - { level: source-verified, source: code-auto-limit, checkedOn: 2026-12-23 }
+docsDisagree: false

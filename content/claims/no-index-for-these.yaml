@@ -1,0 +1,6 @@
+id: no-index-for-these
+statement: "`<>` and a function around the property don’t use the index."
+evidence:
+  - { level: tested, run: no-index-for-not-equal, checkedOn: 2026-12-23 }
+  - { level: tested, run: no-index-for-a-function, checkedOn: 2026-12-23 }
+docsDisagree: false

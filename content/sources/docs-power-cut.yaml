@@ -1,0 +1,9 @@
+id: docs-power-cut
+kind: docs
+title: "Transactions, why write order is not persistence order"
+verifies: "That a power cut can damage the files with the default setting"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "365-367"
+contains: "The consequence is worse than losing the most recent transactions"

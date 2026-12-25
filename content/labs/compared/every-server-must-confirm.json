@@ -1,0 +1,20 @@
+{
+  "scenario": "every-server-must-confirm",
+  "hash": "637dd4f5ef17d9470ee3693640a55e599d751d11e7f51f577c32196a2ea172a9",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in containers made for the test",
+  "comparedOn": "2026-12-23",
+  "answers": [
+    null,
+    {
+      "status": 409,
+      "seconds": 10
+    },
+    {
+      "status": 200,
+      "seconds": 0,
+      "orders": [1, 2]
+    }
+  ]
+}

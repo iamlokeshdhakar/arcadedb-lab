@@ -1,0 +1,18 @@
+id: what-the-log-holds
+title: "What five statements leave in the log"
+language: steps
+script: what-the-log-holds
+statement: |
+  INSERT INTO City SET name = 'Goa'
+  INSERT INTO City SET name = 'Pune'
+  UPDATE City SET name = 'Leh' WHERE name = 'Goa'
+  SELECT FROM City
+  DELETE FROM City WHERE name = 'Pune'
+  Read the log files. Stop the server and look again.
+expected: |
+  Entry 1: dictionary page 0, 5 bytes from 17
+  Entry 2: City_0 page 0, 65536 bytes from 0
+  Entry 3: City_0 page 0, 2 bytes from 8; City_0 page 0, 4 bytes from 14; City_0 page 0, 15 bytes from 8216
+  Entry 4: City_0 page 0, 3 bytes from 8213
+  Entry 5: City_0 page 0, 4 bytes from 14; City_0 page 0, 14 bytes from 8217
+  After a normal stop: 0 log files

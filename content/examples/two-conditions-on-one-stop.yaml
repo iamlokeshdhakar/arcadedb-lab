@@ -1,0 +1,10 @@
+id: two-conditions-on-one-stop
+title: "Two conditions on the same stop"
+language: sql
+after: two-conditions-apart
+database: Travel
+statement: |
+  SELECT title FROM Trip
+  WHERE stops CONTAINS (city = 'Goa' AND nights = 2);
+expected: |
+  []

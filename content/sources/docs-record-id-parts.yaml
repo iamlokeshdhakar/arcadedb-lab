@@ -1,0 +1,9 @@
+id: docs-record-id-parts
+kind: docs
+title: "Basic concepts, record id"
+verifies: "The two parts of a record id, and that it can be used again"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "54-68"
+contains: "The syntax for the RID is the pound symbol"

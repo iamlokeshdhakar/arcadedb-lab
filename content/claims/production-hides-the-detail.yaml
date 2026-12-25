@@ -1,0 +1,6 @@
+id: production-hides-the-detail
+statement: "In production mode, an error comes without `detail`, because that text can hold stored data. Only failures of the server itself are in its log."
+evidence:
+  - { level: tested, run: an-error-in-production, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-production-errors, checkedOn: 2026-12-23 }
+docsDisagree: false

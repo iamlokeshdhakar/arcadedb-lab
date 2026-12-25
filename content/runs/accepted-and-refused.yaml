@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: accepted-and-refused
+writtenBy: example-harness
+example: accepted-and-refused
+exampleHash: f7b714e713687ac14f4a66584e5c74afe2ee6a44d4e7d37dc8029b34123dee37
+scriptHash: da4d80d7b9a564eae7e18ab75171889c50839e6a72f4cecf280fdca244fcaa44
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:34:37.649Z
+endedAt: 2026-12-23T09:34:42.212Z
+result: pass
+output: |-
+  Unknown type: 202, the log names the error
+  Duplicate: 202, the log names the error

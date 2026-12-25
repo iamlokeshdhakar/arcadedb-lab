@@ -1,0 +1,10 @@
+id: a-file-of-the-server
+title: "Read a file of the server with a query"
+language: steps
+script: a-file-of-the-server
+statement: |
+  Send LOAD CSV with the address of a file on the server’s own computer.
+  Restart the server in production mode and send it again.
+expected: |
+  Development: 200 nobody should read this
+  Production: 403 Security error

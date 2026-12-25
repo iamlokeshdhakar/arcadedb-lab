@@ -1,0 +1,9 @@
+id: chart-resources
+kind: docs
+title: "Helm chart 26.12.1, resources"
+verifies: "That no memory limit is set"
+repository: ArcadeData/arcadedb-helm
+commit: 7c8161052678974dd6b50ceb5f4ac940da9fef0c
+path: charts/arcadedb/values.yaml
+lines: "360-363"
+contains: "resources: {}"

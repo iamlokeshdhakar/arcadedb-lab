@@ -1,0 +1,5 @@
+id: sql-plans-by-rules
+statement: "For a `SELECT`, the SQL planner chooses an index mostly by fixed rules. It keeps no statistics about your data."
+evidence:
+  - { level: source-verified, source: code-no-statistics, checkedOn: 2026-12-23 }
+docsDisagree: false

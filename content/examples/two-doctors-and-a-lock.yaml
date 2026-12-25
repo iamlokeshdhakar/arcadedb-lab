@@ -1,0 +1,12 @@
+id: two-doctors-and-a-lock
+title: "The same with a lock"
+language: steps
+script: two-doctors-and-a-lock
+statement: |
+  Each transaction starts with LOCK TYPE Doctor.
+  Then it counts, and leaves only if somebody else stays.
+  Asha and Ben try at the same time.
+expected: |
+  Asha counts 2 and leaves. Commit: 204
+  Ben counts 1 and stays. Commit: 204
+  On call now: 1

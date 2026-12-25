@@ -1,0 +1,6 @@
+id: an-explicit-null-and-a-default
+statement: "If you write `NULL` yourself in an insert, ArcadeDB stores `NULL` and not the default."
+evidence:
+  - { level: tested, run: null-meets-a-default, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-null-and-default, checkedOn: 2026-12-23 }
+docsDisagree: false

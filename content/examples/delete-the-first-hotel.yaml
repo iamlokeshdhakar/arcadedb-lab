@@ -1,0 +1,13 @@
+id: delete-the-first-hotel
+title: "Delete the first hotel"
+language: sql
+after: an-id-that-leads-nowhere
+database: Travel
+statement: |
+  DELETE FROM Hotel WHERE name = 'Taj';
+  SELECT @rid, name FROM Hotel;
+expected: |
+  [
+    { "@rid": "#1:1", "name": "Inn" },
+    { "@rid": "#1:2", "name": "Lodge" }
+  ]

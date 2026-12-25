@@ -1,0 +1,6 @@
+id: files-are-found-by-their-endings
+statement: "ArcadeDB has no list of the files of a database. It reads the folder and takes every file with an ending that it knows."
+evidence:
+  - { level: source-verified, source: code-scan-the-folder, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-file-extensions, checkedOn: 2026-12-23 }
+docsDisagree: false

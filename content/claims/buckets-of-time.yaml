@@ -1,0 +1,6 @@
+id: buckets-of-time
+statement: "`ts.timeBucket` puts samples into equal pieces of time, so that they can be grouped."
+evidence:
+  - { level: tested, run: the-average-of-each-hour, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-hours-of-one-city, checkedOn: 2026-12-23 }
+docsDisagree: false

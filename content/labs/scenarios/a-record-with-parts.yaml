@@ -1,0 +1,38 @@
+id: a-record-with-parts
+lab: arcadedb-playground
+order: 4
+group: Data models
+title: "Document: a trip in one record"
+goal: A trip has a traveller and stops. Do you need three types for that, or is one record enough?
+seed:
+  - statement: CREATE DOCUMENT TYPE Trip
+steps:
+  - title: Store a trip
+    text: The traveller is a record inside the record. The stops are a list with two of them.
+    statement: |-
+      INSERT INTO Trip CONTENT {
+        "title": "Two cities",
+        "traveller": { "name": "Asha", "home": "Mumbai" },
+        "stops": [ { "city": "Pune", "nights": 2 }, { "city": "Goa", "nights": 3 } ]
+      }
+    note: One row, so all of it is one record with one RID. The traveller and the stops have none of their own.
+    expect: { rows: 1, contains: [Asha, Pune] }
+  - title: Reach into it
+    text: You want only the home of the traveller and the cities of the stops. A dot leads from a record to its parts.
+    statement: SELECT title, traveller.home AS home, stops.city AS cities FROM Trip
+    note: "`traveller.home` gives Mumbai. On the list, the dot takes the city of each stop: Pune and Goa."
+    expect: { rows: 1, contains: ['"home":"Mumbai"', '["Pune","Goa"]'] }
+  - title: Change one part
+    text: Asha moves to Delhi. The script changes the home and reads the traveller again.
+    language: sqlscript
+    statement: |-
+      UPDATE Trip SET traveller.home = 'Delhi';
+      SELECT traveller FROM Trip;
+    predict:
+      question: What does the traveller hold then?
+      options: ["Name and home", "Only the new home"]
+      answer: "Name and home"
+    note: Only the home has changed. Keep things inside a record when they belong to it alone.
+    expect: { rows: 1, contains: [Delhi] }
+lessons: [links-and-embedded-documents]
+basis: [Phase 2 runs]

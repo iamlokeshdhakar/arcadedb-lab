@@ -1,0 +1,42 @@
+id: create-vertices-and-edges
+title: "Create vertices and edges"
+audience: beginner
+status: published
+prerequisites: [vertex-and-edge-types, create-and-read-records]
+outcomes:
+  - "Build a small graph with SQL"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: [GR-1]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [an-edge-to-nobody-is-no-error, if-not-exists-creates-an-edge-once, one-statement-can-create-many-edges]
+examples: [two-people, connect-two-people, an-edge-to-nobody, an-edge-only-if-missing, many-edges-at-once]
+question: "How do you build a small graph with SQL?"
+limits:
+  - "Each of these small queries has to find its vertex. An index on the name makes that fast."
+  - "For millions of edges, see [Write speed, batches and bulk loading](/learn/performance/write-speed-batches-and-bulk-loading)."
+furtherReading: []
+selfCheck:
+  - question: "CREATE EDGE answers with an empty list. What happened?"
+    options:
+      - text: "The edge was created, but it has no properties"
+        explanation: "You would see the new edge in the answer, with its two ends."
+      - text: "One of the two ends wasn’t found"
+        correct: true
+        explanation: "Nothing was created, and there is no error."
+      - text: "ArcadeDB needs a COMMIT to store the edge"
+        explanation: "The edges in this lesson were stored without one. Here, nothing was created at all."
+  - question: "FROM finds 3 people and TO finds 4 cities. How many edges do you get?"
+    options:
+      - text: "3"
+        explanation: "That would be one city for each person. But everybody is connected with every city."
+      - text: "7"
+        explanation: "Each person is connected with each city, so you multiply."
+      - text: "12"
+        correct: true
+        explanation: "3 times 4: everybody with every city."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

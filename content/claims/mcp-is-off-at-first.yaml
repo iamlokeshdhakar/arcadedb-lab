@@ -1,0 +1,6 @@
+id: mcp-is-off-at-first
+statement: "The MCP server is part of ArcadeDB and switched off. When you switch it on, only reading is allowed, and only for `root`."
+evidence:
+  - { level: tested, run: switch-mcp-on, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-mcp-config, checkedOn: 2026-12-23 }
+docsDisagree: false

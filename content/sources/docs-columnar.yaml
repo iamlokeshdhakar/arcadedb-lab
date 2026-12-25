@@ -1,0 +1,9 @@
+id: docs-columnar
+kind: docs
+title: "Real-time aggregated facets, the COLUMNAR index"
+verifies: "What a columnar index is for, and what not"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/raf.adoc
+lines: "29"
+contains: "A `COLUMNAR` index is a *facet source*, not a lookup structure"

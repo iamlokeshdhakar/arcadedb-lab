@@ -1,0 +1,9 @@
+id: docs-error-ends-the-session
+kind: docs
+title: "HTTP API, commit"
+verifies: "That a failed command rolls the whole transaction back and the commit is refused"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "2352-2356"
+contains: "A command that fails inside a session rolls the session's transaction back."

@@ -1,0 +1,10 @@
+id: no-join-in-sql
+title: A JOIN is not understood
+language: sql
+after: who-was-in-the-same-city
+database: Travel
+statement: |
+  SELECT t.name FROM Traveller t JOIN City c ON t.city = c.name;
+outcome: error
+expected: |
+  SQL syntax error at line 1, column …: mismatched input 'JOIN' expecting …

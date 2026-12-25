@@ -1,0 +1,9 @@
+id: docs-running-queries
+kind: docs
+title: "HTTP API, running statements"
+verifies: "How to see and stop what runs now"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1164"
+contains: "*Terminate.* `terminate query <id>` stops a statement"

@@ -1,0 +1,9 @@
+id: code-sql-chain
+kind: source-code
+title: "SelectExecutionPlan.java, chain"
+verifies: "That each step knows the one before it"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlan.java
+lines: "72"
+contains: "public void chain(final ExecutionStepInternal nextStep) {"

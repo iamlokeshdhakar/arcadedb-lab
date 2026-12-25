@@ -1,0 +1,337 @@
+{
+  "scenario": "from-an-id-to-its-place",
+  "hash": "1c3e8b1f2aca30b5f52259b254c7bc1642304ab63270d141825c1e786e07e3a7",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:1",
+          "title": "Bread",
+          "body": "The dark one"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "Note_0.1.65536.v0.bucket",
+              "bytes": 65536,
+              "id": 1,
+              "pages": 1,
+              "what": "Records"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 414,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "schema.prev.json",
+              "bytes": 307,
+              "id": null,
+              "pages": null,
+              "what": "The schema before the last change"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 131670,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        },
+        "page": {
+          "file": 1,
+          "pages": 1,
+          "page": {
+            "page": 0,
+            "pageBytes": 65536,
+            "unused": 57250,
+            "slots": [
+              {
+                "slot": 0,
+                "rid": "#1:0",
+                "state": "record",
+                "bytes": 30,
+                "holds": [
+                  ["title", "Milk"],
+                  ["body", "Two bottles"]
+                ]
+              },
+              {
+                "slot": 1,
+                "rid": "#1:1",
+                "state": "record",
+                "bytes": 32,
+                "holds": [
+                  ["title", "Bread"],
+                  ["body", "The dark one"]
+                ]
+              },
+              {
+                "slot": 2,
+                "rid": "#1:2",
+                "state": "record",
+                "bytes": 22,
+                "holds": [
+                  ["title", "Eggs"],
+                  ["body", "Ten"]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "Note_0.1.65536.v0.bucket",
+              "bytes": 65536,
+              "id": 1,
+              "pages": 1,
+              "what": "Records"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 414,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "schema.prev.json",
+              "bytes": 307,
+              "id": null,
+              "pages": null,
+              "what": "The schema before the last change"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 131827,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        },
+        "page": {
+          "file": 1,
+          "pages": 1,
+          "page": {
+            "page": 0,
+            "pageBytes": 65536,
+            "unused": 57235,
+            "slots": [
+              {
+                "slot": 0,
+                "rid": "#1:0",
+                "state": "record",
+                "bytes": 30,
+                "holds": [
+                  ["title", "Milk"],
+                  ["body", "Two bottles"]
+                ]
+              },
+              {
+                "slot": 1,
+                "rid": "#1:1",
+                "state": "record",
+                "bytes": 47,
+                "holds": [
+                  ["title", "Bread"],
+                  ["body", "The dark one with the seeds"]
+                ]
+              },
+              {
+                "slot": 2,
+                "rid": "#1:2",
+                "state": "record",
+                "bytes": 22,
+                "holds": [
+                  ["title", "Eggs"],
+                  ["body", "Ten"]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "count": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "Note_0.1.65536.v0.bucket",
+              "bytes": 65536,
+              "id": 1,
+              "pages": 1,
+              "what": "Records"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 414,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "schema.prev.json",
+              "bytes": 307,
+              "id": null,
+              "pages": null,
+              "what": "The schema before the last change"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 189223,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        },
+        "page": {
+          "file": 1,
+          "pages": 1,
+          "page": {
+            "page": 0,
+            "pageBytes": 65536,
+            "unused": 57282,
+            "slots": [
+              {
+                "slot": 0,
+                "rid": "#1:0",
+                "state": "record",
+                "bytes": 30,
+                "holds": [
+                  ["title", "Milk"],
+                  ["body", "Two bottles"]
+                ]
+              },
+              {
+                "slot": 1,
+                "rid": "#1:1",
+                "state": "free",
+                "bytes": 0,
+                "holds": null
+              },
+              {
+                "slot": 2,
+                "rid": "#1:2",
+                "state": "record",
+                "bytes": 22,
+                "holds": [
+                  ["title", "Eggs"],
+                  ["body", "Ten"]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "graph": null
+}

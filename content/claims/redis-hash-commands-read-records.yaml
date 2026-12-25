@@ -1,0 +1,6 @@
+id: redis-hash-commands-read-records
+statement: "The Redis command `HGET` reads a stored record by its indexed key."
+evidence:
+  - { level: tested, run: a-cart-with-redis, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-redis-hget, checkedOn: 2026-12-23 }
+docsDisagree: false

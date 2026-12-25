@@ -1,0 +1,10 @@
+id: only-http-is-open
+title: Which ports a fresh server opens
+language: steps
+script: only-http-is-open
+statement: |
+  Start a server with its default plugins and try the ports 2480, 5432, 7687, 6379 and 27017.
+  Start it again with the PostgreSQL plugin and try them once more.
+expected: |
+  Default: 2480
+  With the PostgreSQL plugin: 2480, 5432

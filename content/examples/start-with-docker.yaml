@@ -1,0 +1,10 @@
+id: start-with-docker
+title: The same with Docker
+language: bash
+needs: nothing
+statement: |
+  printf 'New root password: '; read -rs ARCADEDB_PASSWORD; echo
+  docker run --rm --name arcadedb -p 127.0.0.1:2480:2480 \
+    --env ARCADEDB_SETTINGS="-Darcadedb.server.rootPassword=$ARCADEDB_PASSWORD" \
+    arcadedata/arcadedb:{{version}}
+notRun: The machine that records the runs could not reach Docker Hub. The command follows the official docs.

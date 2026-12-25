@@ -1,0 +1,9 @@
+id: code-list-of-types
+kind: source-code
+title: "Studio, opening the Database tab"
+verifies: "That opening the tab does not read the types again"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: studio/src/main/resources/static/js/studio-main.js
+lines: "62-63"
+contains: 'activeTab == "tab-database-sel"'

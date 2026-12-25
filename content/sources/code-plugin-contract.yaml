@@ -1,0 +1,9 @@
+id: code-plugin-contract
+kind: source-code
+title: "ServerPlugin.java"
+verifies: "What a plugin of the server is: something that starts, stops and can add addresses"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/ServerPlugin.java
+lines: "30-55"
+contains: "void startService()"

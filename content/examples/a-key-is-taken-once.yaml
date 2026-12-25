@@ -1,0 +1,10 @@
+id: a-key-is-taken-once
+title: "Use the same key again"
+language: sql
+after: a-cart-by-its-key
+database: Travel
+statement: |
+  INSERT INTO Cart SET id = 'asha', items = ['map'];
+outcome: error
+expected: |
+  Duplicated key [asha] found on index 'Cart[id]' already assigned to record #1:0

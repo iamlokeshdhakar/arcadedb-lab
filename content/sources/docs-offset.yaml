@@ -1,0 +1,9 @@
+id: docs-offset
+kind: docs
+title: "SQL, select, OFFSET"
+verifies: "That OFFSET is another word for SKIP"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-select.adoc
+lines: "91"
+contains: "* *`OFFSET`* is an alias of `SKIP`"

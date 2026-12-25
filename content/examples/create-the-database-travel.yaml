@@ -1,0 +1,9 @@
+id: create-the-database-travel
+title: Create the database
+language: bash
+after: set-the-password
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server \
+    -d '{ "command": "create database Travel" }'
+expected: |
+  {"result":"ok"}

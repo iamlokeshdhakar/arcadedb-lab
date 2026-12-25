@@ -1,0 +1,57 @@
+## A 503 is an invitation.
+
+`503` with `ConcurrentModificationException` means: somebody else was faster, nothing of yours was stored, please try again. That is normal in a busy system. Your program just has to do it right.
+
+## A single statement: mostly done for you.
+
+<Claim id="a-single-command-is-tried-three-times" />
+
+That is enough on most days. Here is a bad day, with 16 clients on one record:
+
+<Example id="many-clients-one-counter" />
+
+Some gave up. But nothing was lost without a word:
+
+<Claim id="no-answer-200-is-lost" />
+
+You can ask for more tries: `"retries": 10` in the body of the request, or `COMMIT RETRY 10` in a script.
+
+## Several requests: your turn.
+
+If your transaction spans several requests, nobody can repeat it for you. The server doesn’t know why you wrote what you wrote.
+
+<Example id="a-retry-in-the-client" />
+
+Look at where it starts again: at the beginning. The number is read once more, because the old one is out of date.
+
+<Claim id="start-the-whole-transaction-again" />
+
+A good loop has four parts:
+
+1. Begin a new transaction with `REPEATABLE_READ` and read everything again. With the default level, there may be no `503` at all, and you would overwrite the other change.
+2. Do the work and commit.
+3. On `503`, wait a short, random time. Random, so that the clients don’t all come back at once.
+4. After some tries, give up and tell somebody.
+
+## In Java.
+
+`db.transaction(…)` is such a loop:
+
+<Example id="java-tries-three-times" />
+
+<Claim id="java-tries-three-times" />
+
+So the code in it can run more than once. Don’t send a mail in there.
+
+## Not every error deserves another try.
+
+| What you got           | Try again?                                                      |
+| ---------------------- | --------------------------------------------------------------- |
+| `503`                  | Yes                                                             |
+| `409`, a duplicate key | Only if the next attempt would do something else                |
+| `400`                  | No. The statement is wrong and stays wrong                      |
+| No answer at all       | Only if nothing can be stored twice. The commit may have worked |
+
+The last row is the hard one. Give each order or payment a number of its own with a `UNIQUE` index, and then you can send it again. If the first attempt was stored, the second one gets a `409`, and nothing is there twice. Without such a number, look into the data first.
+
+<Insight>Never repeat only the last statement. Repeat the whole transaction, from the first read.</Insight>

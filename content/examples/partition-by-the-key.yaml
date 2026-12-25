@@ -1,0 +1,23 @@
+id: partition-by-the-key
+title: "Partition by the key"
+language: sql
+after: partition-needs-a-unique-index
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Ticket BUCKETS 4;
+  CREATE PROPERTY Ticket.code STRING;
+  CREATE INDEX ON Ticket (code) UNIQUE;
+  ALTER TYPE Ticket BUCKETSELECTIONSTRATEGY `partitioned('code')`;
+  INSERT INTO Ticket SET code = 'A1';
+  INSERT INTO Ticket SET code = 'B1';
+  INSERT INTO Ticket SET code = 'C1';
+  INSERT INTO Ticket SET code = 'D1';
+statement: |
+  SELECT @rid, code FROM Ticket ORDER BY code;
+expected: |
+  [
+    { "@rid": "#5:0", "code": "A1" },
+    { "@rid": "#8:0", "code": "B1" },
+    { "@rid": "#7:0", "code": "C1" },
+    { "@rid": "#6:0", "code": "D1" }
+  ]

@@ -1,0 +1,6 @@
+id: a-value-is-converted-to-the-declared-type
+statement: "A value is converted to the declared type when that is possible: the text `12` becomes the number 12."
+evidence:
+  - { level: tested, run: properties-with-a-type, checkedOn: 2026-12-23 }
+  - { level: tested, run: text-became-a-number, checkedOn: 2026-12-23 }
+docsDisagree: false

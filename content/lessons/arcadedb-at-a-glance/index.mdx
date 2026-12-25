@@ -1,0 +1,66 @@
+## One database for the whole app.
+
+The travel app of the last lesson had documents, a graph and values with a key. ArcadeDB is an open source database that keeps all of them in one engine. It knows six models:
+
+<Claim id="models-languages-and-license" />
+
+You know the first three. The other three answer special questions:
+
+| Model       | It answers questions such as…                    |
+| ----------- | ------------------------------------------------ |
+| Document    | “Show me this trip with all of its stops.”       |
+| Graph       | “Who was in the same city as Asha?”              |
+| Key-value   | “What is stored under this key?”                 |
+| Full-text   | “Which reviews mention a quiet beach?”           |
+| Vector      | “Which photos look like this one?”               |
+| Time series | “How warm was it here, hour by hour, last week?” |
+
+This level works with documents and touches on graphs. The next one takes the models one by one.
+
+## Several languages, the same records.
+
+You can ask ArcadeDB in SQL, Cypher, Gremlin and GraphQL, and in the query languages of MongoDB and Redis. They work on the same records. Here a city is written with SQL:
+
+<Example id="written-in-sql" />
+
+And here the same city is read with Cypher, a language made for graphs:
+
+<Example id="read-in-cypher" />
+
+<Claim id="one-record-two-languages" />
+
+These lessons start with SQL. Later, Cypher is handy for paths through a graph. The others help most if you already know them.
+
+If you know SQL from elsewhere, be careful: ArcadeDB’s form has no `JOIN`.
+
+## Two ways to run it.
+
+<Claim id="inside-a-program-or-as-a-server" />
+
+<Diagram
+  title="Inside a program, or as a server"
+  kind="simplified"
+  description="Embedded: your own program contains the engine, and the engine opens the files. Server: any program sends requests to the server, the server contains the engine, and the engine opens the files."
+>
+  <Layers
+    arrows={false}
+    rows={[
+      { label: "Embedded", boxes: ["Your program", { text: "Engine", tone: "strong" }, "Files"] },
+      { label: "Server", boxes: ["Any program", "Server", { text: "Engine", tone: "strong" }, "Files"] },
+    ]}
+  />
+</Diagram>
+
+**Embedded** means that the engine is a library inside your own program. But only one program at a time can open the files for writing. **Server** means that ArcadeDB runs by itself, and programs in any language talk to it over the network.
+
+If one Java or Python program is the only user of the data, embedded is enough. If several need it, take the server. This level uses the server, and the engine is the same in both.
+
+## What a new server opens.
+
+A server can also talk to the tools of some other databases. These ways in are closed until you ask for them:
+
+<Claim id="only-http-is-open-by-default" />
+
+Port 2480 is enough for a start. It serves the HTTP interface for programs and **Studio**, a page for your browser.
+
+<Insight>One engine, one set of files, and several ways to reach them.</Insight>

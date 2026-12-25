@@ -1,0 +1,9 @@
+id: docs-server-stop
+kind: docs
+title: "HTTP API, shutdown"
+verifies: "The command that stops a server"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "945-959"
+contains: "====== Shutdown server"

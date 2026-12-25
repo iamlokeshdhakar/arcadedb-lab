@@ -1,0 +1,5 @@
+id: decimal-is-exact
+statement: "`DECIMAL` adds 0.1 and 0.2 to exactly 0.3. `DOUBLE` doesn’t."
+evidence:
+  - { level: tested, run: a-tenth-and-two-tenths, checkedOn: 2026-12-23 }
+docsDisagree: false

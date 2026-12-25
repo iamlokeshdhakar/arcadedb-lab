@@ -1,0 +1,10 @@
+id: declare-it-later-new
+title: "Declare a property after the fact"
+language: sql
+after: mandatory-catches-the-typo
+database: Travel
+statement: |
+  CREATE PROPERTY Trip.weather INTEGER;
+outcome: error
+expected: |
+  Cannot create property 'Trip.weather': record #2:0 violates it, …

@@ -1,0 +1,5 @@
+id: a-unique-index-allows-one-edge-for-a-pair
+statement: "With a unique index on `@out` and `@in`, there can be only one edge of this type from one vertex to another."
+evidence:
+  - { level: tested, run: only-one-edge-for-a-pair, checkedOn: 2026-12-23 }
+docsDisagree: false

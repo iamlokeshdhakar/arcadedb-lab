@@ -1,0 +1,6 @@
+id: commit-can-retry
+statement: "With `COMMIT RETRY 3`, the block runs up to three times in all if someone else changed the same records."
+evidence:
+  - { level: source-verified, source: code-retry-attempts, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-script-parts, checkedOn: 2026-12-23 }
+docsDisagree: false

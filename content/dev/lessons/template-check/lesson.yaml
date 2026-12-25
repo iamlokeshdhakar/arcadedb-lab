@@ -1,0 +1,44 @@
+# A fixture for the lesson template. It is never part of a production build.
+id: template-check
+title: Template check
+audience: intermediate
+status: draft
+prerequisites: [databases-types-and-records, buckets]
+outcomes:
+  - Confirm that every part of the lesson template renders
+  - Confirm that the version selector changes notes and labels
+labs:
+  - { lab: storage-explorer }
+basis:
+  findings: [ST-2, ST-4, IX-1, TX-8]
+  needsResearch: false
+  generalTheory: false
+question: Does every part of a lesson render as planned?
+claims:
+  - rid-is-bucket-and-position
+  - deleted-slots-are-reused
+  - index-types
+  - standalone-begin-is-refused
+examples: [create-and-read-a-record]
+limits:
+  - This page is a fixture. It is not a lesson and its order teaches nothing.
+  - No example on this page has been run against ArcadeDB.
+selfCheck:
+  - question: A bucket page holds 2,048 slots. Which page holds position 5,000?
+    options:
+      - text: Page 1
+        explanation: Page 1 holds positions 2,048 to 4,095.
+      - text: Page 2
+        correct: true
+        explanation: 5,000 divided by 2,048 is 2, with 904 left over. The record is in slot 904 of page 2.
+      - text: Page 5
+        explanation: The position is not a byte offset and not a page number.
+  - question: Can an old record id name a different record later?
+    options:
+      - text: Yes, by default
+        correct: true
+        explanation: Freed slots are reused by default on both versions.
+      - text: No, never
+        explanation: The docs say so in one place, but the default setting reuses slots.
+revision: 1
+lastVerified: null

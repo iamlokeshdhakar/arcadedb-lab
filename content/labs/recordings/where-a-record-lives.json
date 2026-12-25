@@ -1,0 +1,443 @@
+{
+  "scenario": "where-a-record-lives",
+  "hash": "9e5576deea5f75b5141588faabe57d6d15ea3379347e6f416c613680e45471d3",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 307,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 65596,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "operation": "create document type",
+          "typeName": "Note",
+          "created": true
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "Note_0.1.65536.v0.bucket",
+              "bytes": 0,
+              "id": 1,
+              "pages": 0,
+              "what": "Records"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 414,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "schema.prev.json",
+              "bytes": 307,
+              "id": null,
+              "pages": null,
+              "what": "The schema before the last change"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 65661,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:0",
+          "@type": "Note",
+          "@cat": "d",
+          "title": "Milk",
+          "body": "Two bottles"
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "Note_0.1.65536.v0.bucket",
+              "bytes": 65536,
+              "id": 1,
+              "pages": 1,
+              "what": "Records"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 414,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "schema.prev.json",
+              "bytes": 307,
+              "id": null,
+              "pages": null,
+              "what": "The schema before the last change"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 131388,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        },
+        "page": {
+          "file": 1,
+          "pages": 1,
+          "page": {
+            "page": 0,
+            "pageBytes": 65536,
+            "unused": 57304,
+            "slots": [
+              {
+                "slot": 0,
+                "rid": "#1:0",
+                "state": "record",
+                "bytes": 30,
+                "holds": [
+                  ["title", "Milk"],
+                  ["body", "Two bottles"]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "operation": "create index",
+          "name": "Note[title]",
+          "type": "LSM_TREE",
+          "created": true,
+          "totalIndexed": 1
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "Note_0.1.65536.v0.bucket",
+              "bytes": 65536,
+              "id": 1,
+              "pages": 1,
+              "what": "Records"
+            },
+            {
+              "name": "Note_0_386101008762.2.262144.v1.numtidx",
+              "bytes": 262144,
+              "id": 2,
+              "pages": 1,
+              "what": "Index: the pages that take new keys"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 591,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "schema.prev.json",
+              "bytes": 414,
+              "id": null,
+              "pages": null,
+              "what": "The schema before the last change"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 393592,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        },
+        "page": {
+          "file": 1,
+          "pages": 1,
+          "page": {
+            "page": 0,
+            "pageBytes": 65536,
+            "unused": 57304,
+            "slots": [
+              {
+                "slot": 0,
+                "rid": "#1:0",
+                "state": "record",
+                "bytes": 30,
+                "holds": [
+                  ["title", "Milk"],
+                  ["body", "Two bottles"]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "operation": "create vertex type",
+          "typeName": "Person",
+          "created": true
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "files": {
+          "stopped": false,
+          "files": [
+            {
+              "name": "dictionary.0.65536.v2.dict",
+              "bytes": 65536,
+              "id": 0,
+              "pages": 1,
+              "what": "Names of types and properties, each stored once"
+            },
+            {
+              "name": "Note_0.1.65536.v0.bucket",
+              "bytes": 65536,
+              "id": 1,
+              "pages": 1,
+              "what": "Records"
+            },
+            {
+              "name": "Note_0_386101008762.2.262144.v1.numtidx",
+              "bytes": 262144,
+              "id": 2,
+              "pages": 1,
+              "what": "Index: the pages that take new keys"
+            },
+            {
+              "name": "Person_0.3.65536.v0.bucket",
+              "bytes": 0,
+              "id": 3,
+              "pages": 0,
+              "what": "Records"
+            },
+            {
+              "name": "Person_0_out_edges.4.65536.v0.bucket",
+              "bytes": 0,
+              "id": 4,
+              "pages": 0,
+              "what": "Edge lists: outgoing edges"
+            },
+            {
+              "name": "Person_0_in_edges.5.65536.v0.bucket",
+              "bytes": 0,
+              "id": 5,
+              "pages": 0,
+              "what": "Edge lists: incoming edges"
+            },
+            {
+              "name": "configuration.json",
+              "bytes": 20,
+              "id": null,
+              "pages": null,
+              "what": "Settings of this database"
+            },
+            {
+              "name": "database.lck",
+              "bytes": 0,
+              "id": null,
+              "pages": null,
+              "what": "Says that the database is open. After a crash it starts the recovery"
+            },
+            {
+              "name": "schema.json",
+              "bytes": 703,
+              "id": null,
+              "pages": null,
+              "what": "Types, properties, buckets and indexes"
+            },
+            {
+              "name": "schema.prev.json",
+              "bytes": 591,
+              "id": null,
+              "pages": null,
+              "what": "The schema before the last change"
+            },
+            {
+              "name": "txlog_0.wal",
+              "bytes": 393592,
+              "id": null,
+              "pages": null,
+              "what": "Write-ahead log: changes, written before the pages"
+            }
+          ],
+          "recovery": []
+        },
+        "page": {
+          "file": 1,
+          "pages": 1,
+          "page": {
+            "page": 0,
+            "pageBytes": 65536,
+            "unused": 57304,
+            "slots": [
+              {
+                "slot": 0,
+                "rid": "#1:0",
+                "state": "record",
+                "bytes": 30,
+                "holds": [
+                  ["title", "Milk"],
+                  ["body", "Two bottles"]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "graph": null
+}

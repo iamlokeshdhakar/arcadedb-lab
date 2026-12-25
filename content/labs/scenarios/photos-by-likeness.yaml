@@ -1,0 +1,38 @@
+id: photos-by-likeness
+lab: arcadedb-playground
+order: 7
+group: Data models
+title: "Vectors: photos like this one"
+goal: You have a photo and want others like it. There is no word to search for, so how can a database find them?
+seed:
+  - statement: CREATE DOCUMENT TYPE Photo
+  - statement: CREATE PROPERTY Photo.features ARRAY_OF_FLOATS
+  - statement: "CREATE INDEX ON Photo (features) LSM_VECTOR METADATA { dimensions: 3, similarity: 'COSINE' }"
+  - statement: INSERT INTO Photo SET title = 'Sunset at the beach', features = [0.9, 0.1, 0.0]
+  - statement: INSERT INTO Photo SET title = 'Waves at noon', features = [0.8, 0.3, 0.1]
+  - statement: INSERT INTO Photo SET title = 'Snow on the pass', features = [0.0, 0.2, 0.9]
+  - statement: INSERT INTO Photo SET title = 'Mountain hut', features = [0.1, 0.4, 0.8]
+steps:
+  - title: Look at the vectors
+    text: Each photo is described by a list of numbers, a vector. Here they stand for sea, town and snow. They are made up. A real photo gets hundreds from a model.
+    statement: SELECT title, features FROM Photo
+    note: Both photos of the sea are high in the first number, both from the mountains in the third.
+    expect: { rows: 4, contains: [Sunset] }
+  - title: The two nearest
+    text: "Your photo has the numbers 0.85, 0.2 and 0.05: much sea, hardly any snow. Ask for the two nearest."
+    statement: |-
+      SELECT title, distance FROM (
+        SELECT expand(vector.neighbors('Photo[features]', [0.85, 0.2, 0.05], 2))
+      )
+    note: "Both are from the sea. `distance` says how far away each one is. The smaller it is, the more alike they are."
+    expect: { rows: 2, contains: [Sunset at the beach, Waves at noon] }
+  - title: Ask for snow
+    text: "Now the third number is the high one: much snow, no sea."
+    statement: |-
+      SELECT title, distance FROM (
+        SELECT expand(vector.neighbors('Photo[features]', [0.0, 0.1, 1.0], 2))
+      )
+    note: Snow on the pass is close. The hut is about ten times as far away, and still in the answer, because you asked for two. A vector search always finds something, so look at the distance.
+    expect: { rows: 2, contains: [Snow on the pass, Mountain hut] }
+lessons: [vector-search]
+basis: [IX-7, Phase 2 runs]

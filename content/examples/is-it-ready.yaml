@@ -1,0 +1,9 @@
+id: is-it-ready
+title: Ask the server if it is ready
+language: bash
+needs: nothing
+after: start-a-server
+statement: curl -si http://localhost:2480/api/v1/ready
+expected: |
+  HTTP/1.1 204 No Content
+  …

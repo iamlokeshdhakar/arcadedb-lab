@@ -1,0 +1,16 @@
+id: five-models-one-rollback
+title: Six inserts and one rollback
+language: steps
+script: five-models-one-rollback
+statement: |
+  Begin a transaction.
+  Insert a document, a vertex, a review, a photo, a place and a sample.
+  Count each of them, still inside the transaction.
+  Roll back and count again.
+expected: |
+  Document: 1 inside, 0 after the rollback
+  Vertex: 1 inside, 0 after the rollback
+  Full-text: 1 inside, 0 after the rollback
+  Vector: 1 inside, 0 after the rollback
+  Place: 1 inside, 0 after the rollback
+  Time series: 1 inside, 1 after the rollback

@@ -1,0 +1,9 @@
+id: code-server-needs-engine
+kind: source-code
+title: "server/pom.xml"
+verifies: "That the server is built on the engine"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/pom.xml
+lines: "57"
+contains: "<artifactId>arcadedb-engine</artifactId>"

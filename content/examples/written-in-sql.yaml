@@ -1,0 +1,10 @@
+id: written-in-sql
+title: Write a city with SQL
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE City;
+statement: |
+  CREATE VERTEX City SET name = 'Pune';
+expected: |
+  [{ "@rid": "#1:0", "@type": "City", "@cat": "v", "name": "Pune" }]

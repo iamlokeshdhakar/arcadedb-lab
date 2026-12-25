@@ -1,0 +1,9 @@
+id: code-wal-read
+kind: source-code
+title: "WALFile.java, getTransaction"
+verifies: "How an entry is read and checked"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/WALFile.java
+lines: "588"
+contains: "public WALTransaction getTransaction(long pos) {"

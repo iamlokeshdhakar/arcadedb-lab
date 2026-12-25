@@ -1,0 +1,89 @@
+{
+  "scenario": "a-morning-of-weather",
+  "hash": "dae0759ff694a96ae06e7ec3835acabb0f9f0aa09a29040418ff4f017753e960",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [
+        {
+          "ts": "2026-01-01 00:00:00",
+          "city": "Goa",
+          "celsius": 25
+        },
+        {
+          "ts": "2026-01-01 00:00:00",
+          "city": "Pune",
+          "celsius": 18
+        },
+        {
+          "ts": "2026-01-01 00:30:00",
+          "city": "Pune",
+          "celsius": 20
+        },
+        {
+          "ts": "2026-01-01 01:00:00",
+          "city": "Goa",
+          "celsius": 27
+        },
+        {
+          "ts": "2026-01-01 01:00:00",
+          "city": "Pune",
+          "celsius": 24
+        },
+        {
+          "ts": "2026-01-01 01:30:00",
+          "city": "Pune",
+          "celsius": 26
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "hour": "2026-01-01 00:00:00",
+          "city": "Goa",
+          "average": 25
+        },
+        {
+          "hour": "2026-01-01 00:00:00",
+          "city": "Pune",
+          "average": 19
+        },
+        {
+          "hour": "2026-01-01 01:00:00",
+          "city": "Goa",
+          "average": 27
+        },
+        {
+          "hour": "2026-01-01 01:00:00",
+          "city": "Pune",
+          "average": 25
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "city": "Pune",
+          "samples": 4
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    }
+  ],
+  "graph": null
+}

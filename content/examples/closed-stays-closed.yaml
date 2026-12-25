@@ -1,0 +1,12 @@
+id: closed-stays-closed
+title: "What a closed database answers"
+language: steps
+script: closed-stays-closed
+statement: |
+  Close the database Shop and send it a query.
+  Open it and ask again.
+  Close it once more, restart the server and ask again.
+expected: |
+  After close database: 503 Database is closed
+  After open database: 200
+  Closed, then the server restarted: 200

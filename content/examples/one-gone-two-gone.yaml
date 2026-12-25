@@ -1,0 +1,15 @@
+id: one-gone-two-gone
+title: "Switch off one node, then a second one"
+language: steps
+needs: nothing
+script: one-gone-two-gone
+statement: |
+  Start three nodes. Write a record through a follower and read it from every node.
+  Kill one node and try a write and a read. Kill a second node and try again.
+expected: |
+  Written to a follower, then read from each node: Lamp, Lamp, Lamp
+
+  Nodes that run   Write   Read
+  3 of 3             200    200
+  2 of 3             200    200
+  1 of 3             504    200

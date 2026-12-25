@@ -1,0 +1,27 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: an-empty-text-new
+writtenBy: example-harness
+example: an-empty-text-new
+exampleHash: dc1b9274ed8987b6f3f93bd83b795f26c507622550e7e097037bcff11acbb481
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:05:36.363Z
+endedAt: 2026-12-23T07:05:36.370Z
+result: pass
+output: >-
+  HTTP 400
+
+  Cannot convert type 'class java.lang.String' to 'INTEGER' found in property 'seats' -> Value '' of type
+  String cannot be converted to type INTEGER for property 'seats'

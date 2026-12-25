@@ -1,0 +1,14 @@
+id: a-pattern-with-a-condition
+title: "Pairs with a younger friend"
+language: sql
+after: a-longer-pattern
+database: Travel
+statement: |
+  MATCH {type: Person, as: a} -Knows-> {as: b, where: (age < 30)}
+  RETURN a.name AS person, b.name AS friend, b.age AS age ORDER BY person;
+expected: |
+  [
+    { "person": "Asha", "friend": "Ben", "age": 27 },
+    { "person": "Ben", "friend": "Dita", "age": 29 },
+    { "person": "Chen", "friend": "Dita", "age": 29 }
+  ]

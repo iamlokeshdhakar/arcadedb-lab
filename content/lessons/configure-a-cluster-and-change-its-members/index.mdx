@@ -1,0 +1,68 @@
+## Practice before a node breaks.
+
+Sooner or later, a node needs an update, or its computer dies. Practice that now, with a small cluster.
+
+You can start three nodes on one computer, each with its own ports and its own folder. For real protection they belong on three. You are in the ArcadeDB folder, and `ARCADEDB_PASSWORD` holds the password for `root`, as in <LessonLink id="start-stop-and-manage-databases-on-a-server" />.
+
+<Example id="start-three-nodes" />
+
+`start` starts one node, and `ready` waits until it may get work. An entry in the list `NODES` reads `name@address:port for the cluster:port for HTTP`.
+
+<Claim id="five-settings-make-a-cluster" />
+
+Now look at it, and write on one node and read on another:
+
+<Example id="look-at-the-cluster" />
+
+The lamp was sent to node 3, and node 1 has it too.
+
+## Update one node after the other.
+
+Here node 3 stops, a chair is stored without it, and node 3 comes back:
+
+<Example id="away-and-back" />
+
+<Claim id="a-node-catches-up" />
+
+<Claim id="verify-compares-the-copies" />
+
+That is how you update a cluster without a break, one node after the other:
+
+1. Stop a node with `kill`. If it leads, it hands over by itself.
+2. Do the work and start it again.
+3. Wait until `/api/v1/ready` answers `204`. With `readinessRequiresHA`, that means that it has caught up, or nearly.
+4. Only then take the next one. Two nodes away at once are too many for three.
+
+## Add, remove or replace a node.
+
+You need this when a computer is broken for good. Start the new node with an empty folder, then let it in:
+
+<Example id="add-a-fourth-node" />
+
+`until` repeats the command until the node answers.
+
+<Claim id="connect-cluster-lets-a-node-in" />
+
+When you take a node out, stop it too. It would still answer reads, with data that gets older and older.
+
+To **replace** a broken node, take the old one out with `DELETE`, then add the new one. A dead node that is still in the list counts as a missing vote.
+
+A change made this way lives in the cluster. Bring `serverList` up to date on every node as well, so that the next start uses the right list.
+
+## On real computers.
+
+- **The same version** on all nodes, and an odd number of them.
+- **The addresses of the computers** in place of `127.0.0.1`, and `httpIncomingHost` set to an address that the others can reach.
+- **The port for the cluster, 2434,** open for the other nodes and for nobody else.
+- **A secure connection.** <LessonLink id="tls-network-limits-and-risky-features" /> shows how to encrypt HTTP. For the port of the cluster, the settings begin with `arcadedb.ha.tls`.
+- **A disk that lasts,** for the databases and for the log of the cluster.
+
+<Claim id="nodes-talk-in-the-clear" />
+
+<Claim id="keep-the-log-of-a-node" />
+
+To stop the nodes on your computer: `kill $(cat cluster/node*/pid)`. Then you can delete the folder `cluster`.
+
+<Insight>
+  One node at a time, and wait until it is ready. That one rule covers updates, repairs and replacements.
+</Insight>

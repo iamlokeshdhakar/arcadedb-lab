@@ -1,0 +1,7 @@
+id: cypher-explain-only-describes
+statement: "`EXPLAIN` in Cypher only describes a command and doesn’t carry it out."
+evidence:
+  - { level: tested, run: explain-that-creates-an-index, checkedOn: 2026-12-23 }
+  - { level: tested, run: is-there-an-index-now, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-cypher-explain-ran, checkedOn: 2026-12-23 }
+docsDisagree: false

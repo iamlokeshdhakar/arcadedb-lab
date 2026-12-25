@@ -1,0 +1,704 @@
+[
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT FROM Person WHERE name='p7'",
+    "plan": {
+      "text": "+ FETCH FROM INDEX Person[name] ()\n  name = 'p7'\n+ EXTRACT VALUE FROM INDEX ENTRY ()\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE () \n  Person",
+      "steps": [
+        {
+          "text": "+ FETCH FROM INDEX Person[name] ()\nname = 'p7'",
+          "children": []
+        },
+        {
+          "text": "+ EXTRACT VALUE FROM INDEX ENTRY ()\nfiltering buckets [1]",
+          "children": []
+        },
+        {
+          "text": "+ FILTER ITEMS BY TYPE ()\nPerson",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT FROM Person WHERE name='p7'",
+    "plan": {
+      "text": "+ FETCH FROM INDEX Person[name] (1,129μs)\n  name = 'p7'\n+ EXTRACT VALUE FROM INDEX ENTRY (1,236μs)\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE (3μs) \n  Person",
+      "steps": [
+        {
+          "text": "+ FETCH FROM INDEX Person[name] (1,129μs)\nname = 'p7'",
+          "children": []
+        },
+        {
+          "text": "+ EXTRACT VALUE FROM INDEX ENTRY (1,236μs)\nfiltering buckets [1]",
+          "children": []
+        },
+        {
+          "text": "+ FILTER ITEMS BY TYPE (3μs)\nPerson",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT FROM Person WHERE nick='n7'",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person WITH FILTER ()\n  + SCAN WITH FILTER BUCKET 1 (Person_0) ()\n    nick = 'n7'",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person WITH FILTER ()",
+          "children": [
+            {
+              "text": "+ SCAN WITH FILTER BUCKET 1 (Person_0) ()\nnick = 'n7'",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT FROM Person WHERE nick='n7'",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person WITH FILTER (3,692μs)\n  + SCAN WITH FILTER BUCKET 1 (Person_0) (3,692μs)\n    nick = 'n7'",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person WITH FILTER (3,692μs)",
+          "children": [
+            {
+              "text": "+ SCAN WITH FILTER BUCKET 1 (Person_0) (3,692μs)\nnick = 'n7'",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT name FROM Person WHERE age>70 ORDER BY name LIMIT 3",
+    "plan": {
+      "text": "+ FETCH FROM INDEX Person[age] ()\n  age > 70\n+ EXTRACT VALUE FROM INDEX ENTRY ()\n  filtering buckets [1]\n  in physical order, or by a full scan of Person when the range holds a large share of it\n+ FILTER ITEMS BY TYPE () \n  Person\n+ CALCULATE PROJECTIONS ()\n  name\n+ ORDER BY name ASC ()\n  (buffer size: 3)\n+ LIMIT ( LIMIT 3)",
+      "steps": [
+        {
+          "text": "+ FETCH FROM INDEX Person[age] ()\nage > 70",
+          "children": []
+        },
+        {
+          "text": "+ EXTRACT VALUE FROM INDEX ENTRY ()\nfiltering buckets [1]\nin physical order, or by a full scan of Person when the range holds a large share of it",
+          "children": []
+        },
+        {
+          "text": "+ FILTER ITEMS BY TYPE ()\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS ()\nname",
+          "children": []
+        },
+        {
+          "text": "+ ORDER BY name ASC ()\n(buffer size: 3)",
+          "children": []
+        },
+        {
+          "text": "+ LIMIT ( LIMIT 3)",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT name FROM Person WHERE age>70 ORDER BY name LIMIT 3",
+    "plan": {
+      "text": "+ FETCH FROM INDEX Person[age] (17,644μs)\n  age > 70\n+ EXTRACT VALUE FROM INDEX ENTRY (26,682μs)\n  filtering buckets [1]\n  in physical order, or by a full scan of Person when the range holds a large share of it\n  served by physical order (57 entries matched)\n+ FILTER ITEMS BY TYPE (36μs) \n  Person\n+ CALCULATE PROJECTIONS (2,573μs)\n  name\n+ ORDER BY name ASC (286μs)\n  (buffer size: 3)\n+ LIMIT ( LIMIT 3)",
+      "steps": [
+        {
+          "text": "+ FETCH FROM INDEX Person[age] (17,644μs)\nage > 70",
+          "children": []
+        },
+        {
+          "text": "+ EXTRACT VALUE FROM INDEX ENTRY (26,682μs)\nfiltering buckets [1]\nin physical order, or by a full scan of Person when the range holds a large share of it\nserved by physical order (57 entries matched)",
+          "children": []
+        },
+        {
+          "text": "+ FILTER ITEMS BY TYPE (36μs)\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS (2,573μs)\nname",
+          "children": []
+        },
+        {
+          "text": "+ ORDER BY name ASC (286μs)\n(buffer size: 3)",
+          "children": []
+        },
+        {
+          "text": "+ LIMIT ( LIMIT 3)",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT count(*) FROM Person",
+    "plan": {
+      "text": "+ CALCULATE USERTYPE SIZE: Person ()",
+      "steps": [
+        {
+          "text": "+ CALCULATE USERTYPE SIZE: Person ()",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT count(*) FROM Person",
+    "plan": {
+      "text": "+ CALCULATE USERTYPE SIZE: Person (81μs)",
+      "steps": [
+        {
+          "text": "+ CALCULATE USERTYPE SIZE: Person (81μs)",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT age, count(*) AS n FROM Person GROUP BY age ORDER BY n DESC SKIP 2 LIMIT 2",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person ()\n  + FETCH FROM BUCKET 1 (Person_0) ASC = 0 RECORDS ()\n+ CALCULATE PROJECTIONS ()\n  age\n+ CALCULATE AGGREGATE PROJECTIONS ()\n      age, count(*) AS _$$$OALIAS$$$_0\n  GROUP BY age\n+ CALCULATE PROJECTIONS ()\n  age, _$$$OALIAS$$$_0 AS `n`\n+ ORDER BY n DESC ()\n  (buffer size: 4)\n+ SKIP ( SKIP 2)\n+ LIMIT ( LIMIT 2)",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person ()",
+          "children": [
+            {
+              "text": "+ FETCH FROM BUCKET 1 (Person_0) ASC = 0 RECORDS ()",
+              "children": []
+            }
+          ]
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS ()\nage",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE AGGREGATE PROJECTIONS ()\nage, count(*) AS _$$$OALIAS$$$_0\nGROUP BY age",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS ()\nage, _$$$OALIAS$$$_0 AS `n`",
+          "children": []
+        },
+        {
+          "text": "+ ORDER BY n DESC ()\n(buffer size: 4)",
+          "children": []
+        },
+        {
+          "text": "+ SKIP ( SKIP 2)",
+          "children": []
+        },
+        {
+          "text": "+ LIMIT ( LIMIT 2)",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT age, count(*) AS n FROM Person GROUP BY age ORDER BY n DESC SKIP 2 LIMIT 2",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person (443μs)\n  + FETCH FROM BUCKET 1 (Person_0) ASC = 300 RECORDS (443μs)\n+ CALCULATE PROJECTIONS ()\n  age\n+ CALCULATE AGGREGATE PROJECTIONS (1,401μs)\n      age, count(*) AS _$$$OALIAS$$$_0\n  GROUP BY age\n+ CALCULATE PROJECTIONS (104μs)\n  age, _$$$OALIAS$$$_0 AS `n`\n+ ORDER BY n DESC (115μs)\n  (buffer size: 4)\n+ SKIP ( SKIP 2)\n+ LIMIT ( LIMIT 2)",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person (443μs)",
+          "children": [
+            {
+              "text": "+ FETCH FROM BUCKET 1 (Person_0) ASC = 300 RECORDS (443μs)",
+              "children": []
+            }
+          ]
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS ()\nage",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE AGGREGATE PROJECTIONS (1,401μs)\nage, count(*) AS _$$$OALIAS$$$_0\nGROUP BY age",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS (104μs)\nage, _$$$OALIAS$$$_0 AS `n`",
+          "children": []
+        },
+        {
+          "text": "+ ORDER BY n DESC (115μs)\n(buffer size: 4)",
+          "children": []
+        },
+        {
+          "text": "+ SKIP ( SKIP 2)",
+          "children": []
+        },
+        {
+          "text": "+ LIMIT ( LIMIT 2)",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT FROM Person WHERE name='p7' OR nick='n8'",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person WITH FILTER ()\n  + SCAN WITH FILTER BUCKET 1 (Person_0) ()\n    name = 'p7' OR nick = 'n8'",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person WITH FILTER ()",
+          "children": [
+            {
+              "text": "+ SCAN WITH FILTER BUCKET 1 (Person_0) ()\nname = 'p7' OR nick = 'n8'",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT FROM Person WHERE name='p7' OR nick='n8'",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person WITH FILTER (1,393μs)\n  + SCAN WITH FILTER BUCKET 1 (Person_0) (1,393μs)\n    name = 'p7' OR nick = 'n8'",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person WITH FILTER (1,393μs)",
+          "children": [
+            {
+              "text": "+ SCAN WITH FILTER BUCKET 1 (Person_0) (1,393μs)\nname = 'p7' OR nick = 'n8'",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT expand(out('Lives')) FROM Person WHERE name='p7'",
+    "plan": {
+      "text": "+ FETCH FROM INDEX Person[name] ()\n  name = 'p7'\n+ EXTRACT VALUE FROM INDEX ENTRY ()\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE () \n  Person\n+ CALCULATE PROJECTIONS ()\n  out('Lives')\n+ EXPAND ()",
+      "steps": [
+        {
+          "text": "+ FETCH FROM INDEX Person[name] ()\nname = 'p7'",
+          "children": []
+        },
+        {
+          "text": "+ EXTRACT VALUE FROM INDEX ENTRY ()\nfiltering buckets [1]",
+          "children": []
+        },
+        {
+          "text": "+ FILTER ITEMS BY TYPE ()\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS ()\nout('Lives')",
+          "children": []
+        },
+        {
+          "text": "+ EXPAND ()",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT expand(out('Lives')) FROM Person WHERE name='p7'",
+    "plan": {
+      "text": "+ FETCH FROM INDEX Person[name] (411μs)\n  name = 'p7'\n+ EXTRACT VALUE FROM INDEX ENTRY (510μs)\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE (3μs) \n  Person\n+ CALCULATE PROJECTIONS (6,216μs)\n  out('Lives')\n+ EXPAND (943μs)",
+      "steps": [
+        {
+          "text": "+ FETCH FROM INDEX Person[name] (411μs)\nname = 'p7'",
+          "children": []
+        },
+        {
+          "text": "+ EXTRACT VALUE FROM INDEX ENTRY (510μs)\nfiltering buckets [1]",
+          "children": []
+        },
+        {
+          "text": "+ FILTER ITEMS BY TYPE (3μs)\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS (6,216μs)\nout('Lives')",
+          "children": []
+        },
+        {
+          "text": "+ EXPAND (943μs)",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT DISTINCT age FROM Person",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person ()\n  + FETCH FROM BUCKET 1 (Person_0) ASC = 0 RECORDS ()\n+ CALCULATE PROJECTIONS ()\n  age\n+ DISTINCT ()",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person ()",
+          "children": [
+            {
+              "text": "+ FETCH FROM BUCKET 1 (Person_0) ASC = 0 RECORDS ()",
+              "children": []
+            }
+          ]
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS ()\nage",
+          "children": []
+        },
+        {
+          "text": "+ DISTINCT ()",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT DISTINCT age FROM Person",
+    "plan": {
+      "text": "+ FETCH FROM TYPE Person (393μs)\n  + FETCH FROM BUCKET 1 (Person_0) ASC = 300 RECORDS (393μs)\n+ CALCULATE PROJECTIONS (403μs)\n  age\n+ DISTINCT (6,280μs)",
+      "steps": [
+        {
+          "text": "+ FETCH FROM TYPE Person (393μs)",
+          "children": [
+            {
+              "text": "+ FETCH FROM BUCKET 1 (Person_0) ASC = 300 RECORDS (393μs)",
+              "children": []
+            }
+          ]
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS (403μs)\nage",
+          "children": []
+        },
+        {
+          "text": "+ DISTINCT (6,280μs)",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "MATCH {type: Person, as: a, where: (name='p1')}.out('Knows'){as: b} RETURN b.name",
+    "plan": {
+      "text": "+ PREFETCH a\n  + FETCH FROM INDEX Person[name] ()\n    name = 'p1'\n  + EXTRACT VALUE FROM INDEX ENTRY ()\n    filtering buckets [1]\n  + FILTER ITEMS BY TYPE () \n    Person\n+ SET \n   a\n  AS\n  + FETCH FROM INDEX Person[name] ()\n    name = 'p1'\n  + EXTRACT VALUE FROM INDEX ENTRY ()\n    filtering buckets [1]\n  + FILTER ITEMS BY TYPE () \n    Person\n+ MATCH      ---->\n  {a}.out('Knows'){b}\n+ BIND $matched ()\n+ CALCULATE PROJECTIONS ()\n  b.name",
+      "steps": [
+        {
+          "text": "+ PREFETCH a\n+ FETCH FROM INDEX Person[name] ()\nname = 'p1'\n+ EXTRACT VALUE FROM INDEX ENTRY ()\nfiltering buckets [1]\n+ FILTER ITEMS BY TYPE ()\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ SET\na\nAS\n+ FETCH FROM INDEX Person[name] ()\nname = 'p1'\n+ EXTRACT VALUE FROM INDEX ENTRY ()\nfiltering buckets [1]\n+ FILTER ITEMS BY TYPE ()\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ MATCH      ---->\n{a}.out('Knows'){b}",
+          "children": []
+        },
+        {
+          "text": "+ BIND $matched ()",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS ()\nb.name",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "MATCH {type: Person, as: a, where: (name='p1')}.out('Knows'){as: b} RETURN b.name",
+    "plan": {
+      "text": "+ PREFETCH a\n  + FETCH FROM INDEX Person[name] (210μs)\n    name = 'p1'\n  + EXTRACT VALUE FROM INDEX ENTRY (373μs)\n    filtering buckets [1]\n  + FILTER ITEMS BY TYPE (3μs) \n    Person\n+ SET \n   a\n  AS\n  + FETCH FROM INDEX Person[name] ()\n    name = 'p1'\n  + EXTRACT VALUE FROM INDEX ENTRY ()\n    filtering buckets [1]\n  + FILTER ITEMS BY TYPE () \n    Person\n+ MATCH      ---->\n  {a}.out('Knows'){b}\n+ BIND $matched (3μs)\n+ CALCULATE PROJECTIONS (5,061μs)\n  b.name",
+      "steps": [
+        {
+          "text": "+ PREFETCH a\n+ FETCH FROM INDEX Person[name] (210μs)\nname = 'p1'\n+ EXTRACT VALUE FROM INDEX ENTRY (373μs)\nfiltering buckets [1]\n+ FILTER ITEMS BY TYPE (3μs)\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ SET\na\nAS\n+ FETCH FROM INDEX Person[name] ()\nname = 'p1'\n+ EXTRACT VALUE FROM INDEX ENTRY ()\nfiltering buckets [1]\n+ FILTER ITEMS BY TYPE ()\nPerson",
+          "children": []
+        },
+        {
+          "text": "+ MATCH      ---->\n{a}.out('Knows'){b}",
+          "children": []
+        },
+        {
+          "text": "+ BIND $matched (3μs)",
+          "children": []
+        },
+        {
+          "text": "+ CALCULATE PROJECTIONS (5,061μs)\nb.name",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "SELECT FROM #1:0",
+    "plan": {
+      "text": "+ FETCH FROM RIDs\n  [#1:0]",
+      "steps": [
+        {
+          "text": "+ FETCH FROM RIDs\n[#1:0]",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "SELECT FROM #1:0",
+    "plan": {
+      "text": "+ FETCH FROM RIDs\n  [#1:0]",
+      "steps": [
+        {
+          "text": "+ FETCH FROM RIDs\n[#1:0]",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "explain",
+    "question": "TRAVERSE out() FROM #1:0 MAXDEPTH 2",
+    "plan": {
+      "text": "+ FETCH FROM RIDs\n  [#1:0]\n+ DEPTH-FIRST TRAVERSE \n  [out()]",
+      "steps": [
+        {
+          "text": "+ FETCH FROM RIDs\n[#1:0]",
+          "children": []
+        },
+        {
+          "text": "+ DEPTH-FIRST TRAVERSE\n[out()]",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "sql",
+    "mode": "profile",
+    "question": "TRAVERSE out() FROM #1:0 MAXDEPTH 2",
+    "plan": {
+      "text": "+ FETCH FROM RIDs\n  [#1:0]\n+ DEPTH-FIRST TRAVERSE \n  [out()]",
+      "steps": [
+        {
+          "text": "+ FETCH FROM RIDs\n[#1:0]",
+          "children": []
+        },
+        {
+          "text": "+ DEPTH-FIRST TRAVERSE\n[out()]",
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (a:Person {name:'p1'})-[:Knows]->(b) RETURN b.name",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Cost-Based Query Optimizer\n\nPhysical Plan:\n+ ExpandAll(a)-[:Knows]->(b) [cost=25.10, rows=10]\n  + NodeIndexSeek(a:Person) [index=Person[name], name=p1, filter: a.name = p1, cost=5.10, rows=1]\n\nTotal Estimated Cost: 25.10\nTotal Estimated Rows: 10\n\nSteps After the Optimized Match:\n+ PROJECT RETURN b.name\n+ FINAL PROJECTION [b.name]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (a:Person {name:'p1'})-[:Knows]->(b) RETURN b.name",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 9.820 ms\nRows Returned: 1\n\nExecution Plan (Cost-Based Optimizer):\n+ ExpandAll(a)-[:Knows]->(b) [cost=25.10, rows=10]\n  + NodeIndexSeek(a:Person) [index=Person[name], name=p1, filter: a.name = p1, cost=5.10, rows=1]\n\nEstimated Cost: 25.10\nEstimated Rows: 10\n\nSteps After the Optimized Match:\n+ PROJECT RETURN b.name (51μs, 1 rows)\n+ FINAL PROJECTION [b.name] (7μs, 1 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (a:Person)-[:Lives]->(c:City) WHERE a.age > 80 RETURN c.name, count(*) AS n ORDER BY n DESC LIMIT 3",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Cost-Based Query Optimizer\n\nPhysical Plan:\n+ ExpandAll(a)-[:Lives]->(c:City) [cost=1814.00, rows=900]\n  + Filter [predicate=a.age > 80, cost=59.00, rows=45]\n    + NodeIndexRangeScan(a:Person) [index=Person[age], age > 80, cost=14.00, rows=90] [physical order, or label scan on a large range]\n\nTotal Estimated Cost: 1814.00\nTotal Estimated Rows: 900\n\nSteps After the Optimized Match:\n+ GROUP BY AGGREGATION [c.name] count(*)\n+ ORDER BY n DESC (top 3)\n+ LIMIT 3\n+ FINAL PROJECTION [c.name, n]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (a:Person)-[:Lives]->(c:City) WHERE a.age > 80 RETURN c.name, count(*) AS n ORDER BY n DESC LIMIT 3",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 34.943 ms\nRows Returned: 1\n\nExecution Plan (Cost-Based Optimizer):\n+ ExpandAll(a)-[:Lives]->(c:City) [cost=1814.00, rows=900]\n  + Filter [predicate=a.age > 80, cost=59.00, rows=45]\n    + NodeIndexRangeScan(a:Person) [index=Person[age], age > 80, cost=14.00, rows=90] [served in physical order]\n\nEstimated Cost: 1814.00\nEstimated Rows: 900\n\nSteps After the Optimized Match:\n+ GROUP BY AGGREGATION [c.name] count(*) (12,560μs, 27 rows)\n+ ORDER BY n DESC (top 3) (28,923μs, 1 rows)\n+ LIMIT 3\n+ FINAL PROJECTION [c.name, n] (25μs, 1 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (a:Person) WHERE a.nick='n3' RETURN a.name",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Cost-Based Query Optimizer\n\nPhysical Plan:\n+ NodeByLabelScan(a:Person) [filter: a.nick = 'n3'] [cost=30.00, rows=30]\n\nTotal Estimated Cost: 30.00\nTotal Estimated Rows: 30\n\nSteps After the Optimized Match:\n+ PROJECT RETURN a.name\n+ FINAL PROJECTION [a.name]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (a:Person) WHERE a.nick='n3' RETURN a.name",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 6.839 ms\nRows Returned: 1\n\nExecution Plan (Cost-Based Optimizer):\n+ NodeByLabelScan(a:Person) [filter: a.nick = 'n3'] [cost=30.00, rows=30]\n\nEstimated Cost: 30.00\nEstimated Rows: 30\n\nSteps After the Optimized Match:\n+ PROJECT RETURN a.name (24μs, 1 rows)\n+ FINAL PROJECTION [a.name] (5μs, 1 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (a:Person {name:'p1'}), (c:City) RETURN a.name, c.name",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Cost-Based Query Optimizer\n\nPhysical Plan:\n+ CartesianProduct [compact buffer] [cost=9.60, rows=1]\n  + NodeIndexSeek(a:Person) [index=Person[name], name=p1, filter: a.name = p1, cost=5.10, rows=1]\n  + NodeByLabelScan(c:City) [cost=1.00, rows=1]\n\nTotal Estimated Cost: 9.60\nTotal Estimated Rows: 1\n\nSteps After the Optimized Match:\n+ PROJECT RETURN a.name, c.name\n+ FINAL PROJECTION [a.name, c.name]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (a:Person {name:'p1'}), (c:City) RETURN a.name, c.name",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 2.021 ms\nRows Returned: 1\n\nExecution Plan (Cost-Based Optimizer):\n+ CartesianProduct [compact buffer] [cost=9.60, rows=1]\n  + NodeIndexSeek(a:Person) [index=Person[name], name=p1, filter: a.name = p1, cost=5.10, rows=1]\n  + NodeByLabelScan(c:City) [cost=1.00, rows=1]\n\nEstimated Cost: 9.60\nEstimated Rows: 1\n\nSteps After the Optimized Match:\n+ PROJECT RETURN a.name, c.name (20μs, 1 rows)\n+ FINAL PROJECTION [a.name, c.name] (5μs, 1 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (a:Person {name:'p1'})-[:Knows*1..2]->(b) RETURN DISTINCT b.name",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Traditional Execution (Non-Optimized)\n\nReason: Query pattern not yet supported by optimizer\n\nExecution Plan:\n+ MATCH NODE (a:Person)\n+ EXPAND PATH (a)-[:Knows*1..2]->(b) [DISTINCT ENDPOINTS]\n+ PROJECT RETURN DISTINCT b.name\n+ FINAL PROJECTION [b.name]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (a:Person {name:'p1'})-[:Knows*1..2]->(b) RETURN DISTINCT b.name",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 10.783 ms\nRows Returned: 1\n\nExecution Plan (Traditional):\n+ MATCH NODE (a:Person) [index: Person[name]] (58μs, 1 rows)\n+ EXPAND PATH (a)-[:Knows*1..2]->(b) [DISTINCT ENDPOINTS] (34μs, 1 rows)\n+ PROJECT RETURN DISTINCT b.name (1,326μs, 1 rows)\n+ FINAL PROJECTION [b.name] (7μs, 1 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (n) RETURN count(n)",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Count Push-Down\n\nExecution Plan:\n+ TYPE COUNT OPTIMIZATION (all vertex types)\n\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (n) RETURN count(n)",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 0.818 ms\nRows Returned: 1\n\nExecution Plan (Count Push-Down):\n+ TYPE COUNT OPTIMIZATION (all vertex types) (122μs, 1 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (a:Person) WITH a.age AS age, count(*) AS n WHERE n > 1 RETURN age ORDER BY age",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Cost-Based Query Optimizer\n\nPhysical Plan:\n+ NodeByLabelScan(a:Person) [cost=300.00, rows=300]\n\nTotal Estimated Cost: 300.00\nTotal Estimated Rows: 300\n\nSteps After the Optimized Match:\n+ GROUP BY AGGREGATION [a.age] count(*)\n+ FILTER WHERE n > 1\n+ PROJECT RETURN age\n+ ORDER BY age ASC\n+ FINAL PROJECTION [age]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (a:Person) WITH a.age AS age, count(*) AS n WHERE n > 1 RETURN age ORDER BY age",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 5.550 ms\nRows Returned: 90\n\nExecution Plan (Cost-Based Optimizer):\n+ NodeByLabelScan(a:Person) [cost=300.00, rows=300]\n\nEstimated Cost: 300.00\nEstimated Rows: 300\n\nSteps After the Optimized Match:\n+ GROUP BY AGGREGATION [a.age] count(*) (2,391μs, 300 rows)\n+ FILTER WHERE n > 1 (164μs, 90 rows)\n+ PROJECT RETURN age (321μs, 90 rows)\n+ ORDER BY age ASC (5,013μs, 90 rows)\n+ FINAL PROJECTION [age] (125μs, 90 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "MATCH (a:Person)-[:Lives]->(c:City)<-[:Lives]-(b:Person) WHERE a.name='p1' RETURN b.name LIMIT 5",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Cost-Based Query Optimizer\n\nPhysical Plan:\n+ ExpandAll(c)-[:Lives]-<(b:Person) [cost=225.10, rows=100]\n  + ExpandAll(a)-[:Lives]->(c:City) [cost=25.10, rows=10]\n    + NodeIndexSeek(a:Person) [index=Person[name], name=p1, filter: a.name = 'p1', cost=5.10, rows=1]\n\nTotal Estimated Cost: 225.10\nTotal Estimated Rows: 100\n\nSteps After the Optimized Match:\n+ PROJECT RETURN b.name\n+ LIMIT 5\n+ FINAL PROJECTION [b.name]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "MATCH (a:Person)-[:Lives]->(c:City)<-[:Lives]-(b:Person) WHERE a.name='p1' RETURN b.name LIMIT 5",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 1.615 ms\nRows Returned: 5\n\nExecution Plan (Cost-Based Optimizer):\n+ ExpandAll(c)-[:Lives]-<(b:Person) [cost=225.10, rows=100]\n  + ExpandAll(a)-[:Lives]->(c:City) [cost=25.10, rows=10]\n    + NodeIndexSeek(a:Person) [index=Person[name], name=p1, filter: a.name = 'p1', cost=5.10, rows=1]\n\nEstimated Cost: 225.10\nEstimated Rows: 100\n\nSteps After the Optimized Match:\n+ PROJECT RETURN b.name (79μs, 5 rows)\n+ LIMIT 5\n+ FINAL PROJECTION [b.name] (8μs, 5 rows)\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "explain",
+    "question": "OPTIONAL MATCH (a:Person {name:'zz'}) RETURN a",
+    "plan": {
+      "text": "OpenCypher Native Execution Plan\n=================================\n\nUsing Traditional Execution (Non-Optimized)\n\nReason: Query pattern not yet supported by optimizer\n\nExecution Plan:\n+ OPTIONAL MATCH (variables: a) [matches reused per a]\n    + MATCH NODE (a:Person)\n+ PROJECT RETURN a\n+ FINAL PROJECTION [a]\n",
+      "steps": []
+    }
+  },
+  {
+    "language": "opencypher",
+    "mode": "profile",
+    "question": "OPTIONAL MATCH (a:Person {name:'zz'}) RETURN a",
+    "plan": {
+      "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 1.215 ms\nRows Returned: 1\n\nExecution Plan (Traditional):\n+ OPTIONAL MATCH (variables: a) [matches reused per a] () match runs: 0, reused: 0\n    + MATCH NODE (a:Person) [index: Person[name]] ()\n+ PROJECT RETURN a (20μs, 1 rows)\n+ FINAL PROJECTION [a] (3μs, 1 rows)\n",
+      "steps": []
+    }
+  }
+]

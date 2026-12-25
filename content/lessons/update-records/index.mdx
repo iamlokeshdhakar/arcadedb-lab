@@ -1,0 +1,56 @@
+## Change what is there.
+
+Goa was visited once more. You don’t need to read the number first. Let the database count:
+
+<Example id="count-one-more-visit" />
+
+The answer is a number too: one record was changed. If you want to see the new values, ask for them:
+
+<Example id="see-the-record-after-the-update" />
+
+## Watch the number.
+
+What if the name is wrong?
+
+<Example id="nobody-was-found" />
+
+There is no Atlantis, and there is no error. The only sign is the `0`.
+
+<Claim id="an-update-answers-with-a-number" />
+
+The opposite mistake is worse. Forget the `WHERE`:
+
+<Example id="an-update-without-a-condition" />
+
+<Claim id="no-condition-means-all" />
+
+A good habit: write the `WHERE` first, try it in a `SELECT`, and then turn it into an `UPDATE`.
+
+## Take away, merge, replace.
+
+`REMOVE` takes a property out of the record:
+
+<Example id="take-a-property-away" />
+
+With JSON there are two words that look alike and do very different things. `MERGE` is used for Pune and `CONTENT` for Agra. Look at the names:
+
+<Example id="merge-or-replace" />
+
+Agra has lost its name.
+
+<Claim id="merge-keeps-content-replaces" />
+
+## A riddle: swap two values.
+
+Asha sits on seat `a`, and Ben on seat `b`. They want to change places. Does `SET a = b, b = a` do it? Make a guess, then look:
+
+<Example id="swap-two-values" />
+
+<Claim id="a-swap-works" />
+
+For every right side, ArcadeDB looks at the old record. So `b` gets the `a` from before the update, and Asha isn’t lost.
+
+<Insight>
+  An update tells you how many records it found. Read that number. Zero means a wrong condition, and too many
+  means a missing one.
+</Insight>

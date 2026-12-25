@@ -1,0 +1,13 @@
+id: the-first-rounds
+title: "One query, right after a start"
+language: steps
+script: the-first-rounds
+statement: |
+  Store 20,000 purchases and restart the server.
+  Send SELECT sum(price) AS total FROM Purchase WHERE customer = :customer, one after the other.
+  Measure round by round. The first four rounds last 1 second, the others 3.
+measured: true
+expected: |
+  Round   Middle answer
+  1 …
+  8 …

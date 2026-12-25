@@ -1,0 +1,13 @@
+id: a-typo-is-a-new-property
+title: "A typo"
+language: sql
+after: a-declared-type-takes-more
+database: Travel
+statement: |
+  INSERT INTO Trip SET title = 'Pune', saets = 8;
+  SELECT title, seats FROM Trip ORDER BY title;
+expected: |
+  [
+    { "title": "Goa", "seats": 12 },
+    { "title": "Pune", "seats": null }
+  ]

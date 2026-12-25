@@ -1,0 +1,15 @@
+id: merge-or-replace
+title: "Merge or replace"
+language: sql
+after: take-a-property-away
+database: Travel
+statement: |
+  UPDATE City MERGE { "visits": 9 } WHERE name = 'Pune';
+  UPDATE City CONTENT { "visits": 9 } WHERE name = 'Agra';
+  SELECT @rid, name, visits FROM City;
+expected: |
+  [
+    { "@rid": "#1:0", "name": "Pune", "visits": 9 },
+    { "@rid": "#1:1", "name": "Goa", "visits": 7 },
+    { "@rid": "#1:2", "name": null, "visits": 9 }
+  ]

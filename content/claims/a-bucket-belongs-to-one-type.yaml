@@ -1,0 +1,5 @@
+id: a-bucket-belongs-to-one-type
+statement: "A bucket is one file on the disk, and it belongs to one type."
+evidence:
+  - { level: documented, source: docs-bucket-is-a-file, checkedOn: 2026-12-23 }
+docsDisagree: false

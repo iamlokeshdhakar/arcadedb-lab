@@ -1,0 +1,9 @@
+id: docs-polyglot-off
+kind: docs
+title: "Settings, scripts"
+verifies: "How to switch JavaScript off"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "173"
+contains: "|`polyglotEngineEnabled`"

@@ -1,0 +1,10 @@
+id: standalone-begin-is-refused
+statement: "A SQL `BEGIN` sent on its own over HTTP is refused."
+evidence:
+  - level: source-verified
+    source: standalone-begin
+    checkedOn: 2026-12-23
+  - level: documented
+    source: release-notes-begin
+    checkedOn: 2026-12-23
+docsDisagree: false

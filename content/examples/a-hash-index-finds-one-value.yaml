@@ -1,0 +1,18 @@
+id: a-hash-index-finds-one-value
+title: "One value"
+language: sql
+database: Shop
+setup: |
+  CREATE DOCUMENT TYPE Item;
+  CREATE PROPERTY Item.code INTEGER;
+  CREATE INDEX ON Item (code) UNIQUE_HASH;
+  INSERT INTO Item SET code = 7
+statement: |
+  EXPLAIN SELECT FROM Item WHERE code = 7
+expected: |
+  + FETCH FROM INDEX Item[code] ()
+    code = 7
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + FILTER ITEMS BY TYPE () 
+    Item

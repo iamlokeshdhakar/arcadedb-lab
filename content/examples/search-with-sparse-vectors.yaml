@@ -1,0 +1,14 @@
+id: search-with-sparse-vectors
+title: "Search with words 10 and 3000"
+language: sql
+after: two-sparse-notes
+database: Notes
+statement: |
+  SELECT title, score FROM (
+    SELECT expand(`vector.sparseNeighbors`('Note[words,weights]', [10, 3000], [0.2, 1.0], 2))
+  )
+expected: |
+  [
+    { "title": "Night train", "score": 0.82 },
+    { "title": "Tea in Pune", "score": 0.17999999 }
+  ]

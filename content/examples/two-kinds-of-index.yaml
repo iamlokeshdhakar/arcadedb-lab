@@ -1,0 +1,14 @@
+id: two-kinds-of-index
+title: "The same numbers in two kinds of index"
+language: steps
+script: two-kinds-of-index
+statement: |
+  CREATE INDEX ON Item (a) UNIQUE
+  CREATE INDEX ON Item (b) UNIQUE_HASH
+  Insert 120,000 items with the same number in a and b. Restart.
+  Look at the two files, and count the pages that one lookup reads.
+expected: |
+  umtidx: pages of 262144 bytes, 1536 KB
+  uhashidx: pages of 4096 bytes, 2092 KB
+  WHERE a = 5: 5 pages read
+  WHERE b = 5: 2 pages read

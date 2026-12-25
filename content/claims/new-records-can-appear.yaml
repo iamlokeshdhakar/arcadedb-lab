@@ -1,0 +1,7 @@
+id: new-records-can-appear
+statement: "Even with `REPEATABLE_READ`, a second search can find new records. The level keeps the pages it has read, not the whole type."
+evidence:
+  - { level: tested, run: a-record-that-appears, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-isolation-contract, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-isolation-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

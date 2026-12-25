@@ -1,0 +1,9 @@
+id: docs-choice-before
+kind: docs
+title: "Indexes, which index is used"
+verifies: "How the planner chooses between two such indexes"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/indexes.adoc
+lines: "386"
+contains: "Before, the choice between such indexes fell to the first one the type listed"

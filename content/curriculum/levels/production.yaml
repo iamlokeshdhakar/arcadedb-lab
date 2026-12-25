@@ -1,0 +1,26 @@
+id: production
+title: "Production engineering"
+tagline: "A reason for every decision"
+outcome: "Deploy, watch, protect and upgrade ArcadeDB with a reason for each decision."
+buildsOn: [sql-and-query-execution, storage-engine, performance, server-and-interfaces, high-availability]
+completionCheck: "Defend a production design with evidence."
+modules:
+  - id: deploy-and-plan
+    title: "Deploy and plan"
+    lessons:
+      - deploy-with-docker
+      - kubernetes
+      - production-mode-and-jvm-settings
+      - plan-capacity-and-test-the-load
+  - id: operate-and-protect
+    title: "Operate and protect"
+    lessons:
+      - backup-restore-and-recovery
+      - health-metrics-and-logs
+      - upgrade-arcadedb-safely
+      - tls-network-limits-and-risky-features
+  - id: scenarios
+    title: "Scenarios"
+    lessons:
+      - three-incidents-worked-through
+      - capstone-design-a-graph-system

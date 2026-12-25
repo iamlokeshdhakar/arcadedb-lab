@@ -1,0 +1,5 @@
+id: nodes-talk-in-the-clear
+statement: "Without further settings, nodes talk to each other without encryption. HTTP and the port for the cluster have to be encrypted separately."
+evidence:
+  - { level: documented, source: docs-ha-raft-port-not-encrypted, checkedOn: 2026-12-23 }
+docsDisagree: false

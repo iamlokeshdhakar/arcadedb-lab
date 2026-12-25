@@ -1,0 +1,9 @@
+id: code-first-groups
+kind: source-code
+title: "server-groups.json"
+verifies: "The groups of a new server"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: package/src/main/config/server-groups.json
+lines: "5-23"
+contains: '"admin": {'

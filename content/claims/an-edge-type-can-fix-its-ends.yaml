@@ -1,0 +1,7 @@
+id: an-edge-type-can-fix-its-ends
+statement: "If you declare `@out` and `@in` for an edge type, ArcadeDB refuses an edge between the wrong types."
+evidence:
+  - { level: tested, run: an-edge-with-fixed-ends, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-wrong-way-round, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-edge-ends, checkedOn: 2026-12-23 }
+docsDisagree: false

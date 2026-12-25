@@ -1,0 +1,12 @@
+id: more-clients
+title: "From 1 to 32 clients"
+language: steps
+script: more-clients
+statement: |
+  Store 10,000 purchases. A query adds up the purchases of one customer without an index, so it is work for the processor.
+  Let 1, 2, 4, 8, 16 and 32 clients send it as fast as they can, each for 5 seconds, after a warm-up.
+measured: true
+expected: |
+  Clients   Answers each second   Middle answer   99 of 100
+  1 …
+  32 …

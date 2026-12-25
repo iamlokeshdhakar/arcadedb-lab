@@ -1,0 +1,6 @@
+id: no-properties-on-lightweight-edges
+statement: "A lightweight edge can’t hold properties. ArcadeDB refuses to set one."
+evidence:
+  - { level: tested, run: a-lightweight-edge-holds-nothing, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lightweight, checkedOn: 2026-12-23 }
+docsDisagree: false

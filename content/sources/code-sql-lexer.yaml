@@ -1,0 +1,9 @@
+id: code-sql-lexer
+kind: source-code
+title: "SQLLexer.g4, the words"
+verifies: "The words of SQL"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/antlr4/com/arcadedb/query/sql/grammar/SQLLexer.g4
+lines: "26"
+contains: "SQLLexer"

@@ -1,0 +1,9 @@
+id: the-answer-of-the-plan
+title: "And its answer"
+language: sql
+after: a-plan-before-it-runs
+database: Travel
+statement: |
+  SELECT name FROM City WHERE country = 'IN' ORDER BY people DESC LIMIT 1;
+expected: |
+  [{ "name": "Pune" }]

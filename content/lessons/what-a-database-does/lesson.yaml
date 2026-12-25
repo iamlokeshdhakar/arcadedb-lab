@@ -1,0 +1,66 @@
+id: what-a-database-does
+title: "What a database does"
+audience: beginner
+status: published
+prerequisites: []
+outcomes:
+  - "Explain what a database adds to plain files: queries, integrity, concurrency and recovery"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: true
+claims:
+  [
+    a-write-that-breaks-a-rule-is-refused,
+    a-failed-transaction-leaves-nothing,
+    two-writers-are-told-apart-by-versions,
+    a-save-in-between-can-be-overwritten,
+    after-a-crash-the-log-is-replayed,
+    a-commit-does-not-wait-for-the-disk,
+  ]
+examples:
+  [
+    ask-a-question,
+    a-rule-refuses-seat-nine,
+    two-seats-or-none,
+    neither-seat-was-kept,
+    two-saves-at-once,
+    a-save-in-between,
+  ]
+question: Why not just keep everything in a file?
+limits:
+  - A database is one more program to install, update and back up. For a list that one person keeps, a file is often the better choice.
+  - The log helps after a crash. It doesn’t help when someone deletes the wrong record or the disk breaks. For that you need a backup.
+furtherReading: [article-postgresql-transactions, article-sqlite-when-to-use]
+selfCheck:
+  - question: Dita books two trips in one transaction, and the second one fails. What is stored?
+    options:
+      - text: The first booking only
+        explanation: That is what can happen without a transaction. Inside one, the first booking is taken back.
+      - text: Neither booking
+        correct: true
+        explanation: A transaction happens as a whole or not at all.
+      - text: Both, and the second one is marked as wrong
+        explanation: The script failed as a whole, so none of its bookings were kept.
+  - question: Three programs write bookings. Where is the best place for the rule “seats 1 to 4 only”?
+    options:
+      - text: In each of the three programs
+        explanation: Then a fourth program, or a forgotten check, can still write seat 9.
+      - text: In the manual for the staff
+        explanation: People should know it, but nothing stops a wrong value.
+      - text: In the database, beside the data
+        correct: true
+        explanation: There it holds for every program, also for the ones that nobody has written yet.
+  - question: Asha and Ben have both changed the same record in open transactions. What happens to the one who saves second?
+    options:
+      - text: It refuses the save, so that the program can read again and retry
+        correct: true
+        explanation: The record has changed in between, and ArcadeDB notices that at the commit.
+      - text: It replaces the first change without a word
+        explanation: A plain file does that. ArcadeDB can do it too, but only when the second one writes after the first one has saved.
+      - text: It mixes both changes together
+        explanation: ArcadeDB can’t know what a mixture should mean, so it leaves the decision to the program.
+revision: 3
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

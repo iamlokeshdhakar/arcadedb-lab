@@ -1,0 +1,61 @@
+id: users-permissions-secrets-and-tokens
+title: "Users, permissions, secrets and tokens"
+audience: intermediate
+status: published
+prerequisites: [start-stop-and-manage-databases-on-a-server]
+outcomes:
+  - "Give a user only what the task needs"
+  - "Keep passwords out of commands and code"
+labs: []
+basis:
+  findings: [SV-4]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    rights-come-from-groups,
+    an-unknown-group-gives-nothing,
+    a-group-can-name-types,
+    a-password-is-not-stored,
+    a-setting-can-be-read-by-others,
+    many-wrong-passwords-block-the-user,
+    an-api-token-is-shown-once,
+    a-new-password-ends-old-tokens,
+  ]
+examples:
+  [
+    a-password-for-report,
+    a-user-who-only-reads,
+    what-the-reader-may-do,
+    a-typo-in-the-group,
+    a-group-of-your-own,
+    locked-out-for-a-while,
+    a-token-for-a-script,
+  ]
+question: "Who may do what, and where do the passwords go?"
+limits:
+  - "Rights are given for types, not for single records. If two customers must not see each other’s data, give each one a database."
+  - "All this can also be done in Studio, on the page Security."
+furtherReading: [docs-group-permissions, docs-edge-needs-two, docs-login-tokens]
+selfCheck:
+  - question: "A new user signs in, and every query answers 403. What do you check first?"
+    options:
+      - text: "The password"
+        explanation: "A wrong password answers 401."
+      - text: "Whether the database is closed"
+        explanation: "A closed database answers 503."
+      - text: "The spelling of the group"
+        correct: true
+        explanation: "An unknown group is accepted and gives no rights."
+  - question: "A script adds records of one type every night. What do you give it?"
+    options:
+      - text: "The password of root"
+        explanation: "Then a mistake in the script can delete everything."
+      - text: "An API token with only this right"
+        correct: true
+        explanation: "That is all it needs, and you can delete the token at any time."
+      - text: "A login token of your own"
+        explanation: "It stands for you, with all your rights, and ends after 30 minutes without use."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

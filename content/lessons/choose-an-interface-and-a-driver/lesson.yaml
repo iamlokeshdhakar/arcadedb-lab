@@ -1,0 +1,47 @@
+id: choose-an-interface-and-a-driver
+title: "Choose an interface and a driver"
+audience: intermediate
+status: published
+prerequisites: [the-http-api-in-depth, postgresql-and-bolt]
+outcomes:
+  - "Pick an interface for an application and reuse its connections"
+labs: []
+basis:
+  findings: [SV-2, QL-5]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    grpc-is-for-streams,
+    simple-redis-values-live-in-memory,
+    drivers-for-three-languages,
+    a-kept-connection-is-faster,
+  ]
+examples: [one-connection-or-many]
+question: "Which way into ArcadeDB fits your application?"
+limits:
+  - "We tested HTTP, PostgreSQL, Bolt and Redis. gRPC, MongoDB’s protocol and the drivers of the project weren’t tried here."
+  - "The measurement ran on one computer. It shows the cost of a connection, not the speed of ArcadeDB."
+furtherReading: [docs-native-drivers, docs-grpc-enable, docs-redis-two-kinds]
+selfCheck:
+  - question: "A new web shop in PHP needs ArcadeDB. Which interface?"
+    options:
+      - text: "gRPC, because it is modern"
+        explanation: "It pays off for large streams between servers, and needs a plugin and generated code."
+      - text: "HTTP"
+        correct: true
+        explanation: "It is always there, and PHP can send HTTP requests."
+      - text: "PostgreSQL, because it is well known"
+        explanation: "That door is for tools that speak nothing else. You would still write ArcadeDB’s SQL."
+  - question: "Each page view of your site opens a new driver. What will you notice first?"
+    options:
+      - text: "Slow pages and many connections"
+        correct: true
+        explanation: "Opening one costs time again and again. Share one driver."
+      - text: "Wrong results"
+        explanation: "The results are the same. Only time and connections are wasted."
+      - text: "Errors from the second driver on"
+        explanation: "Many can be open side by side. That is just what wastes time and connections."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

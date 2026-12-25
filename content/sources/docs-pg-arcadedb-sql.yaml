@@ -1,0 +1,9 @@
+id: docs-pg-arcadedb-sql
+kind: docs
+title: "Postgres plugin, SQL"
+verifies: "That the statements are ArcadeDB SQL and not PostgreSQL"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/postgres.adoc
+lines: "51"
+contains: "For this reason, even if ArcadeDB SQL is different from Postgres SQL"

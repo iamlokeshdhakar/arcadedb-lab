@@ -1,0 +1,9 @@
+id: docs-rid-not-recycled
+kind: docs
+title: "SQL, CHECK DATABASE"
+verifies: "That the id of a deleted record is not used again"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-database-admin.adoc
+lines: "354-355"
+contains: "| `totalDeletedRecords`"

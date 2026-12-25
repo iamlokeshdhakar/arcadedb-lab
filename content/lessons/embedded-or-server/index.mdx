@@ -1,0 +1,51 @@
+## Two ways to run it.
+
+ArcadeDB is an engine that works on files. There are two ways to start that engine:
+
+- **As a server.** It runs on its own, and your programs talk to it over the network. So far, you have done it this way.
+- **Embedded.** The engine is a library inside your own program. There is no server and no network.
+
+This is a whole database in a Java program:
+
+<Example id="a-database-in-a-program" />
+
+`db` is an open database. No address, no login, no request.
+
+## What decides it.
+
+| Question                              | Embedded                       | Server                     |
+| ------------------------------------- | ------------------------------ | -------------------------- |
+| Which language is your program in?    | Java, or Python with a package | Any                        |
+| How many programs use the data?       | One                            | As many as you like        |
+| How far is it to the data?            | A call inside the program      | A request over the network |
+| Who checks users and passwords?       | Your program                   | The server                 |
+| Can several computers keep copies?    | No                             | Yes, as a cluster          |
+| What stops when your program crashes? | The database too               | Only your program          |
+
+<Claim id="inside-a-program-or-as-a-server" />
+
+The second row decides most cases. A database folder belongs to one process at a time:
+
+<Example id="a-second-program-is-refused" />
+
+<Claim id="a-second-program-is-refused" />
+
+So if you want to look into the data with Studio while your program runs, or start your program twice, take a server.
+
+## Both at once.
+
+<Claim id="a-program-can-hold-a-server" />
+
+That suits a Java program that needs the short way itself and still wants Studio or a second program to have access.
+
+## A rule of thumb.
+
+- **A web application, several services, or a team:** a server.
+- **A desktop program, a command-line tool, or a test:** embedded.
+- **You aren’t sure:** a server. The files are the same, so you can change your mind later.
+
+The rest of this level is about the server.
+
+<Insight>
+  Embedded saves the network. A server lets others in. Choose by who needs the data, not by speed.
+</Insight>

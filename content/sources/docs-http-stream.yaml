@@ -1,0 +1,9 @@
+id: docs-http-stream
+kind: docs
+title: "HTTP API, streaming"
+verifies: "That a result can come row by row, with a last line that says it is complete"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1813-1830"
+contains: "can stream the result as"

@@ -1,0 +1,10 @@
+id: rid-is-bucket-and-position
+statement: "A record id is a bucket id plus a position. The position is the page number times the records per page, plus the slot."
+evidence:
+  - level: source-verified
+    source: local-bucket
+    checkedOn: 2026-12-23
+  - level: documented
+    source: docs-basics-rid
+    checkedOn: 2026-12-23
+docsDisagree: false

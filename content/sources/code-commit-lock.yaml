@@ -1,0 +1,9 @@
+id: code-commit-lock
+kind: source-code
+title: "TransactionContext.java, the locks of a commit"
+verifies: "That the files are locked in the commit"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/TransactionContext.java
+lines: "4970-4976"
+contains: "lockedFiles = lockFilesInOrder(modifiedFiles)"

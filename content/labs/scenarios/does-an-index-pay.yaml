@@ -1,0 +1,23 @@
+id: does-an-index-pay
+lab: performance-playground
+order: 1
+group: Reads
+title: Does an index pay?
+goal: When is an index worth it? Look for one book among 1,000, 10,000 and 100,000, without an index and with one.
+steps:
+  - title: Without an index
+    text: ArcadeDB reads every book to find yours. Each bar shows a time, and half of the answers came within it.
+    action: { do: measure, work: scan, at: [1000, 10000, 100000] }
+    note: The more books, the longer you wait. With 1,000 it hardly matters, with 100,000 it does.
+    expect: { measured: [{ of: median, at: 100000, times: 4, than: 10000 }] }
+  - title: With an index
+    text: "The same books and the same question, with an index on `isbn`."
+    action: { do: measure, work: lookup, at: [1000, 10000, 100000] }
+    predict:
+      question: How does the time grow from 1,000 to 100,000 books?
+      options: [100 times, 10 times, Hardly at all]
+      answer: Hardly at all
+    note: The new bars are about equal. What is left is mostly the way to the database and back. So an index pays when the type is large, or still growing.
+    expect: { measured: [{ of: perSecond, at: 100000, times: 0.4, than: 1000 }] }
+lessons: [why-indexes-exist, measure-honestly]
+basis: [IX-5]

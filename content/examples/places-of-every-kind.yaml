@@ -1,0 +1,22 @@
+id: places-of-every-kind
+title: "Every place, whatever its type"
+language: sql
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Place;
+  CREATE PROPERTY Place.name STRING (mandatory true);
+  CREATE INDEX ON Place (name) UNIQUE;
+  CREATE VERTEX TYPE Beach EXTENDS Place;
+  CREATE VERTEX TYPE Fort EXTENDS Place;
+  CREATE PROPERTY Fort.built INTEGER;
+  CREATE VERTEX Beach SET name = 'Palm Beach';
+  CREATE VERTEX Fort SET name = 'Old Fort', built = 1650;
+  CREATE VERTEX Place SET name = 'Station';
+statement: |
+  SELECT name, @type AS type FROM Place ORDER BY name;
+expected: |
+  [
+    { "name": "Old Fort", "type": "Fort" },
+    { "name": "Palm Beach", "type": "Beach" },
+    { "name": "Station", "type": "Place" }
+  ]

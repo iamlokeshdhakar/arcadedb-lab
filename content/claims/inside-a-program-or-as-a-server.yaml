@@ -1,0 +1,6 @@
+id: inside-a-program-or-as-a-server
+statement: "A Java program can open a database directly. So can a Python program, with a special package. Any language can talk to a server."
+evidence:
+  - { level: documented, source: docs-entry-points, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-python-embedded, checkedOn: 2026-12-23 }
+docsDisagree: false

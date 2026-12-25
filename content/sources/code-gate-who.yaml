@@ -1,0 +1,9 @@
+id: code-gate-who
+kind: source-code
+title: "QueryAdmissionGate.java, who waits"
+verifies: "That requests over every protocol wait in the same line, and embedded programs don’t"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/QueryAdmissionGate.java
+lines: "68-73"
+contains: "Every protocol that executes the requests of a remote client"

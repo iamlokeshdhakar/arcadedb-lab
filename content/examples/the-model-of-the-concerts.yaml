@@ -1,0 +1,20 @@
+id: the-model-of-the-concerts
+title: "The model"
+language: sqlscript
+database: Concerts
+statement: |
+  CREATE VERTEX TYPE Person;
+  CREATE PROPERTY Person.id STRING (MANDATORY true);
+  CREATE INDEX ON Person (id) UNIQUE;
+  CREATE VERTEX TYPE Artist;
+  CREATE PROPERTY Artist.name STRING (MANDATORY true);
+  CREATE INDEX ON Artist (name) UNIQUE;
+  CREATE VERTEX TYPE Concert;
+  CREATE PROPERTY Concert.city STRING (MANDATORY true);
+  CREATE PROPERTY Concert.day DATE (MANDATORY true);
+  CREATE EDGE TYPE FOLLOWS;
+  CREATE EDGE TYPE PLAYS;
+  CREATE INDEX ON FOLLOWS (`@out`, `@in`) UNIQUE;
+  SELECT name FROM schema:types ORDER BY name;
+expected: |
+  [{ "name": "Artist" }, { "name": "Concert" }, { "name": "FOLLOWS" }, { "name": "PLAYS" }, { "name": "Person" }]

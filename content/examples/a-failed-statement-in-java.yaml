@@ -1,0 +1,24 @@
+id: a-failed-statement-in-java
+title: "A program catches the error and goes on"
+language: java
+setup: |
+  CREATE DOCUMENT TYPE Seat;
+  CREATE PROPERTY Seat.number INTEGER;
+  CREATE INDEX ON Seat (number) UNIQUE;
+statement: |
+  db.begin();
+  db.command("sql", "INSERT INTO Seat SET number = 1");
+  try {
+    db.command("sql", "INSERT INTO Seat (number) VALUES (2), (1)");
+  } catch (DuplicatedKeyException e) {
+    System.out.println("Refused");
+  }
+  db.command("sql", "INSERT INTO Seat SET number = 3");
+  db.commit();
+
+  db.query("sql", "SELECT number FROM Seat").forEachRemaining(
+      row -> System.out.println("Seat " + row.getProperty("number")));
+expected: |
+  Refused
+  Seat 1
+  Seat 3

@@ -1,0 +1,9 @@
+id: code-dockerfile-heap
+kind: source-code
+title: "Dockerfile"
+verifies: "The share of the memory in the image"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: package/src/main/docker/Dockerfile
+lines: "41"
+contains: "ENV ARCADEDB_OPTS_MEMORY="

@@ -1,0 +1,13 @@
+id: many-clients-one-counter
+title: "16 clients, one record"
+language: steps
+script: many-clients-one-counter
+statement: |
+  Store one record with the number 0.
+  16 clients send “add one” 50 times each, all at once.
+  Compare the number with the answers.
+expected: |
+  Sent: 800
+  Answered 200: …
+  Answered 503: …
+  The counter equals the number of 200 answers: yes

@@ -1,0 +1,9 @@
+id: the-ghost-is-there
+title: "Look for the city"
+language: sql
+after: profile-an-insert
+database: Travel
+statement: |
+  SELECT name FROM City WHERE name = 'Ghost';
+expected: |
+  [{ "name": "Ghost" }]

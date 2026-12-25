@@ -1,0 +1,5 @@
+id: a-broken-load-can-stay-half-done
+statement: "If `/batch` ends with an error, a part of the records can be stored already."
+evidence:
+  - { level: documented, source: docs-batch-parts-stay, checkedOn: 2026-12-23 }
+docsDisagree: false

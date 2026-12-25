@@ -1,0 +1,6 @@
+id: a-start-setting-is-not-stored
+statement: "A value from the start of the server counts for all databases that don’t have their own. The server forgets it when it stops."
+evidence:
+  - { level: tested, run: where-a-setting-counts, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-setting-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

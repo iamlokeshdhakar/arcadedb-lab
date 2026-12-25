@@ -1,0 +1,5 @@
+id: null-comes-first
+statement: "Records without a value come first when you sort upwards."
+evidence:
+  - { level: tested, run: where-null-goes, checkedOn: 2026-12-23 }
+docsDisagree: false

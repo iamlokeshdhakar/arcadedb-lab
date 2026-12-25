@@ -1,0 +1,9 @@
+id: code-open-internal
+kind: source-code
+title: "LocalDatabase.java, openInternal"
+verifies: "How a database is opened"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "5358"
+contains: "private void openInternal() {"

@@ -1,0 +1,9 @@
+id: chen-was-not-stored
+title: "Is Chen there?"
+language: sql
+after: a-statement-is-a-transaction
+database: Travel
+statement: |
+  SELECT count(*) AS accounts FROM Account;
+expected: |
+  [{ "accounts": 2 }]

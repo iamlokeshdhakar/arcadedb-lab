@@ -1,0 +1,9 @@
+id: code-lsm-has-pages
+kind: source-code
+title: "LSMTreeIndexAbstract.java, the class"
+verifies: "That an LSM tree is made of pages too"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndexAbstract.java
+lines: "68"
+contains: "extends PaginatedComponent"

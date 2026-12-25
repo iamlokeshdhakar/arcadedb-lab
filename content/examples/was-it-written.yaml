@@ -1,0 +1,12 @@
+id: was-it-written
+title: "Two writes that get no 200"
+language: steps
+needs: nothing
+script: was-it-written
+statement: |
+  Store a table. Kill two of three nodes. Send two writes to the last one.
+  Start the two nodes again and look for the records.
+expected: |
+  Lamp: 504 …
+  Chair: 503 …
+  In the database, after the others are back: Table…

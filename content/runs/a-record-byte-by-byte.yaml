@@ -1,0 +1,31 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-record-byte-by-byte
+writtenBy: example-harness
+example: a-record-byte-by-byte
+exampleHash: 3be5e980bdbecd72764adb8fc181e5ad529bb6604be6d63dffd98c8a815ed8e6
+scriptHash: 783f132db9a77a7e2434f2702677f9bad5a786c0128cb05728d518246f3344d1
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:34:24.271Z
+endedAt: 2026-12-23T09:34:25.004Z
+result: pass
+output: |-
+  00              a document
+  00 00 00 0a     the values begin at byte 10
+  02              2 properties
+  01 00           name 1 in the dictionary, city: value at 0
+  02 05           name 2 in the dictionary, visits: value at 5
+  01 03 47 6f 61  kind 1, a text of 3 bytes: Goa
+  04 0a           kind 4, a whole number: 5

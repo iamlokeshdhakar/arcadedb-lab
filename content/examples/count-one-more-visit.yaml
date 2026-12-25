@@ -1,0 +1,11 @@
+id: count-one-more-visit
+title: "One more visit"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+  INSERT INTO City (name, visits) VALUES ('Pune', 3), ('Goa', 5), ('Agra', 1);
+statement: |
+  UPDATE City SET visits = visits + 1 WHERE name = 'Goa';
+expected: |
+  [{ "count": 1 }]

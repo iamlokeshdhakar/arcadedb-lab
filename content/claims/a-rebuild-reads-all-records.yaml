@@ -1,0 +1,5 @@
+id: a-rebuild-reads-all-records
+statement: "`REBUILD INDEX` reads all records and builds the index anew. In normal operation you don’t need it."
+evidence:
+  - { level: documented, source: docs-rebuild-rarely, checkedOn: 2026-12-23 }
+docsDisagree: false

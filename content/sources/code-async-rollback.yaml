@@ -1,0 +1,9 @@
+id: code-async-rollback
+kind: source-code
+title: "DatabaseAsyncCommand.java"
+verifies: "That a command that fails rolls back the open batch of its worker"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/async/DatabaseAsyncCommand.java
+lines: "142-159"
+contains: "database.rollback();"

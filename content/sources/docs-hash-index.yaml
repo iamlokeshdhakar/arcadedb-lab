@@ -1,0 +1,9 @@
+id: docs-hash-index
+kind: docs
+title: "Indexes, hash index"
+verifies: "What a hash index is for, and what it can’t do"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/indexes.adoc
+lines: "146-153"
+contains: "When you only ever do point lookups"

@@ -1,0 +1,9 @@
+id: docs-index-cost
+kind: docs
+title: "Indexes, when to add one"
+verifies: "That every index makes writing slower"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/indexes.adoc
+lines: "11"
+contains: "Indexes are not free."

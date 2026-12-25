@@ -1,0 +1,9 @@
+id: docs-recovery-messages
+kind: docs
+title: "Databases, how the replay ended"
+verifies: "What the three messages of a recovery mean"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/databases.adoc
+lines: "46-58"
+contains: "The log tells you how the replay ended"

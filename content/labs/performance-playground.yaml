@@ -1,0 +1,11 @@
+id: performance-playground
+letter: G
+title: Performance Playground
+tagline: Measure, then decide
+teaches: "Measurement and scaling"
+learn: "To measure honestly, compare fairly and find what limits a database"
+mode: real
+modeNote: Every number is measured. Nothing is modeled or estimated.
+phase: 5
+status: available
+limits: The numbers describe one small container on one computer. The data is in memory, so they say nothing about disks. Use them to compare two ways of doing something, not to predict a server of your own.

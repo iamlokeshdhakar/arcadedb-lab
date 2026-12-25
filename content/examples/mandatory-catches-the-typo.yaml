@@ -1,0 +1,14 @@
+id: mandatory-catches-the-typo
+title: "Make the property mandatory"
+language: sql
+after: a-typo-is-a-new-property
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Tour;
+  CREATE PROPERTY Tour.title STRING (mandatory true);
+  CREATE PROPERTY Tour.seats INTEGER (mandatory true);
+statement: |
+  INSERT INTO Tour SET title = 'Pune', saets = 8;
+outcome: error
+expected: |
+  The property 'Tour.seats' is mandatory, but not found on record: @Tour[title=Pune,saets=8]

@@ -1,0 +1,132 @@
+{
+  "scenario": "from-step-to-step",
+  "hash": "bc9040e7bfd9369fffbb520c719b2bd07031aece49937702ca6f69bb3a3cfe88",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM TYPE Member WITH FILTER (5,761μs)\n  + SCAN WITH FILTER BUCKET 1 (Member_0) (5,761μs)\n    age > 80\n+ CALCULATE PROJECTIONS ()\n  city\n+ CALCULATE AGGREGATE PROJECTIONS (4,555μs)\n      city, count(*) AS _$$$OALIAS$$$_0\n  GROUP BY city\n+ CALCULATE PROJECTIONS (216μs)\n  city, _$$$OALIAS$$$_0 AS `members`\n+ ORDER BY members DESC (117μs)\n  (buffer size: 3)\n+ LIMIT ( LIMIT 3)",
+        "steps": [
+          {
+            "text": "+ FETCH FROM TYPE Member WITH FILTER (5,761μs)",
+            "children": [
+              {
+                "text": "+ SCAN WITH FILTER BUCKET 1 (Member_0) (5,761μs)\nage > 80",
+                "children": []
+              }
+            ]
+          },
+          {
+            "text": "+ CALCULATE PROJECTIONS ()\ncity",
+            "children": []
+          },
+          {
+            "text": "+ CALCULATE AGGREGATE PROJECTIONS (4,555μs)\ncity, count(*) AS _$$$OALIAS$$$_0\nGROUP BY city",
+            "children": []
+          },
+          {
+            "text": "+ CALCULATE PROJECTIONS (216μs)\ncity, _$$$OALIAS$$$_0 AS `members`",
+            "children": []
+          },
+          {
+            "text": "+ ORDER BY members DESC (117μs)\n(buffer size: 3)",
+            "children": []
+          },
+          {
+            "text": "+ LIMIT ( LIMIT 3)",
+            "children": []
+          }
+        ]
+      },
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "operation": "create index",
+          "name": "Member[age]",
+          "type": "LSM_TREE",
+          "created": true,
+          "totalIndexed": 5000
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Member[age] (311μs)\n  age > 80\n+ EXTRACT VALUE FROM INDEX ENTRY (4,193μs)\n  filtering buckets [1]\n  in physical order, or by a full scan of Member when the range holds a large share of it\n  served by physical order (497 entries matched)\n+ FILTER ITEMS BY TYPE (184μs) \n  Member\n+ CALCULATE PROJECTIONS ()\n  city\n+ CALCULATE AGGREGATE PROJECTIONS (1,069μs)\n      city, count(*) AS _$$$OALIAS$$$_0\n  GROUP BY city\n+ CALCULATE PROJECTIONS (12,431μs)\n  city, _$$$OALIAS$$$_0 AS `members`\n+ ORDER BY members DESC (75μs)\n  (buffer size: 3)\n+ LIMIT ( LIMIT 3)",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Member[age] (311μs)\nage > 80",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY (4,193μs)\nfiltering buckets [1]\nin physical order, or by a full scan of Member when the range holds a large share of it\nserved by physical order (497 entries matched)",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE (184μs)\nMember",
+            "children": []
+          },
+          {
+            "text": "+ CALCULATE PROJECTIONS ()\ncity",
+            "children": []
+          },
+          {
+            "text": "+ CALCULATE AGGREGATE PROJECTIONS (1,069μs)\ncity, count(*) AS _$$$OALIAS$$$_0\nGROUP BY city",
+            "children": []
+          },
+          {
+            "text": "+ CALCULATE PROJECTIONS (12,431μs)\ncity, _$$$OALIAS$$$_0 AS `members`",
+            "children": []
+          },
+          {
+            "text": "+ ORDER BY members DESC (75μs)\n(buffer size: 3)",
+            "children": []
+          },
+          {
+            "text": "+ LIMIT ( LIMIT 3)",
+            "children": []
+          }
+        ]
+      },
+      "failure": null
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "city": "City 0",
+          "members": 71
+        },
+        {
+          "city": "City 1",
+          "members": 71
+        },
+        {
+          "city": "City 2",
+          "members": 71
+        }
+      ],
+      "cut": false,
+      "plan": {
+        "text": "OpenCypher Query Profile\n========================\n\nExecution Time: 33.177 ms\nRows Returned: 3\n\nExecution Plan (Cost-Based Optimizer):\n+ NodeIndexRangeScan(m:Member) [index=Member[age], age > 80, cost=155.00, rows=1500] [served in physical order] [filter: m.age > 80]\n\nEstimated Cost: 155.00\nEstimated Rows: 1500\n\nSteps After the Optimized Match:\n+ GROUP BY AGGREGATION [m.city] count(*) (9,587μs, 497 rows)\n+ ORDER BY members DESC (top 3) (22,231μs, 7 rows)\n+ LIMIT 3\n+ FINAL PROJECTION [city, members] (33μs, 3 rows)\n",
+        "steps": []
+      },
+      "failure": null
+    }
+  ],
+  "graph": null
+}

@@ -1,0 +1,9 @@
+id: docs-ha-quorum-timeout
+kind: docs
+title: "HA settings, quorum timeout"
+verifies: "How long a node waits"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "290"
+contains: "|`ha.quorumTimeout`"

@@ -1,0 +1,9 @@
+id: docs-forgotten-commit
+kind: docs
+title: "SQL script, BEGIN"
+verifies: "That a `BEGIN` without an end is refused"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-script.adoc
+lines: "154"
+contains: "A `BEGIN` still open at the end of the script is refused before the script runs"

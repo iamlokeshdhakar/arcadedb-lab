@@ -1,0 +1,9 @@
+id: code-edge-segment-add
+kind: source-code
+title: "MutableEdgeSegment.java, add"
+verifies: "That a line is put at the front of a piece"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/MutableEdgeSegment.java
+lines: "104"
+contains: "public boolean add(final RID edgeRID, final RID vertexRID) {"

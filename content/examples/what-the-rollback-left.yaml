@@ -1,0 +1,12 @@
+id: what-the-rollback-left
+title: "What is in the log?"
+language: sql
+after: a-script-that-rolls-back
+database: Travel
+statement: |
+  SELECT text FROM Log;
+expected: |
+  [
+    { "text": "Asha has friends" },
+    { "text": "kept" }
+  ]

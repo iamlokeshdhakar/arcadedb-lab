@@ -1,0 +1,24 @@
+id: a-plan-before-it-runs
+title: "The plan of a query"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+  CREATE PROPERTY City.name STRING;
+  CREATE PROPERTY City.country STRING;
+  CREATE PROPERTY City.people INTEGER;
+  INSERT INTO City (name, country, people)
+    VALUES ('Goa', 'IN', 1), ('Pune', 'IN', 7), ('Oslo', 'NO', 1), ('Rome', 'IT', 3);
+statement: |
+  EXPLAIN SELECT name FROM City WHERE country = 'IN' ORDER BY people DESC LIMIT 1;
+expected: |
+  + FETCH FROM TYPE City WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (City_0) ()
+      country = 'IN'
+  + CALCULATE PROJECTIONS ()
+    name, people AS _$$$ORDER_BY_ALIAS$$$_0
+  + ORDER BY _$$$ORDER_BY_ALIAS$$$_0 DESC ()
+    (buffer size: 1)
+  + CALCULATE PROJECTIONS ()
+    name
+  + LIMIT ( LIMIT 1)

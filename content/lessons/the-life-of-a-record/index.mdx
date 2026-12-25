@@ -1,0 +1,56 @@
+## How long can you trust an address?
+
+Links and edges hold a record id. When is it safe, and when does it lead to the wrong record? We follow one record, Goa, from its first day to its last, and watch only its address.
+
+## Born: it takes the next place.
+
+<Example id="a-record-is-born" />
+
+Goa got position 0 and Pune position 1.
+
+## Grown: too big for its page, same address.
+
+Records change. Does a record have to move when it gets too large? We give Goa a story of 200,000 characters. That is more than three times as much as fits on a page of 64 KB:
+
+<Example id="a-record-grows" />
+
+The record doesn’t fit on its page any more, but its address is still `#1:0`.
+
+<Claim id="a-record-keeps-its-id-while-it-grows" />
+
+ArcadeDB cuts a big record into pieces. The first piece stays at the old address and leads to the others. So edges and links keep working. To read such a record, ArcadeDB reads several pages.
+
+## Gone: nobody moves up.
+
+<Example id="a-record-dies" />
+
+Pune stays at position 1. If it moved up to fill the hole, everything that points to Pune would be wrong.
+
+## Its place is free: someone moves in.
+
+Two new cities arrive. Where do they go?
+
+<Example id="its-place-is-free" />
+
+Agra moved into the empty place and has Goa’s old address. For Kochi there was no hole left, so it got the next new position.
+
+<Claim id="a-free-place-is-filled-again" />
+
+So whoever wrote down `#1:0` for Goa now gets Agra.
+
+## When the address is safe.
+
+| What happens        | The record id                       |
+| ------------------- | ----------------------------------- |
+| Insert              | A free place, or the next new one   |
+| Update              | Stays                               |
+| Grows beyond a page | Stays. The rest lies on other pages |
+| Delete              | Leads nowhere                       |
+| Another insert      | Can be given to the new record      |
+
+So before you delete a record, look for <LessonLink id="links-and-embedded-documents">links that point to it</LessonLink>. And don’t keep an id outside the database.
+
+<Insight>
+  As long as a record lives, its address never changes, however much it grows. After its death, the address
+  can belong to someone else.
+</Insight>

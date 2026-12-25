@@ -1,0 +1,9 @@
+id: docs-remote-read-and-write
+kind: docs
+title: "Transactions, reading and writing over the network"
+verifies: "That a remote program can overwrite a change made in between, and how to prevent it"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "187-195"
+contains: "A remote read-modify-write under `READ_COMMITTED` therefore"

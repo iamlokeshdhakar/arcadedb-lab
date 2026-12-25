@@ -1,0 +1,40 @@
+id: hash-index
+title: "Hash index"
+audience: advanced
+status: published
+prerequisites: [equality-and-range-lookups]
+outcomes:
+  - "Explain directory doubling and the lack of ranges"
+labs: [{ lab: index-visualizer }]
+basis:
+  findings: [IX-4]
+  needsResearch: false
+  generalTheory: false
+claims: [a-hash-index-goes-straight, a-full-page-is-split, no-ranges-in-a-hash-index]
+examples: [two-kinds-of-index, a-hash-index-has-no-ranges]
+question: "What does a hash index do better than an ordinary one, and what can’t it do?"
+limits:
+  - "The example counts pages after a restart. When the pages are in memory, the difference is much smaller. Measure your own case before you switch."
+furtherReading: []
+selfCheck:
+  - question: "An index on the booking number is only ever used with `=`. Which kinds fit?"
+    options:
+      - text: "Both UNIQUE and UNIQUE_HASH"
+        correct: true
+        explanation: "The hash index is the more direct one, and the ordinary one does more."
+      - text: "Only UNIQUE_HASH"
+        explanation: "An ordinary index answers this as well. It only reads a little more."
+      - text: "Only UNIQUE"
+        explanation: "A hash index serves `=` on its whole key, and you never ask for more."
+  - question: "You have UNIQUE_HASH on `price` and ask for `price < 100`. What happens?"
+    options:
+      - text: "The index is used, but slowly"
+        explanation: "The planner doesn’t use it for ranges at all."
+      - text: "All records are read"
+        correct: true
+        explanation: "A hash index has no order, so the planner can’t use it here."
+      - text: "You get an error"
+        explanation: "The query works. It only has to read more."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

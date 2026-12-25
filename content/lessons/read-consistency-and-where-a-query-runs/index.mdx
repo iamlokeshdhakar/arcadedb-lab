@@ -1,0 +1,59 @@
+## The order that isn’t there.
+
+A customer places an order, and your program stores it: `200`. The next page lists the orders, and the new one is missing. After a reload it is there.
+
+The write went to the leader. The read went to a follower that didn’t have it yet:
+
+<Example id="read-after-a-write" />
+
+Compare the lines “a follower” and “the leader”: now and then, the follower didn’t have the record, and the leader always had it. The other lines show the two ways out that follow.
+
+<Claim id="a-follower-can-be-a-moment-behind" />
+
+A query runs on the node that you ask, with the copy that this node has. That is why several nodes can answer more readers than one.
+
+## For your own writes: bring a bookmark.
+
+<Claim id="the-bookmark-closes-the-gap" />
+
+In practice, it is two headers:
+
+```text
+You write:   POST /api/v1/command/Shop
+The answer:  X-ArcadeDB-Commit-Index: 4711
+
+You read:    POST /api/v1/query/Shop
+             X-ArcadeDB-Read-After: 4711
+```
+
+If the node is still behind after those 10 seconds, it answers with what it has. That is rare.
+
+Treat the number as a ticket: keep it, send it back, don’t calculate with it. In a web application, keep it with the user’s session, so that it survives the way from one page to the next.
+
+<Claim id="no-bookmark-no-promise" />
+
+## For everybody’s writes: ask for the newest.
+
+Two customers want the last ticket. Your bookmark doesn’t help, because somebody else wrote. For this, there is a stricter level with a hard name, **linearizable**. Add the header `X-ArcadeDB-Read-Consistency: linearizable`.
+
+<Claim id="linearizable-asks-the-leader" />
+
+So send such reads to the leader. In the table above, they cost next to nothing there.
+
+And if a node has lost all the others, it can’t know what is newest:
+
+<Example id="a-node-on-its-own" />
+
+<Claim id="a-lonely-node-refuses-linearizable" />
+
+## Which one when?
+
+| You show                               | Ask                             |
+| -------------------------------------- | ------------------------------- |
+| A catalog, a report, recommendations   | Any node, without anything      |
+| What the user has just changed         | Any node, with the bookmark     |
+| Something you decide on: the last seat | The leader, with `linearizable` |
+
+And if you decide **and** write, do both in one transaction with `REPEATABLE_READ`, as in <LessonLink id="the-two-isolation-levels-and-what-can-still-go-wrong" />.
+
+<Insight>Any node can answer. With the bookmark, the node waits for your own write.</Insight>

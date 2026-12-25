@@ -1,0 +1,14 @@
+id: store-under-a-key
+title: "Store under a key, whether it exists or not"
+language: sql
+after: a-key-is-taken-once
+database: Travel
+statement: |
+  UPDATE Cart SET items = ['tent'] UPSERT WHERE id = 'asha';
+  UPDATE Cart SET items = ['map'] UPSERT WHERE id = 'ben';
+  SELECT id, items FROM Cart ORDER BY id;
+expected: |
+  [
+    { "id": "asha", "items": ["tent"] },
+    { "id": "ben", "items": ["map"] }
+  ]

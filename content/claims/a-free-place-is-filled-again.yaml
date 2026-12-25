@@ -1,0 +1,7 @@
+id: a-free-place-is-filled-again
+statement: "The place of a deleted record is free, and the next new record can get it, together with the record id."
+evidence:
+  - { level: tested, run: a-record-dies, checkedOn: 2026-12-23 }
+  - { level: tested, run: its-place-is-free, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-reuse-space, checkedOn: 2026-12-23 }
+docsDisagree: false

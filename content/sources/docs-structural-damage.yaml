@@ -1,0 +1,9 @@
+id: docs-structural-damage
+kind: docs
+title: "Transactions, what the ordering of the WAL guarantees"
+verifies: "That a power failure can damage a database with txWalFlush 0"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "365-368"
+contains: "The consequence is worse than losing the most recent transactions"

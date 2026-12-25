@@ -1,0 +1,9 @@
+id: an-id-that-leads-nowhere
+title: "Ask for an id that isn’t used"
+language: sql
+after: three-hotels
+database: Travel
+statement: |
+  SELECT FROM #1:99;
+expected: |
+  []

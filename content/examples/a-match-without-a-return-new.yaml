@@ -1,0 +1,10 @@
+id: a-match-without-a-return-new
+title: "No RETURN"
+language: cypher
+after: delete-with-the-edges
+database: Travel
+statement: |
+  MATCH (a:Person {name: 'Asha'});
+outcome: error
+expected: |
+  …Query cannot conclude with MATCH…

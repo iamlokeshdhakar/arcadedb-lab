@@ -1,0 +1,9 @@
+id: stop-what-takes-too-long
+title: "A limit for a query that never ends"
+language: steps
+script: stop-what-takes-too-long
+statement: |
+  Set arcadedb.command.timeout to 2000 milliseconds for one database.
+  Send a query that compares 100,000 numbers with 100,000 others.
+expected: |
+  After 2 seconds: 400 …

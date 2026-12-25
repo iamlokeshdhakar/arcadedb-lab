@@ -1,0 +1,49 @@
+id: relational-document-graph-and-key-value-models
+title: "Relational, document, graph and key-value models"
+audience: beginner
+status: published
+prerequisites: [what-a-database-does]
+outcomes:
+  - "Match a small scenario to a model and defend the choice"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: true
+claims: [a-document-holds-lists-and-records, an-edge-connects-two-records, sql-here-has-no-join]
+examples: [a-trip-as-one-document, who-was-in-the-same-city, no-join-in-sql]
+question: The same data can take several shapes. Which one fits?
+limits:
+  - Real apps often need more than one model. The next lesson is about that.
+furtherReading: [article-nosql-key-points, article-graph-concepts]
+selfCheck:
+  - question: A shop always shows an order with its address and all of its items on one page. Which model is a good first choice?
+    options:
+      - text: Document
+        correct: true
+        explanation: The whole order is read at once, and one document holds the whole order.
+      - text: Graph
+        explanation: It would work, but the page doesn’t ask how things are connected. It asks for one whole thing.
+      - text: Key-value
+        explanation: The order number could be the key, but then the shop could never search inside the orders.
+  - question: A bank wants to find accounts that are linked over several steps, through shared phones and addresses. Which model?
+    options:
+      - text: Key-value
+        explanation: You would need to know the key of each next step in advance.
+      - text: Graph
+        correct: true
+        explanation: The question is about a path with many steps, and a graph is made to follow those.
+      - text: Document
+        explanation: The links would be spread over many documents, and following them would be your work.
+  - question: What takes the place of a JOIN in ArcadeDB?
+    options:
+      - text: Nothing. Records can’t refer to each other
+        explanation: They can, with links and edges.
+      - text: The same JOIN as in PostgreSQL
+        explanation: ArcadeDB answers a JOIN with a syntax error.
+      - text: Links and edges between records
+        correct: true
+        explanation: A connection is stored once, and a query follows it.
+revision: 3
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

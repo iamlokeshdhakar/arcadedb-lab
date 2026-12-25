@@ -1,0 +1,58 @@
+id: update-records
+title: "Update records"
+audience: beginner
+status: published
+prerequisites: [create-and-read-records]
+outcomes:
+  - "Update safely and predict `SET a = b, b = a`"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [an-update-answers-with-a-number, no-condition-means-all, merge-keeps-content-replaces, a-swap-works]
+examples:
+  [
+    count-one-more-visit,
+    see-the-record-after-the-update,
+    nobody-was-found,
+    an-update-without-a-condition,
+    take-a-property-away,
+    merge-or-replace,
+    swap-two-values,
+  ]
+question: "How do you change records without changing too much?"
+limits:
+  - "Two people who change the same record at the same moment are the subject of [Transactions in brief](/learn/data-organization/transactions-in-brief)."
+furtherReading: []
+selfCheck:
+  - question: "UPDATE City SET open = true answers count: 812. You wanted to change one city. What happened?"
+    options:
+      - text: "One city was changed 812 times"
+        explanation: "The number counts records."
+      - text: "One city was changed, and 811 failed"
+        explanation: "The number doesn’t count failures. It counts the records that the update found."
+      - text: "The WHERE was missing"
+        correct: true
+        explanation: "Without a condition, every record is changed."
+  - question: "a is 1 and b is 2. What does SET a = b, b = a give?"
+    options:
+      - text: "a is 2 and b is 1"
+        correct: true
+        explanation: "Both right sides are read from the old record, so the values change places."
+      - text: "a is 2 and b is 2"
+        explanation: "That would need the new value of a. ArcadeDB takes the old one."
+      - text: "a is 1 and b is 2, as before"
+        explanation: "Each one gets the old value of the other, so both change."
+  - question: "You want to add a phone number to a record and keep the rest. Which one?"
+    options:
+      - text: "CONTENT"
+        explanation: "It replaces the whole record. Everything you don’t name is gone."
+      - text: "MERGE"
+        correct: true
+        explanation: "It changes only what you name."
+      - text: "CONTENT first, then MERGE"
+        explanation: "CONTENT has already thrown away what you didn’t name. MERGE doesn’t bring it back."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

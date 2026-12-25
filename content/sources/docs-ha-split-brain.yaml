@@ -1,0 +1,9 @@
+id: docs-ha-split-brain
+kind: docs
+title: "High availability, split brain"
+verifies: "Why only one side can write"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/high-availability.adoc
+lines: "118-120"
+contains: "ArcadeDB prevents split-brain scenarios"

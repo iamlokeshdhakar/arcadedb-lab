@@ -1,0 +1,9 @@
+id: his-edges-are-gone
+title: "And the two edges?"
+language: sql
+after: delete-a-person
+database: Travel
+statement: |
+  SELECT count(*) AS edges FROM Knows;
+expected: |
+  [{ "edges": 0 }]

@@ -1,0 +1,76 @@
+## Not everybody is root.
+
+So far you have used `root`, who may do everything. A program that only reads doesn’t need that. If its password gets out, or the program has a mistake, the damage should be small.
+
+Start with a user for reports. The helper `ask` is the one from <LessonLink id="the-http-api-in-depth" />:
+
+<Example id="a-password-for-report" />
+
+<Example id="a-user-who-only-reads" />
+
+What may this user do now? Read, insert, create a type, drop the database:
+
+<Example id="what-the-reader-may-do" />
+
+<Claim id="rights-come-from-groups" />
+
+| Group      | May                                            | For                                   |
+| ---------- | ---------------------------------------------- | ------------------------------------- |
+| `readonly` | Read                                           | Reports, dashboards                   |
+| `crud`     | Create, read, update and delete records        | Most applications                     |
+| `admin`    | Also change types, settings, scripts and users | The program that sets up the database |
+
+Only `root` may create databases.
+
+Be careful with `admin`. With Cypher, it may also create users and change passwords, and such a new user is `admin` in every database. Give it only to people whom you trust with the whole server.
+
+<Example id="a-typo-in-the-group" />
+
+<Claim id="an-unknown-group-gives-nothing" />
+
+## A group of your own.
+
+A cash register adds purchases. It must never change or delete one:
+
+<Example id="a-group-of-your-own" />
+
+<Claim id="a-group-can-name-types" />
+
+A type that the group doesn’t name is closed. To let a user add edges, allow `createRecord` on the edge type and `updateRecord` on the vertices, because an edge is also noted there.
+
+## Keep the password out of sight.
+
+<Claim id="a-password-is-not-stored" />
+
+The weak place is where you hand it over:
+
+<Claim id="a-setting-can-be-read-by-others" />
+
+```bash
+bin/server.sh -Darcadedb.server.rootPasswordPath=/run/secrets/arcadedb-root
+```
+
+Let only the user of the server read that file. In your application, take the password from a variable or a secret store, and never from the source code.
+
+<Example id="locked-out-for-a-while" />
+
+<Claim id="many-wrong-passwords-block-the-user" />
+
+So one program with an old password can lock out all others that use the same user. Give each program a user of its own.
+
+## Tokens instead of passwords.
+
+There are two kinds:
+
+- **A login token** stands for a person. You sign in once at `/api/v1/login` and send the token from then on.
+- **An API token** stands for a script. It has a name, rights of its own and no password.
+
+<Example id="a-token-for-a-script" />
+
+<Claim id="an-api-token-is-shown-once" />
+
+<Claim id="a-new-password-ends-old-tokens" />
+
+A token opens the door for everybody who has it. Treat it like a password, and send it only over HTTPS.
+
+<Insight>One program, one user, only the rights that it needs. Then one mistake stays one mistake.</Insight>

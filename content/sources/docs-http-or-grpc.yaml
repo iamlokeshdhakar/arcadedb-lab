@@ -1,0 +1,9 @@
+id: docs-http-or-grpc
+kind: docs
+title: "Native drivers, HTTP or gRPC"
+verifies: "When each of them fits"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/drivers/native-drivers.adoc
+lines: "38-44"
+contains: "| HTTP"

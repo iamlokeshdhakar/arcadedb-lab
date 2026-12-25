@@ -1,0 +1,9 @@
+id: list-the-indexes
+title: "Which indexes are there?"
+language: sql
+after: create-an-index
+database: Travel
+statement: |
+  SELECT name, `unique` FROM schema:indexes WHERE name LIKE 'City[%';
+expected: |
+  [{ "name": "City[country]", "unique": false }]

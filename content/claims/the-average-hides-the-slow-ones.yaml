@@ -1,0 +1,6 @@
+id: the-average-hides-the-slow-ones
+statement: "When a few queries are much slower than the rest, the average describes neither kind."
+kind: measurement
+evidence:
+  - { level: tested, run: the-average-hides, checkedOn: 2026-12-23 }
+docsDisagree: false

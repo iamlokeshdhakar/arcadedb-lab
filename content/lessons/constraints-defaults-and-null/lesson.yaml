@@ -1,0 +1,65 @@
+id: constraints-defaults-and-null
+title: "Constraints, defaults and NULL"
+audience: intermediate
+status: published
+prerequisites: [schema-full-schema-less-and-mixed-types]
+outcomes:
+  - "Predict what a default does with an explicit NULL"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-default-fills-what-is-missing,
+    an-explicit-null-and-a-default,
+    equals-null-finds-nothing,
+    not-equal-leaves-out-null,
+    a-stricter-rule-on-old-records,
+  ]
+examples:
+  [
+    a-booking-with-defaults,
+    a-status-that-is-not-allowed,
+    null-meets-a-default,
+    look-for-null,
+    is-null-finds-both,
+    not-equal-and-null,
+    a-stricter-rule-later-new,
+  ]
+question: "How can the database make sure that no wrong record gets in?"
+limits:
+  - "`readonly` was not run here. What it does comes from the docs."
+furtherReading: []
+selfCheck:
+  - question: "seats has default 1. You insert seats = NULL. What is stored?"
+    options:
+      - text: "Nothing, the insert is refused"
+        explanation: "For that, seats would need `notnull true`. A default alone refuses nothing."
+      - text: "1"
+        explanation: "The default steps in only if you leave seats out. A NULL you write yourself is kept."
+      - text: "NULL"
+        correct: true
+        explanation: "The default is only for a property that is left out."
+  - question: "Which condition finds the bookings without a phone?"
+    options:
+      - text: "phone <> '555'"
+        explanation: "`<>` leaves out the records without a phone, and those are the ones you want."
+      - text: "phone IS NULL"
+        correct: true
+        explanation: "It finds records where the phone is NULL and where it is missing."
+      - text: "phone = NULL"
+        explanation: "This never finds anything."
+  - question: "A stored booking has 1 seat. You set the minimum of seats to 2. What happens?"
+    options:
+      - text: "The new rule is refused"
+        correct: true
+        explanation: "A stored record breaks it. Repair the record first, then set the rule."
+      - text: "The booking gets 2 seats"
+        explanation: "ArcadeDB doesn’t repair your records. That is your part."
+      - text: "The rule holds for new bookings only"
+        explanation: "ArcadeDB looks at the stored records first. One that breaks the rule is enough to stop it."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

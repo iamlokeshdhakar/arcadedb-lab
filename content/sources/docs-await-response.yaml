@@ -1,0 +1,9 @@
+id: docs-await-response
+kind: docs
+title: "HTTP API, awaitResponse"
+verifies: "That only the receipt is answered"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "1700"
+contains: 'if set to "false" the command will be executed asynchronously'

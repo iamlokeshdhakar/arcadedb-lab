@@ -1,0 +1,5 @@
+id: level-two-adds-nothing
+statement: "Level 1 is enough to read the log back after a power failure. Level 2 adds nothing to that."
+evidence:
+  - { level: documented, source: docs-level-two, checkedOn: 2026-12-23 }
+docsDisagree: false

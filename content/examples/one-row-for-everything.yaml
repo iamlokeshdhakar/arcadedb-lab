@@ -1,0 +1,12 @@
+id: one-row-for-everything
+title: "One row for all trips"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Trip;
+  INSERT INTO Trip (title, city, price)
+    VALUES ('Sun', 'Goa', 120), ('Surf', 'Goa', 90), ('Fort', 'Pune', 40), ('Hills', 'Pune', 60), ('Quiet', 'Kochi', NULL);
+statement: |
+  SELECT count(*) AS trips, count(price) AS with_price, avg(price) AS average FROM Trip;
+expected: |
+  [{ "trips": 5, "with_price": 4, "average": 77.5 }]

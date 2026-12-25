@@ -1,0 +1,9 @@
+id: code-http-address
+kind: source-code
+title: "GlobalConfiguration.java, SERVER_HTTP_INCOMING_HOST"
+verifies: "The default address and the default ports"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "2241-2247"
+contains: 'SERVER_HTTP_INCOMING_HOST("arcadedb.server.httpIncomingHost"'

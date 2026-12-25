@@ -1,0 +1,107 @@
+{
+  "scenario": "an-error-in-the-middle",
+  "hash": "64b982d6c7e0ebd8a8611bada66ae512c9911ef3fb3be97a0b7bf6acf47996f0",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "@rid": "#1:0",
+          "@type": "Guest",
+          "@cat": "d",
+          "name": "Ana",
+          "age": 30
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "after": {
+        "stored": [],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": false
+          }
+        ]
+      }
+    },
+    {
+      "ok": false,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": {
+        "kind": "statement",
+        "message": "The property 'Guest.age' value 12 is less than 18"
+      },
+      "after": {
+        "stored": [],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": true
+          }
+        ]
+      }
+    },
+    {
+      "ok": false,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": {
+        "kind": "transaction-over",
+        "message": "Remote transaction 'AS-445c1c54-ad24-4832-a546-496f0e5f4891' was rolled back after a failed command and cannot run anything more. Send /rollback to end the session"
+      },
+      "after": {
+        "stored": [],
+        "open": [
+          {
+            "client": "A",
+            "isolation": "READ_COMMITTED",
+            "over": true
+          }
+        ]
+      }
+    },
+    {
+      "ok": false,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": {
+        "kind": "transaction-over",
+        "message": "Remote transaction 'AS-445c1c54-ad24-4832-a546-496f0e5f4891' was rolled back after a failed command: its changes were not committed"
+      },
+      "after": {
+        "stored": [],
+        "open": []
+      }
+    }
+  ],
+  "graph": null
+}

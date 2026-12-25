@@ -1,0 +1,9 @@
+id: docs-cypher-ends
+kind: release-note
+title: "Release notes of 26.12.1"
+verifies: "That a query can no longer end with MATCH"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: docs/release-26.12.1.md
+lines: "8-11"
+contains: "### openCypher: a query cannot conclude with a reading clause"

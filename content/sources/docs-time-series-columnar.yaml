@@ -1,0 +1,9 @@
+id: docs-time-series-columnar
+kind: docs
+title: "Time Series, key capabilities"
+verifies: "That samples are stored in columns and compressed"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/timeseries.adoc
+lines: "9"
+contains: "Columnar storage"

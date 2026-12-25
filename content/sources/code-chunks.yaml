@@ -1,0 +1,9 @@
+id: code-chunks
+kind: source-code
+title: "LocalBucket.java, the size markers"
+verifies: "That a big record is stored as a chain of chunks"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/LocalBucket.java
+lines: "100-102"
+contains: "public static final    long                      RECORD_PLACEHOLDER_POINTER"

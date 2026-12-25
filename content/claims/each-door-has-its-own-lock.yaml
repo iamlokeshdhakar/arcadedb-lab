@@ -1,0 +1,5 @@
+id: each-door-has-its-own-lock
+statement: "PostgreSQL and Bolt have ports and switches of their own, such as `arcadedb.postgres.ssl=REQUIRED`. HTTPS changes nothing for them."
+evidence:
+  - { level: documented, source: docs-postgres-ssl, checkedOn: 2026-12-23 }
+docsDisagree: false

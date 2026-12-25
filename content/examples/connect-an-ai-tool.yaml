@@ -1,0 +1,13 @@
+id: connect-an-ai-tool
+title: "The entry in the settings of the AI tool"
+language: json
+statement: |
+  {
+    "mcpServers": {
+      "arcadedb": {
+        "url": "http://localhost:2480/api/v1/mcp",
+        "headers": { "Authorization": "Bearer at-…" }
+      }
+    }
+  }
+notRun: "No AI program was connected here. The entry follows the official docs, and the examples above send the same messages that such a program sends."

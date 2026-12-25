@@ -1,0 +1,45 @@
+## Move a program without rewriting it all.
+
+Your program asks MongoDB, and now you want its data in ArcadeDB. Do you have to rewrite every question? Not at once. ArcadeDB understands three languages from other worlds: MongoDB, GraphQL and Redis. They are bridges, and none of them can do everything that the original can.
+
+## MongoDB.
+
+Which books have more than 200 pages? `collection` names the type, and `$gt` means “greater than”:
+
+<Example id="ask-in-mongo" />
+
+<Claim id="mongo-queries-work" />
+
+## GraphQL.
+
+GraphQL is often used between a website and its server. First you describe the types. The part with `@relationship` says which edge leads from a book to its author:
+
+<Example id="describe-in-graphql" />
+
+The answer is empty, because you haven’t asked for anything yet. Now you ask, and name exactly the properties you want:
+
+<Example id="ask-in-graphql" />
+
+Two things can surprise you:
+
+<Claim id="graphql-types-are-not-saved" />
+
+<Claim id="graphql-is-a-subset" />
+
+## Redis.
+
+Redis is known for quick, simple values, such as a counter. This is the first visit:
+
+<Example id="count-in-redis" />
+
+<Claim id="simple-redis-values-live-in-memory" />
+
+That is fine for a counter that may be lost, and wrong for an order. For records that stay, see <LessonLink id="key-value-access" />.
+
+## Which one should you learn?
+
+None of them, if you start from nothing. SQL reaches all your records, and Cypher all vertices and edges.
+
+These three languages are not in the packages `minimal`, `headless` and `base`.
+
+<Insight>These languages are bridges. Cross them to get here, and then use SQL or Cypher.</Insight>

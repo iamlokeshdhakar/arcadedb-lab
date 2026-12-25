@@ -1,0 +1,14 @@
+id: the-hours-of-one-city
+title: "One city, hour by hour"
+language: sql
+after: a-morning-of-samples
+database: Travel
+statement: |
+  SELECT ts.timeBucket('1h', ts) AS hour, max(celsius) AS warmest
+  FROM Weather WHERE city = 'Pune'
+  GROUP BY hour ORDER BY hour;
+expected: |
+  [
+    { "hour": "2026-01-01 00:00:00", "warmest": 20.0 },
+    { "hour": "2026-01-01 01:00:00", "warmest": 26.0 }
+  ]

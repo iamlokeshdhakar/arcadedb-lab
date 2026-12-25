@@ -1,0 +1,9 @@
+id: docs-delete-vertex
+kind: docs
+title: "SQL, delete, VERTEX"
+verifies: "That a vertex goes with its edges, and what the word VERTEX checks"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-delete.adoc
+lines: "17-21"
+contains: "* *`VERTEX`* Deletes only vertices, each with its edges"

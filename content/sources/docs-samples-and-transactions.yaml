@@ -1,0 +1,9 @@
+id: docs-samples-and-transactions
+kind: docs
+title: "Time series, appends and transactions"
+verifies: "That a sample is stored at once and stays after a rollback"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/timeseries.adoc
+lines: "660-665"
+contains: "A TimeSeries append is not part of the transaction that contains it"

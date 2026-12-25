@@ -1,0 +1,6 @@
+id: an-index-serves-equality-and-ranges
+statement: "An ordinary index serves `=`, `IN`, and ranges with `<` and `>`."
+evidence:
+  - { level: tested, run: an-index-for-a-range, checkedOn: 2026-12-23 }
+  - { level: tested, run: an-index-for-a-list, checkedOn: 2026-12-23 }
+docsDisagree: false

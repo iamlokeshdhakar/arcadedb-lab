@@ -1,0 +1,19 @@
+id: one-after-the-other
+title: "Round-robin"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Booking BUCKETS 4;
+  INSERT INTO Booking SET code = 'A1';
+  INSERT INTO Booking SET code = 'B1';
+  INSERT INTO Booking SET code = 'C1';
+  INSERT INTO Booking SET code = 'D1';
+statement: |
+  SELECT @rid, code FROM Booking ORDER BY code;
+expected: |
+  [
+    { "@rid": "#1:0", "code": "A1" },
+    { "@rid": "#2:0", "code": "B1" },
+    { "@rid": "#3:0", "code": "C1" },
+    { "@rid": "#4:0", "code": "D1" }
+  ]

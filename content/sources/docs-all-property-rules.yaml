@@ -1,0 +1,9 @@
+id: docs-all-property-rules
+kind: docs
+title: "SQL, create property"
+verifies: "What mandatory, notnull, readonly, min, max, regexp and default mean"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-properties.adoc
+lines: "28-48"
+contains: "** `mandatory &lt;true|false&gt;` If true"

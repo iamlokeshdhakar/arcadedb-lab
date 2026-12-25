@@ -1,0 +1,6 @@
+id: each-bucket-has-its-own-part-of-an-index
+statement: "You create an index on a type. ArcadeDB keeps one part of it for each bucket."
+evidence:
+  - { level: tested, run: an-index-per-bucket, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-type-index, checkedOn: 2026-12-23 }
+docsDisagree: false

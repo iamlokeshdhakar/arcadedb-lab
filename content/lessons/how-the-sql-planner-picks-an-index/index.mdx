@@ -1,0 +1,62 @@
+## One type, several indexes.
+
+A query has two conditions, and each of them has an index. Which one is used? The planner decides by rules, and with a few of them you can predict most cases.
+
+We have rooms with these indexes: `hotel`, `price` and `stars`, one on both `hotel` and `floor`, and a unique one on `code`.
+
+## Rule 1: cover the most conditions.
+
+<Example id="more-conditions-win" />
+
+`Room[hotel]` would fit too, but it covers only one of the two.
+
+<Claim id="the-first-rule-is-coverage" />
+
+## Rule 2: use the whole index.
+
+If you ask only for `hotel = 7`, both `Room[hotel]` and `Room[hotel,floor]` cover the condition. The first one wins, because all of its properties are used.
+
+<Claim id="a-whole-index-before-a-part" />
+
+## Rule 3: a whole key of a unique index.
+
+<Example id="unique-wins" />
+
+Both indexes cover one condition. But `code` is unique, so it can only find one room. A hotel has many.
+
+## Rule 4: a value before a range.
+
+`stars = 4` names one value. `price > 1` may be the whole index:
+
+<Example id="a-range-before-a-value" />
+
+The planner takes `stars`.
+
+<Claim id="then-keys-then-values" />
+
+And look at the line “intersected with”:
+
+<Claim id="two-indexes-can-work-together" />
+
+If the second index turns out to match more than the first, it is given up. `EXPLAIN` can’t know that. `PROFILE` shows it.
+
+## Rule 5: otherwise, the first one.
+
+If two indexes are still equal, there is no better reason. The planner takes the first in its list:
+
+<Claim id="the-planner-does-not-count" />
+
+It doesn’t know that 90% of your rooms have 4 stars. You know. So create the index that fits the question.
+
+## When the choice is wrong.
+
+1. Look with `EXPLAIN`, as in <LessonLink id="read-an-explain-plan" />, and count with `PROFILE`, as in <LessonLink id="use-profile-safely" />.
+2. Create an index on exactly the properties of the question, those with `=` first. Rule 1 then makes it win.
+3. Drop indexes that nobody uses. They can’t be chosen by mistake any more.
+
+Cypher works differently. Its planner estimates costs and compares them.
+
+<Insight>
+  The planner looks at the form of your conditions and not at your data: first the index that covers the most,
+  then the one that is used as a whole, then a unique key, then a value, then a range.
+</Insight>

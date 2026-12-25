@@ -1,0 +1,9 @@
+id: docs-ha-durable-log
+kind: docs
+title: "HA, durable storage"
+verifies: "That the log of a node must survive a restart"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "761"
+contains: "`arcadedb.ha.raftPersistStorage` defaults to `true`"

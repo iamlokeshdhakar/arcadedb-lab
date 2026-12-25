@@ -1,0 +1,9 @@
+id: delete-without-a-condition
+title: "Without a condition"
+language: sql
+after: delete-an-edge
+database: Travel
+statement: |
+  DELETE FROM City;
+expected: |
+  [{ "count": 2 }]

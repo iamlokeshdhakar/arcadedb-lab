@@ -1,0 +1,9 @@
+id: docs-server-plugins
+kind: docs
+title: "Settings, available plugins"
+verifies: "Which ways in are plugins of the server"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "197-203"
+contains: "Implements the Postgres wire protocol"

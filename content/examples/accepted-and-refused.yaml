@@ -1,0 +1,12 @@
+id: accepted-and-refused
+title: "Send two writes that can’t work"
+language: steps
+script: accepted-and-refused
+statement: |
+  Seat 1 is stored, and a UNIQUE index keeps each seat from being stored twice.
+  Send these two with "awaitResponse": false, and read the log of the server each time.
+  INSERT INTO NoSuchType SET number = 1
+  INSERT INTO Seat SET number = 1
+expected: |
+  Unknown type: 202, the log names the error
+  Duplicate: 202, the log names the error

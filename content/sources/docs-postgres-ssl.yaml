@@ -1,0 +1,9 @@
+id: docs-postgres-ssl
+kind: docs
+title: "Settings, PostgreSQL and TLS"
+verifies: "That PostgreSQL has a switch of its own"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "370"
+contains: "|`postgres.ssl`"

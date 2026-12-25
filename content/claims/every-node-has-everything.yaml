@@ -1,0 +1,5 @@
+id: every-node-has-everything
+statement: "Every node holds a full copy. More nodes give you more places to read from, but not more room, and not more writes."
+evidence:
+  - { level: documented, source: docs-ha-roles, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,17 @@
+id: the-average-of-each-hour
+title: "The average of each hour"
+language: sql
+after: a-morning-of-samples
+database: Travel
+statement: |
+  SELECT ts.timeBucket('1h', ts).format('yyyy-MM-dd HH:mm') AS hour, city, avg(celsius) AS average
+  FROM Weather
+  GROUP BY hour, city
+  ORDER BY hour, city;
+expected: |
+  [
+    { "hour": "2026-01-01 00:00", "city": "Goa", "average": 25.0 },
+    { "hour": "2026-01-01 00:00", "city": "Pune", "average": 19.0 },
+    { "hour": "2026-01-01 01:00", "city": "Goa", "average": 27.0 },
+    { "hour": "2026-01-01 01:00", "city": "Pune", "average": 25.0 }
+  ]

@@ -1,0 +1,13 @@
+id: no-index-for-a-function
+title: "A function around the name"
+language: sql
+after: no-index-for-not-equal
+database: Travel
+statement: |
+  EXPLAIN SELECT people FROM City WHERE name.toLowerCase() = 'goa';
+expected: |
+  + FETCH FROM TYPE City WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (City_0) ()
+      name.toLowerCase() = 'goa'
+  + CALCULATE PROJECTIONS ()
+    people

@@ -1,0 +1,17 @@
+id: a-second-goa
+title: "A second Goa"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City;
+  CREATE PROPERTY City.name STRING;
+  CREATE PROPERTY City.country STRING;
+  CREATE PROPERTY City.people INTEGER;
+  INSERT INTO City (name, country, people)
+    VALUES ('Goa', 'IN', 1), ('Pune', 'IN', 7), ('Oslo', 'NO', 1), ('Rome', 'IT', 3);
+  CREATE INDEX ON City (name) UNIQUE;
+statement: |
+  INSERT INTO City SET name = 'Goa', country = 'PH';
+outcome: error
+expected: |
+  Duplicated key [Goa] found on index 'City[name]' already assigned to record #1:0

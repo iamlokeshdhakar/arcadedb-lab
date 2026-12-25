@@ -1,0 +1,9 @@
+id: docs-ha-roles
+kind: docs
+title: "High availability, the roles"
+verifies: "That one leader takes the writes and the others copy them"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/high-availability.adoc
+lines: "15-23"
+contains: "ArcadeDB uses a leader-replica replication model"

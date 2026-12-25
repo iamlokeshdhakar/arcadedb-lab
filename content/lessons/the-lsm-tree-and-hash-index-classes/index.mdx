@@ -1,0 +1,50 @@
+## An insert, in two steps.
+
+A record with an indexed property is inserted. When does the index change?
+
+1. <SourceLink id="code-lsm-put">put</SourceLink> in `LSMTreeIndex` looks if a transaction is open. If so, it
+   only notes the key there.
+2. At the commit, <SourceLink id="code-index-commit">commit</SourceLink> in `TransactionIndexContext` goes through all the notes and calls the index again.
+3. Now <SourceLink id="code-lsm-internal-put">internalPut</SourceLink> in `LSMTreeIndexMutable` takes the last page, finds the right position in it and writes the key.
+4. If the page is full, <SourceLink id="code-lsm-new-page">createNewPage</SourceLink> begins the next one.
+
+<Claim id="a-key-waits-in-the-transaction" />
+
+That is why a rollback costs the index nothing.
+
+## A lookup.
+
+<SourceLink id="code-lsm-get">get</SourceLink> asks in this order: the notes of the own transaction, the new
+pages from the newest to the oldest, and then the compacted part. For that one,
+<SourceLink id="code-lsm-search-compacted">searchInCompactedIndex</SourceLink> asks the filter first.
+
+## Compaction.
+
+<SourceLink id="code-lsm-after-commit">onAfterCommit</SourceLink> counts the pages after each commit. If there
+are enough, it asks for a compaction. <SourceLink id="code-lsm-compact">compact</SourceLink> merges the full
+pages into new ones. Others go on working meanwhile, because full pages never change.
+
+Only the last moment needs a lock. <SourceLink id="code-lsm-split">splitIndex</SourceLink> exchanges the old file for the new one.
+
+<Claim id="new-keys-go-to-the-last-page" />
+
+## The hash index is another world.
+
+`HashIndexBucket` does nearly everything.
+
+1. <SourceLink id="code-hash-directory">directoryIndex</SourceLink> is a single line. It takes the first bits
+   of the hash, and that is the line in the directory.
+2. If the page is full, <SourceLink id="code-hash-split">splitBucket</SourceLink> divides its entries over two pages.
+3. If the directory has no room for the second one, <SourceLink id="code-hash-double">doubleDirectory</SourceLink> makes it twice as large.
+4. If splitting doesn’t help, <SourceLink id="code-hash-overflow">insertIntoOverflow</SourceLink> hangs an extra page on it.
+
+<Claim id="a-full-page-is-split" />
+
+## Try it.
+
+Compare the two answers to “do you support order?”. Search `LSMTreeIndex` and `HashIndex` for `supportsOrderedIterations`. One says `true`, the other `false`. The planner reads exactly this, and so a hash index is never chosen for `ORDER BY`.
+
+<Insight>
+  The LSM classes put work off: first into the transaction, then into the last page, then into the compaction.
+  The hash class does everything at once.
+</Insight>

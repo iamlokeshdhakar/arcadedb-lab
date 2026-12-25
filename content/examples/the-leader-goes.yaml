@@ -1,0 +1,9 @@
+id: the-leader-goes
+title: "Write without a pause while the leader goes"
+language: steps
+needs: nothing
+script: the-leader-goes
+statement: |
+  Send one write after the other to a follower. Let the leader hand over to another node.
+  Do the same again, and kill the leader with kill -9.
+measured: true

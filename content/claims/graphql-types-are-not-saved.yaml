@@ -1,0 +1,7 @@
+id: graphql-types-are-not-saved
+statement: "The GraphQL types aren’t stored in the database. Send them again after each start."
+evidence:
+  - { level: tested, run: describe-in-graphql, checkedOn: 2026-12-23 }
+  - { level: tested, run: ask-in-graphql, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-graphql-types, checkedOn: 2026-12-23 }
+docsDisagree: false

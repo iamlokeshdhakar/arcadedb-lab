@@ -1,0 +1,12 @@
+id: who-knows-dita
+title: "Filter by a neighbor"
+language: sql
+after: who-has-many-friends
+database: Travel
+statement: |
+  SELECT name FROM Person WHERE out('Knows').name CONTAINS 'Dita' ORDER BY name;
+expected: |
+  [
+    { "name": "Ben" },
+    { "name": "Chen" }
+  ]

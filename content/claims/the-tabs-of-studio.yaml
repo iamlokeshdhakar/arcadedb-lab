@@ -1,0 +1,6 @@
+id: the-tabs-of-studio
+statement: "The bar on the left has a tab for queries, one for the database and one for the server."
+evidence:
+  - { level: tested, run: sign-in-to-studio, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-studio-menu, checkedOn: 2026-12-23 }
+docsDisagree: false

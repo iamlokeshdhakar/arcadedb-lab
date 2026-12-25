@@ -1,0 +1,57 @@
+## Both or neither.
+
+Asha gives Ben 30. Two things have to happen: she has 30 less, and he has 30 more. If the power goes out in between, or if the second step fails, the money is lost.
+
+A **transaction** ties the steps together. Either all of them are stored, or none.
+
+<Example id="move-money" />
+
+<Example id="the-money-moved" />
+
+`BEGIN` opens the transaction, and `COMMIT` stores it. The statements in between are sent together as one script. In Studio, choose the language “SQL Script”. Over HTTP it is called `sqlscript`.
+
+## When something goes wrong.
+
+Now Asha wants to give 500. She has 70. The setup has a rule: `money` can’t go below 0. To make it exciting, Ben gets the money first, and only then we take it from Asha:
+
+<Example id="too-much-money" />
+
+The second step was refused. But the first one had already happened. Does Ben keep his 500?
+
+<Example id="ben-has-nothing-extra" />
+
+He doesn’t.
+
+<Claim id="all-or-nothing" />
+
+## Do you always need BEGIN and COMMIT?
+
+Try the same two updates as a script without them:
+
+<Example id="a-script-without-begin" />
+
+<Example id="ben-still-has-fifty" />
+
+Ben still has 50, so nothing was kept this time either:
+
+<Claim id="a-script-is-a-transaction" />
+
+Here, `BEGIN` and `COMMIT` only make clear what you mean. You need them when one script holds several transactions:
+
+<Claim id="each-block-runs-once" />
+
+Don’t send `BEGIN` alone. The server refuses it, as you saw in <LessonLink id="how-to-read-the-evidence" />.
+
+## Keep them short.
+
+It is tempting to put everything into one big transaction. There are two reasons against it. The first is memory:
+
+<Claim id="a-transaction-lives-in-memory" />
+
+The second is other people. While yours is open, others may change the same records, and then one of you has to start again. The server tries again by itself a few times. If that doesn’t help, you get the error from <LessonLink id="what-a-database-does">the very first lesson</LessonLink>.
+
+So put in what has to succeed together, and nothing else.
+
+<Insight>
+  Put steps that belong together into one transaction. If one fails, it is as if none of them had happened.
+</Insight>

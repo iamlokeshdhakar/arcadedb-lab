@@ -1,0 +1,15 @@
+id: its-place-is-free
+title: "Two new records come"
+language: sql
+after: a-record-dies
+database: Travel
+statement: |
+  INSERT INTO City SET name = 'Agra';
+  INSERT INTO City SET name = 'Kochi';
+  SELECT @rid, name FROM City;
+expected: |
+  [
+    { "@rid": "#1:0", "name": "Agra" },
+    { "@rid": "#1:1", "name": "Pune" },
+    { "@rid": "#1:2", "name": "Kochi" }
+  ]

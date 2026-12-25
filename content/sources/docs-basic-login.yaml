@@ -1,0 +1,9 @@
+id: docs-basic-login
+kind: docs
+title: "HTTP API, authentication"
+verifies: "That every request carries the user and the password"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "49"
+contains: "Every request must be authenticated by passing user and password"

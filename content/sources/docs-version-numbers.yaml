@@ -1,0 +1,9 @@
+id: docs-version-numbers
+kind: docs
+title: "Versioning policy, numbers"
+verifies: "What the three numbers mean"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/versioning-policy.adoc
+lines: "10-17"
+contains: "ArcadeDB uses calendar versioning in the format"

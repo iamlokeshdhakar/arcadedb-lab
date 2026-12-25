@@ -1,0 +1,6 @@
+id: a-lock-prevents-write-skew
+statement: "`LOCK TYPE` at the beginning makes the second transaction wait until the first one has committed. Then it reads the new state."
+evidence:
+  - { level: tested, run: two-doctors-and-a-lock, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lock-type, checkedOn: 2026-12-23 }
+docsDisagree: false

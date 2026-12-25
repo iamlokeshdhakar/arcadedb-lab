@@ -1,0 +1,5 @@
+id: an-index-costs-at-every-write
+statement: "Each insert and deletion updates the indexes, and so does a change to an indexed property. That makes writing slower."
+evidence:
+  - { level: documented, source: docs-index-cost, checkedOn: 2026-12-23 }
+docsDisagree: false

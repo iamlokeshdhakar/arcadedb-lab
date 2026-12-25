@@ -1,0 +1,5 @@
+id: start-the-whole-transaction-again
+statement: "A retry begins a new transaction and reads everything again. Together with `REPEATABLE_READ`, no client overwrites another one."
+evidence:
+  - { level: tested, run: a-retry-in-the-client, checkedOn: 2026-12-23 }
+docsDisagree: false

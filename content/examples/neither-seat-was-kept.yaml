@@ -1,0 +1,9 @@
+id: neither-seat-was-kept
+title: What is left of the two bookings
+language: sql
+after: two-seats-or-none
+database: Travel
+statement: |
+  SELECT guest, city, seat FROM Booking WHERE guest = 'Dita';
+expected: |
+  []

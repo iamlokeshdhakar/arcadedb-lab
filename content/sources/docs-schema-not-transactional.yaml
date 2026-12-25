@@ -1,0 +1,9 @@
+id: docs-schema-not-transactional
+kind: docs
+title: "Storage Internals, schema changes"
+verifies: "That a rollback doesn’t undo a schema change"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/storage.adoc
+lines: "96-98"
+contains: "Schema changes are not transactional"

@@ -1,0 +1,9 @@
+id: docs-links
+kind: docs
+title: "Basic concepts, referenced relationships"
+verifies: "That a link is a stored record id and is followed without a join"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "652"
+contains: "ArcadeDB manages relationships natively without computing a `JOIN`"

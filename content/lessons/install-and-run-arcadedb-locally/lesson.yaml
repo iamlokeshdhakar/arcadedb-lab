@@ -1,0 +1,69 @@
+id: install-and-run-arcadedb-locally
+title: "Install and run ArcadeDB locally"
+audience: beginner
+status: published
+prerequisites: [arcadedb-at-a-glance]
+outcomes:
+  - "Start a server and check that it is ready"
+labs: []
+basis:
+  findings: [SV-1]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    needs-java-21,
+    http-listens-on-every-address,
+    the-first-start-asks-for-a-password,
+    ready-answers-204,
+    docker-takes-the-password-as-a-setting,
+  ]
+examples:
+  [
+    check-java,
+    download-the-release,
+    check-the-download,
+    unpack-the-release,
+    start-a-server,
+    is-it-ready,
+    stop-the-server,
+    start-it-again,
+    start-with-docker,
+  ]
+question: How do you get a server running on your own computer, and only there?
+limits:
+  - Tested on Linux with Java 21. Not tested on macOS, on Windows or with Java 25.
+  - The Docker command follows the docs and was not run, because the test machine couldn’t reach Docker Hub.
+  - These settings are for learning. A server for real users needs more, such as encryption, other users and backups.
+furtherReading: [docs-verify-a-release]
+selfCheck:
+  - question: Why do the examples set httpIncomingHost to 127.0.0.1?
+    options:
+      - text: Because the server doesn’t start without it
+        explanation: It does start. It then listens on every address of your computer.
+      - text: Because it makes the server faster
+        explanation: It only decides who can connect.
+      - text: So that only your own computer can reach the server
+        correct: true
+        explanation: 127.0.0.1 is the address by which a computer calls itself. Others can’t use it to reach you.
+  - question: The server answers 204 at /api/v1/ready. What do you do?
+    options:
+      - text: Look for the error, because the answer is empty
+        explanation: An empty answer is what 204 means. Nothing is wrong.
+      - text: Go on, the server is ready
+        correct: true
+        explanation: 204 stands for “done, and there is nothing more to say”.
+      - text: Send your password along
+        explanation: This address asks for no login.
+  - question: You start the server for the second time, and it doesn’t ask for a password. Why?
+    options:
+      - text: It was stored at the first start
+        correct: true
+        explanation: The users are kept in the folder config, and the password isn’t in there as plain text.
+      - text: The password was only needed for the installation
+        explanation: You still need it to sign in.
+      - text: The server now runs without a password
+        explanation: Every request that works with data still needs the login.
+revision: 3
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

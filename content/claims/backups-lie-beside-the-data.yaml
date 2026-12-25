@@ -1,0 +1,6 @@
+id: backups-lie-beside-the-data
+statement: "The backups are in the folder `backups` of the same server, in a cluster in that of the leader. Copy them to another place."
+evidence:
+  - { level: tested, run: make-a-backup, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-backup-on-leader, checkedOn: 2026-12-23 }
+docsDisagree: false

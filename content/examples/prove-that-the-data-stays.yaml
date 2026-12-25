@@ -1,0 +1,9 @@
+id: prove-that-the-data-stays
+title: "Remove the container and look again"
+language: bash
+needs: nothing
+statement: |
+  docker stop shop-db
+  docker rm shop-db
+  # Now start it again with the same command as above, and count your records.
+notRun: "The machine that records the runs can’t reach Docker Hub, so nothing here was run. The commands follow the official docs and the Dockerfile of the release."

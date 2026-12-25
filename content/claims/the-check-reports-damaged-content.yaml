@@ -1,0 +1,6 @@
+id: the-check-reports-damaged-content
+statement: "`CHECK DATABASE` also reports a record whose content can’t be read, and `FIX` leaves it as it is."
+evidence:
+  - { level: tested, run: a-damaged-record, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-undecodable, checkedOn: 2026-12-23 }
+docsDisagree: false

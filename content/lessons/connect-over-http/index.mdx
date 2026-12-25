@@ -1,0 +1,72 @@
+## Your app can’t click in Studio.
+
+In Studio, you type each statement yourself. A shop that stores an order has to do it without you. Its program talks to ArcadeDB over **HTTP**, the same way a browser talks to a web page. So any language can do it.
+
+This lesson uses `curl`, a small program that sends one request and prints the answer. A request has three parts:
+
+| Part        | In this lesson                               | It says                        |
+| ----------- | -------------------------------------------- | ------------------------------ |
+| The address | `http://localhost:2480/api/v1/…`             | What you want                  |
+| The login   | `-u "root:$ARCADEDB_PASSWORD"`               | Who you are                    |
+| The body    | `-d '{ "language": "sql", "command": "…" }'` | The statement and its language |
+
+Your server from <LessonLink id="install-and-run-arcadedb-locally" /> has to be running. In a second terminal window, put your password into a variable first. Then it doesn’t end up in the history of your terminal.
+
+<Example id="set-the-password" />
+
+What happens if you leave out the login?
+
+<Example id="ask-without-a-password" />
+
+<Claim id="every-request-carries-the-login" />
+
+<Claim id="a-wrong-password-gets-401" />
+
+So when you see `401`, check the login first.
+
+This lesson sends the user and the password each time. A program can also sign in once and use a token from then on.
+
+## Make something to ask about.
+
+Create a database, then a type and one record. What each statement does is the subject of the next lesson.
+
+<Example id="create-the-database-hello" />
+
+<Example id="send-two-commands" />
+
+Both went to `/api/v1/command/Hello`. The last part of the address is the name of the database.
+
+## Ask a question.
+
+A question goes to `/api/v1/query/Hello`:
+
+<Example id="send-a-query" />
+
+The answer is JSON, and `result` holds what you asked for. The other parts tell you about the answer itself:
+
+- `user` is who asked.
+- `returned` is the number of rows you got.
+- `limit` is the most you could have got.
+- `truncated` says whether that limit cut rows off. A `LIMIT` in your own statement doesn’t count.
+
+<Claim id="an-answer-has-a-row-limit" />
+
+Always look at `truncated` when a program works with the answer. Otherwise it may count 20,000 rows and believe that this is all.
+
+## Why are there two addresses?
+
+What if you send a write to the address for questions?
+
+<Example id="a-query-cannot-write" />
+
+ArcadeDB refuses it. The message calls a statement “idempotent” when it only reads.
+
+<Claim id="a-query-cannot-write" />
+
+The other way round, there is no such guard:
+
+<Claim id="a-command-can-read-too" />
+
+So why not send everything to `/command`? Because `/query` protects you. If a program should only read, let it use `/query`. A write that slips in by mistake is then refused.
+
+<Insight>Send every question to `/query`. Use `/command` only when you mean to change something.</Insight>

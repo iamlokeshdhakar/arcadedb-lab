@@ -1,0 +1,5 @@
+id: needs-java-21
+statement: "ArcadeDB runs on Java 21 or Java 25. Java 17 is too old."
+evidence:
+  - { level: documented, source: docs-java-requirements, checkedOn: 2026-12-23 }
+docsDisagree: false

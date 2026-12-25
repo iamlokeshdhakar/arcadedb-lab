@@ -1,0 +1,7 @@
+id: the-key-decides-the-bucket
+statement: "With `partitioned`, the key decides the bucket. A lookup by that key only needs one bucket."
+evidence:
+  - { level: tested, run: partition-by-the-key, checkedOn: 2026-12-23 }
+  - { level: tested, run: one-bucket-is-enough, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-strategy-partitioned, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,58 @@
+id: full-text-geospatial-and-columnar-indexes
+title: "Full-text, geospatial and columnar indexes"
+audience: advanced
+status: published
+prerequisites:
+  [
+    full-text-search,
+    the-lsm-tree-from-write-to-compaction,
+    geospatial-data,
+    aggregate,
+    create-inspect-and-drop-an-index,
+  ]
+outcomes:
+  - "Explain how text becomes index entries"
+  - "Explain why the index returns candidates"
+  - "Explain what a columnar index can and cannot serve"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [IX-8, IX-1, IX-9]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-text-index-holds-word-stems,
+    equals-needs-the-exact-text,
+    a-geo-index-holds-cells,
+    the-index-returns-candidates,
+    facets-count-all-matches,
+    a-columnar-index-counts,
+  ]
+examples: [words-in-an-index, equals-on-a-text-index, count-with-facets, a-columnar-index-is-not-for-where]
+question: "What do these indexes store, and what follows from it?"
+limits:
+  - "Another analyzer makes other words. If you change it, the index has to be built again."
+  - 'If very many records are waiting to be counted, a facet can say `"exact": false`.'
+furtherReading: []
+selfCheck:
+  - question: "A full-text index on `title` exists. Does it help `WHERE title = 'Old temples'`?"
+    options:
+      - text: "Yes, but it finds “Old markets” too"
+        explanation: "`=` returns only records with exactly this value, whatever index there is."
+      - text: "No"
+        correct: true
+        explanation: "It holds stems of words, not the whole title. An ordinary index does this."
+      - text: "Yes, both words are in it"
+        explanation: "The words alone don’t prove that the title is equal."
+  - question: "Why does ArcadeDB check a place again after the index has found it?"
+    options:
+      - text: "In case the index is damaged"
+        explanation: "This happens with a healthy index too."
+      - text: "The index may be out of date"
+        explanation: "Even a fresh index knows only the cell, not whether the place is inside your area."
+      - text: "The cells are only a rough area"
+        correct: true
+        explanation: "A place can lie in the right cell and still be outside of the area."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

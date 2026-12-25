@@ -1,0 +1,9 @@
+id: docs-log-files
+kind: docs
+title: "Logging, files"
+verifies: "How many log files there are"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/logging.adoc
+lines: "44-48"
+contains: "java.util.logging.FileHandler.limit = 100000000"

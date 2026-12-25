@@ -1,0 +1,45 @@
+## Let an assistant look into your data.
+
+An AI assistant can write SQL for you. It is of more use when it can also run it. **MCP** is a common way to give an assistant such tools, and ArcadeDB has a server for it built in, at the address `/api/v1/mcp`.
+
+That is handy, and it needs care. An assistant can misunderstand you. It can also read a text in your data that tells it to do something else. So decide beforehand what it **can** do, not only what you ask it to do.
+
+## Switch it on for one user.
+
+Take the user `report` from <LessonLink id="users-permissions-secrets-and-tokens" />, who may only read:
+
+<Example id="switch-mcp-on" />
+
+<Claim id="mcp-is-off-at-first" />
+
+`profile` chooses which tools the assistant sees. `rag` has the tools for looking things up, and two for writing, which stay off until you allow them. `admin` has those for the server, and `all` has everything.
+
+## What it can do now.
+
+This is what an assistant sends when it wants to know something, and when it tries to delete:
+
+<Example id="what-the-ai-tool-may-do" />
+
+The tool `query` never writes. There is another one for that, `execute_command`. With `rag`, the assistant doesn’t even see it. With `all`, two locks are in front of it:
+
+<Claim id="two-locks-for-an-ai-tool" />
+
+Leave the second one closed as well: if somebody switches `allowDelete` on by mistake, `report` still can’t delete.
+
+## Connect the assistant.
+
+Most programs have a settings file for this. The user’s name and password work, and an API token is better, because you can delete it alone:
+
+<Example id="connect-an-ai-tool" />
+
+For a token, write `apitoken:` and its name into `allowedUsers`.
+
+## Before you use it for real.
+
+1. Give the assistant a user or a token of its own, with `readonly` rights.
+2. Name only the databases that it needs.
+3. Keep `allowInsert`, `allowUpdate`, `allowDelete`, `allowSchemaChange` and `allowAdmin` off. If it has to write, let it write into a copy first.
+4. Set `readTimeout` and `resultSetLimit` in the group of its user, because an assistant can write a very expensive query. A token doesn’t have these two limits.
+5. Think about what may leave your house. Whatever a query returns goes to the company behind the assistant.
+
+<Insight>Don’t rely on what you tell the assistant. Rely on what its user isn’t allowed to do.</Insight>

@@ -1,0 +1,6 @@
+id: a-begin-needs-its-commit
+statement: "ArcadeDB refuses a script with a `BEGIN` and no `COMMIT` or `ROLLBACK`."
+evidence:
+  - { level: tested, run: a-forgotten-commit-new, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-forgotten-commit, checkedOn: 2026-12-23 }
+docsDisagree: false

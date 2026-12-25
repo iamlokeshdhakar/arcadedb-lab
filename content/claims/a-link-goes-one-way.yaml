@@ -1,0 +1,7 @@
+id: a-link-goes-one-way
+statement: "A link is stored on one side only. To find what points to a record, you search. A normal edge can be followed from both ends."
+evidence:
+  - { level: tested, run: who-links-here, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-links-one-way, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-links-and-edges, checkedOn: 2026-12-23 }
+docsDisagree: false

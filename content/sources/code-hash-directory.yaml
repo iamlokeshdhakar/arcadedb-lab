@@ -1,0 +1,9 @@
+id: code-hash-directory
+kind: source-code
+title: "HashIndexBucket.java, directoryIndex"
+verifies: "That the first bits of the hash choose the page"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/hash/HashIndexBucket.java
+lines: "1771"
+contains: "int directoryIndex("

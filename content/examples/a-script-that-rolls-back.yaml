@@ -1,0 +1,12 @@
+id: a-script-that-rolls-back
+title: "Take the first one back, keep the second"
+language: sqlscript
+after: decide-in-a-script
+database: Travel
+statement: |
+  BEGIN;
+  INSERT INTO Log SET text = 'taken back';
+  ROLLBACK;
+  INSERT INTO Log SET text = 'kept';
+expected: |
+  [{ "@rid": "#5:1", "@type": "Log", "@cat": "d", "text": "kept" }]

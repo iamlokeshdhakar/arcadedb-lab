@@ -1,0 +1,6 @@
+id: a-record-keeps-its-id-while-it-grows
+statement: "A record keeps its record id when it grows, even beyond the size of a page."
+evidence:
+  - { level: tested, run: a-record-grows, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-chunks, checkedOn: 2026-12-23 }
+docsDisagree: false

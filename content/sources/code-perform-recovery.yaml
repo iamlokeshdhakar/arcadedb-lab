@@ -1,0 +1,9 @@
+id: code-perform-recovery
+kind: source-code
+title: "LocalDatabase.java, performRecovery"
+verifies: "That the log is replayed after the schema is loaded"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "5246"
+contains: "private void performRecovery() throws IOException {"

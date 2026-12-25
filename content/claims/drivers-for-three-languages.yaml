@@ -1,0 +1,5 @@
+id: drivers-for-three-languages
+statement: "The project publishes drivers of its own for Python, JavaScript and Go, one kind over HTTP and one over gRPC."
+evidence:
+  - { level: documented, source: docs-native-drivers, checkedOn: 2026-12-23 }
+docsDisagree: false

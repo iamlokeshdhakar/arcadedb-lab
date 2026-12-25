@@ -1,0 +1,9 @@
+id: docs-full-text-search
+kind: docs
+title: "Full-text index, searching"
+verifies: "That Lucene query syntax is used, with `+` and `-`"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/full-text-index.adoc
+lines: "277-293"
+contains: "===== Lucene Query Syntax"

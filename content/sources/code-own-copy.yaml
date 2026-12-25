@@ -1,0 +1,9 @@
+id: code-own-copy
+kind: source-code
+title: "ImmutablePage.java, modify"
+verifies: "That a change is made on a copy of the page"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/ImmutablePage.java
+lines: "52-56"
+contains: "public MutablePage modify() {"

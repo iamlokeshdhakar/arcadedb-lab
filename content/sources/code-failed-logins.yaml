@@ -1,0 +1,9 @@
+id: code-failed-logins
+kind: source-code
+title: "ServerSecurity.java, limits for failed logins"
+verifies: "How many failed logins block a user, and for how long"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/security/ServerSecurity.java
+lines: "154-155"
+contains: "MAX_PASSWORD_FAILURES "

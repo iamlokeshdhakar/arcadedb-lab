@@ -1,0 +1,5 @@
+id: an-empty-text-is-no-number
+statement: "An empty text for a number is refused."
+evidence:
+  - { level: tested, run: an-empty-text-new, checkedOn: 2026-12-23 }
+docsDisagree: false

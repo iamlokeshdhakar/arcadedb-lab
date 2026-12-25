@@ -1,0 +1,7 @@
+id: a-link-replaces-a-join
+statement: "A link takes the place of a join, also for grouping."
+evidence:
+  - { level: tested, run: a-join-by-link, checkedOn: 2026-12-23 }
+  - { level: tested, run: group-across-a-link, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-links, checkedOn: 2026-12-23 }
+docsDisagree: false

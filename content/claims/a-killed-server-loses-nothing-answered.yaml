@@ -1,0 +1,5 @@
+id: a-killed-server-loses-nothing-answered
+statement: "We killed a server in the middle of its work. After the restart, every commit that had been answered was there, none was there by half, and the open transaction had left nothing."
+evidence:
+  - { level: tested, run: killed-while-it-writes, checkedOn: 2026-12-23 }
+docsDisagree: false

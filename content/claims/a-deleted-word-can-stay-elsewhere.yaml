@@ -1,0 +1,6 @@
+id: a-deleted-word-can-stay-elsewhere
+statement: "A deleted value can stay in the log until its file is removed: at a normal stop, or by default after about a minute without new entries. In the file of an index, it can stay until the index is rebuilt."
+evidence:
+  - { level: tested, run: where-a-deleted-word-stays, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-idle-log, checkedOn: 2026-12-23 }
+docsDisagree: false

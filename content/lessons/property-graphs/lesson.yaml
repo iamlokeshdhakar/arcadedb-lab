@@ -1,0 +1,40 @@
+id: property-graphs
+title: "Property graphs"
+audience: beginner
+status: published
+prerequisites: [the-graph-model]
+outcomes:
+  - "Describe a domain as a property graph"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: true
+claims: [a-property-graph-has-four-parts]
+examples: [who-works-where]
+question: "How do you turn a real question into a graph?"
+limits:
+  - "There is rarely only one right drawing. Start from the questions you want to ask."
+furtherReading: []
+selfCheck:
+  - question: "“Chen bought a bike for 300 in May.” What is the edge?"
+    options:
+      - text: "300"
+        explanation: "The price is a property of the purchase."
+      - text: "May"
+        explanation: "The date is a property of the purchase, too."
+      - text: "Bought"
+        correct: true
+        explanation: "It is the verb, and it connects Chen and the bike."
+  - question: "You often ask “who else lives in this city?” What should the city be?"
+    options:
+      - text: "A property of each person"
+        explanation: "Then you would have to search all people for the same text."
+      - text: "A vertex"
+        correct: true
+        explanation: "You go from the person to the city, and from there to everyone else."
+      - text: "An edge between two people"
+        explanation: "The city is a thing and not a connection. The edge is “lives in”."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

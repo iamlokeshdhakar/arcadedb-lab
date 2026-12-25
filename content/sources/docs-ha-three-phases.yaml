@@ -1,0 +1,9 @@
+id: docs-ha-three-phases
+kind: docs
+title: "High availability, the log"
+verifies: "In which order a write is copied and stored"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/high-availability.adoc
+lines: "51-54"
+contains: "1. **Phase 1**"

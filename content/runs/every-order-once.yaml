@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: every-order-once
+writtenBy: example-harness
+example: every-order-once
+exampleHash: f054750b0668cea6f35f2b4a43cf40c6eea16baf2fa42ef146ca5163d8f68251
+scriptHash: 53fdb5a86611bac4206ea1471d2d32e253f75f7a164d2cd564cbad4a41572882
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:58:18.971Z
+endedAt: 2026-12-23T11:58:19.526Z
+result: pass
+output: |-
+  The index, with a double: 409
+  The index, after tidying up: 200
+  The same order once more: 409 DuplicatedKeyException
+  Orders for c-17: 1

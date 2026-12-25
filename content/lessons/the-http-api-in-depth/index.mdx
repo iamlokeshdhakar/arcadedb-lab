@@ -1,0 +1,63 @@
+## Beyond the first request.
+
+You can already send a query with parameters, as in <LessonLink id="parameters" />, and keep a transaction open, as in <LessonLink id="transactions-over-http" />. This lesson is about the parts that a real program needs: large answers, errors and lost connections.
+
+A small helper keeps the examples short. It takes the end of the address, the body, and more options for `curl`:
+
+<Example id="a-short-way-to-ask" />
+
+## Large answers.
+
+<Example id="a-limit-in-the-request" />
+
+`truncated` says that there was more. If your program ignores it, it works with half an answer and doesn’t know.
+
+<Claim id="an-answer-has-a-row-limit" />
+
+Do you really need a large answer? Then let it come as a stream:
+
+<Example id="rows-as-a-stream" />
+
+<Claim id="a-stream-has-a-last-line" />
+
+Neither the server nor your program has to hold all rows at once. You have the whole answer only if the last line is `stats` and says `"truncated":false`. A stream has the same limit of 20,000 rows, so send `"limit": -1` if you want more.
+
+<Claim id="too-many-rows-are-refused" />
+
+## Look at the number first.
+
+Every answer has a number, and it tells your program what to do:
+
+<Example id="five-ways-to-fail" />
+
+| Number         | It means                                            | What to do                                                                                                                       |
+| -------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `200` or `204` | It worked                                           | Go on                                                                                                                            |
+| `400`          | The statement or the request is wrong               | Correct the program. Sending it again won’t help                                                                                 |
+| `401`          | Wrong login                                         | Check user and password                                                                                                          |
+| `403`          | Right login, but not allowed                        | Ask for the right, or leave it                                                                                                   |
+| `404`          | No such database, or the transaction has ended      | Check the name, or start the transaction again                                                                                   |
+| `409`          | A duplicate key, or your first try is still running | Look at `exception`. For `RequestStillInFlightException`, wait and send the same request with the same number                    |
+| `413`          | Too much for one answer                             | Ask for less, or read it in parts                                                                                                |
+| `500`          | The server itself failed                            | Look into its log                                                                                                                |
+| `503`          | Busy, a conflict, or the database is closed         | Wait a moment and try again, as in <LessonLink id="retry-correctly" />. If the database is closed, somebody has to open it first |
+
+Read the number and the field `exception`, never the text. The text is for people, and it can be missing:
+
+<Example id="an-error-in-production" />
+
+<Claim id="production-hides-the-detail" />
+
+## When no answer comes.
+
+You send a write, and the network breaks. Was it stored? You can’t know. But you can give the request a number of your own and simply send it again:
+
+<Example id="send-it-twice" />
+
+Both answers look the same, and the write happened once.
+
+<Claim id="one-request-number-runs-once" />
+
+Take a new number for each new request. After a restart of the server, or after the minute, the number is forgotten. For orders and payments, a key with a `UNIQUE` index stays the safer way.
+
+<Insight>Check the number, then `truncated`, and only then the rows.</Insight>

@@ -1,0 +1,14 @@
+id: a-join-by-a-key
+title: "With a key only"
+language: sql
+after: a-join-by-link
+database: Travel
+statement: |
+  SELECT title, $hotel[0].name AS hotel FROM Trip
+  LET $hotel = (SELECT name FROM Hotel WHERE code = $parent.$current.hotel_code)
+  ORDER BY title;
+expected: |
+  [
+    { "title": "Fort", "hotel": "Inn" },
+    { "title": "Sun", "hotel": "Taj" }
+  ]

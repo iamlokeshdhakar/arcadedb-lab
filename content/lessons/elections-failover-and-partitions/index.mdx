@@ -1,0 +1,49 @@
+## The leader is gone.
+
+The leader sends each follower a sign of life again and again. If a follower hears nothing for some time, it asks the others for their votes. Whoever gets more than half becomes the new leader.
+
+<Claim id="a-new-leader-comes-by-itself" />
+
+How long does it take, and what does your program see? We sent one write after the other to a follower and let the leader go, once with a command to hand over and once with `kill -9`:
+
+<Example id="the-leader-goes" />
+
+<Claim id="nothing-confirmed-is-lost" />
+
+After the crash, there were two kinds of answers. The `504` were writes that were on their way when the leader died. The `503` came in the time without a leader. You know what to do with each from <LessonLink id="a-replicated-write-its-quorum-and-its-outcomes" />.
+
+## Why does it take that long?
+
+The followers wait before they vote: a random time between 5 and 10 seconds. A shorter wait sounds better, but then a leader that is only busy for a moment would be voted out, and an election for nothing also costs time. So leave `arcadedb.ha.electionTimeoutMin` and `Max` alone, unless you have measured a reason.
+
+Let your program bridge the pause instead: on a `503`, wait a little and try again, for at least 30 seconds.
+
+## Planned is better.
+
+<Claim id="a-hand-over-is-short" />
+
+So for an update, never use `kill -9`. Stop the server with Ctrl+C or a plain `kill`, or tell the leader to hand over with `POST /api/v1/cluster/leader` and the body `{}`.
+
+## The network breaks in two.
+
+Three nodes, and node 1 can’t reach the others any more. It is still running, and it still thinks that it leads.
+
+| Side              | Can it win a vote? | Writes                  | Reads                   |
+| ----------------- | ------------------ | ----------------------- | ----------------------- |
+| Node 1, alone     | No, 1 of 3         | `504`, then `503`       | Yes, but they get older |
+| Node 2 and node 3 | Yes, 2 of 3        | Work after the election | Yes                     |
+
+So there are never two leaders that both get writes confirmed. And when the connection is back?
+
+<Claim id="an-old-leader-steps-back" />
+
+<Example id="a-leader-that-sleeps" />
+
+## A check for your own system.
+
+Before you go live, kill the leader once while your application is running. Watch two things: does it go on by itself, and is every order there exactly once? If not, the mistake is in your program, and now is a good time to find it.
+
+<Insight>
+  The cluster repairs itself in some seconds. Whether your users notice depends on how your program treats a
+  503 and a 504.
+</Insight>

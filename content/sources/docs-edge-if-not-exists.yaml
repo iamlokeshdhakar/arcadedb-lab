@@ -1,0 +1,9 @@
+id: docs-edge-if-not-exists
+kind: docs
+title: "SQL, create edge, IF NOT EXISTS"
+verifies: "That the edge is only created if it is missing"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-create-edge.adoc
+lines: "22"
+contains: "* *`IF NOT EXISTS`* skips the creation"

@@ -1,0 +1,8 @@
+id: changes-stay-inside-until-the-commit
+statement: "Others see nothing of a transaction before its commit. The transaction itself sees its own changes."
+evidence:
+  - { level: tested, run: ask-from-outside, checkedOn: 2026-12-23 }
+  - { level: tested, run: ask-from-inside, checkedOn: 2026-12-23 }
+  - { level: tested, run: ask-after-the-commit, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-http-session, checkedOn: 2026-12-23 }
+docsDisagree: false

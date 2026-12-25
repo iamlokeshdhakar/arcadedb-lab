@@ -1,0 +1,39 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: friends-as-rows
+writtenBy: example-harness
+example: friends-as-rows
+exampleHash: 9fecce154b01013517b3d411d5372d296a6a05a3c7f6bf8f224f38dbbd9c8ecf
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:08:42.452Z
+endedAt: 2026-12-23T07:08:42.984Z
+result: pass
+output: |-
+  [
+    {
+      "@rid": "#1:2",
+      "@type": "Person",
+      "@cat": "v",
+      "name": "Chen",
+      "age": 35
+    },
+    {
+      "@rid": "#1:1",
+      "@type": "Person",
+      "@cat": "v",
+      "name": "Ben",
+      "age": 27
+    }
+  ]

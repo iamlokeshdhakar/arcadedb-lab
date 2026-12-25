@@ -1,0 +1,9 @@
+id: code-out-of-memory
+kind: source-code
+title: "server.sh, out of memory"
+verifies: "That the server ends itself when Java runs out of memory, after writing the heap to a file"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: package/src/main/scripts/server.sh
+lines: "116-119"
+contains: "ExitOnOutOfMemoryError (issue #11456)"

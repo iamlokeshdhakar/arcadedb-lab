@@ -1,0 +1,20 @@
+id: the-way-it-took
+title: "A shortcut from Chen to Eli"
+language: sql
+after: a-circle-ends-by-itself
+database: Travel
+setup: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Chen')
+    TO (SELECT FROM Person WHERE name = 'Eli');
+statement: |
+  SELECT name, $depth AS steps FROM (
+    TRAVERSE out('Knows') FROM (SELECT FROM Person WHERE name = 'Asha')
+  );
+expected: |
+  [
+    { "name": "Asha", "steps": 0 },
+    { "name": "Ben", "steps": 1 },
+    { "name": "Dita", "steps": 2 },
+    { "name": "Eli", "steps": 3 },
+    { "name": "Chen", "steps": 1 }
+  ]

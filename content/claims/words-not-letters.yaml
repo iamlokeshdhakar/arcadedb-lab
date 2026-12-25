@@ -1,0 +1,8 @@
+id: words-not-letters
+statement: "By default, a full-text index stores the words of a text in lower case. A search finds whole words, wherever they stand."
+evidence:
+  - { level: tested, run: reviews-with-a-word, checkedOn: 2026-12-23 }
+  - { level: tested, run: walk-is-not-walking, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-full-text-index, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-full-text-search, checkedOn: 2026-12-23 }
+docsDisagree: false

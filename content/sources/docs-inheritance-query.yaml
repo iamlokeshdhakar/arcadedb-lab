@@ -1,0 +1,9 @@
+id: docs-inheritance-query
+kind: docs
+title: "Inheritance"
+verifies: "That a query on a type reads its sub types too"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/inheritance.adoc
+lines: "7-29"
+contains: "When you execute a query against a type that has subtypes"

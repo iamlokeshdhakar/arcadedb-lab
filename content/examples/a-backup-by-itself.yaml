@@ -1,0 +1,10 @@
+id: a-backup-by-itself
+title: "Let the server do it"
+language: steps
+script: a-backup-by-itself
+statement: |
+  Put a file config/backup.json with frequencyMinutes: 1 and maxFiles: 1 into the installation, and start the server.
+  Look into the folder backups/Shop again and again.
+expected: |
+  After the first minute: 1 backup
+  After the second minute: 1 backup, a newer one

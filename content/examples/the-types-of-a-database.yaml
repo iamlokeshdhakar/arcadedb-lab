@@ -1,0 +1,23 @@
+id: the-types-of-a-database
+title: "What types does this database have?"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Booking;
+  CREATE VERTEX TYPE City;
+  CREATE VERTEX TYPE Person;
+  CREATE EDGE TYPE Visited;
+  INSERT INTO Booking SET guest = 'Asha', seats = 2;
+  CREATE VERTEX City SET name = 'Goa';
+  CREATE VERTEX Person SET name = 'Asha';
+  CREATE VERTEX Person SET name = 'Ben';
+  CREATE EDGE Visited FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM City);
+statement: |
+  SELECT name, type, records FROM schema:types ORDER BY name;
+expected: |
+  [
+    { "name": "Booking", "type": "document", "records": 1 },
+    { "name": "City", "type": "vertex", "records": 1 },
+    { "name": "Person", "type": "vertex", "records": 2 },
+    { "name": "Visited", "type": "edge", "records": 1 }
+  ]

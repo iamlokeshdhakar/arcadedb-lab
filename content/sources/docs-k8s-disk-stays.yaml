@@ -1,0 +1,9 @@
+id: docs-k8s-disk-stays
+kind: docs
+title: "Kubernetes, uninstalling"
+verifies: "That the disks stay after an uninstall"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/kubernetes.adoc
+lines: "886"
+contains: "Persistent volume claims *survive uninstall*"

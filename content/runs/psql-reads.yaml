@@ -1,0 +1,30 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: psql-reads
+writtenBy: example-harness
+example: psql-reads
+exampleHash: fe434bf203675a1768894ea484532cef8663db8c659760b28be9e03a1d3dd30d
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T10:24:22.351Z
+endedAt: 2026-12-23T10:24:22.760Z
+result: pass
+output: |-
+  {"result":"ok"}
+  {"user":"root","result":[{"@rid":"#1:0","@type":"City","@cat":"v","name":"Pune","visits":3},{"@rid":"#1:1","@type":"City","@cat":"v","name":"Goa","visits":1}],"limit":20000,"returned":2,"truncated":false}
+   name | visits
+  ------+--------
+   Goa  |      1
+   Pune |      3
+  (2 rows)

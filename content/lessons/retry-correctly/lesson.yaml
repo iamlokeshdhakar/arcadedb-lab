@@ -1,0 +1,47 @@
+id: retry-correctly
+title: "Retry correctly"
+audience: intermediate
+status: published
+prerequisites: [rollback-and-failed-statements, the-two-isolation-levels-and-what-can-still-go-wrong]
+outcomes:
+  - "Write a retry that is safe to repeat"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-4]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-single-command-is-tried-three-times,
+    no-answer-200-is-lost,
+    start-the-whole-transaction-again,
+    java-tries-three-times,
+  ]
+examples: [many-clients-one-counter, a-retry-in-the-client, java-tries-three-times]
+question: "Your commit was refused with 503. How do you try again without breaking anything?"
+limits:
+  - "The number of refused commits in the example depends on the machine and the moment. Yours will differ."
+  - "`UPDATE … BATCH` commits part by part, and the server doesn’t start it again after the first part. If it fails later, the finished parts stay. Look at what is stored before you send it again."
+furtherReading: []
+selfCheck:
+  - question: "Your loop catches a 503 and sends the UPDATE with the computed value again. What is wrong?"
+    options:
+      - text: "It has to read again first"
+        correct: true
+        explanation: "The retry starts at the beginning of the transaction."
+      - text: "Nothing, it is a retry"
+        explanation: "The value was computed from an old read. It would overwrite the change of the other client."
+      - text: "It has to wait longer before that"
+        explanation: "Waiting is good, but the value would still come from the old read."
+  - question: "A commit got no answer because the network broke. The order has a UNIQUE number. What do you do?"
+    options:
+      - text: "Send it again with a new number"
+        explanation: "If the first one was stored, you have the order twice."
+      - text: "Assume that it failed"
+        explanation: "It may have been stored before the network broke."
+      - text: "Send it again as it was"
+        correct: true
+        explanation: "If it was stored the first time, you get a 409, and the order is there only once."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

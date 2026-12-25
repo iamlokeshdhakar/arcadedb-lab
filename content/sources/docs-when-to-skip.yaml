@@ -1,0 +1,9 @@
+id: docs-when-to-skip
+kind: docs
+title: "Indexes, when to skip one"
+verifies: "When an index is not worth it"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/indexes.adoc
+lines: "22-24"
+contains: "* The type is small enough that a full scan is already fast"

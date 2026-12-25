@@ -1,0 +1,17 @@
+id: an-index-for-a-list
+title: "One of several"
+language: sql
+after: an-index-for-a-range
+database: Travel
+statement: |
+  EXPLAIN SELECT people FROM City WHERE name IN ['Goa', 'Rome'];
+expected: |
+  + FETCH FROM INDEX City[name] ()
+    name IN ['Goa', 'Rome']
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + DISTINCT ()
+  + FILTER ITEMS BY TYPE () 
+    City
+  + CALCULATE PROJECTIONS ()
+    people

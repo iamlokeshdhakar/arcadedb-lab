@@ -1,0 +1,7 @@
+id: equals-null-finds-nothing
+statement: "`= NULL` never finds a record. `IS NULL` finds the records where the value is `NULL` or missing."
+evidence:
+  - { level: tested, run: look-for-null, checkedOn: 2026-12-23 }
+  - { level: tested, run: is-null-finds-both, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-null-is-unknown, checkedOn: 2026-12-23 }
+docsDisagree: false

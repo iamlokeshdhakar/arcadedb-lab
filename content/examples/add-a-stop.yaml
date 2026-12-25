@@ -1,0 +1,10 @@
+id: add-a-stop
+title: "Add a stop"
+language: sql
+after: one-row-for-each-stop
+database: Travel
+statement: |
+  UPDATE Trip SET stops += { "city": "Hampi", "nights": 1 } WHERE title = 'Hills';
+  SELECT stops.city AS cities FROM Trip WHERE title = 'Hills';
+expected: |
+  [{ "cities": ["Manali", "Hampi"] }]

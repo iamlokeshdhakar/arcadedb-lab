@@ -1,0 +1,14 @@
+id: an-index-per-bucket
+title: "What stands behind the index?"
+language: sql
+after: one-schema-two-buckets
+database: Travel
+statement: |
+  SELECT typeName, associatedBucketId AS bucketId, `unique`
+  FROM schema:indexes
+  WHERE associatedBucketId IS NOT NULL ORDER BY bucketId;
+expected: |
+  [
+    { "typeName": "City", "bucketId": 1, "unique": true },
+    { "typeName": "City", "bucketId": 2, "unique": true }
+  ]

@@ -1,0 +1,9 @@
+id: code-mcp-disabled
+kind: source-code
+title: "MCPDispatcher.java, before a request is read"
+verifies: "That the MCP server refuses every request while it is off"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: mcp/src/main/java/com/arcadedb/mcp/MCPDispatcher.java
+lines: "243-244"
+contains: "MCP server is disabled"

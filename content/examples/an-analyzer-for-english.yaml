@@ -1,0 +1,14 @@
+id: an-analyzer-for-english
+title: "Tell the index that the text is English"
+language: sql
+after: words-that-start-with-walk
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Tale;
+  CREATE PROPERTY Tale.text STRING;
+  CREATE INDEX ON Tale (text) FULL_TEXT METADATA { "analyzer": "org.apache.lucene.analysis.en.EnglishAnalyzer" };
+  INSERT INTO Tale SET text = 'Walking tours around the fort';
+statement: |
+  SELECT text FROM Tale WHERE SEARCH_INDEX('Tale[text]', 'walk');
+expected: |
+  [{ "text": "Walking tours around the fort" }]

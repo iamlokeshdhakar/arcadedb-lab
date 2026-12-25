@@ -1,0 +1,9 @@
+id: docs-declared-and-undeclared
+kind: docs
+title: "Schema, introduction"
+verifies: "That declared properties are checked and others are accepted"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/schema.adoc
+lines: "4-6"
+contains: "ArcadeDB supports schema-less, schema-full and hybrid operation."

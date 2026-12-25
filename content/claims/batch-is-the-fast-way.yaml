@@ -1,0 +1,8 @@
+id: batch-is-the-fast-way
+statement: "For a graph, the address `/batch` was many times faster than statements. It takes vertices first and then edges, in one request."
+kind: measurement
+evidence:
+  - { level: tested, run: load-a-graph, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-small-batch, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-batch-order, checkedOn: 2026-12-23 }
+docsDisagree: false

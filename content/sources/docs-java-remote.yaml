@@ -1,0 +1,9 @@
+id: docs-java-remote
+kind: docs
+title: "Java API (Remote)"
+verifies: "That there is a Java library for a server"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/java-api/java-api-remote.adoc
+lines: "4"
+contains: "convenient Java library to work with a remote database"

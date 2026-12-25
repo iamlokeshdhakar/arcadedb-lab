@@ -1,0 +1,16 @@
+id: an-index-for-the-order
+title: "In order"
+language: sql
+after: no-index-for-a-function
+database: Travel
+statement: |
+  EXPLAIN SELECT name FROM City WHERE name > 'G' ORDER BY name;
+expected: |
+  + FETCH FROM INDEX City[name] ()
+    name > 'G'
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + FILTER ITEMS BY TYPE () 
+    City
+  + CALCULATE PROJECTIONS ()
+    name

@@ -1,0 +1,9 @@
+id: a-server-with-postgresql
+title: "Keep the password in a variable"
+language: bash
+settings:
+  - "-Darcadedb.server.plugins=Postgres:com.arcadedb.postgres.PostgresProtocolPlugin"
+  - "-Darcadedb.postgres.host=127.0.0.1"
+statement: |
+  printf 'Root password: '; read -rs ARCADEDB_PASSWORD; echo
+answers: ["{{password}}"]

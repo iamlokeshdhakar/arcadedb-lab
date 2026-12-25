@@ -1,0 +1,59 @@
+## Draw it first.
+
+You met vertices and edges in <LessonLink id="the-graph-model" />. Now you turn a real question into a graph. Someone tells you:
+
+> Asha has worked at the Sea View in Goa since 2021. Ben has worked at the Old Mill in Pune since 2023.
+
+Draw a box for each thing and an arrow for what connects two of them. That drawing is already your database.
+
+<Diagram
+  title="Who works where"
+  kind="simplified"
+  description="Asha has an arrow to the hotel Sea View, since 2021. Ben has an arrow to the hotel Old Mill, since 2023."
+>
+  <Network
+    nodes={[
+      { id: "asha", text: "Asha", x: 60, y: 45 },
+      { id: "ben", text: "Ben", x: 60, y: 155 },
+      { id: "sea", text: "Sea View", x: 260, y: 45, tone: "strong" },
+      { id: "mill", text: "Old Mill", x: 260, y: 155, tone: "strong" },
+    ]}
+    edges={[
+      { from: "asha", to: "sea", text: "since 2021" },
+      { from: "ben", to: "mill", text: "since 2023" },
+    ]}
+  />
+</Diagram>
+
+## Four questions to ask.
+
+| Question                                        | In the graph | Here                   |
+| ----------------------------------------------- | ------------ | ---------------------- |
+| What are the things?                            | Vertices     | Asha, Sea View         |
+| What kind of thing is it?                       | Vertex type  | `Person`, `Hotel`      |
+| What connects them? Look for the verb.          | Edges        | `WorksAt`              |
+| What do you know about a thing or a connection? | Properties   | name, city, since when |
+
+<Claim id="a-property-graph-has-four-parts" />
+
+The year belongs to the arrow. It says nothing about Asha alone, and nothing about the hotel alone.
+
+## Ask it something.
+
+Who works for a hotel in Goa, and since when? The question is about connections, so ask the edges:
+
+<Example id="who-works-where" />
+
+`@out` is where the edge starts, and `@in` is where it ends.
+
+## A property, or a vertex of its own?
+
+The city could be a vertex too. How do you decide?
+
+- You only show it, or filter by it: make it a **property**.
+- You want to go on from there, as in “which other hotels are in this city?”: make it a **vertex**.
+
+<Insight>
+  Nouns become vertices, verbs become edges, and the rest become properties. If you want to walk through
+  something, it has to be a vertex.
+</Insight>

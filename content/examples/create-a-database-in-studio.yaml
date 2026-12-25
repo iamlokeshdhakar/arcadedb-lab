@@ -1,0 +1,11 @@
+id: create-a-database-in-studio
+title: Create a database in Studio
+language: steps
+after: sign-in-to-studio
+script: create-a-database-in-studio
+statement: |
+  Open the Database tab. A new server shows “Get Started with ArcadeDB”.
+  Press Create Empty Database, type Tour as the name and press Create.
+  Look at the name beside “Connected as root @”.
+expected: |
+  Tour

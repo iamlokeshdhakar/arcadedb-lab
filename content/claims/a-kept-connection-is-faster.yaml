@@ -1,0 +1,7 @@
+id: a-kept-connection-is-faster
+statement: "Keeping a connection open spares the time to open one for each query."
+kind: measurement
+evidence:
+  - { level: tested, run: one-connection-or-many, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-reuse-connections, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-select-execution
+kind: docs
+title: "SQL, how a SELECT is executed"
+verifies: "The steps from the query to the answer"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-select-execution.adoc
+lines: "6-10"
+contains: "The SELECT query execution, at a very high level, is made of"

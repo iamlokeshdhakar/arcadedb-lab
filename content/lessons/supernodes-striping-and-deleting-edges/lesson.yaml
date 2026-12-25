@@ -1,0 +1,50 @@
+id: supernodes-striping-and-deleting-edges
+title: "Supernodes, striping and deleting edges"
+audience: advanced
+status: published
+prerequisites:
+  [what-a-hop-costs-and-when-an-analytical-view-helps, how-a-vertex-stores-its-edges-and-how-the-lists-grow]
+outcomes:
+  - "Explain what striping improves and what it does not"
+  - "Explain the cost of deleting an old edge"
+labs: [{ lab: graph-visualizer }, { lab: performance-playground }]
+basis:
+  findings: [GR-4]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    new-edges-are-put-together,
+    a-busy-vertex-gets-stripes,
+    stripes-help-writers,
+    stripes-are-for-good,
+    an-old-edge-is-far-back,
+  ]
+examples: [many-followers-at-once, a-hub-gets-stripes]
+question: "What happens to a vertex with a great many edges?"
+limits:
+  - "The numbers of refused tries depend on the machine and the moment. Yours will differ."
+  - "We watched one server. The docs report the largest gain from stripes in a cluster."
+furtherReading: []
+selfCheck:
+  - question: "A star has 5 million followers. The list is now split into 16 stripes. How long does it take to count the followers?"
+    options:
+      - text: "About as long as before"
+        correct: true
+        explanation: "The lists together are as long as before."
+      - text: "16 times less, they are read side by side"
+        explanation: "All of them still have to be read. Stripes help those who write, or who look for one edge."
+      - text: "Longer with every new stripe"
+        explanation: "Reading all of them takes as long as before, not longer."
+  - question: "You model customers and their country. A vertex per country, or a property?"
+    options:
+      - text: "A vertex, because it is a graph"
+        explanation: "It would be a supernode that brings no advantage here."
+      - text: "A property with an index"
+        correct: true
+        explanation: "Nobody walks from a country to 50 million customers, and no vertex gets overloaded."
+      - text: "A vertex, because stripes make it fast"
+        explanation: "Stripes help writers. The list of all customers stays just as long."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

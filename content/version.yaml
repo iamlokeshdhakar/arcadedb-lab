@@ -1,0 +1,11 @@
+# The one release of ArcadeDB that the site teaches and was checked on.
+# To move to a newer release, start here. content/README.md lists the steps.
+id: "26.12.1"
+released: 2026-12-08
+sourceCommit: 137eb41366479e84b2d7233b9114d0989ff39125
+docsCommit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+image: arcadedata/arcadedb:26.12.1
+imageDigest: null # filled in when the image is first pulled
+archive: # the checksum is the one published beside the file
+  url: https://github.com/ArcadeData/arcadedb/releases/download/26.12.1/arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2

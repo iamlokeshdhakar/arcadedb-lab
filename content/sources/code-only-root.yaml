@@ -1,0 +1,9 @@
+id: code-only-root
+kind: source-code
+title: "PostServerCommandHandler.java"
+verifies: "That server commands need root"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/http/handler/PostServerCommandHandler.java
+lines: "109"
+contains: "checkRootUser(user)"

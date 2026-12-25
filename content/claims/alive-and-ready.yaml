@@ -1,0 +1,6 @@
+id: alive-and-ready
+statement: "`/api/v1/health` says that the server is alive. `/api/v1/ready` says that it may get work. Neither needs a login."
+evidence:
+  - { level: tested, run: is-it-healthy, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-health-and-ready, checkedOn: 2026-12-23 }
+docsDisagree: false

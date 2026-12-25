@@ -1,0 +1,9 @@
+id: docs-why-a-view
+kind: docs
+title: "Graph OLAP Engine, why it exists"
+verifies: "Why questions about the whole graph are faster on a packed copy"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/data-modeling/graph-olap.adoc
+lines: "9-18"
+contains: "access millions of edges in tight loops"

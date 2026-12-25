@@ -1,0 +1,9 @@
+id: docs-strategy-thread
+kind: docs
+title: "Basic concepts, thread"
+verifies: "That each thread of the server writes to a bucket of its own"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/basics.adoc
+lines: "320"
+contains: "The bucket is chosen as `(threadId mod numBuckets)`"

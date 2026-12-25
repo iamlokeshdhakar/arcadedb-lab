@@ -1,0 +1,37 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: partition-needs-a-unique-index
+writtenBy: example-harness
+example: partition-needs-a-unique-index
+exampleHash: 7ee867dde0c834778a4b3eadecd62911933d0572323e5220bf5e9b5849b63655
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:05:50.084Z
+endedAt: 2026-12-23T07:05:50.095Z
+result: pass
+output: >-
+  HTTP 400
+
+  Cannot set bucket selection strategy 'partitioned('code')' on type 'Booking': Cannot use the partitioned
+  bucket selection strategy on [code] for type 'Booking': cannot find a unique automatic index on the
+  partition properties [code], which is what a pruned lookup would go through; partition property 'code' is
+  not declared in the schema, so a record keeps whatever Java type its writer happened to use and no lookup
+  key can be normalised to match it. No lookup would ever be pruned to one bucket, so the partitioning would
+  cost the placement constraints and return nothing. Use `round-robin` instead, or fix the partition key or
+  its index. -> Cannot use the partitioned bucket selection strategy on [code] for type 'Booking': cannot find
+  a unique automatic index on the partition properties [code], which is what a pruned lookup would go through;
+  partition property 'code' is not declared in the schema, so a record keeps whatever Java type its writer
+  happened to use and no lookup key can be normalised to match it. No lookup would ever be pruned to one
+  bucket, so the partitioning would cost the placement constraints and return nothing. Use `round-robin`
+  instead, or fix the partition key or its index.

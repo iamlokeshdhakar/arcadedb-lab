@@ -1,0 +1,5 @@
+id: one-statement-can-create-many-edges
+statement: "`CREATE EDGE` connects every vertex of the first query with every vertex of the second."
+evidence:
+  - { level: tested, run: many-edges-at-once, checkedOn: 2026-12-23 }
+docsDisagree: false

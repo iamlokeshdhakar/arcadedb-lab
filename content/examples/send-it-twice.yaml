@@ -1,0 +1,13 @@
+id: send-it-twice
+title: "The same request, sent twice"
+language: bash
+after: five-ways-to-fail
+statement: |
+  for attempt in 1 2; do
+    ask command/Cafe '{ "language": "sql", "command": "UPDATE Purchase SET cups += 1 WHERE nr = 3" }' -H 'X-Request-Id: order-3-more'
+  done
+  ask query/Cafe '{ "language": "sql", "command": "SELECT cups FROM Purchase WHERE nr = 3" }'
+expected: |
+  {"user":"root","result":[{"count":1}],"limit":20000,"returned":1,"truncated":false}
+  {"user":"root","result":[{"count":1}],"limit":20000,"returned":1,"truncated":false}
+  {"user":"root","result":[{"cups":5}],"limit":20000,"returned":1,"truncated":false}

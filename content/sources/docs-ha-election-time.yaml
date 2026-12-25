@@ -1,0 +1,9 @@
+id: docs-ha-election-time
+kind: docs
+title: "HA settings, election timeout"
+verifies: "How long followers wait for a leader"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/settings.adoc
+lines: "247-248"
+contains: "|`ha.electionTimeoutMin`"

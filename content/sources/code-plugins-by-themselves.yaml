@@ -1,0 +1,9 @@
+id: code-plugins-by-themselves
+kind: source-code
+title: "ServerPlugin.java, isAutoDiscovered"
+verifies: "That a plugin can ask to be loaded without being named"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: server/src/main/java/com/arcadedb/server/ServerPlugin.java
+lines: "165"
+contains: "default boolean isAutoDiscovered("

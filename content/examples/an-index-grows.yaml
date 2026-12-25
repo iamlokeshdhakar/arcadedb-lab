@@ -1,0 +1,14 @@
+id: an-index-grows
+title: "An index before and after it is compacted"
+language: steps
+script: an-index-grows
+statement: |
+  Start with arcadedb.indexCompactionMinPagesSchedule 0, which keeps ArcadeDB from compacting.
+  Insert 240,000 readings with scattered numbers, 20,000 in each transaction.
+  Restart without that setting. Look at the files of the index, and count the pages that one lookup reads.
+  Insert one more record, wait, restart, and look and count again.
+expected: |
+  After 240,000 inserts: new entries 12 pages
+    looking for one number that isn’t there: 11 pages read
+  After one more insert and a moment: compacted 12 pages, filter 34 pages, new entries 2 pages
+    looking for one number that isn’t there: 2 pages read

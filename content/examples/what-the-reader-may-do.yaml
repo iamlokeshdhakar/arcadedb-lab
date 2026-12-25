@@ -1,0 +1,15 @@
+id: what-the-reader-may-do
+title: "What may the user do?"
+language: bash
+after: a-user-who-only-reads
+statement: |
+  as_report() { ask "$@" -u "report:$REPORT_PASSWORD" -o /dev/null -w '%{http_code}'; }
+  as_report query/Cafe '{ "language": "sql", "command": "SELECT FROM Purchase" }'
+  as_report command/Cafe '{ "language": "sql", "command": "INSERT INTO Purchase SET nr = 9" }'
+  as_report command/Cafe '{ "language": "sql", "command": "CREATE DOCUMENT TYPE Notes" }'
+  as_report server '{ "command": "drop database Cafe" }'
+expected: |
+  200
+  403
+  403
+  403

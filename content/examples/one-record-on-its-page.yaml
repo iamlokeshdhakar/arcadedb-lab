@@ -1,0 +1,20 @@
+id: one-record-on-its-page
+title: "One record, four statements"
+language: steps
+script: one-record-on-its-page
+statement: |
+  The type already has one record, in place 0.
+  After each statement, read the last entry of the log and the page in the file.
+expected: |
+  INSERT INTO City SET name = 'Goa'
+    log: 20 bytes of the page
+    file: version 2, place 1: byte 8210, 13 bytes
+  UPDATE City SET name = 'Leh' WHERE name = 'Goa'
+    log: 3 bytes of the page
+    file: version 3, place 1: byte 8210, 13 bytes
+  UPDATE City SET name = 'Thiruvananthapuram' WHERE name = 'Leh'
+    log: 29 bytes of the page
+    file: version 4, place 1: byte 8210, 28 bytes
+  DELETE FROM City WHERE name = 'Thiruvananthapuram'
+    log: 32 bytes of the page
+    file: version 5, place 1: free

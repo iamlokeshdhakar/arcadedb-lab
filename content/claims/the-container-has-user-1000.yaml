@@ -1,0 +1,5 @@
+id: the-container-has-user-1000
+statement: "The program in the container runs as the user with the number 1000. A folder or file of yours that you hand in must be readable for that user, and writable if it holds data."
+evidence:
+  - { level: documented, source: docs-docker-user, checkedOn: 2026-12-23 }
+docsDisagree: false

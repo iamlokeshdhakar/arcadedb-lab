@@ -1,0 +1,13 @@
+id: a-type-is-no-table
+title: "CREATE TABLE"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Trip;
+  INSERT INTO Trip (title, city, price)
+    VALUES ('Sun', 'Goa', 120), ('Surf', 'Goa', 90), ('Fort', 'Pune', 40), ('Hills', 'Pune', 60), ('Quiet', 'Kochi', NULL);
+statement: |
+  CREATE TABLE Trip (title VARCHAR(50));
+outcome: error
+expected: |
+  SQL syntax error at line 1, column 7: no viable alternative at input 'CREATE TABLE' …

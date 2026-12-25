@@ -1,0 +1,12 @@
+id: a-sample-outlives-a-rollback
+title: A time-series sample and a rollback
+language: steps
+script: a-sample-outlives-a-rollback
+statement: |
+  Create a time-series type and a document type.
+  Begin a transaction and insert one record of each.
+  Roll the transaction back.
+  Count what is left.
+expected: |
+  Documents left: 0
+  Samples left: 1

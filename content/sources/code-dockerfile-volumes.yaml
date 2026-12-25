@@ -1,0 +1,9 @@
+id: code-dockerfile-volumes
+kind: source-code
+title: "Dockerfile, volumes"
+verifies: "The folders that are volumes"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: package/src/main/docker/Dockerfile
+lines: "62-70"
+contains: 'VOLUME [ "/home/arcadedb/config"]'

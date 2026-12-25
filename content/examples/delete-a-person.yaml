@@ -1,0 +1,9 @@
+id: delete-a-person
+title: "Delete a vertex"
+language: sql
+after: delete-what-you-saw
+database: Travel
+statement: |
+  DELETE FROM Person WHERE name = 'Ben';
+expected: |
+  [{ "count": 1 }]

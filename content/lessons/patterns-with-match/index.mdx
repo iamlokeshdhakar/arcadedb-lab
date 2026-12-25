@@ -1,0 +1,51 @@
+## Draw your question.
+
+With `MATCH`, you draw what you look for. Curly brackets are vertices, arrows are edges:
+
+<Example id="a-first-pattern" />
+
+- `as: a` gives the vertex a name, so that you can use it in `RETURN`.
+- `type` and `where` say which vertices fit.
+- `-Knows->` is an edge with its direction. `<-Knows-` is the other direction.
+
+## Make it longer.
+
+Whom could Asha meet through her friends? Add another arrow:
+
+<Example id="a-longer-pattern" />
+
+You see both ends and the person in between. With `out().out()`, the person in between was lost.
+
+<Claim id="match-finds-every-way" />
+
+That is why Dita is there twice. If you only want the people, write `RETURN DISTINCT c.name AS new_friend`. The pattern doesn’t check whether Asha knows them already.
+
+## Conditions anywhere.
+
+Each vertex can have its own condition:
+
+<Example id="a-pattern-with-a-condition" />
+
+## What isn’t there.
+
+Sometimes the missing connection is the interesting one. Whom does nobody know?
+
+<Example id="a-pattern-with-a-not" />
+
+And sometimes you want everybody, with a friend if there is one. Eli knows nobody, but he stays in the list:
+
+<Example id="an-optional-part" />
+
+<Claim id="match-can-say-not-and-optional" />
+
+## Which tool when?
+
+| You want                                     | Use        |
+| -------------------------------------------- | ---------- |
+| The neighbors of one vertex                  | `out()`    |
+| Everything you can reach                     | `TRAVERSE` |
+| A shape, with several vertices in the answer | `MATCH`    |
+
+<Insight>
+  If you can draw your question, write it with `MATCH`. Each way in which the drawing fits is one row.
+</Insight>

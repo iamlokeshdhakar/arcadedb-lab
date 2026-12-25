@@ -1,0 +1,15 @@
+id: places-first-then-weather
+title: "A place and its latest temperature"
+language: sql
+after: from-the-graph-to-the-word
+database: Travel
+setup: |
+  CREATE TIMESERIES TYPE Weather TIMESTAMP ts TAGS (city STRING) FIELDS (celsius DOUBLE);
+  INSERT INTO Weather SET ts = 1767225600000, city = 'Goa', celsius = 25.0;
+  INSERT INTO Weather SET ts = 1767229200000, city = 'Goa', celsius = 27.0;
+statement: |
+  SELECT name,
+    (SELECT ts.last(celsius, ts) AS celsius FROM Weather WHERE city = 'Goa').celsius AS celsius
+  FROM Place WHERE name = 'Palm Beach';
+expected: |
+  [{ "name": "Palm Beach", "celsius": [27.0] }]

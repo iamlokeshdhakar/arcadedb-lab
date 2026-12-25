@@ -1,0 +1,6 @@
+id: maxdepth-limits-the-steps
+statement: "`MAXDEPTH` limits how many steps are taken."
+evidence:
+  - { level: tested, run: at-most-two-steps, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-traverse, checkedOn: 2026-12-23 }
+docsDisagree: false

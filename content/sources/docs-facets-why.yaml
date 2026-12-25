@@ -1,0 +1,9 @@
+id: docs-facets-why
+kind: docs
+title: "Real-time Aggregated Facets, what a facet is"
+verifies: "What a facet is, and what counting cost before"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/raf.adoc
+lines: "6-8"
+contains: "every `GROUP BY` read every matched record again"

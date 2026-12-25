@@ -1,0 +1,5 @@
+id: groovy-is-dangerous
+statement: "Don’t switch the Gremlin engine to `groovy`. Whoever can send a query could then run commands on your server."
+evidence:
+  - { level: documented, source: docs-gremlin-engine, checkedOn: 2026-12-23 }
+docsDisagree: false

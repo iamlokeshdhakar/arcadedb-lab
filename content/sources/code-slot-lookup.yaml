@@ -1,0 +1,9 @@
+id: code-slot-lookup
+kind: source-code
+title: "LocalBucket.java, getRecordPositionInPage"
+verifies: "That the list of places is read for the place of the record"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/LocalBucket.java
+lines: "7982"
+contains: "int getRecordPositionInPage("

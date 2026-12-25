@@ -1,0 +1,9 @@
+id: docs-login-token-expiry
+kind: docs
+title: "HTTP API, end of a login token"
+verifies: "That a login token ends after 30 minutes without use"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "96"
+contains: "Authentication tokens expire after a configurable period of inactivity"

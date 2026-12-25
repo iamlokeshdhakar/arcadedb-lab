@@ -1,0 +1,6 @@
+id: no-time-limit-by-default
+statement: "There is no time limit for a command. `command.timeout` sets one, on the server or for one database."
+evidence:
+  - { level: tested, run: stop-what-takes-too-long, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-command-timeout, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,15 @@
+id: the-production-checklist
+title: "What the server says about itself"
+language: steps
+settings:
+  - "-Darcadedb.server.mode=production"
+script: the-production-checklist
+statement: |
+  Look at the list in the log, right after the start.
+expected: |
+  - WAL flush: 1 (flush without metadata) [OK]
+  - SSL: disabled. Consider enabling for encrypted connections
+  - High availability: disabled. Consider enabling for fault tolerance
+  - LOAD CSV file access: disabled [OK]
+  - Backup support: enabled [OK]
+  - Studio web tool: disabled [OK]

@@ -1,0 +1,29 @@
+id: graph
+title: "Graph fundamentals and internals"
+tagline: "Vertices, edges, hops"
+outcome: "Query graphs with confidence and explain what a traversal really costs."
+buildsOn: [data-models, data-organization]
+completionCheck: "Predict the work done by a two-hop query on a skewed graph."
+modules:
+  - id: graph-basics
+    title: "Graph basics"
+    lessons:
+      - property-graphs
+      - vertex-and-edge-types
+      - create-vertices-and-edges
+      - direction-and-edge-properties
+  - id: traversal
+    title: "Traversal"
+    lessons:
+      - walking-the-graph-with-sql
+      - depth-and-traverse
+      - patterns-with-match
+      - paths-and-shortest-paths
+      - graph-algorithms
+  - id: graph-internals
+    title: "Graph internals"
+    lessons:
+      - how-a-vertex-stores-its-edges-and-how-the-lists-grow
+      - what-a-hop-costs-and-when-an-analytical-view-helps
+      - regular-and-lightweight-edges
+      - supernodes-striping-and-deleting-edges

@@ -1,0 +1,7 @@
+id: a-single-command-is-tried-three-times
+statement: "By default, a command that you send alone is tried three times when others are faster. After that, you get the `503`."
+evidence:
+  - { level: tested, run: many-clients-one-counter, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-retry-attempts, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-http-retries, checkedOn: 2026-12-23 }
+docsDisagree: false

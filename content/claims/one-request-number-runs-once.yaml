@@ -1,0 +1,7 @@
+id: one-request-number-runs-once
+statement: "A second `POST` with the same `X-Request-Id`, address and body doesn’t run again. By default, the server answers it from its memory for 60 seconds."
+evidence:
+  - { level: tested, run: send-it-twice, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-request-id-minute, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-request-id, checkedOn: 2026-12-23 }
+docsDisagree: false

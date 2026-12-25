@@ -1,0 +1,6 @@
+id: a-record-holds-numbers-for-names
+statement: "A record doesn’t hold the names of its properties. It holds their numbers, and the names are in the dictionary file, once for the whole database."
+evidence:
+  - { level: tested, run: a-record-byte-by-byte, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-properties-block, checkedOn: 2026-12-23 }
+docsDisagree: false

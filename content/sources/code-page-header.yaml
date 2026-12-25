@@ -1,0 +1,9 @@
+id: code-page-header
+kind: source-code
+title: "BasePage.java, the head of a page"
+verifies: "That a page begins with its version and the size of its content"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/engine/BasePage.java
+lines: "35-37"
+contains: "PAGE_VERSION_OFFSET"

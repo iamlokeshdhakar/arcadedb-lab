@@ -1,0 +1,5 @@
+id: select-finds-lightweight-edges
+statement: "`SELECT FROM` a lightweight edge type returns its edges."
+evidence:
+  - { level: tested, run: look-for-lightweight-edges, checkedOn: 2026-12-23 }
+docsDisagree: false

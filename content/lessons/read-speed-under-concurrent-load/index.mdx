@@ -1,0 +1,48 @@
+## Two questions that sound alike.
+
+“How fast is one answer?” and “How many answers does the server manage in a second?” are different questions. The first is about one user, the second about all of them.
+
+With one client, the two go together. With many, they part:
+
+<Example id="more-clients" />
+
+The computer has four cores. Up to four clients, everybody gets a core, and nobody waits much. After that, there is no more to give. Twice as many clients get the same number of answers, and each one waits about twice as long.
+
+<Claim id="more-clients-help-until-the-cores-are-busy" />
+
+So if your server is at this point, more connections or more threads in your application won’t help. They only make the line longer.
+
+## The line at the door.
+
+ArcadeDB doesn’t start everything at once:
+
+<Claim id="requests-wait-in-a-line" />
+
+Here with a very short line, so that you can see it fill up:
+
+<Example id="the-queue-is-full" />
+
+<Claim id="a-refused-request-did-nothing" />
+
+A refusal is better than a server that gets stuck. But if it happens often, the server has too much to do.
+
+## Long queries among short ones.
+
+A report that runs for ten seconds takes one of the places where requests run, for ten seconds. A few of them, and the quick lookups of your users have to wait behind them. So:
+
+- run reports at a quiet hour, or
+- give their user a `readTimeout`, as in <LessonLink id="users-permissions-secrets-and-tokens" />, or
+- send them to another node, if you have a cluster.
+
+## What makes reading faster?
+
+In this order:
+
+1. **Less work for each query.** An index can turn a thousand reads into one. No hardware does that.
+2. **Fewer queries.** Ask once for ten customers, not ten times for one.
+3. **More cores.** They help when many ask at the same time.
+4. **More nodes.** Each one can answer reads, as in <LessonLink id="read-consistency-and-where-a-query-runs" />.
+
+<Insight>
+  When the cores are busy, more clients only wait longer. Make each query smaller before you buy anything.
+</Insight>

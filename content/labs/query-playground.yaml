@@ -1,0 +1,11 @@
+id: query-playground
+letter: C
+title: Query Playground
+tagline: Write it, then read the plan
+teaches: "SQL and Cypher, parameters, plans"
+learn: "To ask the same question in SQL and in Cypher, and to read in the plan how ArcadeDB finds the answer"
+mode: real
+modeNote: null
+phase: 3
+status: available
+limits: The times belong to one small ArcadeDB in a container. The plan and the number of records read teach more than the time.

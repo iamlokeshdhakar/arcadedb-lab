@@ -1,0 +1,9 @@
+id: docs-rules-meet-stored-records
+kind: docs
+title: "SQL, create property, stored records"
+verifies: "That a new rule is checked against the records that exist"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-properties.adoc
+lines: "71-73"
+contains: "NOTE: When you create a property, ArcadeDB reads the records already stored"

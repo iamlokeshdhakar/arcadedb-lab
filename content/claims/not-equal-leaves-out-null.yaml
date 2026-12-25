@@ -1,0 +1,6 @@
+id: not-equal-leaves-out-null
+statement: "`<>` leaves out the records without a value."
+evidence:
+  - { level: tested, run: not-equal-and-null, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-null-is-unknown, checkedOn: 2026-12-23 }
+docsDisagree: false

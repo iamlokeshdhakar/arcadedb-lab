@@ -1,0 +1,9 @@
+id: docs-shortest-path
+kind: docs
+title: "SQL, shortestPath()"
+verifies: "What the function returns, its options, and two different statements about the default direction"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-functions.adoc
+lines: "1209-1219"
+contains: "Returns the shortest path between two vertices."

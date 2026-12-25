@@ -1,0 +1,9 @@
+id: docs-measure-your-own
+kind: docs
+title: "Bolt, choosing a protocol"
+verifies: "That measured numbers are a guide, and your own workload counts"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/bolt.adoc
+lines: "37"
+contains: "treat the numbers as a guide and measure your own workload"

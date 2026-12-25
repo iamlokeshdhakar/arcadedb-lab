@@ -1,0 +1,9 @@
+id: docs-breaking-changes
+kind: docs
+title: "Upgrade, breaking changes"
+verifies: "Where the changes of each release are listed"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/upgrade.adoc
+lines: "10"
+contains: "This section lists behavior changes that may require action"

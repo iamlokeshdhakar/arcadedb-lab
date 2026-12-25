@@ -1,0 +1,12 @@
+id: profile-an-insert
+title: "Profile an INSERT"
+language: sql
+after: profile-a-query
+database: Travel
+statement: |
+  PROFILE INSERT INTO City SET name = 'Ghost';
+expected: |
+  + CREATE EMPTY RECORDS (…μs)
+    1 record
+  …
+  + SAVE RECORD

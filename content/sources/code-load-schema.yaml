@@ -1,0 +1,9 @@
+id: code-load-schema
+kind: source-code
+title: "LocalSchema.java, load"
+verifies: "That the schema is read from its file"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/schema/LocalSchema.java
+lines: "678"
+contains: "load(final ComponentFile.MODE mode, final boolean initialize"

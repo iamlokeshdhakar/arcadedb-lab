@@ -1,0 +1,5 @@
+id: create-index-covers-old-records
+statement: "`CREATE INDEX` also covers the records that are already there."
+evidence:
+  - { level: tested, run: create-an-index, checkedOn: 2026-12-23 }
+docsDisagree: false

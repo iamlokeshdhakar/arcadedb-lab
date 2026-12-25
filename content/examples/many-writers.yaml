@@ -1,0 +1,13 @@
+id: many-writers
+title: "One row in each commit, more and more clients"
+language: steps
+script: many-writers
+statement: |
+  Start the server with -Darcadedb.txWalFlush=1.
+  Let 1, 8 and 32 clients insert one row at a time, each for 6 seconds, after a warm-up.
+measured: true
+expected: |
+  Clients   Inserts each second   Middle answer
+  1 …
+  8 …
+  32 …

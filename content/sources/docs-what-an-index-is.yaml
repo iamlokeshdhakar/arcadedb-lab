@@ -1,0 +1,9 @@
+id: docs-what-an-index-is
+kind: docs
+title: "Indexes"
+verifies: "What an index does"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/indexes.adoc
+lines: "4"
+contains: "An *index* is a secondary data structure"

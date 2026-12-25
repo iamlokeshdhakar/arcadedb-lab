@@ -1,0 +1,7 @@
+id: the-lock-file-starts-the-recovery
+statement: "If `database.lck` is still there at the start, the database wasn’t closed properly. That starts the recovery."
+evidence:
+  - { level: tested, run: killed-while-it-writes, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-lock-file, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-lock-file-removed, checkedOn: 2026-12-23 }
+docsDisagree: false

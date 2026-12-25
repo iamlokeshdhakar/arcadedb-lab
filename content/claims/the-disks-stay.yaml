@@ -1,0 +1,5 @@
+id: the-disks-stay
+statement: "After `helm uninstall`, the disks are still there. That is on purpose."
+evidence:
+  - { level: documented, source: docs-k8s-disk-stays, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-atomicity
+kind: docs
+title: "Transactions, atomicity"
+verifies: "That a transaction is kept whole or not at all"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "26"
+contains: '"Atomicity requires that each transaction is'

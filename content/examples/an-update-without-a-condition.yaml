@@ -1,0 +1,9 @@
+id: an-update-without-a-condition
+title: "Forget the condition"
+language: sql
+after: nobody-was-found
+database: Travel
+statement: |
+  UPDATE City SET checked = true;
+expected: |
+  [{ "count": 3 }]

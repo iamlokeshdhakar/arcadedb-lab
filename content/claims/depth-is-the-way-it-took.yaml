@@ -1,0 +1,7 @@
+id: depth-is-the-way-it-took
+statement: "By default, `$depth` counts the steps of the way that was taken, and that can be a detour. With `BREADTH_FIRST` it is the smallest number of steps."
+evidence:
+  - { level: tested, run: the-way-it-took, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-shortest-way-counts, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-traverse-depth, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,7 @@
+id: a-wider-search-finds-more
+statement: "`efSearch` says how many candidates a vector search keeps on its way. More candidates find more of the true nearest ones, and cost more time."
+kind: measurement
+evidence:
+  - { level: tested, run: close-enough, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-efsearch, checkedOn: 2026-12-23 }
+docsDisagree: false

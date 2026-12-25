@@ -1,0 +1,36 @@
+id: who-is-important
+title: "PageRank"
+language: cypher
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Person;
+  CREATE PROPERTY Person.name STRING;
+  CREATE INDEX ON Person (name) UNIQUE;
+  CREATE EDGE TYPE Knows;
+  INSERT INTO Person (name, age) VALUES ('Asha', 31), ('Ben', 27), ('Chen', 35), ('Dita', 29), ('Eli', 41);
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Ben') SET since = 2019;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Chen') SET since = 2021;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Ben')
+    TO (SELECT FROM Person WHERE name = 'Dita') SET since = 2020;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Chen')
+    TO (SELECT FROM Person WHERE name = 'Dita') SET since = 2022;
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Dita')
+    TO (SELECT FROM Person WHERE name = 'Eli') SET since = 2023;
+  INSERT INTO Person (name, age) VALUES ('Fay', 22), ('Gita', 50);
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Fay')
+    TO (SELECT FROM Person WHERE name = 'Gita');
+statement: |
+  CALL algo.pagerank() YIELD node, score
+  RETURN node.name AS name, round(score * 100) / 100 AS score ORDER BY score DESC, name;
+expected: |
+  [
+    { "name": "Eli", "score": 0.28 },
+    { "name": "Dita", "score": 0.24 },
+    { "name": "Gita", "score": 0.13 },
+    { "name": "Ben", "score": 0.1 },
+    { "name": "Chen", "score": 0.1 },
+    { "name": "Asha", "score": 0.07 },
+    { "name": "Fay", "score": 0.07 }
+  ]

@@ -1,0 +1,11 @@
+id: two-cities-without-a-name
+title: "Two cities without a name"
+language: sql
+after: a-unique-index-too-late
+database: Travel
+statement: |
+  INSERT INTO City SET country = 'XX';
+  INSERT INTO City SET country = 'YY';
+  SELECT count(*) AS nameless FROM City WHERE name IS NULL;
+expected: |
+  [{ "nameless": 2 }]

@@ -1,0 +1,12 @@
+id: space-is-used-again
+title: "Insert, delete, insert again"
+language: steps
+script: space-is-used-again
+statement: |
+  Insert 20,000 records and look at the size of the file. Delete them all. Insert 20,000 again.
+  Delete them all once more and run CHECK DATABASE COMPRESS.
+expected: |
+  20,000 inserted: 20000 records, 10 pages
+  All deleted: 0 records, 10 pages
+  20,000 inserted again: 20000 records, 10 pages
+  Deleted and compressed: 0 records, 10 pages

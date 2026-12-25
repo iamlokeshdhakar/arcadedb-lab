@@ -1,0 +1,10 @@
+id: delete-with-the-edges
+title: "With her edges"
+language: cypher
+after: delete-a-connected-vertex
+database: Travel
+statement: |
+  MATCH (f:Person {name: 'Fay'}) DETACH DELETE f;
+  MATCH (p:Person) RETURN count(p) AS people;
+expected: |
+  [{ "people": 5 }]

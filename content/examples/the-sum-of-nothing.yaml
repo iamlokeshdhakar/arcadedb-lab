@@ -1,0 +1,9 @@
+id: the-sum-of-nothing
+title: "The sum of nothing"
+language: sql
+after: filter-the-groups
+database: Travel
+statement: |
+  SELECT sum(price) AS sum, count(*) AS trips FROM Trip WHERE city = 'Delhi';
+expected: |
+  [{ "sum": null, "trips": 0 }]

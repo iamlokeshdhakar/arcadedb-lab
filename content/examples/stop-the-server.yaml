@@ -1,0 +1,12 @@
+id: stop-the-server
+title: Stop it
+language: steps
+needs: nothing
+after: is-it-ready
+script: stop-the-server
+statement: |
+  Go to the terminal window of the server.
+  Press Ctrl+C.
+expected: |
+  …
+  ArcadeDB Server is down

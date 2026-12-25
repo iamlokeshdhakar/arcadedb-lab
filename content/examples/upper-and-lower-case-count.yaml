@@ -1,0 +1,12 @@
+id: upper-and-lower-case-count
+title: "A small letter"
+language: sql
+after: a-type-is-no-table
+database: Travel
+statement: |
+  SELECT Title, title FROM Trip WHERE city = 'Goa';
+expected: |
+  [
+    { "Title": null, "title": "Sun" },
+    { "Title": null, "title": "Surf" }
+  ]

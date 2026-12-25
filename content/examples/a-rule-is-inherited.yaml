@@ -1,0 +1,10 @@
+id: a-rule-is-inherited
+title: "A beach without a name"
+language: sql
+after: only-the-beaches
+database: Travel
+statement: |
+  CREATE VERTEX Beach SET sand = 'white';
+outcome: error
+expected: |
+  The property 'Beach.name' is mandatory, but not found on record: @Beach[sand=white]

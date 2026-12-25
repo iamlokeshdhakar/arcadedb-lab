@@ -1,0 +1,6 @@
+id: memory-does-not-help-a-busy-processor
+statement: "The larger cache removed all reading from files, and the answers were hardly faster, because the processor was the limit. The index took the work away."
+kind: measurement
+evidence:
+  - { level: tested, run: tune-a-shop, checkedOn: 2026-12-23 }
+docsDisagree: false

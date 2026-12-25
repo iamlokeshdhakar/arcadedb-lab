@@ -1,0 +1,9 @@
+id: code-lock-file
+kind: source-code
+title: "LocalDatabase.java, prepareRecovery"
+verifies: "That a database.lck left in the folder is what starts the recovery"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "5217-5226"
+contains: "private boolean prepareRecovery() throws IOException"

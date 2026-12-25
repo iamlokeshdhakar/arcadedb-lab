@@ -1,0 +1,9 @@
+id: docs-rebuild-in-place
+kind: docs
+title: "SQL, REBUILD INDEX"
+verifies: "That most indexes are rebuilt without blocking the readers"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-indexes.adoc
+lines: "600-605"
+contains: "NOTE: Since 26.11.1 `LSM_TREE`, `FULL_TEXT`, `GEOSPATIAL` and `HASH` indexes are rebuilt in place"

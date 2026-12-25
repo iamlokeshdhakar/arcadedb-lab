@@ -1,0 +1,11 @@
+id: from-the-graph-to-the-word
+title: "From a person to the words"
+language: sql
+after: the-same-in-cypher
+database: Travel
+statement: |
+  SELECT text FROM (
+    SELECT expand(out('Wrote')) FROM Person WHERE name = 'Ben'
+  ) WHERE text CONTAINSTEXT 'loud';
+expected: |
+  [{ "text": "The beach is loud, the music is loud" }]

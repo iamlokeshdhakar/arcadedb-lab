@@ -1,0 +1,9 @@
+id: docs-memory-in-a-container
+kind: docs
+title: "Performance tuning, fixed memory"
+verifies: "That the heap is only a part of the memory that the server needs"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/performance-tuning.adoc
+lines: "24-26"
+contains: "When a container, a pod or a VM caps the memory of the process"

@@ -1,0 +1,9 @@
+id: docs-session-expires
+kind: docs
+title: "HTTP API, server-side transactions"
+verifies: "When a session ends by itself"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "164"
+contains: "After a period of inactivity (default is"

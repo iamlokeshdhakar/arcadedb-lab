@@ -1,0 +1,63 @@
+## One roof, different rooms.
+
+This level showed seven ways to look at data. They run in one engine. But do they also give the same promises? If you change several things at once, you need to know.
+
+Here is a test. One transaction inserts six things, counts them, and rolls back.
+
+<Example id="five-models-one-rollback" />
+
+Five lines end with 0. The time series doesn’t.
+
+<Claim id="five-models-share-one-transaction" />
+
+## What they share.
+
+The reason is where the data lives. A document, a vertex and an edge are records in the same kind of file. A full-text, vector or geospatial **index** isn’t a second copy of your data. It is a directory that leads to those records, and it follows them when they change.
+
+<Diagram
+  title="What stands on what"
+  kind="simplified"
+  description="Documents, vertices, edges and key-value records are stored as records in pages, under one log and one transaction. Full-text, vector and geospatial indexes lead to these records. Time series has transactions of its own, and files of its own for older samples. Simple Redis values live only in memory."
+>
+  <Layers
+    arrows={false}
+    rows={[
+      { label: "Records", boxes: ["Documents", "Vertices, edges", "Key-value"] },
+      { label: "Indexes on them", boxes: ["Full-text", "Vectors", "Places"] },
+      { label: "Under them", boxes: [{ text: "Pages, one log, one transaction", tone: "strong" }] },
+      {
+        label: "On their own",
+        boxes: [
+          { text: "Time series", note: "own transactions, own files for older samples" },
+          { text: "Redis SET", note: "memory only" },
+        ],
+      },
+    ]}
+  />
+</Diagram>
+
+## The table to keep.
+
+| Model              | Undone by a rollback? | Still there after a restart? |
+| ------------------ | --------------------- | ---------------------------- |
+| Document           | Yes                   | Yes                          |
+| Graph              | Yes                   | Yes                          |
+| Key-value, records | Yes                   | Yes                          |
+| Full-text          | Yes                   | Yes                          |
+| Vector             | Yes                   | Yes                          |
+| Places             | Yes                   | Yes                          |
+| Time series        | **No**                | Yes                          |
+| Redis `SET`        | **No**                | **No**                       |
+
+<Claim id="simple-redis-values-live-in-memory" />
+
+## What does that mean for you?
+
+A booking that creates a document, an edge and a review is safe in one transaction. All of it happens, or none of it.
+
+A booking that also writes a sample isn’t. If the booking fails, the sample stays. So write the sample last, after the commit. If that step fails, you have a booking without a sample, which is easier to repair than a sample without a booking.
+
+<Insight>
+  Ask of each model: does a rollback undo it, and does a restart keep it? Only then put it into one
+  transaction with others.
+</Insight>

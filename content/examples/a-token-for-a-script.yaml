@@ -1,0 +1,20 @@
+id: a-token-for-a-script
+title: "A token for a nightly script"
+language: bash
+after: a-group-of-your-own
+statement: |
+  ask server/api-tokens '{ "name": "nightly", "database": "Cafe",
+    "permissions": { "types": { "Purchase": { "access": ["readRecord"] } } } }' > token.json
+  TOKEN=$(sed 's/.*"token":"\([^"]*\)".*/\1/' token.json)
+  HASH=$(sed 's/.*"tokenHash":"\([^"]*\)".*/\1/' token.json); rm token.json
+  count() {
+    curl -s -H "Authorization: Bearer $TOKEN" http://localhost:2480/api/v1/query/Cafe \
+      -d '{ "language": "sql", "command": "SELECT count(*) AS n FROM Purchase" }'; echo
+  }
+  count
+  ask "server/api-tokens?token=$HASH" '' -X DELETE
+  count
+expected: |
+  {"user":"apitoken:nightly","result":[{"n":4}],…}
+  {"result":…}
+  {"error":…}

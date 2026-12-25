@@ -1,0 +1,5 @@
+id: an-insert-answers-with-the-record
+statement: "An `INSERT` answers with the new record and its record id."
+evidence:
+  - { level: tested, run: insert-pune, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-lightweight
+kind: docs
+title: "Lightweight edges"
+verifies: "What a lightweight edge is, and what it can’t do"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/lightweight-edges.adoc
+lines: "4"
+contains: "A _lightweight edge_ is an edge stored as a pair of pointers"

@@ -1,0 +1,6 @@
+id: production-mode-sets-level-one
+statement: "In production mode, the level is 1 unless you choose another one."
+evidence:
+  - { level: tested, run: which-level-is-on, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-production-level, checkedOn: 2026-12-23 }
+docsDisagree: false

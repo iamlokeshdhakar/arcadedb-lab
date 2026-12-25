@@ -1,0 +1,9 @@
+id: users-are-kept-in-a-file
+statement: "The users are stored in the file `config/server-users.jsonl`, and the password is not in it as plain text."
+evidence:
+  - { level: source-verified, source: code-users-file, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-first-password, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "One page of the docs names the file `config/server-users.json`. Another page says `server-users.jsonl`."
+  codeShows: "The code names it `server-users.jsonl`."

@@ -1,0 +1,38 @@
+## A number without a story.
+
+“ArcadeDB answers in 0.2 milliseconds.” Is that good? You can’t say. Which query, how much data, on which computer, how many users at once? A number helps only if somebody else could measure it again.
+
+This lesson shows two ways to fool yourself, and how to avoid them.
+
+## The first rounds don’t count.
+
+<Example id="the-first-rounds" />
+
+<Claim id="the-first-rounds-are-slower" />
+
+If you compare “before” in round 1 with “after” in round 8, every change looks like a success. So let it run until the numbers stay the same, and only then begin to measure.
+
+## The average hides the slow ones.
+
+<Example id="the-average-hides" />
+
+<Claim id="the-average-hides-the-slow-ones" />
+
+Half of all answers came within the second number. That is the **middle answer**, also called the median. The last number tells you about the slowest hundredth. Users remember those. So always look at two numbers: the middle, and 95 or 99 of 100.
+
+## A plan for a fair test.
+
+1. **Write down the question.** “Is it fast?” isn’t one. “Does an index on `customer` help our order page?” is.
+2. **Use data like yours.** The same number of records, and records of the same size. A test with 100 records proves nothing about a million.
+3. **Use queries like yours,** in the same mix, over the same interface.
+4. **Warm up,** then measure for at least some seconds.
+5. **Change one thing at a time.**
+6. **Repeat it** at least three times, and take turns: old, new, old, new. If the rounds differ more than the change does, you have learned nothing yet.
+7. **Write down** the version, the computer, the settings, the data and the program that measured.
+
+Don’t measure on a computer that does something else, and best run the program that asks on a second one. Otherwise the two take the processor away from each other.
+
+<Insight>
+  If somebody else can’t repeat it, it’s a story and not a measurement. That goes for the numbers in this
+  level too: they show the pattern, and yours will differ.
+</Insight>

@@ -1,0 +1,70 @@
+## Straight to one record, without a search.
+
+`SELECT FROM #1:4097` finds one record among millions, and it needs no index for that. The way a file is divided makes that possible.
+
+A bucket file is a row of pages, 65,536 bytes each. Every page has a list and, behind it, the records:
+
+<Diagram
+  title="One page of a bucket"
+  kind="exact"
+  description="A page has 65,536 bytes. First 8 bytes with the version and the size of the content. Then 2 bytes that say how many places the list has reached. Then the list of 2,048 places, 4 bytes each. The remaining 57,334 bytes are for the records."
+>
+  <Layers
+    arrows={false}
+    rows={[
+      { label: "8 bytes", boxes: ["Version", "Size of the content"] },
+      { label: "2 bytes", boxes: ["How many places the list has reached"] },
+      { label: "8,192 bytes", boxes: [{ text: "The list: 2,048 places, 4 bytes each", tone: "strong" }] },
+      { label: "57,334 bytes", boxes: [{ text: "The records, one after the other" }] },
+    ]}
+  />
+</Diagram>
+
+We inserted three cities, deleted Pune and read the file:
+
+<Example id="places-on-a-page" />
+
+Place 1 is free now, and Leh keeps place 2, so its id stays the same. The bytes are counted after the first 8 bytes of the page.
+
+<Claim id="a-page-has-2048-places" />
+
+## Find a record by hand.
+
+Where is `#1:4097`? Divide the position by 2,048: that gives 2, and 1 is left over. So it is in file 1, on page 2, in place 1. Both count from 0.
+
+<Claim id="the-position-gives-the-page" />
+
+ArcadeDB does the same. It reads one page, looks at one place in the list, and goes to that byte.
+
+## Read a record.
+
+This is a whole record, with its bytes on the left:
+
+<Example id="a-record-byte-by-byte" />
+
+The list of properties comes first and the values follow. So ArcadeDB can go straight to `visits`, at byte 10 + 5, without reading `city`.
+
+Why is 5 written as `0a`, which is 10? A whole number is stored doubled, because the last bit is kept for the sign.
+
+<Claim id="a-record-holds-numbers-for-names" />
+
+So a long property name costs nothing extra in each record. You can call it `numberOfVisits`.
+
+## What if it doesn’t fit?
+
+A page has 57,334 bytes for records. This note is much longer:
+
+<Example id="a-record-in-pieces" />
+
+<Claim id="a-large-record-is-cut-into-pieces" />
+
+To read it, ArcadeDB has to visit three pages. The short note went to page 2, because there was room. That is why record ids can jump, here from `#1:0` to `#1:4097`.
+
+The same happens to a small record that grows while its page is full: the rest goes to another page. The id stays the same, but reading takes more pages.
+
+If many records of a type are that large, bigger pages help. `arcadedb.bucketDefaultPageSize` sets the size for new buckets.
+
+<Insight>
+  A record id is a file, a page and a place. The place says where the record begins, so the record can move on
+  its page and keep its id.
+</Insight>

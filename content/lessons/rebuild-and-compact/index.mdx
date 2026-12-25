@@ -1,0 +1,44 @@
+## Is the index untidy, or is it broken?
+
+After a huge import, searches are slow for a while. The index is fine, only untidy. **Compact** merges its parts, and the content stays the same:
+
+<Claim id="compact-only-merges" />
+
+Another day, `CHECK DATABASE`, the statement that looks for damage, reports an index. Merging doesn’t help there. **Rebuild** starts over, and the new index takes the place of the old one:
+
+<Claim id="a-rebuild-reads-all-records" />
+
+## What to do when?
+
+| Situation                                | What to do                                                                       |
+| ---------------------------------------- | -------------------------------------------------------------------------------- |
+| Normal days                              | Nothing. ArcadeDB compacts by itself                                             |
+| After a very large import                | Wait, or `COMPACT INDEX`                                                         |
+| `CHECK DATABASE` reports a damaged index | `REBUILD INDEX`                                                                  |
+| A deleted value has to leave the file    | `REBUILD INDEX`, see <LessonLink id="insert-update-and-delete-traced-to-disk" /> |
+| Queries are slow                         | First look with `EXPLAIN`. The index is rarely ill                               |
+
+Both statements take one name, or `*` for all indexes. `200` means that it worked:
+
+<Example id="compact-by-hand" />
+
+## Who has to wait?
+
+You want to rebuild an index at noon, and people are booking. We tried what others can still do in the meantime:
+
+<Example id="rebuild-while-others-work" />
+
+<Claim id="who-waits-for-a-rebuild" />
+
+Our writes went into another type. Writes into the **same** type wait while their bucket is rebuilt, and by default a type has only one bucket. If they wait for more than 5 seconds, they fail and have to be tried again. So choose a quiet hour.
+
+This holds for ordinary, hash, full-text and geospatial indexes on a single server.
+
+Vector indexes and clusters can still make everybody wait.
+
+On a large type, a rebuild takes a while, and it pushes other pages out of the memory.
+
+<Insight>
+  Leave indexes alone. Compact after a large import, rebuild when something is broken, and know who waits
+  before you start.
+</Insight>

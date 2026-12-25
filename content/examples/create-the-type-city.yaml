@@ -1,0 +1,9 @@
+id: create-the-type-city
+title: Create a type
+language: sql
+after: create-the-database-travel
+database: Travel
+statement: |
+  CREATE DOCUMENT TYPE City;
+expected: |
+  [{ "operation": "create document type", "typeName": "City", "created": true }]

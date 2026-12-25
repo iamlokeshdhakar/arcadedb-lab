@@ -1,0 +1,7 @@
+id: an-edge-serves-both-ends
+statement: "By default, one edge can be followed from either end. You store the connection once."
+evidence:
+  - { level: tested, run: the-club-as-a-graph, checkedOn: 2026-12-23 }
+  - { level: tested, run: who-was-in-goa, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-edges-keep-both-ends, checkedOn: 2026-12-23 }
+docsDisagree: false

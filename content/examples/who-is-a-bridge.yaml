@@ -1,0 +1,18 @@
+id: who-is-a-bridge
+title: "Who connects the others?"
+language: cypher
+after: which-groups-are-there
+database: Travel
+statement: |
+  CALL algo.betweenness() YIELD node, score
+  RETURN node.name AS name, round(score * 1000) / 1000 AS score ORDER BY score DESC, name;
+expected: |
+  [
+    { "name": "Dita", "score": 0.1 },
+    { "name": "Ben", "score": 0.033 },
+    { "name": "Chen", "score": 0.033 },
+    { "name": "Asha", "score": 0.0 },
+    { "name": "Eli", "score": 0.0 },
+    { "name": "Fay", "score": 0.0 },
+    { "name": "Gita", "score": 0.0 }
+  ]

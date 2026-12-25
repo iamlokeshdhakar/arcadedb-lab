@@ -1,0 +1,5 @@
+id: the-end-of-an-old-value-can-stay
+statement: "If an update makes the last record on a page shorter, the end of the old value stays in the file. The delete that follows doesn’t wipe it, as long as other records are on that page. `CHECK DATABASE COMPRESS` does."
+evidence:
+  - { level: tested, run: what-an-update-leaves, checkedOn: 2026-12-23 }
+docsDisagree: false

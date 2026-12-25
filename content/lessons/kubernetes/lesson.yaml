@@ -1,0 +1,49 @@
+id: kubernetes
+title: "Kubernetes"
+audience: advanced
+status: published
+prerequisites: [deploy-with-docker, configure-a-cluster-and-change-its-members]
+outcomes:
+  - "Install the Helm chart and know what it leaves to you"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    the-chart-builds-a-cluster,
+    the-chart-makes-up-a-password,
+    the-chart-sets-no-memory,
+    no-limit-for-the-processor,
+    two-questions-two-addresses,
+    the-disks-stay,
+  ]
+examples: [install-the-chart, kill-a-node-on-purpose]
+question: "What does the official chart do for you, and what not?"
+limits:
+  - "Nothing in this lesson was run here, because there was no Kubernetes. It follows the official docs and the files of the chart."
+  - "The defaults named here are those of chart 26.12.1. The official docs still describe an older one."
+furtherReading: [docs-k8s-chart]
+selfCheck:
+  - question: "You set no memory limit, and the machine has 64 GB. What happens?"
+    options:
+      - text: "The heap may grow to about 48 GB"
+        correct: true
+        explanation: "75% of what the container sees, and without a limit that is the whole machine."
+      - text: "The chart picks a sensible size"
+        explanation: "It sets nothing. That is yours to do."
+      - text: "The heap stays at 8 GB"
+        explanation: "8 GB is the size of the disk if you say nothing, not that of the heap."
+  - question: "Kubernetes restarts a server that fails a check. Which address may this check ask?"
+    options:
+      - text: "/api/v1/health"
+        correct: true
+        explanation: "It only asks whether the server is alive."
+      - text: "/api/v1/ready"
+        explanation: "A node that is still catching up would then be killed over and over again."
+      - text: "Both, one after the other"
+        explanation: "Then the stricter one decides, and a node that is catching up is restarted."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

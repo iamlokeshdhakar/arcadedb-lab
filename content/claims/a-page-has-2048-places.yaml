@@ -1,0 +1,7 @@
+id: a-page-has-2048-places
+statement: "An ordinary page begins with its version, followed by a list of 2,048 places. Each place says at which byte its record begins, and 0 means that it is free."
+evidence:
+  - { level: tested, run: places-on-a-page, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-page-layout, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-page-header, checkedOn: 2026-12-23 }
+docsDisagree: false

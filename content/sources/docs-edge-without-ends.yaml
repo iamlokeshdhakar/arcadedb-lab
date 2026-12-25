@@ -1,0 +1,9 @@
+id: docs-edge-without-ends
+kind: docs
+title: "SQL, create edge"
+verifies: "That missing ends are said to give an error"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-create-edge.adoc
+lines: "32-34"
+contains: "When no edges fail to create"

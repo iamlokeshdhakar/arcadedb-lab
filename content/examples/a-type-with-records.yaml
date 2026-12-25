@@ -1,0 +1,10 @@
+id: a-type-with-records
+title: "Drop a type that still has vertices"
+language: sql
+after: a-type-name-is-taken-once
+database: Travel
+statement: |
+  DROP TYPE City;
+outcome: error
+expected: |
+  'DROP TYPE' command cannot drop type 'City' because it contains Vertices. Use 'DELETE VERTEX' command first to avoid broken edges in a database, or apply the 'UNSAFE' keyword to force it

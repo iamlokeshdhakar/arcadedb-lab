@@ -1,0 +1,23 @@
+id: a-morning-of-samples
+title: "A morning of samples"
+language: sql
+database: Travel
+setup: |
+  CREATE TIMESERIES TYPE Weather TIMESTAMP ts TAGS (city STRING) FIELDS (celsius DOUBLE);
+  INSERT INTO Weather SET ts = 1767225600000, city = 'Pune', celsius = 18.0;
+  INSERT INTO Weather SET ts = 1767227400000, city = 'Pune', celsius = 20.0;
+  INSERT INTO Weather SET ts = 1767229200000, city = 'Pune', celsius = 24.0;
+  INSERT INTO Weather SET ts = 1767231000000, city = 'Pune', celsius = 26.0;
+  INSERT INTO Weather SET ts = 1767225600000, city = 'Goa', celsius = 25.0;
+  INSERT INTO Weather SET ts = 1767229200000, city = 'Goa', celsius = 27.0;
+statement: |
+  SELECT FROM Weather ORDER BY ts, city;
+expected: |
+  [
+    { "ts": "2026-01-01 00:00:00", "city": "Goa", "celsius": 25.0 },
+    { "ts": "2026-01-01 00:00:00", "city": "Pune", "celsius": 18.0 },
+    { "ts": "2026-01-01 00:30:00", "city": "Pune", "celsius": 20.0 },
+    { "ts": "2026-01-01 01:00:00", "city": "Goa", "celsius": 27.0 },
+    { "ts": "2026-01-01 01:00:00", "city": "Pune", "celsius": 24.0 },
+    { "ts": "2026-01-01 01:30:00", "city": "Pune", "celsius": 26.0 }
+  ]

@@ -1,0 +1,9 @@
+id: code-setting-scope
+kind: source-code
+title: "AlterDatabaseStatement.java, the scope of a setting"
+verifies: "That some settings cannot be set for one database"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/parser/AlterDatabaseStatement.java
+lines: "77-80"
+contains: "scope and cannot be set per database"

@@ -1,0 +1,11 @@
+id: a-database-in-a-program
+title: "The engine in a Java program"
+language: java
+statement: |
+  db.command("sql", "CREATE DOCUMENT TYPE Book");
+  db.transaction(() -> db.command("sql", "INSERT INTO Book SET name = 'Dune'"));
+  try (ResultSet books = db.query("sql", "SELECT name FROM Book")) {
+    books.stream().forEach(book -> System.out.println(book.toJSON()));
+  }
+expected: |
+  {"name":"Dune"}

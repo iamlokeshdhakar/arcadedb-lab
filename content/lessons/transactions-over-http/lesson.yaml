@@ -1,0 +1,51 @@
+id: transactions-over-http
+title: "Transactions over HTTP"
+audience: intermediate
+status: published
+prerequisites: [acid-and-the-life-of-a-transaction, connect-over-http]
+outcomes:
+  - "Run a session transaction before it expires"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-7, TX-8]
+  needsResearch: false
+  generalTheory: false
+claims: [changes-stay-inside-until-the-commit, a-session-ends-after-five-seconds, a-late-commit-gets-404]
+examples:
+  [
+    a-database-for-seats,
+    begin-over-http,
+    insert-in-the-session,
+    ask-from-outside,
+    ask-from-inside,
+    commit-over-http,
+    ask-after-the-commit,
+    a-session-that-waits-too-long,
+  ]
+question: "How does a transaction work when it needs several HTTP requests?"
+limits:
+  - "A session belongs to the database it was begun on."
+  - "With an expired number, a statement or a `/commit` gets `404`. `/rollback` still answers `204`, because nothing is left to undo. A query sent with `GET` still answers, but outside of the transaction. That answer carries the header `arcadedb-session-expired`."
+furtherReading: []
+selfCheck:
+  - question: "Your program inserts a row in a session, but it forgets the header. What happens?"
+    options:
+      - text: "The row is stored at once"
+        correct: true
+        explanation: "Without the number, it is a request of its own, and a rollback won’t take it back."
+      - text: "The row waits for your commit"
+        explanation: "Without the number, the server doesn’t know that the row belongs to your transaction."
+      - text: "The server refuses it"
+        explanation: "It can’t know that you forgot something."
+  - question: "A user has to confirm before you commit. Where does the question go?"
+    options:
+      - text: "Between /begin and /commit"
+        explanation: "After five seconds without a request, the transaction is gone."
+      - text: "Right after /commit"
+        explanation: "Then it is too late. The changes are stored, and others see them."
+      - text: "Before /begin"
+        correct: true
+        explanation: "Then the transaction is open only while the program works."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

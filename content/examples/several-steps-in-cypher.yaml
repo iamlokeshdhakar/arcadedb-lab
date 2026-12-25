@@ -1,0 +1,15 @@
+id: several-steps-in-cypher
+title: "Up to three steps"
+language: cypher
+after: friends-in-cypher
+database: Travel
+statement: |
+  MATCH (a:Person {name: 'Asha'})-[:Knows*1..3]->(b)
+  RETURN DISTINCT b.name AS name ORDER BY name;
+expected: |
+  [
+    { "name": "Ben" },
+    { "name": "Chen" },
+    { "name": "Dita" },
+    { "name": "Eli" }
+  ]

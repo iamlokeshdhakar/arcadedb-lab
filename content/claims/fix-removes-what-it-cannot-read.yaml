@@ -1,0 +1,6 @@
+id: fix-removes-what-it-cannot-read
+statement: "`CHECK DATABASE FIX` doesn’t bring data back. Here it deleted the record that it couldn’t reach."
+evidence:
+  - { level: tested, run: a-damaged-record, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-check-database, checkedOn: 2026-12-23 }
+docsDisagree: false

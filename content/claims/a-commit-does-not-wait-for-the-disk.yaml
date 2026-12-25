@@ -1,0 +1,7 @@
+id: a-commit-does-not-wait-for-the-disk
+statement: "By default, a commit does not wait until the disk has the data. After a power cut, the last transactions can be lost, and the files can be damaged. For production, the docs recommend another setting."
+evidence:
+  - { level: source-verified, source: code-commit-and-disk, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-commit-and-disk, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-power-cut, checkedOn: 2026-12-23 }
+docsDisagree: false

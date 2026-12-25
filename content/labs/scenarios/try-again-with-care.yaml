@@ -1,0 +1,77 @@
+id: try-again-with-care
+lab: transaction-simulator
+order: 5
+group: Two writers
+title: Try again, with care
+goal: A commit is refused because somebody else was faster. Can your program simply do everything again?
+seed:
+  - statement: CREATE DOCUMENT TYPE Stock BUCKETS 1
+  - statement: CREATE DOCUMENT TYPE Mail BUCKETS 1
+  - statement: INSERT INTO Stock SET name = 'Mug', left = 10
+board: { type: Stock, name: name, value: left, start: { Mug: "10" } }
+steps:
+  - title: A begins
+    text: A sells a mug, and sends the buyer a mail before it commits.
+    client: A
+    action: { do: begin }
+    expect: {}
+  - title: A sells one
+    text: The statement does the sum itself, so A never works with an old number.
+    client: A
+    statement: UPDATE Stock SET left = left - 1 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "9" }
+    expect: { rows: 1 }
+  - title: The mail goes out
+    text: Client C stands for the mail server. It isn’t part of A’s transaction.
+    client: C
+    statement: INSERT INTO Mail SET text = 'Your mug is on its way'
+    effect: { do: elsewhere }
+    expect: { rows: 1 }
+  - title: B sells three
+    text: Before A commits, B sells three mugs. That is the same record.
+    client: B
+    statement: UPDATE Stock SET left = 7 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "7" }
+    expect: { contains: ['"left":7'] }
+  - title: A commits
+    text: A and B have both changed the mug.
+    client: A
+    action: { do: commit }
+    note: "Refused, and A’s transaction is gone. The message ends with “Please retry the operation”, and that is right: only the timing was bad. Over HTTP, this is a 503."
+    expect: { error: true, contains: [retry, '"left":7'] }
+  - title: A begins again
+    text: "A starts from the beginning. Programs can do this on their own. In Java, `database.transaction()` makes three tries in all."
+    client: A
+    action: { do: begin }
+    expect: {}
+  - title: A sells one again
+    text: Now 7 are left, so this makes it 6.
+    client: A
+    statement: UPDATE Stock SET left = left - 1 WHERE name = 'Mug'
+    effect: { do: write, record: Mug, value: "6" }
+    expect: { rows: 1 }
+  - title: The mail goes out again
+    text: The second try repeats every step, so this one too.
+    client: C
+    statement: INSERT INTO Mail SET text = 'Your mug is on its way'
+    effect: { do: elsewhere }
+    expect: { rows: 1 }
+  - title: A commits again
+    text: This time, nobody came in between.
+    client: A
+    action: { do: commit }
+    note: "It worked: 6 are left, so both sales count."
+    expect: { contains: ['"left":6'] }
+  - title: Count the mails
+    text: The stock is right. What about the buyer?
+    client: C
+    statement: SELECT count(*) AS mails FROM Mail
+    effect: { do: elsewhere }
+    predict:
+      question: How many mails did the buyer get?
+      options: ["One, as the first was taken back", "Two"]
+      answer: "Two"
+    note: Two mails for one mug. A rollback takes back what the transaction did in the database, and nothing else. So send mails and call other services after the commit.
+    expect: { contains: ['"mails":2'] }
+lessons: [retry-correctly]
+basis: [TX-3, TX-4]

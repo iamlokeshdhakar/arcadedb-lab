@@ -1,0 +1,48 @@
+id: health-metrics-and-logs
+title: "Health, metrics and logs"
+audience: intermediate
+status: published
+prerequisites: [the-http-api-in-depth]
+outcomes:
+  - "Choose a few signals and an alarm for each"
+labs: []
+basis:
+  findings: [SV-1]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    alive-and-ready,
+    metrics-need-the-plugin,
+    the-server-warns-by-itself,
+    ten-log-files,
+    each-answer-has-a-number,
+  ]
+examples: [a-password-for-the-metrics, is-it-healthy, ask-for-the-metrics, follow-a-request]
+question: "How do you notice a problem before your users do?"
+limits:
+  - "Prometheus itself was not run here, only the page that it reads."
+  - "The limits for the alarms are a start. Fit them to what is normal for you."
+furtherReading: [docs-server-events, docs-secrets-in-the-log]
+selfCheck:
+  - question: "/api/v1/ready answers 204, but the shop shows errors. Can that be?"
+    options:
+      - text: "Yes, on any server"
+        correct: true
+        explanation: "That is why you also need a check with a real query."
+      - text: "No, 204 means that all is well"
+        explanation: "It only says that the server takes requests, not that your queries work."
+      - text: "Yes, but only in a cluster"
+        explanation: "On a single server too. ready never looks at your queries."
+  - question: "An alarm goes off three times a night, and nobody ever does anything. What now?"
+    options:
+      - text: "Change it or delete it"
+        correct: true
+        explanation: "Otherwise nobody will notice the one that matters."
+      - text: "Leave it, more alarms are safer"
+        explanation: "People stop looking when most of them mean nothing."
+      - text: "Send it to more people"
+        explanation: "Then more people learn to look away."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

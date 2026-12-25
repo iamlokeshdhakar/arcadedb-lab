@@ -1,0 +1,27 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: all-of-them
+writtenBy: example-harness
+example: all-of-them
+exampleHash: 600d6931787cc92afe0bcc0ca7e5d3537fa9c05a4af5ee2cbe546801addf2222
+scriptHash: bf487057aa028956fb8998660286723d304418cb0b1a278994a31aac6111121b
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:30:21.392Z
+endedAt: 2026-12-23T11:30:54.546Z
+result: pass
+output: |-
+  Lamp, 3 of 3 nodes run: 200
+  Chair, 2 of 3 nodes run: 409 MajorityCommittedAllFailedException
+  In the database: Lamp, Chair

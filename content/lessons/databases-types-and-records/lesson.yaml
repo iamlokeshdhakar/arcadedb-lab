@@ -1,0 +1,47 @@
+id: databases-types-and-records
+title: "Databases, types and records"
+audience: beginner
+status: published
+prerequisites: [create-a-database-and-run-your-first-query]
+outcomes:
+  - "Describe the parts of a database"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [ST-1]
+  needsResearch: false
+  generalTheory: false
+claims: [every-record-is-one-of-three, a-type-comes-before-its-records, a-filled-graph-type-is-not-dropped]
+examples:
+  [
+    the-types-of-a-database,
+    a-record-knows-its-type,
+    three-kinds-of-records,
+    a-type-with-records,
+    drop-a-type-of-documents,
+  ]
+question: "What are the parts of a database, and how do they fit together?"
+limits:
+  - "A type can also hold time series. That is a different kind, see [Time series](/learn/data-models/time-series)."
+furtherReading: []
+selfCheck:
+  - question: "You want to store that Ben rated a restaurant with 4 stars, and later ask who rated which restaurants. Which kind fits the rating?"
+    options:
+      - text: "A document"
+        explanation: "It could hold the stars, but it isn’t connected to Ben or the restaurant."
+      - text: "An edge"
+        correct: true
+        explanation: "It connects two vertices, Ben and the restaurant, and it can hold the stars."
+      - text: "A vertex"
+        explanation: "A vertex is a thing. This rating is what connects two things, a person and a restaurant."
+  - question: "A record shows @cat: v. What do you know about it?"
+    options:
+      - text: "Its type is called v"
+        explanation: "The name of the type stands in @type. @cat is the kind."
+      - text: "It is the fifth version of the record"
+        explanation: "@cat is the kind of the record. It has nothing to do with versions."
+      - text: "It can have edges"
+        correct: true
+        explanation: "v stands for vertex, and vertices can be connected."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

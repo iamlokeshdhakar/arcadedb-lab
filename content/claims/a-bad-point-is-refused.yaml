@@ -1,0 +1,9 @@
+id: a-bad-point-is-refused
+statement: "With a geospatial index, ArcadeDB refuses a text that isn’t a place."
+evidence:
+  - { level: tested, run: a-point-with-a-comma, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-geo-unparsable, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: Such a value is silently left out of the index.
+  codeShows: The insert is refused.

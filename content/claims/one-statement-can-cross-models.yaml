@@ -1,0 +1,8 @@
+id: one-statement-can-cross-models
+statement: "One statement can start with a word search and continue along edges, in SQL and in Cypher."
+evidence:
+  - { level: tested, run: from-a-word-to-a-person, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-same-as-a-pattern, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-same-in-cypher, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-full-text-from-cypher, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,6 @@
+id: a-lonely-node-refuses-linearizable
+statement: "A node that has lost the majority still answers normal reads, from what it has. With `linearizable`, it answers `503`."
+evidence:
+  - { level: tested, run: a-node-on-its-own, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-read-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

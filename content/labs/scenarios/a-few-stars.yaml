@@ -1,0 +1,23 @@
+id: a-few-stars
+lab: performance-playground
+order: 2
+group: Reads
+title: A few stars
+goal: Two networks have the same size, but in one of them a few people are very popular. Who notices?
+steps:
+  - title: Everybody about as popular
+    text: "1,000 people and 20,000 follows, spread by chance. The question for one person: who else follows the people that this person follows?"
+    action: { do: measure, work: even, at: [20000] }
+    note: "Keep these two numbers in mind: the time of a typical answer, and the longest wait."
+    expect: { measured: [{ of: slowest, at: 20000, times: 1, than: 20000 }] }
+  - title: A few stars
+    text: As many people and as many follows. But now one person has more than 2,600 followers, and half of all people have six or fewer.
+    action: { do: measure, work: uneven, at: [20000] }
+    predict:
+      question: Who gets a slower answer?
+      options: [Only the stars, Nearly everybody, Nobody]
+      answer: Nearly everybody
+    note: "The typical answer is slower too, not only the longest wait. Nearly everybody follows a star, and then the question passes all its followers. Under the bars you see how many follows a typical question passes: 445 before, 11,435 now. Test with data that is as uneven as your own."
+    expect: { measured: [{ of: slowest, at: 20000, times: 1, than: 20000 }] }
+lessons: [supernodes-striping-and-deleting-edges, measure-honestly]
+basis: [GR-4]

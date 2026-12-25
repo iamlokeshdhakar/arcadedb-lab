@@ -1,0 +1,23 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-server-with-a-certificate
+writtenBy: example-harness
+example: a-server-with-a-certificate
+exampleHash: 9127e2f9fff8bd937dc7e0222d7af67e3c6e76ae49ac16a48eff3a7219f9f14d
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:55:48.047Z
+endedAt: 2026-12-23T11:55:50.573Z
+result: pass
+output: It runs

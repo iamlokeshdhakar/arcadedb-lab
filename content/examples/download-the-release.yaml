@@ -1,0 +1,8 @@
+id: download-the-release
+title: Download the release and its checksum
+language: bash
+needs: nothing
+after: check-java
+statement: |
+  curl -fLO https://github.com/ArcadeData/arcadedb/releases/download/{{version}}/arcadedb-{{version}}.tar.gz
+  curl -fLO https://github.com/ArcadeData/arcadedb/releases/download/{{version}}/arcadedb-{{version}}.tar.gz.sha256

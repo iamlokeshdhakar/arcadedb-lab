@@ -1,0 +1,30 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: edge-lists-grow
+writtenBy: example-harness
+example: edge-lists-grow
+exampleHash: 91b294440a180546349b4bdee79a494238aa49a155ff47cf64406bc4eaea23d4
+scriptHash: f484cf23f59d73c6a2ca6172c31e6f54c87798e2933efca173f16b100030ec51
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:19:45.467Z
+endedAt: 2026-12-23T09:19:53.360Z
+result: pass
+output: |-
+  1 edges: 1 pieces, 64 bytes
+  10 edges: 1 pieces, 64 bytes
+  100 edges: 4 pieces, 64 + 128 + 256 + 512 bytes
+  1000 edges: 7 pieces, 64 + 128 + 256 + 512 + 1024 + 2048 + 4096 bytes
+  Person_0_in_edges.3.65536.v0.bucket
+  Person_0_out_edges.2.65536.v0.bucket

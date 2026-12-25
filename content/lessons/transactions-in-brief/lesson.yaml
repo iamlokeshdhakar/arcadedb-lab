@@ -1,0 +1,49 @@
+id: transactions-in-brief
+title: "Transactions in brief"
+audience: beginner
+status: published
+prerequisites: [update-records]
+outcomes:
+  - "Group statements so that they succeed or fail together"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: [TX-8]
+  needsResearch: false
+  generalTheory: false
+claims: [all-or-nothing, a-script-is-a-transaction, each-block-runs-once, a-transaction-lives-in-memory]
+examples:
+  [
+    move-money,
+    the-money-moved,
+    too-much-money,
+    ben-has-nothing-extra,
+    a-script-without-begin,
+    ben-still-has-fifty,
+  ]
+question: "How do you make sure that several changes happen together or not at all?"
+limits:
+  - "Changes to types and indexes are not part of a transaction. They stay, even if a later statement fails."
+  - "What survives a power cut depends on a setting. [Durability levels](/learn/storage-engine/durability-levels) explains it."
+furtherReading: []
+selfCheck:
+  - question: "A script has BEGIN, three updates and COMMIT. The third update fails. What is stored?"
+    options:
+      - text: "The first two updates"
+        explanation: "They belong to the same transaction, so they are undone."
+      - text: "All three, the third with its old value"
+        explanation: "The script stops at the failure, and none of its changes are kept."
+      - text: "Nothing"
+        correct: true
+        explanation: "All or nothing: one failure undoes the whole transaction."
+  - question: "Two updates have to happen together. How do you send them?"
+    options:
+      - text: "Together, as one script"
+        correct: true
+        explanation: "A script is one transaction, even without BEGIN and COMMIT."
+      - text: "As two blocks of BEGIN and COMMIT"
+        explanation: "Each block is a transaction of its own, so the first can be stored without the second."
+      - text: "One after the other, as two requests"
+        explanation: "If the second one fails, the first one is already stored."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

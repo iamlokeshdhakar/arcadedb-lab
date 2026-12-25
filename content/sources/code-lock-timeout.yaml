@@ -1,0 +1,9 @@
+id: code-lock-timeout
+kind: source-code
+title: "GlobalConfiguration.java, lock timeouts"
+verifies: "That a commit and a LOCK each wait 5 seconds at most"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/GlobalConfiguration.java
+lines: "820-823"
+contains: 'EXPLICIT_LOCK_TIMEOUT("arcadedb.explicitLockTimeout"'

@@ -1,0 +1,68 @@
+## The same question, a thousand times a day.
+
+A small weather station in Pune sends the temperature every half hour. After a year that is more than 17,000 values, and nobody ever looks at a single one. The questions are about stretches of time: how warm was it, hour by hour?
+
+For this, ArcadeDB has a type of its own. It is made for values that arrive quickly and for questions about time.
+
+<Example id="a-morning-of-samples" />
+
+One measurement is called a **sample**. The setup shows what a sample is made of:
+
+| Part        | In the example | It says                    |
+| ----------- | -------------- | -------------------------- |
+| `TIMESTAMP` | `ts`           | When                       |
+| `TAGS`      | `city`         | Where the value comes from |
+| `FIELDS`    | `celsius`      | The value                  |
+
+<Claim id="a-sample-has-three-parts" />
+
+The long numbers in the setup are times, in milliseconds since the start of 1970 (UTC).
+
+There is no `@rid` in the answer. A sample isn’t an ordinary record, and you can’t point an edge at it.
+
+## How warm was it, hour by hour?
+
+`ts.timeBucket('1h', ts)` turns each time into the start of its hour. Then you can group by it:
+
+<Example id="the-average-of-each-hour" />
+
+Pune’s two samples of the first hour, 18 and 20, became one average of 19.
+
+<Claim id="buckets-of-time" />
+
+You can ask for a part of the time as well:
+
+<Example id="a-part-of-the-morning" />
+
+The `Z` at the end means the time zone UTC.
+
+## A wrong sample is replaced, not corrected.
+
+What was measured was measured. Try to correct it with `UPDATE`:
+
+<Example id="correct-a-sample-now-refused" />
+
+<Claim id="samples-cannot-be-changed" />
+
+So delete the wrong one and insert the right one. Six samples, one goes:
+
+<Example id="delete-a-sample" />
+
+<Claim id="samples-can-be-deleted" />
+
+The condition of a `DELETE` may name only the time and the tags, not a value.
+
+A type can also drop its old samples by itself, if it was created with a `RETENTION`.
+
+## Outside the transaction.
+
+You met this in <LessonLink id="why-multi-model-databases-exist" />: a sample stays, even if you roll back. Now you can see why. Each append is a small transaction of its own, so that many stations can write at the same time without waiting for the slowest program.
+
+<Claim id="a-sample-is-stored-at-once" />
+
+So don’t build on a rollback here. Send a sample when you are sure that you want to keep it.
+
+<Insight>
+  Use time series for values that arrive all the time and never change. If a value can change, needs an edge
+  or has to follow a transaction, use an ordinary record.
+</Insight>

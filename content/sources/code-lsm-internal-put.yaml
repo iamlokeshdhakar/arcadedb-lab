@@ -1,0 +1,9 @@
+id: code-lsm-internal-put
+kind: source-code
+title: "LSMTreeIndexMutable.java, internalPut"
+verifies: "That a key goes into the last page"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/index/lsm/LSMTreeIndexMutable.java
+lines: "700"
+contains: "protected void internalPut(final Object[] keys, final RID[] rids) {"

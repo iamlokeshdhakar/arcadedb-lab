@@ -1,0 +1,39 @@
+id: instead-of-a-join
+lab: query-playground
+order: 5
+group: Languages
+title: Instead of a join
+goal: A purchase holds only the code of its customer. SQL in ArcadeDB has no JOIN, so how do you get the name?
+seed:
+  - statement: CREATE VERTEX TYPE Customer
+  - statement: CREATE VERTEX TYPE Purchase
+  - statement: CREATE EDGE TYPE Placed
+  - statement: INSERT INTO Customer SET code = 'C1', name = 'Asha'
+  - statement: INSERT INTO Purchase SET item = 'Tent', customerCode = 'C1'
+  - statement: UPDATE Purchase SET customer = (SELECT FROM Customer WHERE code = 'C1')[0].@rid
+  - statement: CREATE EDGE Placed FROM (SELECT FROM Customer) TO (SELECT FROM Purchase)
+steps:
+  - title: Try a JOIN
+    text: "In many databases, this is the usual way: join two tables where the codes match."
+    statement: SELECT p.item, c.name FROM Purchase p JOIN Customer c ON p.customerCode = c.code
+    note: "A syntax error: ArcadeDB doesn’t know the word JOIN. The next steps get the name in three other ways."
+    expect: { error: true, contains: [SQL syntax error] }
+  - title: Look it up
+    text: "For each purchase, LET runs a small query for the customer with the same code. `$parent.$current` is that purchase."
+    statement: |-
+      SELECT item, $c.name AS customer FROM Purchase
+      LET $c = (SELECT name FROM Customer WHERE code = $parent.$current.customerCode)
+    note: Asha bought the tent. The name stands in a list, because a query can find several. With many purchases, this is slow.
+    expect: { rows: 1, contains: [Tent, Asha] }
+  - title: Follow a link
+    text: "This purchase also holds a link: the RID of its customer. A dot follows it."
+    statement: SELECT item, customer.name AS customer FROM Purchase
+    note: The same name, and nobody had to search for a code. It isn’t a list, as this link leads to one record.
+    expect: { rows: 1, contains: [Tent, '"customer":"Asha"'] }
+  - title: Follow an edge
+    text: "There is also an edge, from the customer to the purchase. `in('Placed')` follows it back to the customer."
+    statement: SELECT item, in('Placed').name AS customer FROM Purchase
+    note: A list again, as more edges could end here. Take a link if you go only one way. Take an edge if you ask from both sides, or to store a date with it.
+    expect: { rows: 1, contains: [Tent, Asha] }
+lessons: [combine-data-without-join]
+basis: [QL-1, GR-2]

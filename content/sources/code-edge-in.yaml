@@ -1,0 +1,9 @@
+id: code-edge-in
+kind: source-code
+title: "GraphEngine.java, connectIncomingEdge"
+verifies: "That the edge goes into the list of the second vertex"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/GraphEngine.java
+lines: "785"
+contains: "void connectIncomingEdge("

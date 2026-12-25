@@ -1,0 +1,9 @@
+id: the-type-reads-all-buckets
+title: "The type still shows everything"
+language: sql
+after: archive-takes-its-turn
+database: Travel
+statement: |
+  SELECT count(*) AS cities FROM City;
+expected: |
+  [{ "cities": 8 }]

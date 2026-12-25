@@ -1,0 +1,9 @@
+id: begin-on-its-own
+title: Send BEGIN on its own
+language: bash
+after: create-the-database-hello
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Hello \
+    -d '{ "language": "sql", "command": "BEGIN" }'
+expected: |
+  {"error":"Cannot execute command",…"detail":"'BEGIN' cannot run as a command of its own outside a transaction: …"}

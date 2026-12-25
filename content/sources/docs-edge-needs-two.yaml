@@ -1,0 +1,9 @@
+id: docs-edge-needs-two
+kind: docs
+title: "Groups, edges"
+verifies: "Which rights an edge needs"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/groups.adoc
+lines: "49-50"
+contains: "NOTE: creating an edge is technically 2 operations"

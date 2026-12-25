@@ -1,0 +1,10 @@
+id: a-list-as-a-parameter
+title: "A list, and two parameters"
+language: bash
+after: the-trick-as-a-parameter
+statement: |
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/query/Hello \
+    -d '{ "language": "sql", "command": "SELECT guest FROM Booking WHERE guest IN :names AND seats >= :seats",
+      "params": { "names": ["Asha", "Ben"], "seats": 2 } }'
+expected: |
+  {"user":"root","result":[{"guest":"Asha"}],"limit":20000,"returned":1,"truncated":false}

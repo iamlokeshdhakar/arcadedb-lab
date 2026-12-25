@@ -1,0 +1,22 @@
+id: reviews-with-a-word
+title: "Which reviews mention a beach?"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Review;
+  CREATE PROPERTY Review.text STRING;
+  CREATE INDEX ON Review (text) FULL_TEXT;
+  INSERT INTO Review SET place = 'Palm Beach', text = 'A quiet beach with a small hotel';
+  INSERT INTO Review SET place = 'Rocky Bay', text = 'The beach is loud, the music is loud';
+  INSERT INTO Review SET place = 'Hill House', text = 'Quiet rooms and a long walk to the station';
+  INSERT INTO Review SET place = 'Old Fort', text = 'Walking tours around the fort';
+  INSERT INTO Review SET place = 'Sea View', text = 'Quiet nights, quiet mornings, and the quiet beach below';
+statement: |
+  SELECT place FROM Review WHERE SEARCH_INDEX('Review[text]', 'beach')
+  ORDER BY place;
+expected: |
+  [
+    { "place": "Palm Beach" },
+    { "place": "Rocky Bay" },
+    { "place": "Sea View" }
+  ]

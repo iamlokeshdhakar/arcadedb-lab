@@ -1,0 +1,9 @@
+id: docs-match-optional
+kind: docs
+title: "SQL, match, optional"
+verifies: "That an optional part keeps rows without it"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-match.adoc
+lines: "250"
+contains: "* *`optional`* if set to true"

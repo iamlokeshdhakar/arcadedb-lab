@@ -1,0 +1,7 @@
+id: not-and-a-missing-value
+statement: "`NOT` and `<>` leave out records whose value is missing."
+evidence:
+  - { level: tested, run: a-not-and-a-missing-price, checkedOn: 2026-12-23 }
+  - { level: tested, run: not-equal-and-null, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-unknown-is-not-true, checkedOn: 2026-12-23 }
+docsDisagree: false

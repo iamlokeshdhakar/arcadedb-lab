@@ -1,0 +1,32 @@
+id: a-cart-by-its-key
+lab: arcadedb-playground
+order: 5
+group: Data models
+title: "Key and value: a cart by its key"
+goal: A shop knows only the key of a cart. How does it store and find the cart by that key, and what if the key is taken?
+seed:
+  - statement: CREATE DOCUMENT TYPE Cart
+  - statement: CREATE PROPERTY Cart.id STRING
+  - statement: CREATE INDEX ON Cart (id) UNIQUE
+steps:
+  - title: Store under a key
+    text: "The key is `asha`. UPSERT changes the cart with this key, or creates it when there is none."
+    statement: UPDATE Cart SET items = ['tent'] UPSERT WHERE id = 'asha'
+    note: "`count` is 1. There was no such cart, so UPSERT created it. A program doesn’t have to ask first."
+    expect: { rows: 1, contains: ['"count":1'] }
+  - title: Read by the key
+    text: "The index on `id` leads to the cart, without a look at the others."
+    statement: SELECT id, items FROM Cart WHERE id = 'asha'
+    note: For the shop, this is a key and its value. For ArcadeDB, it is an ordinary record.
+    expect: { rows: 1, contains: [tent] }
+  - title: Use the key again
+    text: INSERT always makes a new record.
+    statement: INSERT INTO Cart SET id = 'asha', items = ['map']
+    predict:
+      question: This key is taken. What happens?
+      options: ["It replaces the cart", "Both are stored", "ArcadeDB refuses it"]
+      answer: "ArcadeDB refuses it"
+    note: "The index on `id` is unique, so each key exists only once. The first cart still holds the tent. To change it, use UPSERT."
+    expect: { error: true, contains: [Duplicated key] }
+lessons: [key-value-access]
+basis: [Phase 2 runs]

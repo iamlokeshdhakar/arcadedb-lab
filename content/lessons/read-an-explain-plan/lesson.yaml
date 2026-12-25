@@ -1,0 +1,40 @@
+id: read-an-explain-plan
+title: "Read an `EXPLAIN` plan"
+audience: intermediate
+status: published
+prerequisites: [from-query-text-to-a-plan]
+outcomes:
+  - "Find the source, filter and sort steps in a plan"
+labs: [{ lab: query-playground }]
+basis:
+  findings: [QL-7]
+  needsResearch: false
+  generalTheory: false
+claims: [the-first-step-tells-the-most, explain-does-not-run]
+examples: [a-plan-that-reads-everything, a-plan-with-an-index, a-plan-with-a-leftover]
+question: "What does a plan tell you?"
+limits:
+  - "A scan isn’t always bad. If you need most of the records anyway, it is the fastest way."
+furtherReading: []
+selfCheck:
+  - question: "The plan starts with FETCH FROM TYPE and SCAN WITH FILTER. The type has 5 million records. What does that mean?"
+    options:
+      - text: "Only the matching ones are read"
+        explanation: "That would need an index."
+      - text: "All 5 million are read"
+        correct: true
+        explanation: "The filter is checked for each of them."
+      - text: "An index is read from start to end"
+        explanation: "An index would show up as FETCH FROM INDEX."
+  - question: "A plan has FETCH FROM INDEX and then FILTER ITEMS WHERE. What does the filter do?"
+    options:
+      - text: "It checks what the index couldn’t answer"
+        correct: true
+        explanation: "The index knows one property. The other condition is checked afterwards."
+      - text: "It checks the index for mistakes"
+        explanation: "The index is right. It just doesn’t know the other property."
+      - text: "It goes through the whole type again"
+        explanation: "It sees only the records that the index found."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

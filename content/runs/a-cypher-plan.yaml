@@ -1,0 +1,38 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-cypher-plan
+writtenBy: example-harness
+example: a-cypher-plan
+exampleHash: cb3271988292c52f82e27d1ab2da8b8b505790be12a4ad30e482716b9cb1dcce
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:25:36.344Z
+endedAt: 2026-12-23T07:25:36.554Z
+result: pass
+output: |
+  OpenCypher Native Execution Plan
+  =================================
+
+  Using Cost-Based Query Optimizer
+
+  Physical Plan:
+  + ExpandAll(b)-[:Knows]-<(a:Person) [cost=25.10, rows=10]
+    + NodeIndexSeek(b:Person) [index=Person[name], name=Eli, filter: b.name = Eli, cost=5.10, rows=1]
+
+  Total Estimated Cost: 25.10
+  Total Estimated Rows: 10
+
+  Steps After the Optimized Match:
+  + PROJECT RETURN name
+  + FINAL PROJECTION [name]

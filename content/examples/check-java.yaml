@@ -1,0 +1,7 @@
+id: check-java
+title: Do you have Java?
+language: bash
+needs: nothing
+statement: java -version
+expected: |
+  …version "21…

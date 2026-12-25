@@ -1,0 +1,6 @@
+id: a-vector-search-has-no-no
+statement: "Without a limit for the distance, a vector search returns as many records as you ask for, even if none of them is similar."
+evidence:
+  - { level: tested, run: a-search-always-finds-something, checkedOn: 2026-12-23 }
+  - { level: tested, run: only-close-photos, checkedOn: 2026-12-23 }
+docsDisagree: false

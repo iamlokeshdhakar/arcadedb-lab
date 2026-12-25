@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: many-writers
+writtenBy: example-harness
+example: many-writers
+exampleHash: 92519180f70df4084cdda6554fec200ca092bc4b50ed130bd6067b13c15a18b4
+scriptHash: 6c7dfc3da338e4113eee446617d9d1bfb603cc463fe633a8ef9af39a05d49e47
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T10:41:53.064Z
+endedAt: 2026-12-23T10:42:23.162Z
+result: pass
+output: |-
+  Clients   Inserts each second   Middle answer
+  1                       1,340         0.68 ms
+  8                       5,900          1.1 ms
+  32                      7,370          3.8 ms

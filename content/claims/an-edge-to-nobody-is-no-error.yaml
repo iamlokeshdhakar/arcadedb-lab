@@ -1,0 +1,9 @@
+id: an-edge-to-nobody-is-no-error
+statement: "If one of the two queries finds nothing, no edge is created, and there is no error. The answer is empty."
+evidence:
+  - { level: tested, run: an-edge-to-nobody, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-edge-without-ends, checkedOn: 2026-12-23 }
+docsDisagree: true
+disagreement:
+  docsSay: "The docs say that missing vertices lead to an error."
+  codeShows: "ArcadeDB answered with an empty list and went on."

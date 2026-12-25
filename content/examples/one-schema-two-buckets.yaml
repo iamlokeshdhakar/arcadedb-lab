@@ -1,0 +1,14 @@
+id: one-schema-two-buckets
+title: "A type with two buckets and an index"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE City BUCKETS 2;
+  CREATE PROPERTY City.name STRING;
+  CREATE INDEX ON City (name) UNIQUE;
+  INSERT INTO City SET name = 'Goa';
+  INSERT INTO City SET name = 'Pune';
+statement: |
+  SELECT name, buckets, indexes.name AS indexes FROM schema:types;
+expected: |
+  [{ "name": "City", "buckets": ["City_0", "City_1"], "indexes": ["City[name]"] }]

@@ -1,0 +1,9 @@
+id: code-sql-plan
+kind: source-code
+title: "SelectExecutionPlanner.java, createExecutionPlan"
+verifies: "How the steps of a SELECT are chosen"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java
+lines: "517"
+contains: "public InternalExecutionPlan createExecutionPlan(final CommandContext context, final boolean useCache) {"

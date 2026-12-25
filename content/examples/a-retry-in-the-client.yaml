@@ -1,0 +1,12 @@
+id: a-retry-in-the-client
+title: "Read, add one, commit, and start again on a 503"
+language: steps
+script: a-retry-in-the-client
+statement: |
+  Store one record with the number 0.
+  Four clients do this 25 times each, all at once:
+  Begin with REPEATABLE_READ. Read the number. Write the number plus one. Commit.
+  If the answer is 503, wait a moment and start again with a new transaction.
+expected: |
+  Started again after a 503: … times
+  The counter: 100

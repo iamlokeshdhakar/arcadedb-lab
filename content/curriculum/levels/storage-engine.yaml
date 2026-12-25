@@ -1,0 +1,24 @@
+id: storage-engine
+title: "Storage engine internals"
+tagline: "From the change to the disk"
+outcome: "Connect a logical change to the bytes that reach the disk."
+buildsOn: [data-organization]
+completionCheck: "Order the steps between an insert and its survival of a crash."
+modules:
+  - id: files-and-pages
+    title: "Files, pages and the cache"
+    lessons:
+      - the-files-of-a-database
+      - inside-a-page-records-encoding-and-overflow
+      - the-page-cache-and-flushing
+  - id: wal-and-recovery
+    title: "WAL and recovery"
+    lessons:
+      - the-wal-and-why-it-has-no-checkpoint-record
+      - durability-levels
+      - crash-recovery-step-by-step
+  - id: space-and-formats
+    title: "Changes and space"
+    lessons:
+      - insert-update-and-delete-traced-to-disk
+      - reuse-space-check-and-repair

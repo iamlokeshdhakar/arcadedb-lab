@@ -1,0 +1,13 @@
+id: rename-a-city-once
+title: "Rename a city"
+language: sql
+after: what-an-edge-knows
+database: Travel
+statement: |
+  UPDATE City SET name = 'Panaji' WHERE name = 'Goa';
+  SELECT name, out('Visited').name AS cities FROM Person ORDER BY name;
+expected: |
+  [
+    { "name": "Asha", "cities": ["Panaji", "Pune"] },
+    { "name": "Ben", "cities": ["Panaji"] }
+  ]

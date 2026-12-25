@@ -1,0 +1,6 @@
+id: a-commit-compares-page-versions
+statement: "Every page has a version number that grows with each change. A commit compares the numbers of the pages that it changed. Pages that it only read are not compared."
+evidence:
+  - { level: source-verified, source: code-page-version, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-only-changed-pages, checkedOn: 2026-12-23 }
+docsDisagree: false

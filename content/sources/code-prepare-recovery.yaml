@@ -1,0 +1,9 @@
+id: code-prepare-recovery
+kind: source-code
+title: "LocalDatabase.java, prepareRecovery"
+verifies: "That the lock file is looked for before the schema is loaded"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/database/LocalDatabase.java
+lines: "5217"
+contains: "private boolean prepareRecovery() throws IOException {"

@@ -1,0 +1,7 @@
+id: one-record-two-languages
+statement: "A record written with SQL can be read with Cypher."
+evidence:
+  - { level: tested, run: written-in-sql, checkedOn: 2026-12-23 }
+  - { level: tested, run: read-in-cypher, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-models-and-languages, checkedOn: 2026-12-23 }
+docsDisagree: false

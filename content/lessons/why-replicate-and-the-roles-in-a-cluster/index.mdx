@@ -1,0 +1,58 @@
+## One server is one chance.
+
+If your only server stops, everything stops: for a restart, for an update, or until a new computer is there. A **cluster** is several servers, called **nodes**, that hold the same data. If one stops, the others go on.
+
+<Diagram
+  title="Three nodes with the same data"
+  kind="simplified"
+  description="A program sends its requests to any of the three nodes. Node 1 is the leader. It orders all changes and sends them to node 2 and node 3, which are followers. Each node has a complete copy of the data."
+>
+  <Layers
+    rows={[
+      { label: "Your program", boxes: ["Asks any node"] },
+      { label: "Leader", boxes: [{ text: "Node 1: orders all changes", tone: "strong" }] },
+      { label: "Followers", boxes: ["Node 2: a full copy", "Node 3: a full copy"] },
+    ]}
+  />
+</Diagram>
+
+<Claim id="one-leader-takes-the-writes" />
+
+## The majority decides.
+
+Who is the leader, and which changes count? The nodes vote. The rules of that vote are called **Raft**, and you need just one of them: nothing counts without **more than half** of all nodes.
+
+<Example id="one-gone-two-gone" />
+
+<Claim id="a-majority-must-run" />
+
+Why so strict? Imagine that the network between the nodes breaks. If both sides went on writing, you would end up with two different truths. Only one side can have more than half, so only one side can write.
+
+## How many nodes?
+
+| Nodes | More than half | May fail |
+| ----- | -------------- | -------- |
+| 1     | 1              | 0        |
+| 2     | 2              | 0        |
+| 3     | 2              | 1        |
+| 4     | 3              | 1        |
+| 5     | 3              | 2        |
+
+Two nodes are no better than one: if either fails, writing stops. Four are no better than three. So take three, or five if two may fail at once.
+
+Put them on different computers, and best in different rooms or zones. Three nodes on one computer all fail with it.
+
+## What a cluster doesn’t do.
+
+<Claim id="every-node-has-everything" />
+
+- **It is no backup.** If somebody deletes all customers, every node deletes them, within a moment. See <LessonLink id="backup-restore-and-recovery" />.
+- **It doesn’t make writing faster.** Each write waits for other nodes.
+- **It costs care.** Three servers need updates, disks and somebody who looks at them.
+
+If you can live with some minutes of standstill now and then, one server with good backups is often the better choice.
+
+<Insight>
+  A cluster protects you from a server that fails, not from a mistake. Take three nodes, because more than
+  half must run.
+</Insight>

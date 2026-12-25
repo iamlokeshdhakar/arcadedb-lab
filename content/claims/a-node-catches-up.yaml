@@ -1,0 +1,6 @@
+id: a-node-catches-up
+statement: "A node that was away fetches what it missed by itself. If it was away for very long, it gets a fresh copy from the leader."
+evidence:
+  - { level: tested, run: away-and-back, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-catch-up, checkedOn: 2026-12-23 }
+docsDisagree: false

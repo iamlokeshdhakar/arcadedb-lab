@@ -1,0 +1,44 @@
+id: two-sparse-notes
+title: "Store numbered words with weights"
+language: sql
+database: Notes
+setup: |
+  CREATE DOCUMENT TYPE Note;
+  CREATE PROPERTY Note.words ARRAY_OF_INTEGERS;
+  CREATE PROPERTY Note.weights ARRAY_OF_FLOATS;
+  CREATE INDEX ON Note (words, weights) LSM_SPARSE_VECTOR METADATA { dimensions: 30000 }
+statement: |
+  INSERT INTO Note (title, words, weights) VALUES
+    ('Tea in Pune', [10, 200], [0.9, 0.4]),
+    ('Night train', [10, 3000], [0.1, 0.8])
+expected: |
+  [
+    {
+      "@rid": "#1:0",
+      "@type": "Note",
+      "@cat": "d",
+      "title": "Tea in Pune",
+      "words": [
+        10,
+        200
+      ],
+      "weights": [
+        0.9,
+        0.4
+      ]
+    },
+    {
+      "@rid": "#1:1",
+      "@type": "Note",
+      "@cat": "d",
+      "title": "Night train",
+      "words": [
+        10,
+        3000
+      ],
+      "weights": [
+        0.1,
+        0.8
+      ]
+    }
+  ]

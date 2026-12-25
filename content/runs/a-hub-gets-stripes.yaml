@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: a-hub-gets-stripes
+writtenBy: example-harness
+example: a-hub-gets-stripes
+exampleHash: fc298fc5ec40ecc83d0d061944f362fe13606e5fec487a933e5d38e5cbd16fe9
+scriptHash: 454b3df4f2142f77570d419ff209364c02c6f1c23ad41a0c11df3bc20346da70
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:19:33.932Z
+endedAt: 2026-12-23T09:19:35.204Z
+result: pass
+output: |-
+  3000 followers: 0 files for stripes, newest first
+  10000 followers: 16 files for stripes, in mixed order

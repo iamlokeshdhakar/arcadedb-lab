@@ -1,0 +1,14 @@
+id: delete-an-edge
+title: "Delete an edge"
+language: sql
+after: his-edges-are-gone
+database: Travel
+statement: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha') TO (SELECT FROM Person WHERE name = 'Chen');
+  DELETE FROM Knows WHERE @in.name = 'Chen';
+  SELECT name, out('Knows').size() AS friends FROM Person ORDER BY name;
+expected: |
+  [
+    { "name": "Asha", "friends": 0 },
+    { "name": "Chen", "friends": 0 }
+  ]

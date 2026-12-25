@@ -1,0 +1,9 @@
+id: docs-transactions-atomicity
+kind: docs
+title: "Transactions, Atomicity"
+verifies: "What “all or nothing” means for a transaction"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/transactions.adoc
+lines: "24-28"
+contains: "==== Atomicity"

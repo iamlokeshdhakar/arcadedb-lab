@@ -1,0 +1,41 @@
+id: read-speed-under-concurrent-load
+title: "Read speed under concurrent load"
+audience: advanced
+status: published
+prerequisites: [find-and-fix-a-bottleneck]
+outcomes:
+  - "Find the point where more clients stop helping"
+labs: [{ lab: performance-playground }]
+basis:
+  findings: [SV-7]
+  needsResearch: false
+  generalTheory: false
+claims: [more-clients-help-until-the-cores-are-busy, requests-wait-in-a-line, a-refused-request-did-nothing]
+examples: [more-clients, the-queue-is-full]
+question: "What happens when many people read at the same time?"
+limits:
+  - "The program that asked ran on the same four cores as the server. On a computer of its own, the server would manage more."
+  - "The query was made to be work for the processor. Queries that wait for a disk behave differently, and can gain from more clients for longer."
+furtherReading: [docs-gate]
+selfCheck:
+  - question: "Your server has 8 cores, all busy. You raise the connections of your application from 50 to 200. What happens?"
+    options:
+      - text: "As many answers, but slower"
+        correct: true
+        explanation: "The line gets longer, not faster."
+      - text: "Four times as many answers"
+        explanation: "There are no more cores to give."
+      - text: "Most requests get a 503"
+        explanation: "Up to 256 may wait in line, so the others still fit. They only wait longer."
+  - question: "A client gets 503 with QueryAdmissionException for an INSERT. Was it stored?"
+    options:
+      - text: "Perhaps"
+        explanation: "That is so when no answer comes. This one is clear."
+      - text: "No, nothing of it ran"
+        correct: true
+        explanation: "It never got its turn. Send it again after a moment."
+      - text: "Yes, only the answer came too late"
+        explanation: "The request never got its turn, so there was nothing to store."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

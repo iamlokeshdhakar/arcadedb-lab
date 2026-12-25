@@ -1,0 +1,9 @@
+id: docs-pg-subset
+kind: docs
+title: "Postgres plugin, start"
+verifies: "That a subset of the protocol is supported"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/connectivity/postgres.adoc
+lines: "4"
+contains: "supports a subset of the"

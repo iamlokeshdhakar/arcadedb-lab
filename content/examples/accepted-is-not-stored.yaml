@@ -1,0 +1,12 @@
+id: accepted-is-not-stored
+title: "Send a write without waiting"
+language: steps
+script: accepted-is-not-stored
+statement: |
+  Send an INSERT over HTTP with "awaitResponse": false.
+  Wait 5 seconds and count the bookings.
+  Kill the server, start it again and count once more.
+expected: |
+  The answer: 202
+  Stored bookings after 5 seconds: 1
+  Stored bookings after the server was killed and started again: 1

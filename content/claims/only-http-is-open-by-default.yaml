@@ -1,0 +1,6 @@
+id: only-http-is-open-by-default
+statement: "A new server listens for HTTP on port 2480. The ports of PostgreSQL, Bolt, Redis and MongoDB stay closed until you add their plugins."
+evidence:
+  - { level: tested, run: only-http-is-open, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-plugins-default, checkedOn: 2026-12-23 }
+docsDisagree: false

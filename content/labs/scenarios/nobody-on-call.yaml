@@ -1,0 +1,63 @@
+id: nobody-on-call
+lab: transaction-simulator
+order: 6
+group: Two writers
+title: Two doctors sign off
+goal: One of two doctors must stay on call. Both check that, and sign off at the same time. Does the stricter level keep the rule?
+seed:
+  - statement: CREATE DOCUMENT TYPE Doctor BUCKETS 1
+  - statement: INSERT INTO Doctor SET name = 'Ana', onCall = 'yes'
+  - statement: INSERT INTO Doctor SET name = 'Ben', onCall = 'yes'
+board: { type: Doctor, name: name, value: onCall, start: { Ana: "yes", Ben: "yes" } }
+steps:
+  - title: Ana begins
+    text: "Client A is Ana. Both doctors use the stricter level, `REPEATABLE_READ`."
+    client: A
+    action: { do: begin, isolation: REPEATABLE_READ }
+    expect: {}
+  - title: Ben begins
+    text: Client B is Ben.
+    client: B
+    action: { do: begin, isolation: REPEATABLE_READ }
+    expect: {}
+  - title: Ana checks
+    text: How many are on call? Two, so Ana may go.
+    client: A
+    statement: SELECT count(*) AS onCall FROM Doctor WHERE onCall = 'yes'
+    effect: { do: read }
+    expect: { contains: ['"onCall":2'] }
+  - title: Ben checks
+    text: Ben asks the same. Still two, so Ben may go.
+    client: B
+    statement: SELECT count(*) AS onCall FROM Doctor WHERE onCall = 'yes'
+    effect: { do: read }
+    expect: { contains: ['"onCall":2'] }
+  - title: Ana signs off
+    text: She changes her own record.
+    client: A
+    statement: UPDATE Doctor SET onCall = 'no' WHERE name = 'Ana'
+    effect: { do: write, record: Ana, value: "no" }
+    expect: { rows: 1 }
+  - title: Ben signs off
+    text: He changes his own record.
+    client: B
+    statement: UPDATE Doctor SET onCall = 'no' WHERE name = 'Ben'
+    effect: { do: write, record: Ben, value: "no" }
+    expect: { rows: 1 }
+  - title: Ana commits
+    text: Now Ben is the only one on call. So far, all is well.
+    client: A
+    action: { do: commit }
+    expect: {}
+  - title: Ben commits
+    text: When Ben checked, two were on call. That is no longer true.
+    client: B
+    action: { do: commit }
+    predict:
+      question: What happens?
+      options: ["The commit is refused", "It works, and nobody is on call"]
+      answer: "It works, and nobody is on call"
+    note: "Each changed another record, so there is no conflict. What a transaction only read is never compared, at either level. If a rule spans several records, begin with `LOCK TYPE Doctor` before the check. Then Ben waits until Ana is done, and counts one."
+    expect: { absent: ['"onCall":"yes"'] }
+lessons: [the-two-isolation-levels-and-what-can-still-go-wrong, locks-and-unique-keys-under-concurrency]
+basis: [TX-1, TX-5]

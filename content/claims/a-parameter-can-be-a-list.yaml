@@ -1,0 +1,5 @@
+id: a-parameter-can-be-a-list
+statement: "A parameter can also be a list, for `IN`."
+evidence:
+  - { level: tested, run: a-list-as-a-parameter, checkedOn: 2026-12-23 }
+docsDisagree: false

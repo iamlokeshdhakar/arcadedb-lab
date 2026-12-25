@@ -1,0 +1,7 @@
+id: the-heap-has-two-large-parts
+statement: "By default, the page cache gets up to a quarter of the heap, and all queries together up to half. Both grow with the heap."
+evidence:
+  - { level: tested, run: how-the-heap-is-shared, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-cache-size, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-query-budget, checkedOn: 2026-12-23 }
+docsDisagree: false

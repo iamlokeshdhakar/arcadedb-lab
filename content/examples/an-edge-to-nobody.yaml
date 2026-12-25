@@ -1,0 +1,10 @@
+id: an-edge-to-nobody
+title: "A name that isn’t there"
+language: sql
+after: connect-two-people
+database: Travel
+statement: |
+  CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Asha')
+    TO (SELECT FROM Person WHERE name = 'Bem');
+expected: |
+  []

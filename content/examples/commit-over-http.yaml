@@ -1,0 +1,8 @@
+id: commit-over-http
+title: "Commit"
+language: bash
+after: ask-from-inside
+statement: |
+  curl -s -X POST -w 'HTTP %{http_code}\n' -u "root:$ARCADEDB_PASSWORD" -H "arcadedb-session-id: $SESSION" http://localhost:2480/api/v1/commit/Hall
+expected: |
+  HTTP 204

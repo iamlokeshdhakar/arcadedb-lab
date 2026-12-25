@@ -1,0 +1,12 @@
+id: count-the-flushes
+title: "Count how often the log is forced to the disk"
+language: steps
+script: count-the-flushes
+statement: |
+  Start the server with txWalFlush 0, then with 1, then with 2.
+  Watch it with strace, which lists the calls of a program to the system.
+  One client commits 100 times. Then 16 clients commit 25 times each, all at once.
+expected: |
+  txWalFlush 0: 0 for 100 commits of one client, 0 for 400 commits of 16 clients
+  txWalFlush 1: 100 for 100 commits of one client, … for 400 commits of 16 clients
+  txWalFlush 2: 100 for 100 commits of one client, … for 400 commits of 16 clients

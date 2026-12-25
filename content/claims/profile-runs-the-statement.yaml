@@ -1,0 +1,7 @@
+id: profile-runs-the-statement
+statement: "`PROFILE` runs the statement. A record that you insert with it is really stored."
+evidence:
+  - { level: tested, run: profile-an-insert, checkedOn: 2026-12-23 }
+  - { level: tested, run: the-ghost-is-there, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-profile, checkedOn: 2026-12-23 }
+docsDisagree: false

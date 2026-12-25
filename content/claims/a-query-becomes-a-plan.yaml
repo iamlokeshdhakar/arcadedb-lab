@@ -1,0 +1,6 @@
+id: a-query-becomes-a-plan
+statement: "ArcadeDB turns a query into a plan of steps before it runs it."
+evidence:
+  - { level: tested, run: a-plan-before-it-runs, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-select-execution, checkedOn: 2026-12-23 }
+docsDisagree: false

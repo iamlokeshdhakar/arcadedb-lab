@@ -1,0 +1,6 @@
+id: no-bookmark-no-promise
+statement: "The default level is called `read_your_writes`. Without the bookmark, it promises nothing: the node doesn’t know what you wrote."
+evidence:
+  - { level: tested, run: read-after-a-write, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-read-levels, checkedOn: 2026-12-23 }
+docsDisagree: false

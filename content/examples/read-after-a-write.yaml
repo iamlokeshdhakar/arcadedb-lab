@@ -1,0 +1,9 @@
+id: read-after-a-write
+title: "Write, then ask at once"
+language: steps
+needs: nothing
+script: read-after-a-write
+statement: |
+  Write a record to the leader. As soon as it is confirmed, ask for the same record.
+  Do that many times, on a follower and on the leader.
+measured: true

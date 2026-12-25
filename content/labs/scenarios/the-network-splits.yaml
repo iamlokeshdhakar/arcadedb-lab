@@ -1,0 +1,50 @@
+id: the-network-splits
+lab: cluster-simulator
+order: 4
+group: Servers that lose each other
+title: The network splits
+goal: All servers run, but the network between them breaks. Can both sides go on taking orders?
+steps:
+  - title: Cut off A
+    text: A leads. It still runs, but A and the other two can’t reach each other any more.
+    cluster: { do: cut, at: A }
+    expect: {}
+  - title: Write to A
+    text: A client beside A can still talk to it. It sends order 2.
+    cluster: { do: write, at: A }
+    note: A can’t get a second server to confirm order 2. Meanwhile B and C have elected a new leader.
+    expect: { answer: { status: 504 } }
+  - title: Write to B
+    text: B and C are two of three. This is order 3.
+    cluster: { do: write, at: B }
+    note: The side with the majority goes on. Only one side can have it, so there are never two that take orders.
+    expect: { answer: { status: 200 } }
+  - title: Read from A
+    text: Ask A for all orders. A plain read asks no other server.
+    cluster: { do: read, at: A }
+    predict:
+      question: What does A answer?
+      options: [An error, Old data, The new order]
+      answer: Old data
+    note: A shows only order 1. It is a normal 200, and nothing in it says that order 3 is missing.
+    expect: { answer: { status: 200, orders: [1] } }
+  - title: Ask A to be sure
+    text: "With `linearizable`, A has to check with a majority first."
+    cluster: { do: read, at: A, level: linearizable }
+    note: "503: A can’t reach a majority. It gives you no data rather than old data."
+    expect: { answer: { status: 503 } }
+  - title: Join A again
+    text: The network is back, and A follows the new leader.
+    cluster: { do: join, at: A }
+    expect: {}
+  - title: Look
+    text: Ask A for all orders.
+    cluster: { do: read, at: A, level: linearizable }
+    predict:
+      question: "Is order 2 there, the one with 504?"
+      options: ["Yes", "No"]
+      answer: "No"
+    note: This time it is gone. Only A ever had it, and A has taken over the log of the new leader. In “Two of three”, the order with 504 was stored. So a 504 can end both ways, and you have to look.
+    expect: { answer: { status: 200, orders: [1, 3] } }
+lessons: [elections-failover-and-partitions, a-replicated-write-its-quorum-and-its-outcomes]
+basis: [HA-4, HA-5, HA-6, HA-7]

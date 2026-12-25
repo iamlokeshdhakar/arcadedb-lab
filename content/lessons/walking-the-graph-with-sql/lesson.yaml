@@ -1,0 +1,40 @@
+id: walking-the-graph-with-sql
+title: "Walking the graph with SQL"
+audience: beginner
+status: published
+prerequisites: [direction-and-edge-properties]
+outcomes:
+  - "Write one-hop and two-hop queries"
+labs: [{ lab: graph-visualizer }]
+basis:
+  findings: [GR-2]
+  needsResearch: false
+  generalTheory: false
+claims: [two-ways-give-a-name-twice]
+examples: [friends-as-rows, friends-of-friends, each-friend-once, who-knows-dita, who-has-many-friends]
+question: "How do you get from one vertex to its neighbors, and to theirs?"
+limits:
+  - "For more than two or three steps, use [Depth and `TRAVERSE`](/learn/graph/depth-and-traverse) or [Patterns with `MATCH`](/learn/graph/patterns-with-match)."
+furtherReading: []
+selfCheck:
+  - question: "Friends of friends gives a list with 5 entries. Dita is there three times, Eli and Fay once each. How many people are they?"
+    options:
+      - text: "5"
+        explanation: "The same person was reached in three ways."
+      - text: "4"
+        explanation: "Dita still counts only once, not twice."
+      - text: "3"
+        correct: true
+        explanation: "Dita, Eli and Fay. Three of the five entries are the same person."
+  - question: "What does expand do?"
+    options:
+      - text: "It turns a list into rows"
+        correct: true
+        explanation: "Each vertex in the list becomes a row of its own."
+      - text: "It goes one step further"
+        explanation: "The step is out. expand changes only the form of the answer."
+      - text: "It takes out the duplicates"
+        explanation: "That is what asSet does."
+revision: 2
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

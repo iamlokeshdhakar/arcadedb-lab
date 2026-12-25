@@ -1,0 +1,5 @@
+id: one-failed-write-takes-others
+statement: "Writes that wait together are committed together. If one of them fails, it can take the others with it."
+evidence:
+  - { level: source-verified, source: code-async-rollback, checkedOn: 2026-12-23 }
+docsDisagree: false

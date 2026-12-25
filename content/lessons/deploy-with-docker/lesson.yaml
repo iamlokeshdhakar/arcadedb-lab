@@ -1,0 +1,41 @@
+id: deploy-with-docker
+title: "Deploy with Docker"
+audience: intermediate
+status: published
+prerequisites: [configuration-and-its-scopes, users-permissions-secrets-and-tokens]
+outcomes:
+  - "Run a container whose data survives it"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [a-container-forgets, five-folders-to-keep, the-container-has-user-1000, the-heap-follows-the-container]
+examples: [a-container-that-keeps-its-data, prove-that-the-data-stays]
+question: "How do you run ArcadeDB in a container without losing the data?"
+limits:
+  - "Nothing in this lesson was run here, because the image could not be downloaded. It follows the official docs and the Dockerfile of the release."
+furtherReading: [docs-docker-five-volumes]
+selfCheck:
+  - question: "You create a user and later replace the container. The user is gone, the data is there. Why?"
+    options:
+      - text: "The folder config wasn’t on a named volume"
+        correct: true
+        explanation: "The users are kept in config, not in the database."
+      - text: "Users can’t survive a new container"
+        explanation: "They can, on a volume."
+      - text: "The container runs as user 1000"
+        explanation: "That number decides who may read the folders. It doesn’t remove anybody."
+  - question: "The container may use 8 GB. How large is the heap, if you set nothing else?"
+    options:
+      - text: "8 GB"
+        explanation: "Then nothing would be left for Java itself, and Docker would end the container."
+      - text: "6 GB"
+        correct: true
+        explanation: "75% of the limit. The rest is for everything beside the heap."
+      - text: "4 GB"
+        explanation: "Half is a good start on a whole computer. The image takes 75% of the limit."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

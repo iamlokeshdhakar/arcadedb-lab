@@ -1,0 +1,9 @@
+id: docs-redis-protocol
+kind: docs
+title: "Redis Protocol"
+verifies: "That a subset of the Redis protocol is supported"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/redis-ql/redis.adoc
+lines: "4"
+contains: "supports a subset of the"

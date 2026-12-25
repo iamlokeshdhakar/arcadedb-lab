@@ -1,0 +1,12 @@
+id: the-page-after-a-title
+title: "The page after Hills"
+language: sql
+after: the-second-page
+database: Travel
+statement: |
+  SELECT title FROM Trip WHERE title > 'Hills' ORDER BY title LIMIT 2;
+expected: |
+  [
+    { "title": "Quiet" },
+    { "title": "Sun" }
+  ]

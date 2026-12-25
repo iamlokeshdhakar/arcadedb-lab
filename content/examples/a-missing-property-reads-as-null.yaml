@@ -1,0 +1,9 @@
+id: a-missing-property-reads-as-null
+title: "Ask for something that isn’t there"
+language: sql
+after: calculate-while-reading
+database: Travel
+statement: |
+  SELECT name, country FROM City WHERE name = 'Goa';
+expected: |
+  [{ "name": "Goa", "country": null }]

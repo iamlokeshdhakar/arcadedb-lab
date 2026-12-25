@@ -1,0 +1,5 @@
+id: a-deletion-is-a-note
+statement: "Removing a key doesn’t touch the old entry. ArcadeDB adds a note that it is gone, and a lookup reads the newest pages first."
+evidence:
+  - { level: documented, source: docs-lsm-append, checkedOn: 2026-12-23 }
+docsDisagree: false

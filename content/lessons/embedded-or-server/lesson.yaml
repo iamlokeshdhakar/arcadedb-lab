@@ -1,0 +1,41 @@
+id: embedded-or-server
+title: "Embedded or server"
+audience: intermediate
+status: published
+prerequisites: [the-big-picture-server-engine-and-files]
+outcomes:
+  - "Choose a deployment form"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [inside-a-program-or-as-a-server, a-second-program-is-refused, a-program-can-hold-a-server]
+examples: [a-database-in-a-program, a-second-program-is-refused]
+question: "Should ArcadeDB run inside your program or beside it?"
+limits:
+  - "The example runs with Java 21 and the libraries of the release. How to add them to your own project is in the docs."
+  - "Python’s embedded package was not tried here."
+furtherReading: [docs-embedded-box]
+selfCheck:
+  - question: "Your web shop runs as three copies behind a load balancer. All need the same data. What fits?"
+    options:
+      - text: "Embedded, one in each copy"
+        explanation: "Only one process can open the folder. The other two would be refused."
+      - text: "A database of its own for each copy"
+        explanation: "Then each copy has different data, and an order in one is missing in the others."
+      - text: "One server beside them"
+        correct: true
+        explanation: "All three can talk to it at the same time."
+  - question: "Your program holds the database embedded, and it crashes. What about the data?"
+    options:
+      - text: "It is lost, because no server was there"
+        explanation: "The log is written by the engine, not by the server."
+      - text: "It is put right at the next start"
+        correct: true
+        explanation: "The engine and its log are the same."
+      - text: "You need a backup to get it back"
+        explanation: "Not after a crash of the program. The log is enough."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

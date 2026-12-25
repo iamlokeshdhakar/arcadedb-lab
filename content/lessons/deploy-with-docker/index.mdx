@@ -1,0 +1,50 @@
+## A container forgets.
+
+A container is a closed box with a program and everything that it needs. You throw it away and take a new one, for example at each update. So your data must not be in the box.
+
+<Claim id="a-container-forgets" />
+
+A **volume** is a folder that Docker keeps outside the container. Here is a start for real use:
+
+<Example id="a-container-that-keeps-its-data" />
+
+What each part is for:
+
+| Part                       | Why                                                                                    |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| The number at the very end | A fixed version. With `latest`, you never know which one you get                       |
+| `-p 127.0.0.1:2480:2480`   | Only this computer can reach the port. Without the address, everybody can              |
+| `--memory 4g`              | The limit from which the heap is worked out                                            |
+| `--stop-timeout 60`        | Time to close the databases in order. Docker waits 10 seconds otherwise, then it kills |
+| `--restart unless-stopped` | It comes back after a crash and after a restart of the computer                        |
+| `-v name:/home/arcadedb/…` | The folders that must survive                                                          |
+| `…/root-password:…:ro`     | The password comes from a file, not from a setting that others can read                |
+
+<Claim id="five-folders-to-keep" />
+
+`replication` is left over from earlier days and stays empty, so it has no name here. A cluster keeps its log in `databases`.
+
+## Two things that go wrong.
+
+<Claim id="the-container-has-user-1000" />
+
+So make the password file before the start, and give it to that user: `sudo chown 1000 root-password`, then `sudo chmod 400 root-password`.
+
+<Claim id="the-heap-follows-the-container" />
+
+With 4 GB, the heap gets 3 GB. Don’t set the heap to the full limit: Java needs memory beside it, and Docker ends a container that goes over its limit.
+
+## Try it before you need it.
+
+Put a record in. Then remove the container, on purpose:
+
+<Example id="prove-that-the-data-stays" />
+
+If the record is there, your volumes are right. If not, you have found the mistake on the best possible day.
+
+And a volume is no backup. It is on the same computer, and `docker volume rm` deletes it in a second. How to make a real one is in <LessonLink id="backup-restore-and-recovery" />.
+
+<Insight>
+  Throw the container away once while nothing depends on it. If the data is still there afterwards, you have
+  set it up correctly.
+</Insight>

@@ -1,0 +1,12 @@
+id: one-hop-in-two-sizes
+title: "The same hop in a small and in a large database"
+language: steps
+script: one-hop-in-two-sizes
+statement: |
+  Asha has 10 friends, Ben has 5,000. Restart before each question, and count the pages it reads.
+  SELECT expand(out('Knows')) FROM Person WHERE name = 'Asha'
+  Add 100,000 more people and ask again. Then ask for Ben.
+expected: |
+  5,012 people, Asha with 10 friends: 1 pages to find Asha, 1 for the hop
+  105,012 people, Asha with 10 friends: 1 pages to find Asha, 1 for the hop
+  105,012 people, Ben with 5000 friends: 1 pages to find Ben, 4 for the hop

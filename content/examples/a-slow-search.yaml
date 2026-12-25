@@ -1,0 +1,18 @@
+id: a-slow-search
+title: "A search that ignores the index"
+language: sql
+database: Travel
+setup: |
+  CREATE DOCUMENT TYPE Purchase;
+  CREATE PROPERTY Purchase.nr INTEGER;
+  CREATE PROPERTY Purchase.mail STRING;
+  CREATE INDEX ON Purchase (mail) NOTUNIQUE;
+  INSERT INTO Purchase (nr, mail) VALUES (1, 'asha@example.com'), (2, 'ben@example.com'), (3, 'asha@example.com');
+statement: |
+  EXPLAIN SELECT nr FROM Purchase WHERE mail.toLowerCase() = 'asha@example.com';
+expected: |
+  + FETCH FROM TYPE Purchase WITH FILTER ()
+    + SCAN WITH FILTER BUCKET 1 (Purchase_0) ()
+      mail.toLowerCase() = 'asha@example.com'
+  + CALCULATE PROJECTIONS ()
+    nr

@@ -1,0 +1,9 @@
+id: docs-batch-parts-stay
+kind: docs
+title: "HTTP API, batch errors"
+verifies: "That a load that is cut short can stay half done"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "2649"
+contains: "WARNING: A `413`, `503` or `504` does NOT mean that nothing was applied"

@@ -1,0 +1,63 @@
+## Close the doors first.
+
+What nobody can reach, nobody can attack. So before all else:
+
+- **Open only what you use.** Each protocol has a port of its own, and it is open only if you name its plugin.
+- **Listen where it is needed.** `httpIncomingHost=127.0.0.1` lets only this computer in over HTTP. Each other protocol has a setting of its own, such as `arcadedb.postgres.host`.
+- **Put a firewall in front.** Your application may come in, the internet may not. A database never belongs directly on the internet.
+
+## Encrypt the way.
+
+Over plain HTTP, everybody on the way can read the password and the data. **TLS** encrypts the connection, and a **certificate** proves that the server is the right one.
+
+Try it with a second server beside yours. The certificate is one that you make for yourself. That is fine for practice. For real use, take one from your company or from a public authority.
+
+<Example id="a-server-with-a-certificate" />
+
+<Claim id="tls-is-off-at-first" />
+
+The two passwords are in the file `secure/settings`, which only you can read. Java replaces `@` and a file name by what is in the file. If you wrote the passwords behind `bin/server.sh`, every user of the computer could see them with `ps`.
+
+<Example id="ask-it-in-secret" />
+
+The first request fails, and it should: `curl` doesn’t know who made this certificate. With `--cacert` you tell it. Never switch the check off with `-k`. Then the connection is encrypted, but perhaps with the wrong server.
+
+<Claim id="the-plain-port-stays-open" />
+
+Stop the second server with `kill $!` when you are done.
+
+<Claim id="each-door-has-its-own-lock" />
+
+Many people put a web server such as nginx in front, which does the encryption for all their programs. That is just as good, as long as nobody can get past it.
+
+## Set limits.
+
+One bad query shouldn’t stop everybody else.
+
+<Example id="stop-what-takes-too-long" />
+
+<Claim id="no-time-limit-by-default" />
+
+| Limit                                    | For what                                                                            |
+| ---------------------------------------- | ----------------------------------------------------------------------------------- |
+| `arcadedb.command.timeout`               | The time of one command, in milliseconds                                            |
+| `arcadedb.queryMaxConcurrent`            | Requests at the same time. See <LessonLink id="read-speed-under-concurrent-load" /> |
+| `arcadedb.server.httpBodyContentMaxSize` | The size of one request                                                             |
+| `arcadedb.server.httpQueryMaxResultRows` | The rows of one answer                                                              |
+
+## Features that can do more than you think.
+
+Some features reach files, other computers, or run code. They are useful, and they are what an attacker looks for first:
+
+| Feature                           | What it can do                                               | What you do                                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LOAD CSV` in Cypher              | Read web pages. As `root`, also read files of the server     | Production mode closes the files. `opencypher.loadCsv.allowRemoteUrls=false` closes the web                                                       |
+| `IMPORT DATABASE`, `restore`      | Fetch from the web. As `root`, also read files of the server | Leave `server.restoreImportAllowLocalUrls` on `false` and `server.security.importBlockLocalNetworks` on `true`. No application signs in as `root` |
+| JavaScript in functions, triggers | Run code in the server                                       | Give the right to change them to few. `polyglotEngineEnabled=false` if you don’t use it                                                           |
+| The Gremlin engine `groovy`       | Run any code at all                                          | Stay with the default, `java`                                                                                                                     |
+| The MCP server                    | Let an AI tool in                                            | Only with a user that may read, as in <LessonLink id="the-mcp-server-for-ai-tools" />                                                             |
+| JMX for remote control            | Run code in the server                                       | Leave it closed. The start script doesn’t open it                                                                                                 |
+
+And in your own program: never build a query out of what a user typed. Use parameters, as in <LessonLink id="connect-over-http" />.
+
+<Insight>Few doors, each with a lock, and behind each one only what is needed.</Insight>

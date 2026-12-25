@@ -1,0 +1,9 @@
+id: code-raft-folder
+kind: source-code
+title: "RaftStorageFiles.java, resolveRaftStorageDir"
+verifies: "Where a node keeps the log of the cluster"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: ha-raft/src/main/java/com/arcadedb/server/ha/raft/RaftStorageFiles.java
+lines: "233-241"
+contains: 'new File(databaseDirectory, ".raft-storage")'

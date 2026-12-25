@@ -1,0 +1,43 @@
+id: rollback-and-failed-statements
+title: "Rollback and failed statements"
+audience: intermediate
+status: published
+prerequisites: [acid-and-the-life-of-a-transaction]
+outcomes:
+  - "Predict the state after an error"
+labs: [{ lab: transaction-simulator }]
+basis:
+  findings: [TX-6]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [an-error-ends-the-whole-transaction, a-session-ends-with-an-error, a-failed-statement-alone-is-undone]
+examples: [an-error-in-the-middle, a-failed-statement-in-java]
+question: "A statement in a transaction fails. What is left of the transaction?"
+limits:
+  - "A failed request to `/query` undoes nothing, and the session goes on. To give up there, send `/rollback`."
+  - "If ArcadeDB can’t take back a failed statement in Java, for example because it changed too much, it refuses the commit."
+  - "What a transaction has done outside of the database, such as sending a mail, stays done."
+furtherReading: []
+selfCheck:
+  - question: "Over HTTP, statement 3 of 5 fails. Your program ignores the error, sends the rest and commits. What is stored?"
+    options:
+      - text: "Nothing"
+        correct: true
+        explanation: "The error undid statements 1 and 2. Everything after it was refused, the commit too."
+      - text: "Everything except statement 3"
+        explanation: "Over HTTP, an error ends the whole transaction, not only the statement."
+      - text: "Statements 1 and 2"
+        explanation: "The error has undone them, although they were fine."
+  - question: "A Java program catches the error of one statement, goes on and commits. What is stored?"
+    options:
+      - text: "Nothing"
+        explanation: "That is how it goes over HTTP. In Java, the transaction goes on."
+      - text: "Everything except the failed statement"
+        correct: true
+        explanation: "Only the failed statement is undone, with all of its rows."
+      - text: "Only what came before it"
+        explanation: "The transaction goes on, so what comes later is stored too."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

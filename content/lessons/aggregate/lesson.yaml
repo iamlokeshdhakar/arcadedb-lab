@@ -1,0 +1,55 @@
+id: aggregate
+title: "Aggregate"
+audience: beginner
+status: published
+prerequisites: [filter-sort-and-page]
+outcomes:
+  - "Group and summarize, including empty groups"
+labs: [{ lab: query-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    count-star-and-count-a-property,
+    a-column-outside-the-group-is-null,
+    there-is-no-having,
+    the-sum-of-nothing,
+  ]
+examples:
+  [
+    one-row-for-everything,
+    one-row-for-each-city,
+    a-column-outside-the-group,
+    collect-the-titles,
+    no-having,
+    filter-the-groups,
+    the-sum-of-nothing,
+  ]
+question: "How do you turn many records into a few numbers?"
+limits:
+  - "Group by a property that every record has. Records without it form a group of their own, named `null`."
+furtherReading: []
+selfCheck:
+  - question: "avg(price) over 10 trips, 5 of them without a price. By how many is the sum divided?"
+    options:
+      - text: "10"
+        explanation: "Then a missing price would count as 0."
+      - text: "5"
+        correct: true
+        explanation: "Only the trips with a price count."
+      - text: "By nothing, the average is null"
+        explanation: "The missing prices are left out. The other five still have an average."
+  - question: "You want the cities with a total above 100. Where does the condition go?"
+    options:
+      - text: "In a query around the grouped query"
+        correct: true
+        explanation: "There the total is a normal column."
+      - text: "In WHERE, before GROUP BY"
+        explanation: "There the totals don’t exist yet."
+      - text: "In HAVING, after GROUP BY"
+        explanation: "ArcadeDB doesn’t know HAVING and answers with an error."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

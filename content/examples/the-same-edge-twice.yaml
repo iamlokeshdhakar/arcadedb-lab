@@ -1,0 +1,12 @@
+id: the-same-edge-twice
+title: "Add an edge that is already there"
+language: sql
+after: rename-a-city-once
+database: Travel
+statement: |
+  CREATE EDGE Visited
+  FROM (SELECT FROM Person WHERE name = 'Ben')
+  TO (SELECT FROM City WHERE name = 'Panaji') SET nights = 1;
+  SELECT out('Visited').name AS cities FROM Person WHERE name = 'Ben';
+expected: |
+  [{ "cities": ["Panaji", "Panaji"] }]

@@ -1,0 +1,9 @@
+id: docs-merge-and-content
+kind: docs
+title: "SQL, update, CONTENT and MERGE"
+verifies: "That CONTENT replaces and MERGE merges"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/sql/sql-update.adoc
+lines: "42-43"
+contains: "* *`CONTENT`* Replaces the record content"

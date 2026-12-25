@@ -1,0 +1,9 @@
+id: code-auto-limit
+kind: source-code
+title: "query.html, Auto Limit"
+verifies: "The choices of Auto Limit, with 20 as the first"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: studio/src/main/resources/static/query.html
+lines: "93-98"
+contains: '<select id="inputLimit">'

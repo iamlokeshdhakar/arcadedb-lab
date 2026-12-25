@@ -1,0 +1,9 @@
+id: release-note-begin
+kind: release-note
+title: "Release notes 26.12.1"
+verifies: "The change to a standalone `BEGIN`"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: docs/release-26.12.1.md
+lines: "42"
+contains: "a standalone `BEGIN`, `COMMIT` or `ROLLBACK` is refused"

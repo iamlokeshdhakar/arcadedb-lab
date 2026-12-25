@@ -1,0 +1,9 @@
+id: docs-schema-full-rejects
+kind: docs
+title: "Multi-model, schema flexibility"
+verifies: "That the schema-full mode rejects undeclared properties"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/multi-model.adoc
+lines: "361-363"
+contains: "* **Schema-full** -- Every property is declared"

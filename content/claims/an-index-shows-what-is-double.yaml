@@ -1,0 +1,5 @@
+id: an-index-shows-what-is-double
+statement: "A `UNIQUE` index can only be made when nothing is double any more. After that, the second copy gets a `409`."
+evidence:
+  - { level: tested, run: every-order-once, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,9 @@
+id: docs-docker-lost-without-volumes
+kind: docs
+title: "Docker, persistence"
+verifies: "That data in a container is lost without a volume"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/docker.adoc
+lines: "77"
+contains: "By default, data created in a Docker container is lost"

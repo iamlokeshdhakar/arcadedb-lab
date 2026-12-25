@@ -1,0 +1,41 @@
+id: wal-and-recovery-in-transactionmanager
+title: "WAL and recovery in `TransactionManager`"
+audience: advanced
+status: published
+prerequisites: [the-commit-in-transactioncontext, crash-recovery-step-by-step]
+outcomes:
+  - "Trace a replay"
+labs: [{ lab: storage-explorer }]
+basis:
+  findings: [ST-6, ST-9]
+  needsResearch: false
+  generalTheory: false
+claims:
+  [each-entry-ends-with-a-fixed-number, a-log-file-goes-when-its-pages-are-safe, the-replay-goes-by-versions]
+examples: []
+question: "How is the log written, and how is it read again after a crash?"
+limits:
+  - "The code also uses `applyChanges` in a cluster, to bring other servers up to date."
+furtherReading: []
+selfCheck:
+  - question: "Three log files hold the entries 5 and 8, 6, and 7 and 9. In which order are they replayed?"
+    options:
+      - text: "5, 6, 7, 8, 9"
+        correct: true
+        explanation: "The lowest number goes first, whichever file it is in."
+      - text: "File by file: 5, 8, 6, 7, 9"
+        explanation: "Then 8 would come before 6 and 7, although it was committed after them."
+      - text: "The newest first: 9, 8, 7, 6, 5"
+        explanation: "A page goes from version to version, so the oldest change has to come first."
+  - question: "The last entry of a log file has no fixed number at its end. What does that mean?"
+    options:
+      - text: "The number was left out to save space"
+        explanation: "Every complete entry has it."
+      - text: "The entry was not finished"
+        correct: true
+        explanation: "The number is written last. Without it, the entry doesn’t count."
+      - text: "It goes on in the next file"
+        explanation: "An entry is appended to one log file as a whole."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

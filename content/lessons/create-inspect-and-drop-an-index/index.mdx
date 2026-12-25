@@ -1,0 +1,42 @@
+## One line, and the search is quick.
+
+Asha looks up the cities of one country all day, and each time ArcadeDB reads every city. An index on `country` spares it that. The property has to be declared. Then one line is enough:
+
+<Example id="create-an-index" />
+
+Look at `totalIndexed`: the four cities that were already there are in the index. From now on, it is kept up to date by itself.
+
+<Claim id="create-index-covers-old-records" />
+
+`NOTUNIQUE` allows several cities in one country. The other word, `UNIQUE`, is the subject of <LessonLink id="unique-and-composite-indexes">the next lesson</LessonLink>.
+
+## Which indexes are there?
+
+The name of an index is made of the type and the property:
+
+<Example id="list-the-indexes" />
+
+`unique` is `false`, so a country may come back.
+
+## What if the script runs twice?
+
+A second `CREATE INDEX` would be an error. With `IF NOT EXISTS`, it isn’t:
+
+<Example id="an-index-only-once" />
+
+`created: false` says that it was already there. If the index that is there is of another kind, such as `UNIQUE`, you still get an error.
+
+<Claim id="if-not-exists-for-an-index" />
+
+## When should one go?
+
+When no query uses it any more, it only slows down your writes. Its name has square brackets, so put it in backticks:
+
+<Example id="drop-an-index" />
+
+Your records stay. Only the shortcut is gone, and queries that used it read everything again.
+
+<Insight>
+  Create, look, drop. An index can go and come back at any time, because everything in it comes from your
+  records.
+</Insight>

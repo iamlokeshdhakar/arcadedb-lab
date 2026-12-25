@@ -1,0 +1,6 @@
+id: every-request-carries-the-login
+statement: "A request for data has to carry a login. Without one, the answer is `401`."
+evidence:
+  - { level: tested, run: ask-without-a-password, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-basic-login, checkedOn: 2026-12-23 }
+docsDisagree: false

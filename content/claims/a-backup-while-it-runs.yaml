@@ -1,0 +1,5 @@
+id: a-backup-while-it-runs
+statement: "`BACKUP DATABASE` makes a complete copy while the database is in use."
+evidence:
+  - { level: documented, source: docs-backup-statement, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,18 @@
+id: ask-in-mongo
+title: "Books with more than 200 pages"
+language: mongo
+database: Travel
+setup: |
+  CREATE VERTEX TYPE Book;
+  CREATE VERTEX TYPE Author;
+  CREATE EDGE TYPE Wrote;
+  INSERT INTO Book (title, pages) VALUES ('Rain', 120), ('Dust', 300), ('Salt', 210);
+  CREATE VERTEX Author SET name = 'Asha';
+  CREATE EDGE Wrote FROM (SELECT FROM Author) TO (SELECT FROM Book WHERE title = 'Rain');
+statement: |
+  { collection: 'Book', query: { pages: { $gt: 200 } } }
+expected: |
+  [
+    { "pages": 300, "title": "Dust" },
+    { "pages": 210, "title": "Salt" }
+  ]

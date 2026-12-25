@@ -1,0 +1,16 @@
+id: killed-while-it-writes
+title: "Kill the server while it writes"
+language: steps
+script: killed-while-it-writes
+statement: |
+  8 clients insert pairs of seats, each pair in one transaction.
+  One more transaction is open. After 3 seconds: kill -9.
+  Look at the folder, start the server again and count.
+expected: |
+  Left in the folder: database.lck, log files
+  Database 'Crash' was not closed properly last time
+  Started recovery of database 'Crash'
+  Recovery of database 'Crash' completed
+  Commits that were answered, then missing: 0
+  Pairs of which only half is there: 0
+  Seat of the open transaction: not there

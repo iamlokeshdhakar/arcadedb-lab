@@ -1,0 +1,6 @@
+id: a-failed-statement-alone-is-undone
+statement: "In a Java program that catches the error, only the failed statement is undone. The transaction goes on."
+evidence:
+  - { level: tested, run: a-failed-statement-in-java, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-fails-halfway, checkedOn: 2026-12-23 }
+docsDisagree: false

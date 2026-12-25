@@ -1,0 +1,18 @@
+id: find-with-an-index
+title: "The same with an index"
+language: sql
+after: find-without-an-index
+database: Travel
+setup: |
+  CREATE INDEX ON City (name) UNIQUE;
+statement: |
+  EXPLAIN SELECT people FROM City WHERE name = 'Rome';
+expected: |
+  + FETCH FROM INDEX City[name] ()
+    name = 'Rome'
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + FILTER ITEMS BY TYPE () 
+    City
+  + CALCULATE PROJECTIONS ()
+    people

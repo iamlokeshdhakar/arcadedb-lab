@@ -1,0 +1,9 @@
+id: docs-versions-and-files
+kind: docs
+title: "Versioning policy, files"
+verifies: "In which direction a database can go"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/versioning-policy.adoc
+lines: "26-28"
+contains: "* *Upgrade*: a newer release opens a database"

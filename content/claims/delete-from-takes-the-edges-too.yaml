@@ -1,0 +1,7 @@
+id: delete-from-takes-the-edges-too
+statement: "`DELETE FROM` also works for vertices, and their edges go with them."
+evidence:
+  - { level: tested, run: delete-a-person, checkedOn: 2026-12-23 }
+  - { level: tested, run: his-edges-are-gone, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-delete-vertex, checkedOn: 2026-12-23 }
+docsDisagree: false

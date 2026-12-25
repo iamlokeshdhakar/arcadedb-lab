@@ -1,0 +1,52 @@
+## We killed it.
+
+Eight clients were writing, and one more transaction was open. Then we ended the server with `kill -9`, which gives a program no chance to tidy up:
+
+<Example id="killed-while-it-writes" />
+
+<Claim id="a-killed-server-loses-nothing-answered" />
+
+This was a killed process, not a power failure. The computer went on running. What a power failure can do depends on the level, as <LessonLink id="durability-levels" /> says.
+
+## What happens at the start.
+
+You do nothing for it. You only start the server again.
+
+1. **Notice.** ArcadeDB finds `database.lck` in the folder.
+2. **Read.** It opens every log file from the beginning.
+3. **Replay.** It puts the changes into the data files, one transaction after the other.
+4. **Clean up.** It forces the data files to the disk. Only then does it delete the log files, and the database opens.
+
+<Claim id="the-lock-file-starts-the-recovery" />
+
+## How it knows what is missing.
+
+Some changes had reached the data files before the crash, and others hadn’t. The version on each page shows which:
+
+<Claim id="the-replay-goes-by-versions" />
+
+| The entry has                | So ArcadeDB                                                     |
+| ---------------------------- | --------------------------------------------------------------- |
+| The next version of the page | Writes the change                                               |
+| The same version as the page | Writes it again. That repairs a page that was only half written |
+| An earlier version           | Usually skips it, because the page has it already               |
+| A version further ahead      | Stops. Something in between is missing                          |
+
+Nothing is ever undone, because only commits get into the log.
+
+If the last entry of the log is cut off, ArcadeDB takes that as the end. After a killed process, that is right: its commit was never answered. After a power failure with level 0, answered commits can be missing there, **and no message says so.**
+
+## When the log itself is damaged.
+
+<Claim id="a-damaged-log-is-set-aside" />
+
+So the database opens, and commits can be missing. Only the messages tell you:
+
+<Claim id="a-stopped-replay-says-so" />
+
+After every crash, read the log of the server for “aborted” or “did not complete”, look for files with the ending `.corrupt`, and run `CHECK DATABASE`. Keep the `.corrupt` files until you know what is missing.
+
+<Insight>
+  Recovery starts by itself, as long as the lock file and the log are there. The worst thing you can do after
+  a crash is to clean up the folder.
+</Insight>

@@ -1,0 +1,6 @@
+id: a-file-switches-the-schedule-on
+statement: "With the file `config/backup.json`, the server makes backups by itself. It reads the file when it starts."
+evidence:
+  - { level: tested, run: a-backup-by-itself, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-auto-backup-file, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,55 @@
+## Many rows, one number.
+
+How many trips are there, and what do they cost on average?
+
+<Example id="one-row-for-everything" />
+
+There are 5 trips, but only 4 have a price. The average is over those 4.
+
+<Claim id="count-star-and-count-a-property" />
+
+There are also `sum`, `min` and `max`.
+
+## One row for each group.
+
+`GROUP BY` does the same for each city:
+
+<Example id="one-row-for-each-city" />
+
+## What a group can’t tell you.
+
+Goa has two trips. Which title should be shown for Goa? See what happens if you ask:
+
+<Example id="a-column-outside-the-group" />
+
+<Claim id="a-column-outside-the-group-is-null" />
+
+Many databases give an error here. If you want all titles, collect them:
+
+<Example id="collect-the-titles" />
+
+## Only some of the groups.
+
+Which cities have more than one trip? `HAVING` doesn’t exist:
+
+<Example id="no-having" />
+
+Put the grouped query in brackets and filter around it:
+
+<Example id="filter-the-groups" />
+
+<Claim id="there-is-no-having" />
+
+## When there is nothing to add up.
+
+There are no trips to Delhi:
+
+<Example id="the-sum-of-nothing" />
+
+<Claim id="the-sum-of-nothing" />
+
+If you want 0 instead, write `ifnull(sum(price), 0)`.
+
+<Insight>
+  `WHERE` picks the rows before they are grouped. To pick groups, put a query around the query.
+</Insight>

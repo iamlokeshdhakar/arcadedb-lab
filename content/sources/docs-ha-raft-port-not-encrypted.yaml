@@ -1,0 +1,9 @@
+id: docs-ha-raft-port-not-encrypted
+kind: docs
+title: "HA, TLS between nodes"
+verifies: "That the two connections between nodes are encrypted separately"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/how-to/operations/ha.adoc
+lines: "1328"
+contains: "This section covers the *HTTP side channels* only"

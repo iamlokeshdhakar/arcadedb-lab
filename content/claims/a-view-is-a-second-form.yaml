@@ -1,0 +1,5 @@
+id: a-view-is-a-second-form
+statement: "A graph analytical view is a copy of chosen vertices and edges in memory, packed for reading many edges at once."
+evidence:
+  - { level: documented, source: docs-views, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,6 @@
+id: lock-first-and-once
+statement: "A `LOCK` is the first statement of a transaction, before you read or change anything. It comes only once, and names every type that you will write. By default, it waits 5 seconds for each file."
+evidence:
+  - { level: source-verified, source: code-lock-timeout, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-lock-rules, checkedOn: 2026-12-23 }
+docsDisagree: false

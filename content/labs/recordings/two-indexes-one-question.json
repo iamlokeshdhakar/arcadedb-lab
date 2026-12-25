@@ -1,0 +1,225 @@
+{
+  "scenario": "two-indexes-one-question",
+  "hash": "27e42e2bd1415e6c8a4e91bb4ea8f94e6ad1519720082b092ee9e08a03fef59b",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Member[mail] (235μs)\n  mail = 'm7'\n+ EXTRACT VALUE FROM INDEX ENTRY (351μs)\n  filtering buckets [1]\n+ FILTER ITEMS WHERE  (326μs)\n  city = 'Pune'\n+ FILTER ITEMS BY TYPE (4μs) \n  Member",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Member[mail] (235μs)\nmail = 'm7'",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY (351μs)\nfiltering buckets [1]",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS WHERE  (326μs)\ncity = 'Pune'",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE (4μs)\nMember",
+            "children": []
+          }
+        ]
+      },
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Member[mail]",
+            "kind": "LSM_TREE",
+            "unique": true,
+            "properties": ["mail"],
+            "file": 3,
+            "bytes": 262144
+          },
+          "pageBytes": 262144,
+          "hash": null,
+          "lsm": {
+            "open": [
+              {
+                "page": 0,
+                "entries": 2000,
+                "first": "m0",
+                "last": "n999"
+              }
+            ],
+            "merged": []
+          },
+          "walk": {
+            "key": "m7",
+            "looks": [
+              {
+                "where": "open",
+                "at": 0,
+                "found": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [
+        {
+          "operation": "create index",
+          "name": "Member[city,mail]",
+          "type": "LSM_TREE",
+          "created": true,
+          "totalIndexed": 2000
+        }
+      ],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Member[city,mail]",
+            "kind": "LSM_TREE",
+            "unique": false,
+            "properties": ["city", "mail"],
+            "file": 4,
+            "bytes": 262144
+          },
+          "pageBytes": 262144,
+          "hash": null,
+          "lsm": {
+            "open": [
+              {
+                "page": 0,
+                "entries": 2000,
+                "first": "Oslo, n0",
+                "last": "Pune, m999"
+              }
+            ],
+            "merged": []
+          },
+          "walk": null
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Member[city,mail] (263μs)\n  city = 'Pune' AND mail = 'm7'\n+ EXTRACT VALUE FROM INDEX ENTRY (418μs)\n  filtering buckets [1]\n+ DISTINCT (51μs)\n+ FILTER ITEMS BY TYPE (2μs) \n  Member",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Member[city,mail] (263μs)\ncity = 'Pune' AND mail = 'm7'",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY (418μs)\nfiltering buckets [1]",
+            "children": []
+          },
+          {
+            "text": "+ DISTINCT (51μs)",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE (2μs)\nMember",
+            "children": []
+          }
+        ]
+      },
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Member[city,mail]",
+            "kind": "LSM_TREE",
+            "unique": false,
+            "properties": ["city", "mail"],
+            "file": 4,
+            "bytes": 262144
+          },
+          "pageBytes": 262144,
+          "hash": null,
+          "lsm": {
+            "open": [
+              {
+                "page": 0,
+                "entries": 2000,
+                "first": "Oslo, n0",
+                "last": "Pune, m999"
+              }
+            ],
+            "merged": []
+          },
+          "walk": null
+        }
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": {
+        "text": "+ FETCH FROM INDEX Member[mail] (189μs)\n  mail = 'm7'\n+ EXTRACT VALUE FROM INDEX ENTRY (290μs)\n  filtering buckets [1]\n+ FILTER ITEMS BY TYPE (4μs) \n  Member",
+        "steps": [
+          {
+            "text": "+ FETCH FROM INDEX Member[mail] (189μs)\nmail = 'm7'",
+            "children": []
+          },
+          {
+            "text": "+ EXTRACT VALUE FROM INDEX ENTRY (290μs)\nfiltering buckets [1]",
+            "children": []
+          },
+          {
+            "text": "+ FILTER ITEMS BY TYPE (4μs)\nMember",
+            "children": []
+          }
+        ]
+      },
+      "failure": null,
+      "sight": {
+        "index": {
+          "entry": {
+            "name": "Member[mail]",
+            "kind": "LSM_TREE",
+            "unique": true,
+            "properties": ["mail"],
+            "file": 3,
+            "bytes": 262144
+          },
+          "pageBytes": 262144,
+          "hash": null,
+          "lsm": {
+            "open": [
+              {
+                "page": 0,
+                "entries": 2000,
+                "first": "m0",
+                "last": "n999"
+              }
+            ],
+            "merged": []
+          },
+          "walk": {
+            "key": "m7",
+            "looks": [
+              {
+                "where": "open",
+                "at": 0,
+                "found": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "graph": null
+}

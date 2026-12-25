@@ -1,0 +1,40 @@
+id: how-to-read-the-evidence
+title: "How to read the evidence"
+audience: beginner
+status: published
+prerequisites: [arcadedb-at-a-glance]
+outcomes:
+  - "Read the evidence labels of any claim"
+labs: []
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims: [begin-alone-is-refused, users-are-kept-in-a-file]
+examples: [begin-on-its-own]
+question: How do you know that a statement here is true?
+limits:
+  - ArcadeDB changes with every release. The foot of each page names the version that the site was checked on.
+  - Each lesson was checked twice, both times by AI. The second check started from the docs and the code, not from the notes of the first. No person has reviewed the lessons yet.
+selfCheck:
+  - question: A statement is “Documented” but not “Tested”. What do you know?
+    options:
+      - text: The official docs say it, and nobody here has run it
+        correct: true
+        explanation: That is often enough. When a lot depends on it, run it first.
+      - text: It is certainly true, because the docs are official
+        explanation: This lesson shows a place where two pages of the docs disagree.
+      - text: It is a guess
+        explanation: A guess would carry the label “Unverified”.
+  - question: You want to build on a statement, and a mistake would be expensive. What do you do?
+    options:
+      - text: Trust it, because it has a label
+        explanation: A label says where the statement comes from. It doesn’t promise that nothing is wrong.
+      - text: Look for the same statement in another lesson
+        explanation: That shows you the statement a second time, not where it comes from.
+      - text: Open “How we know” and look at the lines or the run behind it
+        correct: true
+        explanation: The proof is one click away, for every statement.
+revision: 4
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

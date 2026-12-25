@@ -1,0 +1,57 @@
+id: properties-and-data-types
+title: "Properties and data types"
+audience: beginner
+status: published
+prerequisites: [databases-types-and-records]
+outcomes:
+  - "Declare properties with suitable types"
+labs: [{ lab: arcadedb-playground }]
+basis:
+  findings: []
+  needsResearch: false
+  generalTheory: false
+claims:
+  [
+    a-value-is-converted-to-the-declared-type,
+    a-value-that-cannot-be-converted-is-refused,
+    decimals-are-cut-without-a-word,
+    an-empty-text-is-no-number,
+    a-bad-date-is-refused,
+    decimal-is-exact,
+  ]
+examples:
+  [
+    properties-with-a-type,
+    text-became-a-number,
+    a-word-is-no-number,
+    a-number-loses-its-rest,
+    an-empty-text-new,
+    a-date-in-another-form,
+    a-tenth-and-two-tenths,
+  ]
+question: "How do you make sure that a number is stored as a number and a date as a date?"
+limits:
+  - "The form of a date can be changed for a database. The examples use the default."
+furtherReading: [docs-property-types]
+selfCheck:
+  - question: "You store the price of a ticket. Which type fits?"
+    options:
+      - text: "INTEGER"
+        explanation: "It cuts off everything after the point, so a price of 99.50 becomes 99."
+      - text: "DECIMAL"
+        correct: true
+        explanation: "It holds the digits you write, exactly."
+      - text: "DOUBLE"
+        explanation: "It can’t hold 0.1 exactly, so sums can be off by a tiny bit."
+  - question: "seats is an INTEGER. You insert 12.9. What is stored?"
+    options:
+      - text: "13"
+        explanation: "The value isn’t rounded."
+      - text: "12"
+        correct: true
+        explanation: "Everything after the point is cut off, without an error."
+      - text: "Nothing, it is refused"
+        explanation: "A word would be refused. A decimal number is cut."
+revision: 1
+lastVerified: 2026-12-23
+secondReview: { by: ai, on: 2026-12-23 }

@@ -1,0 +1,14 @@
+id: what-the-ai-tool-may-do
+title: "Ask as the AI tool would"
+language: bash
+after: switch-mcp-on
+statement: |
+  tool() {
+    ask mcp '{ "jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": { "name": "query",
+      "arguments": { "database": "Cafe", "language": "sql", "query": "'"$1"'" } } }' -u "report:$REPORT_PASSWORD"
+  }
+  tool "SELECT sum(cups) AS cups FROM Purchase"
+  tool "DELETE FROM Purchase"
+expected: |
+  {…"text":"{\"records\":[{\"cups\":7}],\"count\":1}"}],"isError":false}}
+  {…"text":"Query contains write operations. Use execute_command tool instead of query tool"}],"isError":true}}

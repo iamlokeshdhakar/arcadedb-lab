@@ -1,0 +1,6 @@
+id: who-waits-for-a-rebuild
+statement: "During the rebuild of an ordinary index, others go on reading, and writes into other types go on too."
+evidence:
+  - { level: tested, run: rebuild-while-others-work, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-rebuild-in-place, checkedOn: 2026-12-23 }
+docsDisagree: false

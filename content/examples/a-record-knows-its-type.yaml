@@ -1,0 +1,9 @@
+id: a-record-knows-its-type
+title: "Read a record by its id"
+language: sql
+after: three-kinds-of-records
+database: Travel
+statement: |
+  SELECT FROM #1:0;
+expected: |
+  [{ "@rid": "#1:0", "@type": "Booking", "@cat": "d", "guest": "Asha", "seats": 2 }]

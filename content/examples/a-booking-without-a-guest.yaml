@@ -1,0 +1,10 @@
+id: a-booking-without-a-guest
+title: "No guest"
+language: sql
+after: a-booking-with-defaults
+database: Travel
+statement: |
+  INSERT INTO Booking SET seats = 2;
+outcome: error
+expected: |
+  The property 'Booking.guest' is mandatory, but not found on record: @Booking[seats=2,status=open]

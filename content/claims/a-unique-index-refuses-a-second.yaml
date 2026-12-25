@@ -1,0 +1,6 @@
+id: a-unique-index-refuses-a-second
+statement: "A unique index refuses a second record with the same value. It can’t be created while the data breaks the rule."
+evidence:
+  - { level: tested, run: a-second-goa, checkedOn: 2026-12-23 }
+  - { level: tested, run: a-unique-index-too-late, checkedOn: 2026-12-23 }
+docsDisagree: false

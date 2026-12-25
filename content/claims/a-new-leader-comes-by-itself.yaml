@@ -1,0 +1,7 @@
+id: a-new-leader-comes-by-itself
+statement: "If the leader fails, the followers notice and elect a new one. Nobody has to do anything. Until then, no write gets through."
+evidence:
+  - { level: tested, run: the-leader-goes, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-failover, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-ha-election-time, checkedOn: 2026-12-23 }
+docsDisagree: false

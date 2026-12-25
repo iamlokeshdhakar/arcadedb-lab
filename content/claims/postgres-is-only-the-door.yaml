@@ -1,0 +1,9 @@
+id: postgres-is-only-the-door
+statement: "A PostgreSQL client signs in and sends its statements as usual. ArcadeDB reads them as its own SQL, or as another language after a mark such as `{cypher}`. PostgreSQL’s own SQL isn’t understood, so a `JOIN` is refused."
+evidence:
+  - { level: tested, run: psql-reads, checkedOn: 2026-12-23 }
+  - { level: tested, run: psql-is-not-postgresql, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-pg-arcadedb-sql, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-pg-subset, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-pg-other-languages, checkedOn: 2026-12-23 }
+docsDisagree: false

@@ -1,0 +1,11 @@
+id: transaction-simulator
+letter: F
+title: Transaction Simulator
+tagline: Let two writers meet
+teaches: "Commits, isolation, conflicts, errors"
+learn: "What a transaction protects, what it does not, and how to react to a conflict"
+mode: hybrid
+modeNote: Statements, answers and stored values are real. The copies are a drawing by rules.
+phase: 4
+status: available
+limits: The lab does one thing after the other, so you set the order. Real programs run at the same time. A transaction may stay open for 15 minutes here. ArcadeDB’s own limit over HTTP is 5 seconds without a request.

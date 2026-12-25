@@ -1,0 +1,6 @@
+id: a-lock-file-marks-an-open-database
+statement: "The file `database.lck` is there while the database is open. A normal stop removes it, and the log files too."
+evidence:
+  - { level: tested, run: files-while-it-runs, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-lock-file, checkedOn: 2026-12-23 }
+docsDisagree: false

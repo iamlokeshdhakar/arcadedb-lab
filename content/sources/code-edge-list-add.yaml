@@ -1,0 +1,9 @@
+id: code-edge-list-add
+kind: source-code
+title: "EdgeLinkedList.java, add"
+verifies: "That an edge goes into the newest piece, and a new piece follows when it is full"
+repository: ArcadeData/arcadedb
+commit: 137eb41366479e84b2d7233b9114d0989ff39125
+path: engine/src/main/java/com/arcadedb/graph/EdgeLinkedList.java
+lines: "507"
+contains: "public void add(final RID edgeRID, final RID vertexRID) {"

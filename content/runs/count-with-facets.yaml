@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: count-with-facets
+writtenBy: example-harness
+example: count-with-facets
+exampleHash: fc301ec412622dc4f214d0cb98e407776a13a91b6448c4f9f4e097c52798bf1a
+scriptHash: e6abf83a9c1a067e02c821067e48b693fbb6832a0e5458ebcf6030d74eb7c109
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:24:30.306Z
+endedAt: 2026-12-23T09:24:30.775Z
+result: pass
+output: |-
+  Rows: [{"brand":"Tata","seats":5}]
+  Tata: 2
+  Mahindra: 1
+  Counted from: index

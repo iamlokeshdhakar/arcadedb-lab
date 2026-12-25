@@ -1,0 +1,9 @@
+id: docs-redis-in-memory
+kind: docs
+title: "Key-value, simple string commands"
+verifies: "That simple Redis commands work on a namespace in memory"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/concepts/key-value.adoc
+lines: "22"
+contains: "operate on a fast in-memory namespace"

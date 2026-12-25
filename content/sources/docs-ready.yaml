@@ -1,0 +1,9 @@
+id: docs-ready
+kind: docs
+title: "HTTP API, check if the server is ready"
+verifies: "The answer of `/api/v1/ready` and that it needs no login"
+repository: ArcadeData/arcadedb-docs
+commit: 67597d44220e816a0307a8795798c1f5b59dd3b2
+path: src/main/asciidoc/reference/http-api/http.adoc
+lines: "557-568"
+contains: "===== Check if server is ready"

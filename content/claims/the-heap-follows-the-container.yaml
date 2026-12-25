@@ -1,0 +1,6 @@
+id: the-heap-follows-the-container
+statement: "In the image, the heap is 75% of the memory that the container may use. So you set only the limit of the container."
+evidence:
+  - { level: source-verified, source: code-dockerfile-heap, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-docker-heap, checkedOn: 2026-12-23 }
+docsDisagree: false

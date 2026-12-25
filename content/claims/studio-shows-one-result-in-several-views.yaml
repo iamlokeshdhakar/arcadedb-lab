@@ -1,0 +1,5 @@
+id: studio-shows-one-result-in-several-views
+statement: "The Query tab runs a statement and shows its result as a table or as JSON."
+evidence:
+  - { level: tested, run: query-in-studio, checkedOn: 2026-12-23 }
+docsDisagree: false

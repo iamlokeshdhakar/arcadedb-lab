@@ -1,0 +1,24 @@
+id: stop-the-report
+title: "Find it and stop it"
+language: bash
+after: set-the-password
+statement: |
+  server() { curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/server -d "{ \"command\": \"$1\" }"; echo; }
+
+  server "create database Shop"
+
+  # Somebody starts a report that compares everything with everything.
+  curl -s -u "root:$ARCADEDB_PASSWORD" http://localhost:2480/api/v1/command/Shop -d '{ "language": "cypher",
+    "command": "UNWIND range(1, 100000) AS a UNWIND range(1, 100000) AS b WITH a, b WHERE a + b = 3 RETURN count(*)" }' > report.txt &
+  sleep 2
+
+  server "list queries" | grep -oE '"(id|user|text|elapsedMs)":("[^"]*"|[0-9]+)'
+  ID=$(server "list queries" | grep -oE 'q[0-9]+-[0-9a-f]+' | head -1)
+  server "terminate query $ID"
+expected: |
+  {"result":"ok"}
+  "id":"q…"
+  "user":"root"
+  "text":"UNWIND range(1, 100000) AS a …"
+  "elapsedMs":…
+  {"result":{"id":"q…","status":"terminated"}}

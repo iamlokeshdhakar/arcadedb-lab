@@ -1,0 +1,11 @@
+id: psql-in-cypher
+title: "The same client, in Cypher"
+language: bash
+after: psql-reads
+statement: |
+  psql -h localhost -U root -d Travel -c "{cypher} MATCH (c:City) WHERE c.visits > 2 RETURN c.name AS name"
+expected: |2
+   name
+  ------
+   Pune
+  (1 row)

@@ -1,0 +1,6 @@
+id: samples-cannot-be-changed
+statement: "A time-series sample can’t be changed. ArcadeDB refuses an `UPDATE`."
+evidence:
+  - { level: tested, run: correct-a-sample-now-refused, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-samples-stay, checkedOn: 2026-12-23 }
+docsDisagree: false

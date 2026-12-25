@@ -1,0 +1,56 @@
+## What can I see near my hotel?
+
+A list of all sights doesn’t answer that. The database has to understand places.
+
+A place is written as a short text. This format is called WKT, for “well-known text”, and maps programs understand it too:
+
+| Text                                     | Shape                                     |
+| ---------------------------------------- | ----------------------------------------- |
+| `POINT(73.8553 18.5195)`                 | One place                                 |
+| `POLYGON((73.80 18.45, 73.95 18.45, …))` | An area. The first point comes last again |
+
+<Claim id="a-place-is-a-text" />
+
+People usually say the latitude first. Here it is the other way round: first how far east, then how far north. There is a space between the two numbers, and no comma.
+
+## Which places are inside a box?
+
+The setup creates an index of the kind `GEOSPATIAL` and stores four places. We draw a box around Pune. `geo.geomFromText` turns its text into a shape, and `geo.within` asks what lies inside:
+
+<Example id="places-inside-a-box" />
+
+The other two are in Mumbai, so they are left out.
+
+## How far is each one?
+
+`geo.distance` measures from a point, here from the center of Pune:
+
+<Example id="how-far-is-it" />
+
+This is the distance through the air, over the round earth. A road is longer.
+
+## First the box, then the distance.
+
+Measuring four places is quick. With a million, it isn’t. A box uses the index, so most places are never looked at. The function `geo.dWithin` asks “is it closer than this?”, but it can’t do that:
+
+<Claim id="distance-reads-everything" />
+
+So put the two examples together: `geo.within` keeps what is in a box around the hotel, and `geo.distance` measures only what is left.
+
+## Two mistakes with the numbers.
+
+Swap the two numbers, and nobody complains:
+
+<Example id="north-and-east-swapped" />
+
+The place now lies almost 7,000 km away, in the Arctic Ocean. The text is correct, so ArcadeDB can’t know that you meant something else.
+
+A comma between the numbers is another matter. This mistake is noticed:
+
+<Example id="a-point-with-a-comma" />
+
+<Claim id="a-bad-point-is-refused" />
+
+<Insight>
+  First east, then north, and a space in between. Look at one place on a map before you load ten thousand.
+</Insight>

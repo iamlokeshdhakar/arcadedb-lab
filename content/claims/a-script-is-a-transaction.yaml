@@ -1,0 +1,7 @@
+id: a-script-is-a-transaction
+statement: "A script is one transaction, even without `BEGIN` and `COMMIT`."
+evidence:
+  - { level: tested, run: a-script-without-begin, checkedOn: 2026-12-23 }
+  - { level: tested, run: ben-still-has-fifty, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-script-is-a-transaction, checkedOn: 2026-12-23 }
+docsDisagree: false

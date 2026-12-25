@@ -1,0 +1,115 @@
+{
+  "scenario": "does-an-index-pay",
+  "hash": "051d7a89260823aeeb101095f4c88b4944c7f4a65f187cbb24b8af15cb38c329",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "measured": {
+        "work": "scan",
+        "points": [
+          {
+            "at": 1000,
+            "answers": 1584,
+            "median": 1.23,
+            "between": [1.16, 1.27],
+            "perSecond": 754,
+            "cpus": 0.89
+          },
+          {
+            "at": 10000,
+            "answers": 611,
+            "median": 3.26,
+            "between": [3.12, 3.35],
+            "perSecond": 290,
+            "cpus": 1.02
+          },
+          {
+            "at": 100000,
+            "answers": 92,
+            "median": 23.11,
+            "between": [22.72, 23.52],
+            "perSecond": 43,
+            "cpus": 1.04
+          }
+        ],
+        "rounds": 3,
+        "seed": 2612,
+        "statement": "SELECT FROM Book_100000 WHERE isbn = :isbn",
+        "trip": 1.01,
+        "limits": {
+          "cpus": 2,
+          "memoryMb": 768,
+          "heapMb": 320
+        },
+        "computer": {
+          "system": "Linux",
+          "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+          "cpus": 4,
+          "memoryGb": 16
+        },
+        "measuredAt": "2026-12-23T10:45:55.823Z"
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "measured": {
+        "work": "lookup",
+        "points": [
+          {
+            "at": 1000,
+            "answers": 2749,
+            "median": 0.57,
+            "between": [0.5, 0.71],
+            "perSecond": 1291,
+            "cpus": 0.86
+          },
+          {
+            "at": 10000,
+            "answers": 3153,
+            "median": 0.57,
+            "between": [0.51, 0.65],
+            "perSecond": 1452,
+            "cpus": 0.76
+          },
+          {
+            "at": 100000,
+            "answers": 3125,
+            "median": 0.55,
+            "between": [0.5, 0.6],
+            "perSecond": 1488,
+            "cpus": 0.71
+          }
+        ],
+        "rounds": 3,
+        "seed": 2612,
+        "statement": "SELECT FROM Book_100000 WHERE isbn = :isbn",
+        "trip": 0.53,
+        "limits": {
+          "cpus": 2,
+          "memoryMb": 768,
+          "heapMb": 320
+        },
+        "computer": {
+          "system": "Linux",
+          "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+          "cpus": 4,
+          "memoryGb": 16
+        },
+        "measuredAt": "2026-12-23T10:46:12.462Z"
+      }
+    }
+  ],
+  "graph": null
+}

@@ -1,0 +1,71 @@
+## The way of a write.
+
+You know what a commit does on one server from <LessonLink id="inside-a-commit-with-group-commit" />. In a cluster, one step comes before all others: the change goes to the other nodes.
+
+<Diagram
+  title="A write in a cluster of three"
+  kind="simplified"
+  description="First, a node that isn’t the leader passes the write on to the leader. Second, the leader works out what changes. Third, it sends the change to all followers, and each one puts it into its log. Fourth, as soon as two of three nodes have it, it counts. Fifth, the leader stores it and answers. The last node follows a moment later."
+>
+  <Layers
+    rows={[
+      { label: "1. Pass on", boxes: ["Any node hands it to the leader"] },
+      { label: "2. Prepare", boxes: ["The leader works out what changes"] },
+      { label: "3. Send", boxes: ["Follower: into the log", "Follower: into the log"] },
+      { label: "4. Count", boxes: [{ text: "2 of 3 have it: it counts", tone: "strong" }] },
+      { label: "5. Answer", boxes: ["The leader stores it and answers 200"] },
+    ]}
+  />
+</Diagram>
+
+<Claim id="copied-first-stored-second" />
+
+So a `200` survives the loss of any single node, and also of the leader. The price is one trip through the network for each commit.
+
+The number of nodes that must have it is the **quorum**. For three nodes it is two.
+
+## When it isn’t a 200.
+
+On one server, a failed write is a failed write. In a cluster, something can break **between** storing and answering. So there are three cases, and your program has to tell them apart:
+
+| Answer                                  | Is it stored? | What you do                                 |
+| --------------------------------------- | ------------- | ------------------------------------------- |
+| `200`                                   | Yes           | Go on                                       |
+| `503`                                   | No            | Wait a little, send it again                |
+| `504`, “outcome unknown”                | Nobody knows  | Read on: you need a number of your own      |
+| `409`, `…Committed…` in the `exception` | Yes           | Go on. Read again if you need the new state |
+
+<Claim id="503-means-nothing-happened" />
+
+<Claim id="504-means-look-first" />
+
+<Claim id="409-from-a-cluster-means-stored" />
+
+A batch load, or a request with several writes, can also be stored in part. There, look first after any error.
+
+Here are the two hard ones. With two nodes gone, the leader can’t get a second vote:
+
+<Example id="was-it-written" />
+
+Only the last node has the first write in its log. If that node leads again, the write comes back. If another one is elected, the write is gone. You can’t know beforehand.
+
+If there is no answer at all, because the connection broke, treat it like a `504`.
+
+## Make a second try harmless.
+
+Looking once isn’t enough: the write may arrive a moment later, and a follower may not have it yet. So give each order a number that **your program** makes up before it sends anything, with a `UNIQUE` index on it. Then you may simply send it again. If it is there already, the second try gets a `409` with `DuplicatedKeyException`, and nothing is stored twice.
+
+Check that the index named in the answer is the one on your number. Then you are done.
+
+## Should all nodes confirm?
+
+You can ask for it with `arcadedb.ha.quorum=all`:
+
+<Example id="all-of-them" />
+
+It sounds safer, but one missing node now spoils every write. And look at the last line: the chair is stored all the same. Stay with `majority`, the default, unless you have a strong reason.
+
+<Insight>
+  200 is a promise, 503 is a no, 504 is a don’t know. Give each write a number of its own, and the don’t know
+  loses its terror.
+</Insight>

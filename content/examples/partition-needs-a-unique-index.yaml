@@ -1,0 +1,10 @@
+id: partition-needs-a-unique-index
+title: "Partition without an index"
+language: sql
+after: ask-for-the-strategy
+database: Travel
+statement: |
+  ALTER TYPE Booking BUCKETSELECTIONSTRATEGY `partitioned('code')`;
+outcome: error
+expected: |
+  Cannot set bucket selection strategy 'partitioned('code')' on type 'Booking': … cannot find a unique automatic index on the partition properties [code], …

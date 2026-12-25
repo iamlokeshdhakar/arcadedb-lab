@@ -1,0 +1,40 @@
+id: one-question-two-languages
+lab: query-playground
+order: 4
+group: Languages
+title: One question, two languages
+goal: Who are the friends of Ana’s friends? Ask it in SQL and in openCypher, and compare.
+seed:
+  - statement: CREATE VERTEX TYPE Person
+  - statement: CREATE EDGE TYPE Knows
+  - statement: INSERT INTO Person SET name = 'Ana'
+  - statement: INSERT INTO Person SET name = 'Ben'
+  - statement: INSERT INTO Person SET name = 'Chen'
+  - statement: INSERT INTO Person SET name = 'Dia'
+  - statement: CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Ana') TO (SELECT FROM Person WHERE name = 'Ben')
+  - statement: CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Ben') TO (SELECT FROM Person WHERE name = 'Chen')
+  - statement: CREATE EDGE Knows FROM (SELECT FROM Person WHERE name = 'Ben') TO (SELECT FROM Person WHERE name = 'Dia')
+steps:
+  - title: In SQL
+    text: "MATCH describes a way: from me to a friend, and from there further. `:who` stands for the parameter, Ana. Run it, then press “Keep for comparison”."
+    statement: |-
+      MATCH {type: Person, as: me, where: (name = :who)}
+        .out('Knows') {as: friend}
+        .out('Knows') {as: further}
+      RETURN friend.name AS friend, further.name AS further
+      ORDER BY further
+    parameters: { who: Ana }
+    note: Two rows, one for each way. Ana knows Ben, and Ben knows Chen and Dia.
+    expect: { rows: 2, contains: [Chen, Dia] }
+  - title: In openCypher
+    text: "The same way, drawn with arrows. The parameter is written `$who` here."
+    language: opencypher
+    statement: |-
+      MATCH (me:Person {name: $who})-[:Knows]->(friend)-[:Knows]->(further)
+      RETURN friend.name AS friend, further.name AS further
+      ORDER BY further
+    parameters: { who: Ana }
+    note: The same two rows, because both languages read the same records. Take the one that you read more easily. You can use both on one database.
+    expect: { rows: 2, contains: [Chen, Dia] }
+lessons: [patterns-with-match]
+basis: [QL-2, QL-3]

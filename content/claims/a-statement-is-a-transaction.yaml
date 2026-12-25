@@ -1,0 +1,7 @@
+id: a-statement-is-a-transaction
+statement: "A statement that you send alone is a transaction of its own. If one row breaks a rule, none of its rows is stored."
+evidence:
+  - { level: tested, run: two-rows-or-none, checkedOn: 2026-12-23 }
+  - { level: tested, run: seat-two-is-free, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-transactions-atomicity, checkedOn: 2026-12-23 }
+docsDisagree: false

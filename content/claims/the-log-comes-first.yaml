@@ -1,0 +1,6 @@
+id: the-log-comes-first
+statement: "With the default settings, a commit writes what changed on its pages to the log first. The bucket files follow later."
+evidence:
+  - { level: source-verified, source: code-log-before-pages, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-log-first, checkedOn: 2026-12-23 }
+docsDisagree: false

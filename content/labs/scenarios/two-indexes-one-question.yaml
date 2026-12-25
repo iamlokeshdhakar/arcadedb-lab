@@ -1,0 +1,64 @@
+id: two-indexes-one-question
+lab: index-visualizer
+order: 2
+group: Choose an index
+title: Two indexes, one question
+goal: Your question has two conditions, and there is an index for each. Which one does ArcadeDB take, and is there a better one?
+seed:
+  - statement: CREATE DOCUMENT TYPE Member BUCKETS 1
+  - statement: CREATE PROPERTY Member.city STRING
+  - statement: CREATE PROPERTY Member.mail STRING
+  - statement: CREATE INDEX ON Member (city) NOTUNIQUE
+  - statement: CREATE INDEX ON Member (mail) UNIQUE
+  - language: sqlscript
+    statement: |-
+      LET $i = 0;
+      WHILE ($i < 1000) {
+        INSERT INTO Member SET mail = 'm' + $i, city = 'Pune';
+        INSERT INTO Member SET mail = 'n' + $i, city = 'Oslo';
+        LET $i = $i + 1;
+      }
+steps:
+  - title: Ask for both
+    text: Of 2,000 members, 1,000 live in Pune, and only one has the mail address m7.
+    statement: SELECT FROM Member WHERE city = 'Pune' AND mail = 'm7'
+    mode: profile
+    look:
+      index: "Member[mail]"
+      key: m7
+    predict:
+      question: Which index does it take?
+      options: [The one on city, The one on mail]
+      answer: The one on mail
+    note: "ArcadeDB doesn’t know how often a value occurs. It goes by a rule: if each index covers one condition, the unique one goes first, because it leads to one record at most. The city is checked after that."
+    expect: { contains: ["FETCH FROM INDEX Member[mail]"] }
+  - title: One index for both
+    text: An index can cover two properties. This one sorts by city first, and by mail within each city.
+    statement: CREATE INDEX ON Member (city, mail) NOTUNIQUE
+    look: { index: "Member[city,mail]" }
+    note: "The picture shows it: the keys go from “Oslo, n0” to “Pune, m999”."
+    expect: { rows: 1 }
+  - title: Ask again
+    text: The same question. Now there are three indexes to choose from.
+    statement: SELECT FROM Member WHERE city = 'Pune' AND mail = 'm7'
+    mode: profile
+    look: { index: "Member[city,mail]" }
+    predict:
+      question: Which one does it take now?
+      options: ["The one on mail, because it is unique", "The one on city and mail"]
+      answer: "The one on city and mail"
+    note: It covers both conditions, and that counts more than being unique. But every insert now serves a third index. Add one only for a question that you ask often.
+    expect: { contains: ["FETCH FROM INDEX Member[city,mail]"] }
+  - title: Only the mail
+    text: Now you know the mail address, but not the city.
+    statement: SELECT FROM Member WHERE mail = 'm7'
+    mode: profile
+    look: { index: "Member[mail]", key: "m7" }
+    predict:
+      question: Which index can answer this?
+      options: ["The one on city and mail", The one on mail]
+      answer: The one on mail
+    note: In the index on both, the city comes first. Without it, ArcadeDB doesn’t know where to look. An index on two properties helps if you ask for the first one, or for both.
+    expect: { contains: ["FETCH FROM INDEX Member[mail]"] }
+lessons: [how-the-sql-planner-picks-an-index, what-an-index-costs-and-which-one-to-choose]
+basis: [IX-5]

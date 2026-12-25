@@ -1,0 +1,10 @@
+id: a-node-on-its-own
+title: "Ask a node that has lost the others"
+language: steps
+needs: nothing
+script: a-node-on-its-own
+statement: |
+  Kill two of three nodes. Read from the last one, once as usual and once with linearizable.
+expected: |
+  As usual: 200
+  linearizable: 503 ReadConsistencyNotConfirmedException

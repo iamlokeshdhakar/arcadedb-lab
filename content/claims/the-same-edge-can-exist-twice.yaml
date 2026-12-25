@@ -1,0 +1,5 @@
+id: the-same-edge-can-exist-twice
+statement: "Nothing stops you from creating the same edge twice. Both then count."
+evidence:
+  - { level: tested, run: the-same-edge-twice, checkedOn: 2026-12-23 }
+docsDisagree: false

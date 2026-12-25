@@ -1,0 +1,7 @@
+id: a-log-file-goes-when-its-pages-are-safe
+statement: "After 64 MB, ArcadeDB begins a new log file. The old one is deleted once all its pages are in the data files and those were forced to the disk."
+evidence:
+  - { level: source-verified, source: code-log-size, checkedOn: 2026-12-23 }
+  - { level: source-verified, source: code-log-dropped, checkedOn: 2026-12-23 }
+  - { level: documented, source: docs-forced-before-the-log-goes, checkedOn: 2026-12-23 }
+docsDisagree: false

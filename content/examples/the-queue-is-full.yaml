@@ -1,0 +1,14 @@
+id: the-queue-is-full
+title: "A short line, and too many clients"
+language: steps
+settings:
+  - "-Darcadedb.queryMaxConcurrent=2"
+  - "-Darcadedb.queryQueueMaxSize=4"
+script: the-queue-is-full
+statement: |
+  Start the server so that 2 requests run at once and 4 may wait.
+  Send slow queries with 4 clients, and then with 16.
+expected: |
+  4 clients: answers with 200, none refused
+  16 clients: answers with 200, some answered 503
+  The refusal: QueryAdmissionException

@@ -1,0 +1,91 @@
+{
+  "scenario": "a-few-stars",
+  "hash": "0a1e41158b9fac31b0f18496098e5ff3c1ba25cac76da121e96f5f58f32c2163",
+  "version": "26.12.1",
+  "build": "26.12.1 (build 137eb41366479e84b2d7233b9114d0989ff39125/1796786284078/UNKNOWN)",
+  "image": "The official release archive, in a container made for the test",
+  "recordedOn": "2026-12-23",
+  "steps": [
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "measured": {
+        "work": "even",
+        "points": [
+          {
+            "at": 20000,
+            "answers": 450,
+            "median": 1.12,
+            "between": [1.03, 1.27],
+            "perSecond": 631,
+            "cpus": 1.33,
+            "spread": {
+              "slowest": 2.15,
+              "passed": 445
+            }
+          }
+        ],
+        "rounds": 3,
+        "seed": 2612,
+        "statement": "SELECT count(*) AS found FROM (SELECT expand(out('Even_20000Follows').in('Even_20000Follows')) FROM Even_20000 WHERE id = :id)",
+        "trip": 0.5,
+        "limits": {
+          "cpus": 2,
+          "memoryMb": 768,
+          "heapMb": 320
+        },
+        "computer": {
+          "system": "Linux",
+          "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+          "cpus": 4,
+          "memoryGb": 16
+        },
+        "measuredAt": "2026-12-23T10:46:18.767Z"
+      }
+    },
+    {
+      "ok": true,
+      "rows": [],
+      "cut": false,
+      "plan": null,
+      "failure": null,
+      "measured": {
+        "work": "uneven",
+        "points": [
+          {
+            "at": 20000,
+            "answers": 450,
+            "median": 2.86,
+            "between": [2.73, 2.97],
+            "perSecond": 326,
+            "cpus": 1.01,
+            "spread": {
+              "slowest": 6.05,
+              "passed": 11435
+            }
+          }
+        ],
+        "rounds": 3,
+        "seed": 2612,
+        "statement": "SELECT count(*) AS found FROM (SELECT expand(out('Uneven_20000Follows').in('Uneven_20000Follows')) FROM Uneven_20000 WHERE id = :id)",
+        "trip": 0.46,
+        "limits": {
+          "cpus": 2,
+          "memoryMb": 768,
+          "heapMb": 320
+        },
+        "computer": {
+          "system": "Linux",
+          "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+          "cpus": 4,
+          "memoryGb": 16
+        },
+        "measuredAt": "2026-12-23T10:46:25.623Z"
+      }
+    }
+  ],
+  "graph": null
+}

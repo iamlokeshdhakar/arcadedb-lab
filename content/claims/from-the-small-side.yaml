@@ -1,0 +1,5 @@
+id: from-the-small-side
+statement: "Starting at a person touches only the artists that this person follows, however many followers these artists have."
+evidence:
+  - { level: tested, run: from-both-sides, checkedOn: 2026-12-23 }
+docsDisagree: false
