@@ -6,7 +6,7 @@ const site = "arcadedblab.lokeshdhakar.in";
 
 describe("the release", () => {
   it("is at midnight in India", () => {
-    expect(new Date(start).toISOString()).toBe("2027-01-04T18:30:00.000Z");
+    expect(new Date(start).toISOString()).toBe("2027-01-14T18:30:00.000Z");
   });
   it("shows the countdown to the public until then, and never after", () => {
     expect(showsCountdown(site, start - 1, "production")).toBe(true);

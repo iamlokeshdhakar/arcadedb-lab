@@ -4,7 +4,7 @@ A place to learn how ArcadeDB works, from the first query to the storage engine 
 
 The site is at <https://arcadedblab.lokeshdhakar.in>. The address is set once, in `apps/web/lib/site.ts`.
 
-Until 5 January 2027, 00:00 in India, the public address shows a countdown and the lab opens by itself after it. The time is in `apps/web/lib/release.ts`. Your own computer and the previews of Vercel always show the lab. Before the release, `/launch` shows the countdown there too.
+Until 15 January 2027, 00:00 in India, the public address shows a countdown and the lab opens by itself after it. The time is in `apps/web/lib/release.ts`. Your own computer and the previews of Vercel always show the lab. Before the release, `/launch` shows the countdown there too.
 
 This repository is private. The steps below are for the team. The site itself never tells visitors to run it.
 

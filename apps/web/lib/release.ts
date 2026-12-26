@@ -1,6 +1,6 @@
-/** The lab opens at this moment: midnight in India, at the start of 5 January 2027. */
-export const opensAt = "2027-01-05T00:00:00+05:30";
-export const opensOn = "5 January 2027";
+/** The lab opens at this moment: midnight in India, at the start of 15 January 2027. */
+export const opensAt = "2027-01-15T00:00:00+05:30";
+export const opensOn = "15 January 2027";
 
 export const isReleased = (now: number) => now >= Date.parse(opensAt);
 
