@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import type { ReactNode } from "react";
+import { AppShell } from "@/features/shell/AppShell";
+import { ReaderSetup } from "@/features/reader/ReaderSetup";
+import "@/styles/tokens.css";
+import "@/styles/product.css";
+import "@/styles/base.css";
+
+// Served with the app, so a reader's browser contacts no font host. Licences are in fonts/.
+const manrope = localFont({
+  src: "../fonts/manrope-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-manrope",
+});
+const dmSans = localFont({
+  src: "../fonts/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  variable: "--font-dm-sans",
+});
+const dmMono = localFont({
+  src: "../fonts/dm-mono-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-dm-mono",
+  preload: false,
+});
+
+export const metadata: Metadata = {
+  title: { default: "ArcadeDB Lab", template: "%s · ArcadeDB Lab" },
+  description: "Learn how ArcadeDB works, from the first query to the storage engine and the source code.",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html
+      lang="en"
+      className={`${manrope.variable} ${dmSans.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <ReaderSetup />
+      </head>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  );
+}

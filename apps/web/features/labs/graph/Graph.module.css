@@ -1,0 +1,144 @@
+.picture {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.canvas,
+.blank {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface-soft);
+}
+
+.canvas svg {
+  display: block;
+}
+
+.blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  min-height: 320px;
+  padding: var(--s-5);
+  text-align: center;
+}
+
+.caption {
+  color: var(--text-body);
+  font-size: var(--size-nav);
+}
+
+.edge {
+  stroke: var(--text-meta);
+  stroke-width: 1.2;
+}
+
+.edge[data-walked] {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.arrow {
+  fill: none;
+  stroke: context-stroke;
+  stroke-width: 1.2;
+}
+
+.vertex {
+  cursor: pointer;
+}
+
+.vertex circle {
+  fill: var(--surface-page);
+  stroke: var(--text-strong);
+  stroke-width: 1.4;
+}
+
+.vertex .ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.vertex[data-reached] circle:not(.ring) {
+  fill: var(--chosen);
+}
+
+.vertex[data-reached="start"] circle:not(.ring) {
+  fill: var(--action);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.vertex text {
+  fill: var(--text-strong);
+  font: 400 13px / 1 var(--font-text);
+  text-anchor: middle;
+  stroke: var(--surface-soft);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+.vertex .number {
+  stroke: none;
+  fill: var(--chosen-text);
+  font-weight: 700;
+}
+
+.vertex[data-reached="start"] .number {
+  fill: var(--action-text);
+}
+
+.list summary {
+  min-height: var(--touch);
+  align-content: center;
+  cursor: pointer;
+  font-size: var(--size-nav);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--s-5) var(--s-6);
+  align-items: start;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.controls h3 {
+  font: 700 var(--size-text) / 1.3 var(--font-display);
+}
+
+.controls input[type="range"] {
+  width: 100%;
+  min-height: var(--touch);
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.toggle button {
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-strong);
+  font-size: var(--size-ui);
+}
+
+.toggle button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--chosen);
+  color: var(--chosen-text);
+}

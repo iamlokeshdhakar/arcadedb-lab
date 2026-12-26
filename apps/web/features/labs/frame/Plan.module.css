@@ -1,0 +1,72 @@
+.flow {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The line between two steps is the way of the rows. */
+.flow > li + li::before {
+  content: "";
+  display: block;
+  inline-size: 1px;
+  block-size: var(--s-3);
+  margin-inline-start: var(--s-4);
+  background: var(--rule-field);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-field);
+  background: var(--surface-page);
+}
+
+.stage p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s-4);
+  color: var(--text-strong);
+}
+
+.stage strong {
+  font: 400 var(--size-ui) / 1.6 var(--font-code);
+}
+
+.stage code {
+  color: var(--text-body);
+  font-size: var(--size-label);
+  overflow-wrap: anywhere;
+}
+
+/* The words beside it say the same. */
+.time {
+  display: block;
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: var(--rule);
+}
+
+.time > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--s-3);
+  align-items: end;
+  margin-bottom: var(--s-3);
+}
+
+.whole summary {
+  min-height: var(--touch);
+  align-content: center;
+  cursor: pointer;
+}

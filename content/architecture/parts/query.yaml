@@ -1,0 +1,132 @@
+- id: engine
+  name: Engine
+  short: "The core of ArcadeDB. It runs queries, stores changes and owns the files."
+  what:
+    - text: "The engine is a module of its own. It opens the files, runs queries and commits transactions."
+      claims: [the-server-is-built-on-the-engine]
+  why:
+    text: "It doesn’t need the server. So the same engine also works inside a program."
+    claims: [the-server-is-built-on-the-engine, inside-a-program-or-as-a-server]
+  how:
+    - text: "Documents, graphs, and the full-text, vector and geospatial indexes all go through the same transactions. Time series are the exception."
+      claims: [five-models-share-one-transaction]
+  lessons:
+    [
+      the-big-picture-server-engine-and-files,
+      embedded-or-server,
+      map-of-the-repository-and-how-a-database-opens,
+    ]
+
+- id: languages
+  name: Query languages
+  short: "Several ways to ask for the same records."
+  what:
+    - text: "You can ask in SQL, openCypher and Gremlin, in a part of GraphQL, and in the forms of MongoDB and Redis."
+      claims: [graphql-is-a-subset]
+      sources: [docs-models-and-languages]
+  why:
+    text: "Take the one you know, or the one that suits the question. A record that was written in one can be read in another."
+    claims: [one-record-two-languages]
+  how:
+    - text: "Each language has an engine of its own, registered under a name such as `sql` or `cypher`. Over HTTP, the request names the language."
+      claims: [mongo-queries-work]
+      sources: [code-query-engines]
+  lessons: [how-arcadedb-sql-differs-from-standard-sql, opencypher, gremlin]
+
+- id: sql
+  name: SQL
+  short: "The language of tables, extended for graphs, words and vectors."
+  what:
+    - text: "It looks like the SQL you know, but it has no `JOIN`. Links and edges take its place."
+      claims: [sql-here-has-no-join]
+  why:
+    text: "Many people know SQL. Here, one statement can start with a word search and go on along edges."
+    claims: [one-statement-can-cross-models]
+  how:
+    - text: "`MATCH` finds patterns in a graph. A script runs several statements as one transaction. Only changes to the schema stay if it fails."
+      claims: [match-finds-every-way, a-script-is-a-transaction]
+      sources: [docs-script-and-schema]
+  lessons: [how-arcadedb-sql-differs-from-standard-sql, patterns-with-match, scripts]
+  labs: [query-playground]
+
+- id: cypher
+  name: openCypher
+  short: "The language of graph patterns, known from Neo4j."
+  what:
+    - text: "You draw the pattern that you look for: vertices in round brackets, edges as arrows between them."
+      simplified: true
+  why:
+    text: "A program made for Neo4j can keep its driver. The project tests the official ones against ArcadeDB."
+    claims: [neo4j-drivers-are-tested]
+  how:
+    - text: "It has a grammar and a planner of its own, apart from those of SQL."
+      claims: [cypher-plans-by-cost]
+      sources: [code-cypher-grammar]
+    - text: "Graph algorithms are called from here, with `CALL algo.…`."
+      claims: [algorithms-are-called-from-cypher]
+  lessons: [opencypher, two-planners-compared, graph-algorithms]
+  labs: [query-playground]
+
+- id: other-languages
+  name: Gremlin and others
+  short: "Languages for people who already use them."
+  what:
+    - text: "ArcadeDB also understands Gremlin, a part of GraphQL, and queries in the form of MongoDB and Redis."
+      claims: [gremlin-is-not-in-every-package, graphql-is-a-subset, mongo-queries-work]
+      sources: [docs-models-and-languages]
+  why:
+    text: "What you know from another database keeps some of its worth."
+    simplified: true
+  how:
+    - text: "All of these are only in the full package. The types of GraphQL aren’t stored, so send them again after each start."
+      claims: [gremlin-is-not-in-every-package, graphql-types-are-not-saved]
+      sources: [code-four-packages]
+  lessons: [gremlin, graphql-mongodb-and-redis-queries]
+
+- id: parser
+  name: Parser
+  short: "Reads your text and finds out what it says."
+  what:
+    - text: "The parser cuts a statement into words and builds a tree of objects from them: this type, these conditions, this order."
+      sources: [code-sql-lexer, code-sql-parse, code-sql-ast-builder]
+  why:
+    text: "The rest of the engine can’t work with plain text."
+    simplified: true
+  how:
+    - text: "SQL and openCypher each have a grammar. A SQL statement that was read once is kept for a while, so the same text needn’t be read again."
+      claims: [a-statement-is-parsed-once]
+      sources: [code-sql-grammar, code-cypher-grammar]
+  lessons: [from-query-text-to-a-plan, sql-from-grammar-to-steps]
+
+- id: planner
+  name: Planner
+  short: "Decides how to get the answer."
+  what:
+    - text: "You say what you want. The planner chooses the way: whether to use an index and which one, what to filter, and when to sort."
+      claims: [a-query-becomes-a-plan]
+      sources: [docs-select-execution, docs-choice-of-an-index]
+  why:
+    text: "The same question can be quick or slow, depending on the way. With an index, ArcadeDB needn’t read every record."
+    claims: [an-index-spares-reading]
+  how:
+    - text: "For SQL, it goes mostly by fixed rules. For many openCypher patterns, it compares estimated costs."
+      claims: [sql-plans-by-rules, cypher-plans-by-cost]
+  lessons: [how-the-sql-planner-picks-an-index, two-planners-compared, how-match-is-planned]
+  labs: [query-playground]
+
+- id: plan
+  name: Plan
+  short: "The chosen way, as a chain of steps."
+  what:
+    - text: "The steps are things like: read an index, filter, sort. The last step is asked for rows, and each step asks the one before it."
+      claims: [steps-ask-the-step-before]
+  why:
+    text: "Rows can pass one after the other. So a step such as `LIMIT` can stop early."
+    simplified: true
+  how:
+    - text: "`EXPLAIN` in front of a SQL statement shows the plan and doesn’t run it."
+      claims: [explain-does-not-run]
+    - text: "By default, all queries together may use up to half of Java’s memory. A query that needs more than that stops with an error."
+      claims: [the-heap-has-two-large-parts, a-query-has-a-memory-limit]
+  lessons: [from-query-text-to-a-plan, read-an-explain-plan, find-why-a-query-is-slow]
+  labs: [query-playground]

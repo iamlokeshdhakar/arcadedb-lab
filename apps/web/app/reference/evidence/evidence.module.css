@@ -1,0 +1,32 @@
+.rules {
+  max-width: 700px;
+  color: var(--text-body);
+  font-size: var(--size-text);
+}
+
+.rules li,
+.modes > div {
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.modes > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--s-2) var(--s-5);
+  align-items: baseline;
+}
+
+.modes dt {
+  display: flex;
+}
+
+.modes dd {
+  color: var(--text-body);
+}
+
+@media (max-width: 767px) {
+  .modes > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

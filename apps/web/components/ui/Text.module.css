@@ -1,0 +1,56 @@
+.stop {
+  color: var(--accent);
+}
+
+.label,
+.meta {
+  font: 600 var(--size-label) / 1.4 var(--font-text);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.meta {
+  font-weight: 400;
+  color: var(--text-meta);
+}
+
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-5);
+}
+
+.pageTitle {
+  max-width: 19em;
+  font: 700 var(--size-page-title) / 1 var(--font-display);
+  letter-spacing: var(--track-page-title);
+  word-spacing: 0.05em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.light {
+  display: block;
+  font-weight: 400;
+}
+
+.sectionTitle {
+  font: 700 var(--size-section-title) / 1.03 var(--font-display);
+  letter-spacing: var(--track-section-title);
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+/* A heading that receives focus after a step has changed. It is no control. */
+.sectionTitle:focus {
+  outline: none;
+}
+
+.intro {
+  max-width: 34em;
+  color: var(--text-body);
+  font: 400 var(--size-intro) / 1.4 var(--font-display);
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
+}

@@ -1,0 +1,169 @@
+- id: database
+  name: Database
+  short: "The container for everything: types, records, indexes and the log."
+  what:
+    - text: "A database is one directory. It holds the records, the schema, the indexes and the log."
+      claims: [a-database-is-a-directory]
+  why:
+    text: "What belongs together stays together. Each database stands on its own, also when a server holds many."
+    sources: [docs-one-process-many-databases]
+  how:
+    - text: "Only one process at a time can open it for writing. Meanwhile, no other process can open it, not even for reading."
+      claims: [one-process-at-a-time]
+      sources: [code-read-only-open]
+  lessons: [databases-types-and-records, the-files-of-a-database]
+  labs: [arcadedb-playground]
+
+- id: schema
+  name: Schema
+  short: "The list of types, with their properties, rules and indexes."
+  what:
+    - text: "The schema says which types there are, and which properties, buckets and indexes belong to them. It is kept in the file `schema.json`."
+      sources: [docs-schema-files, code-schema-content]
+  why:
+    text: "You choose how strict it is. In SQL, you create a type before its first record. openCypher creates it for you. Properties needn’t be declared, but what you declare is checked."
+    claims:
+      [
+        a-type-comes-before-its-records,
+        undeclared-properties-are-accepted,
+        a-write-that-breaks-a-rule-is-refused,
+      ]
+    sources: [code-cypher-creates-types]
+  how:
+    - text: "A change to the schema counts at once. A rollback doesn’t undo it."
+      sources: [docs-schema-not-transactional]
+  lessons: [schema-full-schema-less-and-mixed-types, properties-and-data-types, constraints-defaults-and-null]
+
+- id: type
+  name: Type
+  short: "A named group of records, such as City or Person."
+  what:
+    - text: "A type gives its records a name and a kind: document, vertex or edge. It is closest to a table in other databases."
+      claims: [every-record-is-one-of-three]
+      sources: [docs-type-like-a-table]
+  why:
+    text: "Most queries start from a type, and rules and indexes belong to it. A query on a type also reads all of its sub types, unless you say otherwise."
+    claims: [a-super-type-reads-its-sub-types, sub-types-inherit-the-rules]
+    sources: [docs-select-target, docs-polymorphic]
+  how:
+    - text: "The records lie in buckets that belong to this type alone. There is one bucket unless you ask for more."
+      claims: [a-type-reads-all-its-buckets, a-bucket-belongs-to-one-type]
+  lessons: [databases-types-and-records, type-inheritance, buckets]
+  labs: [arcadedb-playground]
+
+- id: record
+  name: Record
+  short: "One thing that you store: a document, a vertex or an edge."
+  what:
+    - text: "A record is the smallest thing that you load and store. It has properties, which can also be lists or records inside it."
+      claims: [a-document-holds-lists-and-records]
+      sources: [docs-record-smallest]
+  why:
+    text: "Documents, vertices and edges are all records. So one transaction and one query can use them together."
+    claims: [every-record-is-one-of-three, one-rollback-undoes-two-models, one-statement-can-cross-models]
+  how:
+    - text: "A record that is too large for one page is cut into pieces on several pages."
+      claims: [a-large-record-is-cut-into-pieces]
+  lessons: [the-document-model, the-life-of-a-record, create-and-read-records]
+  labs: [arcadedb-playground]
+
+- id: vertex
+  name: Vertex
+  short: "A record that can be connected, such as a person."
+  what:
+    - text: "A vertex has properties like a document. In addition, edges can begin and end at it."
+      claims: [a-property-graph-has-four-parts]
+      sources: [docs-vertex-and-edge]
+  why:
+    text: "A vertex knows where its edges are. To find its neighbors, ArcadeDB doesn’t search all edges."
+    claims: [a-vertex-has-two-pointers, a-hop-costs-its-neighbors]
+  how:
+    - text: "It holds two pointers: one to the list of its outgoing edges, and one to the list of its incoming edges."
+      claims: [a-vertex-has-two-pointers]
+  lessons: [the-graph-model, vertex-and-edge-types, how-a-vertex-stores-its-edges-and-how-the-lists-grow]
+  labs: [graph-visualizer]
+
+- id: edge
+  name: Edge
+  short: "A connection from one vertex to another."
+  what:
+    - text: "An edge connects two vertices and has a direction. By default, you can follow it from either end."
+      claims: [an-edge-connects-two-records, an-edge-serves-both-ends]
+  why:
+    text: "The connection is stored once and needn’t be worked out by each query. That takes the place of a join."
+    claims: [an-edge-serves-both-ends, sql-here-has-no-join]
+  how:
+    - text: "A normal edge is a record and can have properties. A lightweight edge exists only in the lists of its two vertices."
+      claims: [an-edge-can-hold-data, a-lightweight-edge-has-no-record]
+  lessons: [property-graphs, create-vertices-and-edges, regular-and-lightweight-edges]
+  labs: [graph-visualizer]
+
+- id: edge-lists
+  name: Edge lists
+  short: "For each vertex, a record that can be connected, the lists of its connections, the edges."
+  what:
+    - text: "Each vertex has a list of its outgoing and one of its incoming edges. The lists hold the record ids of the edges and of the vertices at the other end."
+      claims: [a-vertex-has-two-pointers]
+      sources: [code-hop]
+  why:
+    text: "A step to the neighbors reads only this list. It costs more with more edges on this vertex, but not with a larger database."
+    claims: [a-hop-costs-its-neighbors]
+  how:
+    - text: "The lists lie in buckets of their own, beside the one with the vertices, and grow in pieces."
+      claims: [lists-grow-in-pieces]
+      sources: [code-edge-list-buckets]
+    - text: "By default, once a vertex has about 4,096 edges in one direction, ArcadeDB splits what follows over 16 lists."
+      claims: [a-busy-vertex-gets-stripes]
+  lessons:
+    [
+      how-a-vertex-stores-its-edges-and-how-the-lists-grow,
+      what-a-hop-costs-and-when-an-analytical-view-helps,
+      supernodes-striping-and-deleting-edges,
+    ]
+  labs: [graph-visualizer]
+
+- id: record-id
+  name: Record id
+  short: "The address of a record, such as #12:3."
+  what:
+    - text: "It has two parts: the number of the bucket, and a position in that bucket."
+      claims: [a-record-id-has-two-parts]
+  why:
+    text: "The position tells where the record is in the file. So reading by record id needs no search."
+    claims: [the-position-gives-the-page]
+  how:
+    - text: "A record keeps its id when it grows. After a record is deleted, a new one can get the same id."
+      claims: [a-record-keeps-its-id-while-it-grows, a-record-id-can-return]
+  lessons: [record-identifiers, key-value-access]
+  labs: [storage-explorer]
+
+- id: time-series
+  name: Time series
+  short: "Measurements over time, stored in a form of their own."
+  what:
+    - text: "A time-series type holds samples. Each has a time, tags that say where it comes from, and values."
+      claims: [a-sample-has-three-parts]
+  why:
+    text: "Measurements come in large numbers. Once they lie column by column, ArcadeDB can pack them tightly."
+    sources: [docs-time-series-columnar, code-time-series-columns]
+  how:
+    - text: "New samples lie in pages first, one after the other. Later, ArcadeDB moves them into a file of columns."
+      sources: [code-time-series-two-parts, code-time-series-rows, code-time-series-columns]
+    - text: "A sample is stored at once. A rollback of the transaction around it doesn’t remove it."
+      claims: [a-sample-is-stored-at-once, a-time-series-sample-outlives-a-rollback]
+  lessons: [time-series, what-the-models-share-and-what-they-do-not]
+
+- id: analytical-view
+  name: Analytical view
+  short: "A packed copy of the graph in memory, for questions about all of it."
+  what:
+    - text: "You choose vertices and edges, and ArcadeDB makes a copy of them in memory that is packed for reading many edges at once."
+      claims: [a-view-is-a-second-form]
+  why:
+    text: "The edge lists suit questions that begin at one vertex. A question that goes through millions of edges is faster on the packed copy."
+    sources: [docs-why-a-view]
+  how:
+    - text: "If a view is ready and fits the question, openCypher and SQL can use it without a change to your query. By default, a change to the graph makes the view out of date until you rebuild it."
+      claims: [the-planner-can-use-a-view]
+      sources: [docs-view-out-of-date]
+  lessons: [what-a-hop-costs-and-when-an-analytical-view-helps, graph-algorithms]

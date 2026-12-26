@@ -1,0 +1,45 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: where-null-goes
+writtenBy: example-harness
+example: where-null-goes
+exampleHash: 417e8fe0f9b0340da94c597b9da28d590a7df5da7f09647b7115140a9ddcbc03
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:57.411Z
+endedAt: 2026-12-23T07:07:57.418Z
+result: pass
+output: |-
+  [
+    {
+      "title": "Quiet",
+      "price": null
+    },
+    {
+      "title": "Fort",
+      "price": 40
+    },
+    {
+      "title": "Hills",
+      "price": 60
+    },
+    {
+      "title": "Surf",
+      "price": 90
+    },
+    {
+      "title": "Sun",
+      "price": 120
+    }
+  ]

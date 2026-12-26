@@ -1,0 +1,130 @@
+.iconButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.iconButton:hover {
+  background: var(--surface-pill);
+}
+
+.dialog {
+  width: min(680px, calc(100vw - 30px));
+  max-width: none;
+  max-height: calc(100dvh - 30px);
+  margin: min(12vh, 96px) auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-panel);
+  background: var(--surface-page);
+  color: var(--text-strong);
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - min(12vh, 96px) - 15px);
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-field);
+  background: none;
+  font-size: 16px;
+}
+
+.form input:focus-visible {
+  outline-offset: -2px;
+}
+
+.form input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.message {
+  padding: var(--s-3) var(--s-5);
+  color: var(--text-meta);
+  font-size: var(--size-ui);
+}
+
+.results {
+  overflow-y: auto;
+  border-top: 1px solid var(--rule);
+}
+
+.results li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.results a {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  text-decoration: none;
+}
+
+.results a:hover,
+.results a:focus-visible {
+  background: var(--surface-soft);
+  outline-offset: -2px;
+}
+
+.number,
+.kind {
+  color: var(--text-meta);
+  font-size: var(--size-ui);
+  line-height: 24px;
+}
+
+.kind {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-1);
+}
+
+.title {
+  display: block;
+  font-weight: 500;
+}
+
+.outcome {
+  display: block;
+  color: var(--text-body);
+  font-size: var(--size-ui);
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .dialog {
+    margin-top: 15px;
+  }
+
+  .panel {
+    max-height: calc(100dvh - 30px);
+  }
+}

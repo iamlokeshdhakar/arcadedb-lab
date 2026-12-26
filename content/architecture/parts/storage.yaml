@@ -1,0 +1,144 @@
+- id: page
+  name: Page
+  short: "A piece of a file with a fixed size. ArcadeDB reads and writes whole pages."
+  what:
+    - text: "A bucket file is a row of pages. Each has 65,536 bytes unless you choose another size."
+      claims: [a-page-is-64-kilobytes]
+  why:
+    text: "One trip to the disk brings many records at once, and a whole page is easy to keep in memory."
+    simplified: true
+  how:
+    - text: "At its beginning, an ordinary page has its version and a list of 2,048 places. Each place says where its record begins."
+      claims: [a-page-has-2048-places]
+    - text: "The dictionary, LSM trees and hash indexes are made of pages too."
+      sources: [code-dictionary-has-pages, code-lsm-has-pages, code-hash-has-pages]
+  lessons: [inside-a-page-records-encoding-and-overflow, pages-in-localbucket-and-pagemanager]
+  labs: [storage-explorer]
+
+- id: bucket
+  name: Bucket
+  short: "A file with records of one type."
+  what:
+    - text: "A bucket is one file on the disk, and it belongs to one type. A type can have several."
+      claims: [a-bucket-belongs-to-one-type, a-type-reads-all-its-buckets]
+  why:
+    text: "With several buckets, writers can work on different files and get in each other’s way less."
+    claims: [one-bucket-for-each-thread]
+  how:
+    - text: "New records go to the buckets of a type in turn. With another strategy, the key can decide."
+      claims: [round-robin-is-the-default, the-key-decides-the-bucket]
+  lessons: [buckets, bucket-selection-strategies]
+  labs: [storage-explorer]
+
+- id: dictionary
+  name: Dictionary
+  short: "The names of properties and of some types, once for the whole database."
+  what:
+    - text: "A record holds numbers in place of the names of its properties. The dictionary says which number stands for which name."
+      claims: [a-record-holds-numbers-for-names]
+      sources: [code-dictionary-names]
+  why:
+    text: "A name such as `population` isn’t repeated in every record."
+    claims: [a-record-holds-numbers-for-names]
+  how:
+    - text: "It is a file of pages, like a bucket."
+      sources: [code-dictionary-has-pages]
+  lessons: [the-files-of-a-database, inside-a-page-records-encoding-and-overflow]
+  labs: [storage-explorer]
+
+- id: page-cache
+  name: Page cache
+  short: "Pages, which are pieces of the files, kept in memory so that the disk is asked less often."
+  what:
+    - text: "A page that was read once stays in memory as long as there is room. Reading it again doesn’t touch the file."
+      claims: [pages-stay-in-memory]
+  why:
+    text: "Memory is much faster than a disk."
+    simplified: true
+  how:
+    - text: "It may use a quarter of Java’s memory unless you say otherwise. All databases of a server share it."
+      claims: [the-cache-gets-a-quarter]
+    - text: "When it is full, pages leave: first those that only a large scan has read, then those that weren’t used for the longest time."
+      sources: [code-evict-pages, code-evict-order]
+  lessons: [the-page-cache-and-flushing, heap-page-cache-and-garbage-collection]
+  labs: [storage-explorer, performance-playground]
+
+- id: page-writer
+  name: Page writer
+  short: "Brings changed pages, pieces of the files, from memory into the files, after the commit."
+  what:
+    - text: "A thread in the background writes the changed pages into the files. In the code, it is called the flush thread."
+      claims: [one-thread-writes-the-pages]
+  why:
+    text: "The commit doesn’t have to wait for the pages. The log already has the change."
+    claims: [one-thread-writes-the-pages, the-log-comes-first]
+  lessons: [the-page-cache-and-flushing, insert-update-and-delete-traced-to-disk]
+  labs: [storage-explorer]
+
+- id: wal
+  name: Write-ahead log
+  label: Log (WAL)
+  short: "A file where changes are written first, so that they can be repeated after a crash."
+  what:
+    - text: "A commit that changes something adds one entry to the log: which pages changed, and the new bytes."
+      claims: [the-log-holds-changed-bytes]
+  why:
+    text: "If the server is killed, the files can be behind. What they are missing is in the log."
+    claims: [the-log-comes-first, a-killed-server-loses-nothing-answered]
+  how:
+    - text: "The setting `txWalFlush` says how far a commit waits: 0 for the operating system, 1 for the disk."
+      claims: [three-levels-of-flushing]
+    - text: "A log file is deleted once its pages are safe in the data files."
+      claims: [a-log-file-goes-when-its-pages-are-safe]
+  lessons:
+    [the-wal-and-why-it-has-no-checkpoint-record, durability-levels, wal-and-recovery-in-transactionmanager]
+  labs: [storage-explorer]
+
+- id: recovery
+  name: Recovery
+  short: "Puts the files right after a crash."
+  what:
+    - text: "At the next start, ArcadeDB reads the log again and brings the database back to a consistent state."
+      claims: [after-a-crash-the-log-is-replayed]
+  why:
+    text: "After a crash, some changes are in the data files, and others are only in the log."
+    claims: [the-log-comes-first, one-thread-writes-the-pages]
+  how:
+    - text: "A normal stop removes the file `database.lck`. If it is still there at the start, the recovery begins."
+      claims: [a-lock-file-marks-an-open-database, the-lock-file-starts-the-recovery]
+    - text: "The version numbers of the pages show which changes are missing."
+      claims: [the-replay-goes-by-versions]
+  lessons: [crash-recovery-step-by-step, wal-and-recovery-in-transactionmanager]
+  labs: [storage-explorer]
+
+- id: folder
+  name: Database files
+  short: "The folder on the disk that everything ends up in."
+  what:
+    - text: "The folder of a database holds the buckets, the indexes, the dictionary, `schema.json` and the log."
+      claims: [a-database-is-a-directory]
+  why:
+    text: "The folder is the database. While no server has it open, you can copy it or move it to another computer."
+    claims: [a-second-program-is-refused]
+    sources: [docs-folder-can-move]
+  how:
+    - text: "ArcadeDB finds the data files by reading the folder. It takes every file with an ending that it knows."
+      claims: [files-are-found-by-their-endings]
+  lessons: [the-files-of-a-database]
+  labs: [storage-explorer]
+
+- id: backup
+  name: Backup
+  short: "A complete copy, made while the database is in use."
+  what:
+    - text: "`BACKUP DATABASE` makes a copy while others read and write. It holds every transaction that was finished before it began."
+      claims: [a-backup-while-it-runs, a-backup-holds-finished-work]
+  why:
+    text: "The files of an open database change all the time. A plain copy could mix old and new parts."
+    simplified: true
+  how:
+    - text: "The backups lie on the same server, so copy them to another place. You restore one into a database with a new name."
+      claims: [backups-lie-beside-the-data, restore-under-a-new-name]
+    - text: "With the file `config/backup.json`, the server makes backups by itself."
+      claims: [a-file-switches-the-schedule-on]
+  lessons: [backup-restore-and-recovery]

@@ -1,0 +1,102 @@
+- id: server
+  name: Server
+  short: "The program around the engine. It lets others in."
+  what:
+    - text: "The server is built on top of the engine. It adds HTTP, users and plugins."
+      claims: [the-server-is-built-on-the-engine]
+  why:
+    text: "Many programs and people can use the same database, each with rights of their own."
+    claims: [rights-come-from-groups, inside-a-program-or-as-a-server]
+  how:
+    - text: "One server can hold many databases. A query or a transaction never crosses from one into another."
+      sources: [docs-one-process-many-databases]
+  lessons: [the-big-picture-server-engine-and-files, start-stop-and-manage-databases-on-a-server]
+
+- id: security
+  name: Users and rights
+  short: "Checks who you are and what you may do."
+  what:
+    - text: "Every request for data carries a login. The server checks it before it does the work."
+      claims: [every-request-carries-the-login]
+      sources: [code-login-before-work, code-database-access]
+  why:
+    text: "A user gets rights through groups, for each database on its own. So one server can serve people who may not see the same data."
+    claims: [rights-come-from-groups, a-group-can-name-types]
+  how:
+    - text: "The users are in the file `config/server-users.jsonl`. It holds no passwords, only a hash of each, a value from which nobody can read the password."
+      claims: [users-are-kept-in-a-file, a-password-is-not-stored]
+  lessons: [users-permissions-secrets-and-tokens]
+
+- id: gate
+  name: Waiting line
+  short: "Decides how many requests run at once."
+  what:
+    - text: "By default, the server runs at most twice as many requests at once as it has cores, and at least 4. Others wait, in the order in which they came."
+      claims: [requests-wait-in-a-line]
+      sources: [code-gate-size]
+  why:
+    text: "Too many large queries at the same moment would use up the memory, and some of them would fail. So they wait instead."
+    sources: [code-gate-size, code-gate-who]
+  how:
+    - text: "After 30 seconds, or with 256 already waiting, a request is refused. Over HTTP, the answer is `503`. Nothing of it has run, so you can send it again."
+      claims: [requests-wait-in-a-line, a-refused-request-did-nothing]
+  lessons: [read-speed-under-concurrent-load]
+  labs: [performance-playground]
+
+- id: sessions
+  name: Sessions
+  short: "Keep one transaction open over several HTTP requests."
+  what:
+    - text: "With `/begin`, the server opens a transaction and gives you a session id. Requests with this id belong to that transaction, until you send `/commit` or `/rollback`."
+      sources: [docs-http-session]
+  why:
+    text: "One HTTP request knows nothing of the one before. The session ties them together."
+    simplified: true
+  how:
+    - text: "By default, a session ends after 5 seconds without a request, and its changes are thrown away. Only the user who opened it can use it."
+      claims: [a-session-ends-after-five-seconds]
+      sources: [code-session-owner]
+  lessons: [transactions-over-http]
+  labs: [transaction-simulator]
+
+- id: plugins
+  name: Plugins
+  short: "Add-ons for the server, such as another protocol."
+  what:
+    - text: "A plugin adds something to the server, for example another way in or a page with metrics. You name most of them in `arcadedb.server.plugins` before the start."
+      claims: [metrics-need-the-plugin]
+      sources: [docs-server-plugins, code-plugin-contract, code-plugins-by-themselves]
+  why:
+    text: "A port that you don’t need stays closed. A new server only answers HTTP."
+    claims: [only-http-is-open-by-default]
+  lessons: [postgresql-and-bolt, choose-an-interface-and-a-driver]
+
+- id: settings
+  name: Settings
+  short: "Values that say how the server and each database behave."
+  what:
+    - text: "Every setting has a name and a default. You can set a value for the whole server, and many settings also for one database."
+      claims: [a-start-setting-is-not-stored, a-database-setting-wins]
+      sources: [code-settings, code-setting-scope]
+  why:
+    text: "Databases on the same server can need different things. So the value of a database wins over the one of the server."
+    claims: [a-database-setting-wins]
+  how:
+    - text: "A value that you give at the start isn’t saved, so give it again each time. The value of a database is stored with it."
+      claims: [a-start-setting-is-not-stored, a-database-setting-wins]
+  lessons: [configuration-and-its-scopes]
+
+- id: health
+  name: Health and metrics
+  short: "Tells you and other programs how the server is doing."
+  what:
+    - text: "`/api/v1/health` says that the server is alive, and `/api/v1/ready` that it may get work. Neither needs a login."
+      claims: [alive-and-ready]
+  why:
+    text: "A system that starts and stops servers for you, such as Kubernetes, has to know which of them are working."
+    claims: [two-questions-two-addresses]
+  how:
+    - text: "The server also counts pages, conflicts and waiting requests. A plugin hands such numbers to Prometheus."
+      claims: [the-server-counts-for-you, metrics-need-the-plugin]
+      sources: [code-server-metrics]
+  lessons: [health-metrics-and-logs]

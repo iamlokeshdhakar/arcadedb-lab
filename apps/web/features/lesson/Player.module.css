@@ -1,0 +1,143 @@
+/* Takes no space, so that the controls float over the end of the current step. */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  height: 0;
+}
+
+.controls {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: center;
+  width: min(620px, calc(100vw - 30px));
+  padding: var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-object);
+  transform: translateX(-50%);
+}
+
+.previous {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.previous:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.previous:hover:not(:disabled) > span {
+  background: var(--text-strong);
+  color: var(--surface-page);
+}
+
+.place {
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  text-align: center;
+}
+
+.place:hover {
+  background: var(--surface-pill);
+}
+
+.place > * {
+  display: block;
+}
+
+.title {
+  overflow: hidden;
+  font-size: var(--size-nav);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.end {
+  width: var(--touch);
+}
+
+.list {
+  position: fixed;
+  inset: auto auto 92px 50%;
+  width: min(460px, calc(100vw - 30px));
+  max-height: calc(100dvh - 200px);
+  margin: 0;
+  padding: var(--s-4);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-object);
+  color: var(--text-strong);
+  transform: translateX(-50%);
+}
+
+.list li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.list button {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--s-2);
+  border: 0;
+  background: none;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.list button:hover,
+.list [aria-current] {
+  background: var(--surface-soft);
+}
+
+.list button:focus-visible {
+  outline-offset: -2px;
+}
+
+.list [aria-current] {
+  font-weight: 600;
+}
+
+.list button > span {
+  flex: none;
+  width: 22px;
+  color: var(--text-meta);
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.choice button {
+  min-height: var(--touch);
+  padding-inline: var(--s-4);
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: var(--size-nav);
+}
+
+.choice [aria-pressed="true"] {
+  border-color: var(--chosen);
+  background: var(--chosen);
+  color: var(--chosen-text);
+}

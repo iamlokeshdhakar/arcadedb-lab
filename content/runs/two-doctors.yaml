@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: two-doctors
+writtenBy: example-harness
+example: two-doctors
+exampleHash: 165c66238eaaa5ecc6c502bd13f9f972dea0deede3c548a592dbc95808d46161
+scriptHash: fe92e6418b23ad135a18d28b4e3f13abbea50acc735ff44e3ba5ad631e00fd39
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T08:48:13.506Z
+endedAt: 2026-12-23T08:48:14.345Z
+result: pass
+output: |-
+  READ_COMMITTED: they counted 2 and 2, their commits answered 204 and 204, on call now: 0
+  REPEATABLE_READ: they counted 2 and 2, their commits answered 204 and 204, on call now: 0

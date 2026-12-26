@@ -1,0 +1,74 @@
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3);
+}
+
+.search label {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: var(--s-2);
+  font: 500 var(--size-nav) / 1.4 var(--font-text);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.part h4 {
+  font: 500 var(--size-interface) / 1.4 var(--font-text);
+}
+
+.part > p {
+  color: var(--text-body);
+  font-size: var(--size-nav);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(148px, 100%), 1fr));
+  gap: var(--s-2);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-field);
+  background: var(--surface-page);
+  font-size: var(--size-ui);
+  overflow-wrap: anywhere;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 22px;
+}
+
+.card[data-opened] {
+  border-color: var(--accent);
+}
+
+.card[data-found] {
+  border-color: transparent;
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.order {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border: 1px solid currentcolor;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+}

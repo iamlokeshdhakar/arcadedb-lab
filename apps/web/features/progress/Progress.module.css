@@ -1,0 +1,108 @@
+/* The one cobalt panel of the lab, held 10 px off the edge of the window. */
+.continue {
+  position: relative;
+  display: grid;
+  gap: var(--s-6);
+  margin-inline: 10px;
+  padding: var(--s-7) calc(max(var(--gutter), (100% - var(--page-width)) / 2) - 10px);
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  background: linear-gradient(115deg, var(--navy) 0%, var(--cobalt-deep) 48%, var(--cobalt) 100%);
+}
+
+.continueLabel {
+  font-size: inherit;
+  line-height: 1;
+}
+
+.continueLink {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  text-decoration: none;
+}
+
+.continueTitle {
+  display: block;
+  font: 700 var(--size-section-title) / 1.03 var(--font-display);
+  letter-spacing: var(--track-section-title);
+  word-spacing: 0.05em;
+}
+
+.continueNote {
+  display: block;
+  margin-top: var(--s-2);
+  font: 400 var(--size-pair) / 1.2 var(--font-display);
+  letter-spacing: -0.045em;
+  word-spacing: 0.08em;
+}
+
+.continueFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  min-height: 60px;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+  font-size: var(--size-nav);
+}
+
+.level {
+  width: 400px;
+  max-width: 100%;
+  color: var(--text-body);
+  font-size: var(--size-interface);
+}
+
+.level strong {
+  color: var(--text-strong);
+  font: 700 var(--size-card-title) / 1 var(--font-display);
+}
+
+.track {
+  display: block;
+  height: 4px;
+  margin-top: var(--s-3);
+  background: var(--rule);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-meta);
+  font-size: var(--size-ui);
+}
+
+.complete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+@media (max-width: 899px) {
+  .level {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .continue {
+    padding-block: var(--s-6);
+  }
+
+  .continueLink {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

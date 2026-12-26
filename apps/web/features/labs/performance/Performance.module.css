@@ -1,0 +1,112 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.chart + .chart {
+  margin-top: var(--s-3);
+}
+
+.chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: var(--s-1) var(--s-3);
+  align-items: end;
+  min-height: 28px;
+  font-size: var(--size-nav);
+}
+
+/* The bars of one value stand close together, and the next value a little further away. */
+.chart li[data-first]:not(:first-child) {
+  margin-top: var(--s-2);
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.name > * {
+  display: block;
+  font-weight: 500;
+}
+
+.name > span {
+  color: var(--text-body);
+  font-size: var(--size-ui);
+  font-weight: 400;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* Its width comes with the number. The longest bar leaves room for it. */
+.bar {
+  flex: none;
+  min-width: 2px;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--text-meta);
+}
+
+.bar[data-second] {
+  background: var(--accent);
+}
+
+.value {
+  color: var(--text-strong);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.own {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-2) var(--s-3);
+}
+
+.own label {
+  flex: 1 1 200px;
+}
+
+.own > :last-child {
+  flex-basis: 100%;
+}
+
+.more summary {
+  min-height: var(--touch);
+  align-content: center;
+  cursor: pointer;
+  font-size: var(--size-nav);
+}
+
+.more h4 {
+  margin-block: var(--s-4) var(--s-1);
+  font: 500 var(--size-interface) / 1.4 var(--font-text);
+}
+
+.more ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.more p,
+.more li {
+  font-size: var(--size-nav);
+}
+
+.more code {
+  font: 400 var(--size-ui) / 1.5 var(--font-code);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 479px) {
+  .chart li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

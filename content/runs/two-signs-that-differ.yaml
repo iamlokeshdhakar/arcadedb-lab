@@ -1,0 +1,33 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: two-signs-that-differ
+writtenBy: example-harness
+example: two-signs-that-differ
+exampleHash: 235898c3e71b3758d6975fe425e2e4a438805ab549ec4d0d086d82741f8a1c4b
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:05:15.511Z
+endedAt: 2026-12-23T07:05:15.522Z
+result: pass
+output: |-
+  [
+    {
+      "plus": "ab",
+      "bars": [
+        "a",
+        "b"
+      ],
+      "half": 3.5
+    }
+  ]

@@ -1,0 +1,277 @@
+- id: request
+  view: access
+  name: A request
+  question: What happens when my program sends a request?
+  steps:
+    - title: Your program sends it
+      text: "The program sends JSON to the HTTP API: the language, the statement, and values for it."
+      parts: [client, http-api]
+      lines: [client > http-api]
+      claims: [two-addresses-two-sides]
+      sources: [docs-http-json]
+    - title: Who is asking?
+      text: "The server checks the login. If the user or the password is wrong, the request ends here."
+      parts: [http-api, security]
+      lines: [http-api > security]
+      claims: [every-request-carries-the-login]
+      sources: [code-login-before-work]
+    - title: Wait for a free place
+      text: "Only so many requests run at once. The others stand in line."
+      parts: [security, gate]
+      lines: [security > gate]
+      claims: [requests-wait-in-a-line]
+      sources: [code-gate-after-login]
+    - title: The engine takes over
+      text: "The server hands your statement to the database that you named. By default, it is open already. From here on, the engine works."
+      parts: [gate, server, engine]
+      lines: [gate > server, server > engine]
+      claims: [the-server-is-built-on-the-engine]
+      sources: [code-query-on-database]
+    - title: The answer goes back
+      text: "The engine works on the open database. The server turns the result into JSON and sends it."
+      parts: [engine, database, http-api, client]
+      lines: [engine > database]
+      claims: [the-server-is-built-on-the-engine]
+      sources: [docs-http-json]
+  lessons: [connect-over-http]
+
+- id: write
+  view: storage
+  name: A write
+  question: When is a change really safe?
+  steps:
+    - title: Change a copy
+      text: "Inside a transaction, you change a record. ArcadeDB works on a copy in memory, and nobody else sees it."
+      parts: [record, transaction]
+      lines: [record > transaction]
+      claims: [a-change-is-made-on-a-copy, changes-stay-inside-until-the-commit]
+    - title: Lock the files
+      text: "You commit. Now ArcadeDB locks the files that it will write."
+      parts: [transaction, commit, locks]
+      lines: [transaction > commit, commit > locks]
+      claims: [locks-come-at-the-commit]
+    - title: Was somebody faster?
+      text: "The commit compares page versions. If somebody else has changed the same record, it stops here, and nothing is stored."
+      parts: [commit, version-check]
+      lines: [commit > version-check]
+      claims: [a-commit-compares-page-versions, two-writers-are-told-apart-by-versions]
+    - title: Write the log
+      text: "The new bytes go into the log. From here on, the commit isn’t taken back."
+      parts: [commit, wal]
+      lines: [commit > wal]
+      claims: [the-log-is-the-point-of-no-return, the-log-holds-changed-bytes]
+    - title: Everybody sees it
+      text: "The new pages go into the page cache, and you get your answer. If the server is killed now, the change is still there."
+      parts: [commit, page-cache]
+      lines: [commit > page-cache]
+      claims: [a-killed-server-loses-nothing-answered]
+      sources: [code-second-phase, code-publish-pages]
+    - title: The files follow
+      text: "Later, the page writer brings the pages into the files. A log file goes once all its pages are safe there."
+      parts: [page-cache, page-writer, bucket, page]
+      lines: [page-cache > page-writer, page-writer > bucket, bucket > page]
+      claims: [one-thread-writes-the-pages, a-log-file-goes-when-its-pages-are-safe]
+    - title: And if the power fails?
+      text: "By default, the log may not be on the disk yet when you get the answer. With `txWalFlush` 1, the commit waits for the disk. Production mode sets that by itself."
+      parts: [commit, wal]
+      lines: [commit > wal]
+      claims: [a-commit-does-not-wait-for-the-disk, three-levels-of-flushing, production-mode-sets-level-one]
+  lessons: [inside-a-commit-with-group-commit, durability-levels]
+
+- id: lookup
+  view: query
+  name: A query with an index
+  question: How does a query find one record among many?
+  steps:
+    - title: Read the text
+      text: "Take `SELECT FROM City WHERE name = 'Oslo'`. The parser turns the text into a tree of objects."
+      parts: [sql, parser]
+      lines: [sql > parser]
+      sources: [code-sql-lexer, code-sql-parse]
+    - title: Choose a way
+      text: "The planner sees that there is an index on `name`. So nobody has to read all the cities."
+      parts: [parser, planner]
+      lines: [parser > planner]
+      claims: [an-index-spares-reading]
+      sources: [docs-choice-of-an-index]
+    - title: Build the plan
+      text: "The planner puts steps in a row: first ask the index, then load the record. The last step is asked for a row, and it asks the one before."
+      parts: [planner, plan]
+      lines: [planner > plan]
+      claims: [a-query-becomes-a-plan, steps-ask-the-step-before]
+    - title: Ask the index
+      text: "The index has “Oslo” with the record id of its record."
+      parts: [plan, index]
+      lines: [plan > index]
+      sources: [code-sql-index-step, docs-what-an-index-is]
+    - title: Go to the record
+      text: "The record id tells bucket and page. The page is often in memory already. If not, it is read from the file."
+      parts: [index, record, page-cache]
+      lines: [index > record, record > page-cache]
+      claims: [the-position-gives-the-page, pages-stay-in-memory]
+  lessons: [why-indexes-exist, from-query-text-to-a-plan]
+
+- id: hop
+  view: data
+  name: A step in the graph
+  question: How do I get from a person to their friends?
+  steps:
+    - title: Start at a vertex
+      text: "You have the record of a person. It is a vertex, and it holds two pointers."
+      parts: [vertex, record]
+      lines: [vertex > record]
+      claims: [a-vertex-has-two-pointers]
+    - title: Open the list
+      text: "One pointer leads to the list of the outgoing edges. ArcadeDB reads only this list, however large the database is."
+      parts: [vertex, edge-lists]
+      lines: [vertex > edge-lists]
+      claims: [a-vertex-has-two-pointers, a-hop-costs-its-neighbors]
+    - title: Read a line
+      text: "Each line names an edge and the vertex at its other end. If you don’t need the properties of the edge, its record isn’t read."
+      parts: [edge-lists, edge]
+      lines: [edge-lists > edge]
+      sources: [code-hop]
+    - title: Go to the friend
+      text: "The line has the record id of the friend. It leads to bucket and page without a search."
+      parts: [edge-lists, record-id, bucket, page]
+      lines: [edge-lists > record-id, record-id > bucket, bucket > page]
+      claims: [the-position-gives-the-page]
+    - title: And the whole graph?
+      text: "For a question that follows millions of edges, a packed copy in memory is faster: an analytical view."
+      parts: [edge-lists, analytical-view]
+      lines: [edge-lists > analytical-view]
+      claims: [a-view-is-a-second-form]
+      sources: [docs-why-a-view]
+  lessons:
+    [how-a-vertex-stores-its-edges-and-how-the-lists-grow, what-a-hop-costs-and-when-an-analytical-view-helps]
+
+- id: conflict
+  view: storage
+  name: Two writers
+  question: What if two programs change the same record?
+  steps:
+    - title: Both begin
+      text: "Two programs change the same record. Each has a transaction and a copy of its own. Nobody waits yet."
+      parts: [transaction, record]
+      lines: [record > transaction]
+      claims: [a-change-is-made-on-a-copy, locks-come-at-the-commit]
+    - title: The first one commits
+      text: "Its versions match, so the change goes into the log. The page gets a new version."
+      parts: [commit, version-check, wal, page-cache]
+      lines: [commit > version-check, commit > wal, commit > page-cache]
+      claims: [a-commit-compares-page-versions]
+    - title: The second one is told
+      text: "Its page has a newer version now, and the record is the same one. The commit is refused with `503`, and nothing of it is stored."
+      parts: [commit, version-check]
+      lines: [commit > version-check]
+      claims: [two-writers-are-told-apart-by-versions, a-failed-transaction-leaves-nothing]
+    - title: Different records, same page
+      text: "If the two had changed different records on this page, ArcadeDB would usually have kept both changes."
+      parts: [version-check, page, record]
+      claims: [changes-on-one-page-are-merged]
+      sources: [docs-merge-setting]
+    - title: Try again
+      text: "The second program begins once more. It reads the new record, makes its change and commits. For a command that you send alone, the server tries again by itself."
+      parts: [transaction, record, commit]
+      lines: [record > transaction, transaction > commit]
+      claims: [two-writers-are-told-apart-by-versions, a-single-command-is-tried-three-times]
+  lessons: [how-conflicts-are-found-and-when-pages-merge, retry-correctly]
+
+- id: crash
+  view: storage
+  name: A crash
+  question: What happens after a crash?
+  steps:
+    - title: The server is killed
+      text: "Some pages have reached the files, and others were only in memory. What the files are missing is in the log."
+      parts: [page-cache, bucket, wal]
+      claims: [the-log-comes-first, a-killed-server-loses-nothing-answered]
+    - title: A file gives it away
+      text: "At the next start, `database.lck` is still in the folder. A normal stop would have removed it, so the recovery begins."
+      parts: [folder, recovery]
+      lines: [recovery > folder]
+      claims: [a-lock-file-marks-an-open-database, the-lock-file-starts-the-recovery]
+    - title: Read the log
+      text: "The recovery goes through the entries, beginning with the oldest transaction."
+      parts: [wal, recovery]
+      lines: [wal > recovery]
+      claims: [the-replay-goes-by-versions]
+    - title: Compare versions
+      text: "If the page in the file is one version behind the entry, the change is written into it. If it has this version already, the change is written once more, to be safe."
+      parts: [recovery, page, folder]
+      lines: [recovery > folder]
+      claims: [the-replay-goes-by-versions]
+      sources: [code-replay-same-version]
+    - title: Ready again
+      text: "Every commit that was answered is there. A transaction that was still open has left nothing. After a power failure, this is only sure if the commits waited for the disk."
+      parts: [folder, transaction]
+      claims: [a-killed-server-loses-nothing-answered, a-commit-does-not-wait-for-the-disk]
+  lessons: [crash-recovery-step-by-step]
+
+- id: cluster-write
+  view: cluster
+  name: A write in a cluster
+  question: When does a write count in a cluster?
+  steps:
+    - title: Any node will do
+      text: "Your program sends a single write to one of the nodes. If it is a follower, it passes the write on to the leader."
+      parts: [client, follower, leader]
+      lines: [client > follower, follower > leader]
+      claims: [one-leader-takes-the-writes]
+      sources: [docs-ha-roles]
+    - title: Into the log
+      text: "The leader puts the change into the cluster log and sends it to the followers."
+      parts: [leader, cluster-log, follower]
+      lines: [leader > cluster-log, cluster-log > follower]
+      sources: [docs-ha-raft-log]
+    - title: More than half
+      text: "When more than half of the nodes have it in their log, the change counts. It can’t get lost if one of them fails."
+      parts: [cluster-log, quorum]
+      lines: [cluster-log > quorum]
+      claims: [copied-first-stored-second]
+      sources: [docs-ha-quorum]
+    - title: Store and answer
+      text: "The leader commits the change in its own database, and your program gets `200`."
+      parts: [leader, cluster-log, commit, wal, client]
+      lines: [cluster-log > commit, commit > wal]
+      claims: [copied-first-stored-second]
+      sources: [docs-ha-three-phases]
+    - title: The others follow
+      text: "The other nodes store the change a moment later. Until then, a read there can miss it, unless you send the bookmark."
+      parts: [follower, read-levels]
+      lines: [read-levels > follower]
+      claims: [a-follower-can-be-a-moment-behind, the-bookmark-closes-the-gap]
+  lessons: [a-replicated-write-its-quorum-and-its-outcomes]
+
+- id: failover
+  view: cluster
+  name: A node fails
+  question: What if the leader fails?
+  steps:
+    - title: The leader is gone
+      text: "The followers hear nothing from it any more. By default, they give up waiting after 5 to 10 seconds."
+      parts: [leader, follower]
+      sources: [docs-ha-election-time, docs-ha-failover]
+    - title: They vote
+      text: "A follower asks for votes. With more than half of all nodes behind it, it becomes the leader."
+      parts: [follower, election, quorum]
+      claims: [a-new-leader-comes-by-itself]
+      sources: [docs-ha-failover]
+    - title: Your program meanwhile
+      text: "Until there is a new leader, a write waits or is refused. `503` means that nothing was written, so send it again. `504` means that nobody knows, so look first. Normal reads go on."
+      parts: [client, follower]
+      lines: [client > follower]
+      claims: [503-means-nothing-happened, 504-means-look-first, a-new-leader-comes-by-itself]
+      sources: [code-ha-wait-for-a-leader]
+    - title: It goes on
+      text: "The new leader takes the writes. If half of the nodes or more are gone, no write is confirmed any more."
+      parts: [client, leader, cluster-log, quorum]
+      lines: [client > leader, leader > cluster-log, cluster-log > quorum]
+      claims: [a-majority-must-run]
+      sources: [docs-ha-quorum]
+    - title: The old one returns
+      text: "It sees that somebody else leads, follows, and fetches what it missed."
+      parts: [catch-up, follower]
+      lines: [catch-up > follower]
+      claims: [an-old-leader-steps-back, a-node-catches-up]
+  lessons: [elections-failover-and-partitions]

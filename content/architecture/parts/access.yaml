@@ -1,0 +1,119 @@
+- id: client
+  name: Your program
+  short: "Anything that asks ArcadeDB for data: an app, a script or a tool."
+  what:
+    - text: "Your program talks to a server over the network. It can be written in any language."
+      claims: [inside-a-program-or-as-a-server]
+  why:
+    text: "Only one process at a time can open a database for writing. So programs share a server instead of sharing the files."
+    claims: [one-process-at-a-time, a-second-program-is-refused]
+  how:
+    - text: "The project publishes drivers for Python, JavaScript and Go, and a library for Java. They write the requests for you."
+      claims: [drivers-for-three-languages]
+      sources: [docs-java-remote]
+  lessons: [connect-over-http, choose-an-interface-and-a-driver]
+
+- id: studio
+  name: Studio
+  short: "The web page for trying queries and looking at a database."
+  what:
+    - text: "Studio is a web tool in the packages `full` and `minimal`. It opens at the same address and port as the HTTP API."
+      claims: [studio-comes-with-the-server]
+      sources: [code-four-packages]
+  why:
+    text: "You can run a query and look at a database without writing a program."
+    claims: [studio-shows-one-result-in-several-views, the-tabs-of-studio]
+  how:
+    - text: "In production mode, Studio is off unless you switch it on."
+      claims: [production-changes-four-things, your-own-setting-wins]
+  lessons: [a-tour-of-studio]
+
+- id: http-api
+  name: HTTP API
+  short: "The main way in. Requests and answers are JSON, a simple way to write data as text."
+  what:
+    - text: "The server answers requests at addresses such as `/api/v1/query` and `/api/v1/command`. The first one only reads. The second one can also write."
+      claims: [two-addresses-two-sides, a-query-cannot-write, a-command-can-read-too]
+      sources: [docs-http-json]
+  why:
+    text: "Every modern language can send HTTP and read JSON, so you don’t need a driver. It is also the only way in that a new server has open."
+    claims: [only-http-is-open-by-default]
+    sources: [docs-http-json]
+  how:
+    - text: "By default, it listens on the first free port from 2480 to 2489."
+      claims: [http-listens-on-every-address]
+  lessons: [connect-over-http, the-http-api-in-depth]
+
+- id: wire
+  name: PostgreSQL and Bolt
+  short: "Two borrowed network languages, so that existing tools can connect."
+  what:
+    - text: "The server can speak the network protocol of PostgreSQL, and Bolt, the one of Neo4j. Each is a plugin with a port of its own, by default 5432 and 7687."
+      claims: [only-http-is-open-by-default]
+      sources: [code-postgres-port, code-bolt-port]
+  why:
+    text: "Many tools and drivers that were made for those two databases can connect to ArcadeDB."
+    claims: [neo4j-drivers-are-tested, postgres-is-only-the-door]
+  how:
+    - text: "Only the way in is borrowed. Over the PostgreSQL protocol, you write ArcadeDB’s SQL, or another language after a mark such as `{cypher}`. Over Bolt, you write Cypher."
+      claims: [postgres-is-only-the-door, bolt-takes-cypher-only]
+      sources: [docs-pg-other-languages]
+  lessons: [postgresql-and-bolt]
+
+- id: redis-mongo
+  name: Redis and MongoDB
+  short: "Two more protocols, for programs that already use these clients."
+  what:
+    - text: "Two plugins understand a part of the Redis protocol and a part of the MongoDB protocol. By default, they use the ports 6379 and 27017."
+      sources: [docs-redis-protocol, docs-mongo-protocol, code-redis-port, code-mongo-port]
+  why:
+    text: "A program can reach records in ArcadeDB with a client that it already has."
+    claims: [redis-hash-commands-read-records]
+    sources: [docs-mongo-protocol]
+  how:
+    - text: "Simple Redis values live only in memory. They are gone after a restart."
+      claims: [simple-redis-values-live-in-memory]
+  lessons: [graphql-mongodb-and-redis-queries]
+
+- id: grpc
+  name: gRPC
+  short: "A way in for very large answers and bulk inserts."
+  what:
+    - text: "gRPC is a way for programs to call each other with compact messages of a fixed form."
+      simplified: true
+    - text: "In ArcadeDB, it is a plugin, by default on port 50051."
+      sources: [docs-grpc-enable]
+  why:
+    text: "The docs recommend it between servers, for very large answers and bulk inserts. For everything else, they recommend HTTP."
+    claims: [grpc-is-for-streams]
+  lessons: [choose-an-interface-and-a-driver]
+
+- id: mcp
+  name: MCP server
+  short: "The way in for AI tools."
+  what:
+    - text: "MCP is a protocol by which an AI tool finds and calls functions. ArcadeDB answers it at `/api/v1/mcp`, on the port of the HTTP API."
+      sources: [docs-mcp-endpoint]
+  why:
+    text: "An AI tool can ask the database by itself, but only what you allow and what its user may do."
+    claims: [two-locks-for-an-ai-tool]
+  how:
+    - text: "It is off at first. When you switch it on, only reading is allowed, and only for `root`."
+      claims: [mcp-is-off-at-first]
+  lessons: [the-mcp-server-for-ai-tools]
+
+- id: embedded
+  name: Inside your program
+  label: Embedded
+  short: "ArcadeDB as a library, without a server."
+  what:
+    - text: "A Java program can open a database directly. So can a Python program, with a special package."
+      claims: [inside-a-program-or-as-a-server]
+  why:
+    text: "There is no server to run, and no way over the network."
+    simplified: true
+  how:
+    - text: "While the program has the database open for writing, no other process can open it. The program can start a server inside itself to let others in."
+      claims: [one-process-at-a-time, a-program-can-hold-a-server]
+      sources: [code-read-only-open]
+  lessons: [embedded-or-server]

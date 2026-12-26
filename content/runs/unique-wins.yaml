@@ -1,0 +1,31 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: unique-wins
+writtenBy: example-harness
+example: unique-wins
+exampleHash: 57d7eea597279f08ad308832bfb085d73fae5a23260884bab5d51722b8c17311
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:25:27.827Z
+endedAt: 2026-12-23T09:25:28.313Z
+result: pass
+output: |-
+  + FETCH FROM INDEX Room[code] ()
+    code = 'G-201'
+  + EXTRACT VALUE FROM INDEX ENTRY ()
+    filtering buckets [1]
+  + FILTER ITEMS WHERE  ()
+    hotel = 7
+  + FILTER ITEMS BY TYPE () 
+    Room

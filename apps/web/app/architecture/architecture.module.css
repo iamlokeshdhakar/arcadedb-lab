@@ -1,0 +1,13 @@
+.map {
+  padding: 0 max(var(--gutter), calc((100% - var(--page-width)) / 2)) var(--section);
+}
+
+.limits {
+  display: grid;
+  gap: var(--s-3);
+  max-width: var(--measure);
+  padding-left: var(--s-4);
+  color: var(--text-body);
+  font-size: var(--size-text);
+  list-style: disc;
+}

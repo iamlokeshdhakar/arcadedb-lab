@@ -1,0 +1,131 @@
+- id: cluster
+  name: Cluster
+  short: "Several servers with the same data."
+  what:
+    - text: "The servers of a cluster are called nodes. Every node holds a full copy."
+      claims: [every-node-has-everything]
+  why:
+    text: "If one of three nodes fails, the others go on. More nodes can also answer more reads."
+    claims: [a-majority-must-run, every-node-has-everything]
+  how:
+    - text: "The nodes follow the rules of Raft, a well-known way for computers to agree. ArcadeDB uses the library Apache Ratis for it."
+      sources: [docs-ha-ratis]
+    - text: "A cluster is no backup. If you delete something, it is deleted on every node."
+      simplified: true
+  lessons: [why-replicate-and-the-roles-in-a-cluster, configure-a-cluster-and-change-its-members]
+  labs: [cluster-simulator]
+
+- id: leader
+  name: Leader
+  short: "In a cluster of several servers, the one that puts all changes in order."
+  what:
+    - text: "A cluster has one leader. Every write goes through it."
+      claims: [one-leader-takes-the-writes]
+  why:
+    text: "One node decides which change comes first. So all copies make the same changes in the same order."
+    claims: [one-leader-takes-the-writes]
+    sources: [docs-ha-split-brain]
+  how:
+    - text: "If you stop the leader in the normal way, it hands over to another node first."
+      claims: [a-hand-over-is-short]
+  lessons: [why-replicate-and-the-roles-in-a-cluster, a-replicated-write-its-quorum-and-its-outcomes]
+  labs: [cluster-simulator]
+
+- id: follower
+  name: Follower
+  short: "A server of a cluster that copies the changes and answers reads."
+  what:
+    - text: "Every node that isn’t the leader is a follower. The docs also call it a replica."
+      claims: [one-leader-takes-the-writes]
+      sources: [docs-ha-roles]
+  why:
+    text: "It can answer reads from its own copy, and it can take over when the leader fails."
+    claims: [every-node-has-everything, a-new-leader-comes-by-itself]
+  how:
+    - text: "You can send a write to a follower too. It passes the write on to the leader."
+      claims: [one-leader-takes-the-writes]
+      sources: [docs-ha-roles]
+  lessons: [why-replicate-and-the-roles-in-a-cluster, read-consistency-and-where-a-query-runs]
+  labs: [cluster-simulator]
+
+- id: cluster-log
+  name: Cluster log
+  short: "The list of all changes in a cluster, in the order of the leader."
+  what:
+    - text: "The leader puts each change into this log and sends it to the followers. Every node keeps its own copy of the log."
+      sources: [docs-ha-raft-log]
+  why:
+    text: "Nodes that carry out the same changes in the same order end up with the same data."
+    simplified: true
+  how:
+    - text: "It isn’t the write-ahead log of a database. By default, it lies in the folder `.raft-storage` beside the databases, and it has to survive a restart."
+      claims: [keep-the-log-of-a-node]
+  lessons: [a-replicated-write-its-quorum-and-its-outcomes, configure-a-cluster-and-change-its-members]
+  labs: [cluster-simulator]
+
+- id: quorum
+  name: Majority
+  short: "More than half of the nodes. A write counts only with them."
+  what:
+    - text: "By default, the leader answers `200` only when more than half of the nodes have the change in their log. The word for this number is quorum."
+      claims: [copied-first-stored-second]
+      sources: [docs-ha-quorum]
+  why:
+    text: "If the network breaks in two, only one side can have more than half. So only one side can go on writing."
+    claims: [a-majority-must-run]
+    sources: [docs-ha-split-brain]
+  how:
+    - text: "Of three nodes, one may fail. Of five, two may."
+      simplified: true
+  lessons: [a-replicated-write-its-quorum-and-its-outcomes, why-replicate-and-the-roles-in-a-cluster]
+  labs: [cluster-simulator]
+
+- id: election
+  name: Election
+  short: "How the nodes choose a new leader."
+  what:
+    - text: "If the followers hear nothing from the leader, they vote. Whoever gets the votes of more than half of all nodes leads."
+      claims: [a-new-leader-comes-by-itself]
+      sources: [docs-ha-failover]
+  why:
+    text: "Nobody has to step in when the leader fails. Until there is a new one, no write gets through."
+    claims: [a-new-leader-comes-by-itself]
+  how:
+    - text: "By default, a follower waits between 5 and 10 seconds before it asks for votes."
+      sources: [docs-ha-election-time]
+  lessons: [elections-failover-and-partitions]
+  labs: [cluster-simulator]
+
+- id: read-levels
+  name: Read levels
+  short: "How fresh the answer to a read has to be."
+  what:
+    - text: "A node answers a read from its own copy, and that can be a moment behind. With a level, you say how much this matters."
+      claims: [a-follower-can-be-a-moment-behind]
+      sources: [docs-ha-read-levels]
+  why:
+    text: "A catalog may be a second old. The last free seat may not."
+    simplified: true
+  how:
+    - text: "Every answer carries a bookmark. Send it with your next read, and the node waits for your write, by default for up to 10 seconds."
+      claims: [the-bookmark-closes-the-gap]
+    - text: "`linearizable` gives you the newest state, also what others wrote."
+      claims: [linearizable-asks-the-leader]
+  lessons: [read-consistency-and-where-a-query-runs]
+  labs: [cluster-simulator]
+
+- id: catch-up
+  name: Catching up
+  short: "Brings a node that was away back to the newest state."
+  what:
+    - text: "A node that comes back fetches what it missed by itself."
+      claims: [a-node-catches-up]
+  why:
+    text: "The others went on writing without it."
+    claims: [a-majority-must-run]
+  how:
+    - text: "Old parts of the cluster log are thrown away at some point. A node that would need them gets a fresh copy of the whole database."
+      claims: [a-node-catches-up]
+      sources: [docs-ha-snapshots]
+  lessons: [elections-failover-and-partitions, configure-a-cluster-and-change-its-members]
+  labs: [cluster-simulator]

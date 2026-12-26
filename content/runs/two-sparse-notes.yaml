@@ -1,0 +1,53 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: two-sparse-notes
+writtenBy: example-harness
+example: two-sparse-notes
+exampleHash: 16c18cb5f109de8d01df5703b48ffaa85b795b7113e6ffda5202ec68cb492a09
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:25:18.849Z
+endedAt: 2026-12-23T09:25:19.252Z
+result: pass
+output: |-
+  [
+    {
+      "@rid": "#1:0",
+      "@type": "Note",
+      "@cat": "d",
+      "title": "Tea in Pune",
+      "words": [
+        10,
+        200
+      ],
+      "weights": [
+        0.9,
+        0.4
+      ]
+    },
+    {
+      "@rid": "#1:1",
+      "@type": "Note",
+      "@cat": "d",
+      "title": "Night train",
+      "words": [
+        10,
+        3000
+      ],
+      "weights": [
+        0.1,
+        0.8
+      ]
+    }
+  ]

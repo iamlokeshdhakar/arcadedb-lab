@@ -1,0 +1,246 @@
+/* Below the map, the panel is as wide as the page. Lines of text are not. */
+.title,
+.lead,
+.hint,
+.block p,
+.now p {
+  max-width: var(--measure);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: calc(-1 * var(--s-2));
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  margin-right: calc(-1 * var(--s-3));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.close:hover {
+  background: var(--surface-pill);
+}
+
+.title {
+  margin-block: var(--s-2);
+  font: 700 var(--size-pair) / 1.12 var(--font-display);
+  letter-spacing: -0.04em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+/* It receives the focus when a part opens. It is no control. */
+.title:focus {
+  outline: none;
+}
+
+.lead {
+  color: var(--text-strong);
+  font-size: var(--size-text);
+  line-height: 1.45;
+}
+
+.hint {
+  margin-top: var(--s-3);
+  color: var(--text-body);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.block > :first-child {
+  color: var(--text-strong);
+}
+
+.proof {
+  margin-top: var(--s-1);
+}
+
+.simplified {
+  margin-top: var(--s-2);
+}
+
+.small {
+  color: var(--text-body);
+  font-size: var(--size-nav);
+}
+
+.choices button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--s-2) 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--text-strong);
+  text-align: left;
+}
+
+.choices button:hover span {
+  text-decoration: underline;
+}
+
+.signs {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.signs li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: center;
+  font-size: var(--size-nav);
+}
+
+.signs strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+.works {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.works button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-strong);
+  font-weight: 600;
+  text-align: left;
+}
+
+.works button span {
+  border-bottom: 1px solid currentColor;
+}
+
+.works button:hover span {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.further a {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: var(--s-2);
+  align-items: baseline;
+  min-height: var(--touch);
+  padding-block: 10px;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+.further a:hover span:last-child {
+  text-decoration: underline;
+}
+
+.number {
+  color: var(--text-meta);
+  font-size: var(--size-nav);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-block: var(--s-4);
+}
+
+.steps button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--rule-field);
+  border-radius: 50%;
+  background: none;
+  font-size: var(--size-nav);
+}
+
+.steps [data-past] {
+  background: var(--surface-pill);
+}
+
+.steps [aria-current] {
+  border-color: var(--chosen);
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.now {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.now h4 {
+  font: 700 var(--size-card-title) / 1.2 var(--font-display);
+  letter-spacing: var(--track-card-title);
+  word-spacing: 0.08em;
+}
+
+.now p:last-child {
+  color: var(--text-body);
+  font-size: var(--size-text);
+  line-height: 1.5;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.controls button:disabled {
+  border-color: var(--rule);
+  color: var(--text-meta);
+  cursor: default;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .steps button {
+    width: var(--touch);
+    height: var(--touch);
+  }
+
+  .works button {
+    min-height: var(--touch);
+  }
+}

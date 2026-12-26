@@ -1,0 +1,30 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: what-the-log-holds
+writtenBy: example-harness
+example: what-the-log-holds
+exampleHash: f61e37386813642a9b639f9ba3d5a019c99e8b043e8a291c2e03d134d068ca36
+scriptHash: 2667104144439b82e6883f71b0e203d9d3f5e1d0e02898886b0a54bd3d4b02bc
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:03:12.944Z
+endedAt: 2026-12-23T09:03:15.445Z
+result: pass
+output: |-
+  Entry 1: dictionary page 0, 5 bytes from 17
+  Entry 2: City_0 page 0, 65536 bytes from 0
+  Entry 3: City_0 page 0, 2 bytes from 8; City_0 page 0, 4 bytes from 14; City_0 page 0, 15 bytes from 8216
+  Entry 4: City_0 page 0, 3 bytes from 8213
+  Entry 5: City_0 page 0, 4 bytes from 14; City_0 page 0, 14 bytes from 8217
+  After a normal stop: 0 log files

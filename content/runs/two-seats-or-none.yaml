@@ -1,0 +1,25 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: two-seats-or-none
+writtenBy: example-harness
+example: two-seats-or-none
+exampleHash: 1e3d3f35881c6d12d9ec10aa5d566d8afe3526490454e85eaffed6e60d87cf82
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:07:04.937Z
+endedAt: 2026-12-23T07:07:04.962Z
+result: pass
+output: |-
+  HTTP 409
+  Duplicated key [Pune, 1] found on index 'Booking[city,seat]' already assigned to record #1:0

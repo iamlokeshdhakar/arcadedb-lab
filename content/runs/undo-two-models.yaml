@@ -1,0 +1,26 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: undo-two-models
+writtenBy: example-harness
+example: undo-two-models
+exampleHash: 67332f810b6b0cf1ca1f83adc1f519453d1f9c6fa889da11494ce00592266fb7
+scriptHash: 947f5e010cac0c330db2fa88b469cdea4877f277f6a2e40c4ccae97f1d855934
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:08:35.201Z
+endedAt: 2026-12-23T07:08:35.567Z
+result: pass
+output: |-
+  Inside: 1 receipt, 1 city
+  After the rollback: 0 receipts, 0 cities

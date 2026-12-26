@@ -1,0 +1,99 @@
+.stored,
+.client {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+}
+
+.stored {
+  align-items: stretch;
+  background: var(--surface-soft);
+}
+
+.client {
+  border-style: dashed;
+  border-color: var(--rule-field);
+  font-size: var(--size-nav);
+}
+
+.client[data-open] {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.client h3 {
+  font: 700 var(--size-text) / 1.3 var(--font-display);
+}
+
+.last {
+  color: var(--text-body);
+  font: 400 var(--size-nav) / 1.3 var(--font-text);
+}
+
+.clients {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--s-4);
+}
+
+.records {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--s-2);
+  align-self: stretch;
+}
+
+.records > div {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-field);
+  background: var(--surface-page);
+}
+
+.records > div[data-changed] {
+  border-color: transparent;
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.records dt {
+  font-size: var(--size-ui);
+}
+
+.records dd {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.free {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: auto;
+}
+
+.caption {
+  color: var(--text-body);
+  font-size: var(--size-nav);
+}
+
+.rules summary {
+  min-height: var(--touch);
+  align-content: center;
+  cursor: pointer;
+  font-size: var(--size-nav);
+}
+
+.rules ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-width: var(--measure);
+  padding-left: var(--s-4);
+  list-style: disc;
+}

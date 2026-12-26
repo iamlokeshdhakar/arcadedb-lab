@@ -1,0 +1,101 @@
+/*
+ * Lokesh Dhakar design system, version 1.0, section 3. Copied as it is.
+ * Do not edit. Lab additions belong in product.css.
+ */
+:root {
+  /* Surfaces */
+  --cream: #F2EEE7;          /* default page */
+  --stone: #E8E6E0;          /* second light section */
+  --paper: #FBFAF7;          /* floating nav, raised light surfaces */
+  --night: #20201F;          /* dark section */
+  --night-2: #292927;        /* panel on dark */
+  --night-3: #2D2D2A;        /* tile on dark */
+  --aubergine: #24232D;      /* primary button */
+  --navy: #252845;           /* writing and notes, deep panels */
+
+  /* Text on light */
+  --ink: #22221F;
+  --ink-2: #5E5D58;          /* body copy */
+  --ink-3: #66625C;          /* small meta text */
+
+  /* Text on dark */
+  --on-dark: #F2EEE7;
+  --on-dark-2: #C7C4BC;      /* body copy */
+  --on-dark-3: #A19E97;      /* small meta text */
+
+  /* Accents */
+  --cobalt: #3149D8;         /* the brand accent, on light */
+  --cobalt-deep: #2734A2;
+  --violet: #A89FF1;         /* the same accent, on dark */
+  --lilac: #C5C0ED;          /* large soft fills */
+  --lilac-pale: #D6D1EF;     /* arrow circle inside the button */
+  --mist: #DADBF1;           /* pale lavender section */
+
+  /* Project colors: one per project, never two together */
+  --coral: #FFAB95;
+  --leaf: #C8DB9B;
+  --mustard: #E9CB87;
+  --plum: #7D5669;
+  --peach: #F3C7AA;
+  --ember: #E66545;          /* stop on mustard only */
+
+  /* Lines */
+  --line: #C9C4BC;           /* on cream and stone */
+  --line-dark: #52524C;      /* on night */
+  --line-mist: #9C9DB3;      /* on mist */
+  --line-field: #8A857D;     /* form fields, 3:1 on cream */
+
+  /* Status: not on the site, chosen to fit it */
+  --ok: #4E6A1F;      --ok-bg: #C8DB9B;
+  --warn: #7A5A10;    --warn-bg: #E9CB87;
+  --error: #A93A1C;   --error-bg: #FFAB95;
+
+  /* Type */
+  --font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;   /* long-form writing only */
+
+  --size-wordmark: clamp(108px, 23.4vw, 380px);
+  --size-hero: clamp(58px, 10vw, 160px);
+  --size-section: clamp(60px, 9.6vw, 150px);
+  --size-heading: clamp(44px, 6.5vw, 104px);
+  --size-card: clamp(32px, 3.2vw, 48px);
+  --size-lead: clamp(24px, 2.4vw, 36px);
+  --size-tile: 22px;
+  --size-body-l: 18px;
+  --size-body: 16px;
+  --size-ui: 13px;
+  --size-label: 11px;
+
+  --track-wordmark: -0.105em;
+  --track-display: -0.075em;
+  --track-heading: -0.067em;
+  --track-card: -0.06em;
+  --track-lead: -0.05em;
+  --track-tile: -0.03em;
+  --track-label: 0.08em;
+
+  /* Space */
+  --gutter: clamp(24px, 4vw, 72px);
+  --section: clamp(80px, 9vw, 144px);
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --s-9: 96px; --s-10: 128px;
+
+  /* Shape */
+  --r-field: 6px;
+  --r-tile: 12px;
+  --r-card: 20px;
+  --r-panel: 24px;
+  --r-pill: 999px;
+
+  /* Shadow: floating things only */
+  --shadow-nav: 0 10px 30px rgb(34 34 31 / 0.07);
+  --shadow-object: 0 24px 60px rgb(34 34 31 / 0.16);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 200ms;
+  --t-base: 350ms;
+  --t-reveal: 800ms;
+}

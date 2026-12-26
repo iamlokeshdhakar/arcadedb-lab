@@ -1,0 +1,25 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: what-the-ai-tool-may-do
+writtenBy: example-harness
+example: what-the-ai-tool-may-do
+exampleHash: 829a11d333be443a8d4564549d37dc995fe4cf3fefeb87b357d712b790edff9f
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T10:26:31.289Z
+endedAt: 2026-12-23T10:26:31.369Z
+result: pass
+output: |-
+  {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"records\":[{\"cups\":7}],\"count\":1}"}],"isError":false}}
+  {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"Query contains write operations. Use execute_command tool instead of query tool"}],"isError":true}}

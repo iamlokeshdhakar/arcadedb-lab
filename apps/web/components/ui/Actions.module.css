@@ -1,0 +1,118 @@
+.primary {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 20px;
+  min-height: 46px;
+  padding: 6px 6px 6px 18px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--action-text);
+  font: 400 var(--size-nav) / 1 var(--font-text);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.primary:hover {
+  background: var(--action-hover);
+}
+
+.compact {
+  padding: 0 20px;
+  min-height: var(--touch);
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--action-circle);
+  color: var(--aubergine);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.primary:hover .circle {
+  transform: rotate(45deg);
+}
+
+.outline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--touch);
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+  background: none;
+  font: 400 var(--size-nav) / 1.2 var(--font-text);
+  transition: background var(--t-fast) var(--ease);
+}
+
+.outline:hover {
+  background: var(--surface-soft);
+}
+
+/* The padding gives a 13 px link a touch target of 44 px. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: var(--touch);
+  font: 400 var(--size-nav) / 1.3 var(--font-text);
+  text-decoration: none;
+}
+
+.linkText {
+  padding-block: 4px;
+  border-bottom: 1px solid currentColor;
+}
+
+.link svg,
+.circleArrow {
+  transition:
+    transform var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.link:hover .linkText + svg {
+  transform: translate(2px, -2px);
+}
+
+.circleArrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.large {
+  width: 88px;
+  height: 88px;
+}
+
+a:hover .circleArrow {
+  background: var(--text-strong);
+  color: var(--surface-page);
+}
+
+a:hover .large {
+  border-color: var(--lilac);
+  background: var(--lilac);
+  color: var(--aubergine);
+}
+
+@media (max-width: 767px) {
+  .large {
+    width: 64px;
+    height: 64px;
+  }
+}

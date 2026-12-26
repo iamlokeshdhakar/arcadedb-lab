@@ -1,0 +1,199 @@
+/* MapBoard.tsx sets these for the map, for each band and for each part. */
+.window {
+  --map-width: 900px;
+  --map-height: 0px;
+  --map-zoom: 1;
+  --left: 0px;
+  --top: 0px;
+  --width: auto;
+  --height: auto;
+  --label: none;
+
+  position: relative;
+  min-width: 0;
+}
+
+/* First as a list, for narrow windows: a band after the other, without lines. */
+
+.map {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.band {
+  padding: var(--s-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-tile);
+}
+
+.bandLabel {
+  margin-bottom: var(--s-2);
+  color: var(--text-meta);
+  font: 400 var(--size-label) / 1.3 var(--font-text);
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--s-2);
+}
+
+.lines {
+  display: none;
+}
+
+.part {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 4px 6px 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface-page);
+  font: 500 13px / 1.2 var(--font-text);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+
+.part:hover {
+  border-color: var(--text-strong);
+}
+
+.part > span {
+  min-width: 0;
+}
+
+.part[data-state="lit"] {
+  border-color: var(--text-strong);
+}
+
+.part[data-state="open"] {
+  border-color: var(--chosen);
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+/* It loses its color and keeps readable words. */
+.part[data-state="quiet"] {
+  background: none;
+  color: var(--text-meta);
+}
+
+/* With room, every part has its place, and the lines join them. geometry.ts knows the places. */
+@container explorer (min-width: 760px) {
+  .window {
+    overflow: hidden;
+    /* Room for the focus rings at the edge. */
+    margin: -5px;
+    padding: 5px;
+  }
+
+  @media (scripting: none) {
+    .window {
+      overflow: auto;
+    }
+  }
+
+  .window[data-zoomed] {
+    overflow: auto;
+    max-height: min(760px, 80vh);
+    overscroll-behavior: contain;
+  }
+
+  .sheet {
+    width: calc(var(--map-width) * var(--map-zoom));
+    height: calc(var(--map-height) * var(--map-zoom));
+  }
+
+  .map {
+    position: relative;
+    display: block;
+    width: var(--map-width);
+    height: var(--map-height);
+    transform: scale(var(--map-zoom));
+    transform-origin: 0 0;
+  }
+
+  .band {
+    position: absolute;
+    top: var(--top);
+    right: 1px;
+    left: 1px;
+    height: var(--height);
+    padding: 0;
+  }
+
+  .bandLabel {
+    position: absolute;
+    top: 18px;
+    left: 14px;
+    max-width: var(--label);
+    margin: 0;
+  }
+
+  .parts {
+    display: contents;
+  }
+
+  .part {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: var(--width);
+    height: var(--height);
+    /* The plan counts from the edge of the map, and the band has a margin and a border. */
+    margin: -1px 0 0 -2px;
+  }
+
+  .lines {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--rule-field);
+  stroke-width: 1.4;
+}
+
+.lines .tip {
+  fill: var(--rule-field);
+  stroke: none;
+}
+
+.lines [data-state="quiet"] path {
+  stroke: var(--rule);
+}
+
+.lines [data-state="quiet"] .tip {
+  fill: var(--rule);
+}
+
+.lines :is([data-state="lit"], [data-state="moving"]) path {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.lines :is([data-state="lit"], [data-state="moving"]) .tip {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.lines [data-state="moving"] path:first-child {
+  stroke-dasharray: 7 5;
+  /* It ends after 4.5 seconds. What moves for longer would need a button to stop it. */
+  animation: move 900ms linear 5;
+}
+
+@keyframes move {
+  to {
+    stroke-dashoffset: -12;
+  }
+}

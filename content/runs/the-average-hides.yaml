@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: the-average-hides
+writtenBy: example-harness
+example: the-average-hides
+exampleHash: c382312a19e4be34d5a593818a4d181f6dd1a4c462dd5387b262fce3f756a847
+scriptHash: 9119d74a71e277cda53dd146eda5bd02999e6a0103deedd2330f53c6170bfd0e
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T10:39:23.125Z
+endedAt: 2026-12-23T10:39:50.273Z
+result: pass
+output: |-
+  Average                          0.60 ms
+  50 of 100 answers took at most   0.23 ms
+  95 of 100                         2.3 ms
+  99 of 100                          11 ms

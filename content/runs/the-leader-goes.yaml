@@ -1,0 +1,27 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: the-leader-goes
+writtenBy: example-harness
+example: the-leader-goes
+exampleHash: 2e5a9d53df0d186d7d80fbc926e8c8276813990f220cbd02f804ac30f9f96814
+scriptHash: 7c2a8e11deeb49bef79291f2f7b5f912275e46a0dcd6be3a7fdb684cef06fcc6
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T11:18:52.948Z
+endedAt: 2026-12-23T11:19:27.922Z
+result: pass
+output: |-
+  The leader   Longest pause   504   503   Confirmed, but lost
+  hands over           0.2 s     0     0                     0
+  is killed           10.9 s     1   339                     0

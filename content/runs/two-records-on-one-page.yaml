@@ -1,0 +1,27 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: two-records-on-one-page
+writtenBy: example-harness
+example: two-records-on-one-page
+exampleHash: a6a01f9026c1611381d6daa4e1ec1b6645e570d0b38aae04d03d1d2028efeaec
+scriptHash: 6165bebe3725d471c8d5e441f7b166070d0a604481d783e6d467884488479638
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T08:48:18.909Z
+endedAt: 2026-12-23T08:48:19.621Z
+result: pass
+output: |-
+  The records are #1:0 and #1:1, on the same page
+  Asha’s commit: 204. Ben’s commit: 204
+  window: Asha, aisle: Ben

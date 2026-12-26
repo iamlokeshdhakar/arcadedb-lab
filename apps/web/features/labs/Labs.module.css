@@ -1,0 +1,130 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  height: 100%;
+  padding: 18px;
+  border-radius: var(--r-tile);
+  background: var(--surface-tile);
+  text-decoration: none;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.tile:hover {
+  background: var(--navy);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--size-nav);
+}
+
+.art {
+  margin-block: var(--s-2) var(--s-3);
+  color: var(--accent);
+}
+
+.tile h3 {
+  font: 700 var(--size-card-title) / 1.2 var(--font-display);
+  letter-spacing: var(--track-card-title);
+  word-spacing: 0.08em;
+}
+
+.tile p {
+  color: var(--text-body);
+  font-size: var(--size-nav);
+}
+
+.tile > :last-child {
+  margin-top: auto;
+  padding-top: var(--s-2);
+  color: var(--text-meta);
+  font-size: var(--size-label);
+}
+
+@media (max-width: 1099px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile {
+    position: relative;
+  }
+
+  .art {
+    position: absolute;
+    top: 48px;
+    right: 18px;
+    margin: 0;
+  }
+
+  .tile h3,
+  .tile p {
+    padding-right: 84px;
+  }
+
+  .tile > :last-child {
+    padding-right: 0;
+  }
+}
+
+/* Lower than the top of other pages, so that the lab itself starts in the first window. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-3) var(--s-6);
+  align-items: end;
+  padding: 92px max(var(--gutter), calc((100% - var(--page-width)) / 2)) var(--s-4);
+}
+
+.hero p {
+  font-size: var(--size-nav);
+}
+
+.hero h1 {
+  margin-top: var(--s-2);
+  font: 700 36px / 1.05 var(--font-display);
+  letter-spacing: var(--track-section-title);
+  word-spacing: 0.08em;
+}
+
+.hero h1 > :last-child {
+  display: block;
+  font-weight: 300;
+}
+
+.real {
+  font-size: var(--size-nav);
+}
+
+.real summary {
+  min-height: var(--touch);
+  align-content: center;
+  cursor: pointer;
+}
+
+.real p {
+  max-width: var(--measure);
+  margin-bottom: var(--s-2);
+}
+
+@media (max-width: 899px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 84px;
+  }
+}

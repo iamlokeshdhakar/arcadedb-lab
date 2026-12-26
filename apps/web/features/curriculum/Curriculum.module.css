@@ -1,0 +1,265 @@
+.module {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.module + .module {
+  margin-top: var(--s-3);
+}
+
+/* Paths */
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-6);
+}
+
+.posters a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  text-decoration: none;
+}
+
+.posters a:focus-visible {
+  border-radius: var(--r-card);
+}
+
+.poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 320px;
+  margin-bottom: var(--s-3);
+  border-radius: var(--r-card);
+}
+
+.poster > :last-child {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+
+.poster > svg {
+  transition: transform var(--t-base) var(--ease);
+}
+
+.posters a:hover .poster > svg {
+  transform: scale(1.03);
+}
+
+.posterTitle {
+  font: 700 var(--size-pair) / 1.15 var(--font-display);
+  letter-spacing: -0.045em;
+  word-spacing: 0.05em;
+}
+
+.posterText {
+  max-width: 34em;
+  color: var(--text-body);
+}
+
+/* The right column starts lower, as a page of posters would hang. */
+@media (min-width: 900px) {
+  .posters li:nth-child(even) {
+    padding-top: 72px;
+  }
+
+  .posters li:nth-child(odd):not(:first-child) {
+    margin-top: -72px;
+  }
+}
+
+@media (max-width: 767px) {
+  .posters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .poster {
+    height: 240px;
+  }
+}
+
+/* The list on Learn */
+
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) auto minmax(0, 4fr);
+  gap: var(--s-5) var(--s-7);
+  align-items: end;
+}
+
+.tools label,
+.tools legend {
+  display: block;
+  margin-bottom: var(--s-2);
+  padding: 0;
+  font: 500 var(--size-nav) / 1.4 var(--font-text);
+}
+
+.tools input {
+  width: 100%;
+  min-height: var(--touch);
+  padding-inline: 14px;
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-field);
+  background: var(--surface-field);
+  font-size: 16px;
+}
+
+.tools input::placeholder {
+  color: var(--text-meta);
+  opacity: 1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips button {
+  min-height: var(--touch);
+  padding-inline: 14px;
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: var(--size-nav);
+}
+
+.chips button:hover {
+  background: var(--surface-soft);
+}
+
+.chips [aria-pressed="true"],
+.chips [aria-pressed="true"]:hover {
+  border-color: var(--chosen);
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.tools > :last-child {
+  width: 100%;
+}
+
+.status {
+  color: var(--text-body);
+}
+
+.levels > li {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.levels > li:last-child {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.level summary {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr) auto auto;
+  gap: 0 var(--s-5);
+  align-items: center;
+  padding-block: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.level summary::-webkit-details-marker {
+  display: none;
+}
+
+.level summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.number {
+  color: var(--text-number);
+  font: 700 var(--size-number) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.level[open] .number,
+.level summary:hover .number {
+  color: var(--text-strong);
+}
+
+.levelTitle {
+  font: 700 var(--size-pair) / 1.1 var(--font-display);
+  letter-spacing: -0.05em;
+  word-spacing: 0.05em;
+}
+
+.levelText {
+  max-width: 44em;
+  margin-top: var(--s-1);
+  color: var(--text-body);
+}
+
+.levelNote {
+  text-align: right;
+  color: var(--text-body);
+  font-size: var(--size-nav);
+}
+
+.levelNote > span {
+  display: block;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.toggle svg:last-child,
+.level[open] .toggle svg:first-child {
+  display: none;
+}
+
+.level[open] .toggle svg:last-child {
+  display: block;
+}
+
+.levelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding: var(--s-2) 0 var(--s-5) 170px;
+}
+
+@media (max-width: 899px) {
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .level summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-2) var(--s-4);
+  }
+
+  .level summary > * {
+    grid-column: 1;
+  }
+
+  .level summary > .toggle {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .levelNote {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
+    align-items: center;
+    text-align: left;
+  }
+
+  .levelBody {
+    padding-left: 0;
+  }
+}

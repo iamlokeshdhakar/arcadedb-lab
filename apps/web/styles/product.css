@@ -1,0 +1,221 @@
+/*
+ * What the lab adds to the design system: app sizes, role names and tones.
+ * Components use these names, never the raw tokens.
+ *
+ * A tone colors a whole section or card. It changes the roles inside it, so a
+ * component looks right on every surface without knowing which one it is on.
+ */
+:root {
+  /* Section 6 of the file writes white fields and button labels as #fff. */
+  --white: #fff;
+
+  /* The families load in app/layout.tsx. */
+  --font-display: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --font-text: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-code: var(--font-dm-mono), "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Sizes, as measured on the reference lab. The wordmark is held to about half. */
+  --size-home-title: clamp(56px, 10.4vw, 150px);
+  --size-page-title: clamp(36px, 4.5vw, 64px);
+  --size-section-title: clamp(28px, 2.9vw, 42px);
+  --size-pair: clamp(22px, 1.95vw, 28px);
+  --size-card-title: 20px;
+  --size-number: clamp(36px, 3.9vw, 56px);
+  --size-intro: clamp(18px, 1.5vw, 22px);
+  --size-text: 17px;
+  --size-interface: 15px;
+  --size-nav: 14px;
+  --size-code: 14px;
+  --size-label: 12px;
+  --track-page-title: -0.06em;
+  --track-section-title: -0.055em;
+  --track-card-title: -0.035em;
+
+  --backdrop: rgb(34 34 31 / 0.5);
+
+  /* Code stands on a dark panel in both themes. */
+  --code-text: var(--on-dark);
+  --code-keyword: var(--violet);
+  --code-string: var(--leaf);
+  --code-number: var(--mustard);
+  --code-comment: var(--on-dark-3);
+  --code-rule: var(--line-dark);
+
+  /* Layout */
+  --measure: 720px;
+  --touch: 44px;
+  --page-width: 1440px;
+  --section: clamp(64px, 5.6vw, 88px);
+  --bar: 104px;
+}
+
+/* Roles on light. Every light tone names them again, because it may stand inside a dark one. */
+:root,
+[data-tone="paper"],
+[data-tone="soft"],
+[data-tone="coral"],
+[data-tone="lilac"],
+[data-tone="mustard"],
+[data-tone="leaf"],
+[data-tone="peach"],
+[data-tone="mist"] {
+  --surface-page: var(--cream);
+  --surface-soft: var(--stone);
+  --surface-raised: var(--paper);
+  --surface-field: var(--white);
+  --surface-pill: var(--stone);
+  --surface-tile: var(--aubergine);
+  --text-strong: var(--ink);
+  --text-body: var(--ink-2);
+  --text-meta: var(--ink-3);
+  --text-number: var(--line-field);
+  --accent: var(--cobalt);
+  --rule: var(--line);
+  --rule-strong: var(--ink);
+  --rule-field: var(--line-field);
+  --ring: color-mix(in srgb, var(--ink) 12%, transparent);
+  --action: var(--aubergine);
+  --action-hover: var(--cobalt);
+  --action-text: var(--white);
+  --action-circle: var(--lilac-pale);
+  --chosen: var(--navy);
+  --chosen-text: var(--white);
+  --surface-code: var(--night);
+}
+
+/* Roles on dark: the dark theme, and dark sections in both themes. */
+:root[data-theme="dark"],
+:root[data-theme="dark"] [data-tone],
+[data-tone="night"],
+[data-tone="aubergine"],
+[data-tone="cobalt"] {
+  --surface-page: var(--night);
+  --surface-soft: var(--night-2);
+  --surface-raised: var(--night-3);
+  --surface-field: var(--night-3);
+  --surface-pill: var(--night-3);
+  --surface-tile: var(--night-3);
+  --text-strong: var(--on-dark);
+  --text-body: var(--on-dark-2);
+  --text-meta: var(--on-dark-3);
+  --text-number: var(--on-dark-3);
+  --accent: var(--violet);
+  --rule: var(--line-dark);
+  --rule-strong: var(--on-dark);
+  --rule-field: var(--on-dark-3);
+  --ring: color-mix(in srgb, var(--on-dark) 12%, transparent);
+  --action: var(--lilac);
+  --action-hover: var(--lilac-pale);
+  --action-text: var(--aubergine);
+  --action-circle: var(--lilac-pale);
+  --chosen: var(--lilac);
+  --chosen-text: var(--aubergine);
+  --surface-code: var(--night-2);
+}
+
+[data-tone="soft"] {
+  --surface-page: var(--stone);
+  --surface-soft: var(--cream);
+  --surface-pill: var(--cream);
+  /* The field line of the design system reaches 3:1 on cream only. */
+  --text-number: var(--ink-3);
+  --rule-field: var(--ink-3);
+}
+
+[data-tone="aubergine"] {
+  --surface-tile: var(--aubergine);
+}
+
+[data-tone="paper"] {
+  --surface-page: var(--paper);
+}
+
+[data-tone="aubergine"],
+:root[data-theme="dark"] [data-tone="aubergine"],
+:root[data-theme="dark"] [data-tone="night"] {
+  --surface-page: var(--aubergine);
+}
+
+[data-tone="cobalt"],
+:root[data-theme="dark"] [data-tone="cobalt"] {
+  --surface-page: var(--cobalt-deep);
+  --surface-soft: var(--cobalt);
+  --text-body: var(--on-dark);
+  --text-meta: var(--lilac-pale);
+  --accent: var(--lilac);
+  --rule: var(--lilac);
+}
+
+/* Tints carry ink text throughout. The dark theme mixes them into the night. */
+[data-tone="coral"],
+[data-tone="lilac"],
+[data-tone="mustard"],
+[data-tone="leaf"],
+[data-tone="peach"],
+[data-tone="mist"] {
+  --surface-soft: color-mix(in srgb, var(--tint) 88%, var(--ink));
+  --surface-pill: color-mix(in srgb, var(--tint) 45%, var(--paper));
+  --surface-page: var(--tint);
+  --text-body: var(--ink);
+  --text-meta: var(--ink);
+  --text-number: var(--ink);
+  --rule: color-mix(in srgb, var(--tint) 62%, var(--ink));
+  --rule-field: var(--ink);
+}
+
+:root[data-theme="dark"]
+  :is(
+    [data-tone="coral"],
+    [data-tone="lilac"],
+    [data-tone="mustard"],
+    [data-tone="leaf"],
+    [data-tone="peach"],
+    [data-tone="mist"]
+  ) {
+  --surface-page: color-mix(in srgb, var(--tint) 24%, var(--night));
+  --surface-soft: color-mix(in srgb, var(--tint) 32%, var(--night));
+  --surface-pill: color-mix(in srgb, var(--tint) 12%, var(--night));
+  --text-body: var(--on-dark);
+  --text-meta: var(--on-dark);
+  --text-number: var(--on-dark);
+  --rule: color-mix(in srgb, var(--tint) 46%, var(--night));
+  --rule-field: var(--on-dark);
+}
+
+[data-tone="coral"] {
+  --tint: var(--coral);
+}
+[data-tone="lilac"] {
+  --tint: var(--lilac);
+}
+[data-tone="mustard"] {
+  --tint: var(--mustard);
+}
+[data-tone="leaf"] {
+  --tint: var(--leaf);
+}
+[data-tone="peach"] {
+  --tint: var(--peach);
+}
+[data-tone="mist"] {
+  --tint: var(--mist);
+}
+
+:root[data-theme="dark"] [data-tone="soft"] {
+  --text-number: var(--on-dark-3);
+  --rule-field: var(--on-dark-3);
+  --surface-page: var(--night-2);
+  --surface-soft: var(--night);
+}
+
+:root[data-theme="dark"] [data-tone="paper"] {
+  --surface-page: var(--night-3);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --size-text: 16px;
+    --gutter: 24px;
+    --bar: 92px;
+  }
+}

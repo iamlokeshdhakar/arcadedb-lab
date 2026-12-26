@@ -1,0 +1,118 @@
+.list {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.group {
+  border-bottom: 1px solid var(--rule);
+}
+
+.group > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  min-height: 72px;
+  padding-block: var(--s-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.group > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--text-strong);
+  font: 400 24px / 1 var(--font-display);
+}
+
+.group[open] > summary::after {
+  content: "−";
+}
+
+.group h3 {
+  font: 700 var(--size-card-title) / 1.2 var(--font-display);
+  letter-spacing: var(--track-card-title);
+  word-spacing: 0.08em;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-tile);
+}
+
+.about {
+  color: var(--text-body);
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: var(--s-6) var(--s-7);
+  padding-block: var(--s-4) var(--s-7);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+  color: var(--text-body);
+  scroll-margin-top: 96px;
+}
+
+.part h4 {
+  color: var(--text-strong);
+  font: 700 var(--size-card-title) / 1.2 var(--font-display);
+  letter-spacing: var(--track-card-title);
+  word-spacing: 0.08em;
+}
+
+.part h5 {
+  font: 600 var(--size-interface) / 1.4 var(--font-text);
+  color: var(--text-strong);
+}
+
+.short {
+  color: var(--text-strong);
+  font-size: var(--size-text);
+}
+
+.simplified {
+  color: var(--text-meta);
+}
+
+.works {
+  display: grid;
+  gap: var(--s-1);
+  padding-left: var(--s-4);
+  list-style: disc;
+}
+
+.further a {
+  color: var(--text-strong);
+}
+
+.flow {
+  max-width: var(--measure);
+  padding-block: var(--s-2) var(--s-6);
+}
+
+.flow ol {
+  display: grid;
+  gap: var(--s-4);
+  padding-left: var(--s-5);
+  list-style: decimal;
+}
+
+.flow p {
+  color: var(--text-body);
+}

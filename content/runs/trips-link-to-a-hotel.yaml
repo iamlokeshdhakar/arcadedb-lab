@@ -1,0 +1,33 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: trips-link-to-a-hotel
+writtenBy: example-harness
+example: trips-link-to-a-hotel
+exampleHash: 847d5a6530e2e437f28b935e25e7eaa58b9ddacd9bf609ca31d0c9925bb24d5d
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T07:06:23.921Z
+endedAt: 2026-12-23T07:06:24.358Z
+result: pass
+output: |-
+  [
+    {
+      "title": "Sun",
+      "hotel": "#2:0"
+    },
+    {
+      "title": "Surf",
+      "hotel": "#2:0"
+    }
+  ]

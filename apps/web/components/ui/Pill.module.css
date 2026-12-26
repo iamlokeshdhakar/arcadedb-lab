@@ -1,0 +1,29 @@
+.pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--surface-pill);
+  color: var(--text-strong);
+  font: 400 var(--size-label) / 1.3 var(--font-text);
+  white-space: nowrap;
+}
+
+.pill[data-tone] {
+  background: var(--surface-page);
+}
+
+.open {
+  border: 1px dashed var(--rule-field);
+  background: none;
+  color: var(--text-meta);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}

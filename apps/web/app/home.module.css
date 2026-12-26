@@ -1,0 +1,290 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding: var(--bar) max(var(--gutter), calc((100% - var(--page-width)) / 2)) var(--s-7);
+}
+
+.wordmark {
+  font: 800 var(--size-home-title) / 0.95 var(--font-display);
+  letter-spacing: -0.085em;
+  word-spacing: 0.04em;
+}
+
+/* The stop drops in once. It is the one showpiece of the design system. */
+.drop {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: drop 900ms var(--ease) 1;
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.1em);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(1.25, 0.8);
+  }
+  70% {
+    transform: translateY(-0.06em) scale(0.92, 1.1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: var(--s-6) var(--s-8);
+  align-items: end;
+}
+
+.promise {
+  font: 700 var(--size-section-title) / 1.03 var(--font-display);
+  letter-spacing: var(--track-section-title);
+  word-spacing: 0.05em;
+}
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions > a:last-child {
+  border-radius: 50%;
+}
+
+/* Three ways in */
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.doors a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  height: 100%;
+  padding: 26px;
+  border-radius: var(--r-card);
+  text-decoration: none;
+}
+
+.doorArt {
+  display: grid;
+  place-items: center;
+  padding-block: var(--s-5);
+}
+
+.doorArt svg {
+  transition: transform var(--t-base) var(--ease);
+}
+
+.doors a:hover .doorArt svg {
+  transform: scale(1.03);
+}
+
+.doors h3 {
+  font: 700 var(--size-pair) / 1.1 var(--font-display);
+  letter-spacing: -0.05em;
+  word-spacing: 0.05em;
+}
+
+.doorFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: auto;
+  color: var(--text-body);
+}
+
+/* Evidence */
+
+.evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: var(--s-7) var(--s-8);
+  align-items: center;
+  padding: var(--s-8);
+  border-radius: var(--r-panel);
+}
+
+.evidenceText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.evidenceText p {
+  max-width: 24em;
+  font: 400 var(--size-intro) / 1.4 var(--font-display);
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
+}
+
+.card {
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-object);
+  transform: rotate(4deg);
+}
+
+.card li {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: center;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+  color: var(--text-body);
+  font-size: var(--size-nav);
+}
+
+.card li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.card li > :first-child {
+  justify-self: start;
+}
+
+/* The question at the end */
+
+.closing {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  overflow: hidden;
+  padding: var(--s-10) max(var(--gutter), calc((100% - var(--page-width)) / 2));
+  text-decoration: none;
+}
+
+.closing:focus-visible {
+  outline-offset: -8px;
+}
+
+.closingRings {
+  position: absolute;
+  top: 50%;
+  right: -200px;
+  width: 1000px;
+  height: 1000px;
+  transform: translateY(-50%);
+}
+
+.closingInner,
+.closing > :nth-child(3) {
+  position: relative;
+}
+
+.closingTitle {
+  display: block;
+  margin-top: var(--s-5);
+  font: 700 calc(var(--size-page-title) * 1.25) / 1 var(--font-display);
+  letter-spacing: var(--track-page-title);
+  word-spacing: 0.05em;
+}
+
+.closingTitle > span {
+  display: block;
+}
+
+.closingTitle i {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.closingTitle b {
+  color: var(--accent);
+}
+
+@media (max-width: 1099px) {
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doors a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+
+  .doors a > * {
+    grid-column: 1;
+  }
+
+  .doorArt {
+    grid-row: 1 / span 3;
+    grid-column: 2 !important;
+    padding: 0;
+  }
+
+  .doorArt svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evidence {
+    padding: var(--s-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-bottom: var(--s-6);
+  }
+
+  .doors a {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    padding: 20px;
+  }
+
+  .doorFoot {
+    grid-column: 1 / -1 !important;
+  }
+
+  .evidence {
+    padding: var(--s-5) var(--s-4) var(--s-6);
+  }
+
+  .card {
+    padding: var(--s-4);
+    transform: rotate(2deg);
+  }
+
+  .card li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
+  }
+
+  .closing {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: var(--s-8);
+  }
+}

@@ -1,0 +1,248 @@
+# The map: its views, and the order of the parts in each of them.
+# Every row has five places. `~` is an empty one. Lines are drawn between
+# neighbors in a row, and between rows when nothing is in the way.
+scale:
+  title: From large to small
+  steps:
+    - { part: cluster, name: Cluster }
+    - { part: server, name: Server }
+    - { part: database, name: Database }
+    - { part: type, name: Type }
+    - { part: bucket, name: Bucket }
+    - { part: page, name: Page }
+    - { part: record, name: Record }
+
+views:
+  - id: overview
+    name: Overview
+    question: What is ArcadeDB made of?
+    text: "Requests come in at the top. The engine, the core of ArcadeDB, works out how to answer them. Below it, memory and files keep the data. The last row is only there when several servers work together."
+    bands:
+      - label: Ways in
+        rows: [[embedded, studio, http-api, client, wire]]
+      - label: Server
+        rows: [[~, server, security, ~, ~]]
+      - label: Queries
+        rows: [[engine, languages, planner, plan, ~]]
+      - label: Data
+        rows: [[database, type, record, index, edge-lists]]
+      - label: Transactions
+        rows: [[~, ~, transaction, commit, ~]]
+      - label: Memory and files
+        rows: [[folder, page-writer, page-cache, wal, recovery]]
+      - label: Several servers
+        rows: [[~, leader, cluster-log, follower, ~]]
+    lines:
+      - embedded > engine
+      - studio > http-api
+      - client > http-api
+      - client > wire
+      - http-api > security
+      - wire > security
+      - security > server
+      - server > engine
+      - engine > languages
+      - languages > planner
+      - planner > plan
+      - engine > database
+      - plan > record
+      - plan > index
+      - plan > edge-lists
+      - database > type
+      - type > record
+      - index > record
+      - record > transaction
+      - transaction > commit
+      - commit > wal
+      - commit > page-cache
+      - page-cache > page-writer
+      - page-writer > folder
+      - wal > recovery
+      - leader > cluster-log
+      - cluster-log > follower
+
+  - id: access
+    name: Ways in and server
+    question: How does a request reach the data?
+    text: "Programs and people come in through different doors. Behind them, the server checks who they are and hands the work to the engine."
+    bands:
+      - label: Outside
+        rows: [[embedded, studio, client, ~, ~]]
+      - label: Doors
+        rows: [[~, http-api, wire, redis-mongo, grpc]]
+      - label: Server
+        rows: [[~, security, gate, settings, plugins], [~, sessions, server, health, mcp]]
+      - label: Engine
+        rows: [[engine, database, ~, ~, ~]]
+    lines:
+      - embedded > engine
+      - studio > http-api
+      - client > http-api
+      - client > wire
+      - client > redis-mongo
+      - client > grpc
+      - http-api > security
+      - wire > security
+      - security > gate
+      - gate > server
+      - server > settings
+      - server > sessions
+      - server > health
+      - plugins > redis-mongo
+      - plugins > grpc
+      - plugins > mcp
+      - server > engine
+      - engine > database
+
+  - id: query
+    name: Queries
+    question: What happens to a query?
+    text: "Your text becomes a plan, a chain of steps. The steps fetch the records, with the help of indexes and edge lists."
+    bands:
+      - label: Your question
+        rows: [[~, engine, languages, ~, ~], [~, sql, cypher, other-languages, ~]]
+      - label: Read and plan
+        rows: [[~, parser, planner, plan, ~]]
+      - label: Get the data
+        rows: [[type, index, record, edge-lists, analytical-view]]
+      - label: Memory
+        rows: [[~, ~, page-cache, ~, ~]]
+    lines:
+      - engine > languages
+      - languages > sql
+      - languages > cypher
+      - languages > other-languages
+      - sql > parser
+      - cypher > parser
+      - parser > planner
+      - planner > plan
+      - plan > type
+      - plan > index
+      - plan > record
+      - plan > edge-lists
+      - plan > analytical-view
+      - index > record
+      - record > page-cache
+
+  - id: data
+    name: Data and graph
+    question: How is the data organized?
+    text: "You work with types, records and edges. Underneath, each of them has a place in a bucket, and each bucket is made of pages."
+    bands:
+      - label: Order
+        rows: [[~, schema, database, type, ~]]
+      - label: What you store
+        rows: [[time-series, ~, record, vertex, edge]]
+      - label: How it is found
+        rows: [[~, bucket, record-id, edge-lists, analytical-view]]
+      - label: In the file
+        rows: [[~, page, ~, ~, ~]]
+    lines:
+      - database > schema
+      - database > type
+      - type > record
+      - type > time-series
+      - vertex > record
+      - vertex > edge
+      - record > record-id
+      - vertex > edge-lists
+      - edge-lists > edge
+      - edge-lists > record-id
+      - record-id > bucket
+      - edge-lists > analytical-view
+      - bucket > page
+
+  - id: indexes
+    name: Indexes
+    question: How does ArcadeDB find something quickly?
+    text: "An index leads from a value to the records that have it. Each kind suits another sort of question."
+    bands:
+      - label: A query
+        rows: [[~, ~, plan, ~, ~]]
+      - label: A lookup
+        rows: [[~, type, index, record-id, record]]
+      - label: Kinds
+        rows:
+          [
+            [hash-index, lsm-tree, full-text-index, vector-index, columnar-index],
+            [~, compaction, geo-index, ~, ~],
+          ]
+    lines:
+      - plan > index
+      - type > index
+      - index > record-id
+      - record-id > record
+      - index > hash-index
+      - index > lsm-tree
+      - index > full-text-index
+      - index > vector-index
+      - index > columnar-index
+      - full-text-index > lsm-tree
+      - geo-index > lsm-tree
+      - compaction > lsm-tree
+
+  - id: storage
+    name: Transactions and files
+    question: How does a change get to the disk?
+    text: "A change is made in memory first. The commit writes it to the log, and only later do the files follow."
+    bands:
+      - label: Your change
+        rows: [[~, ~, transaction, record, ~]]
+      - label: Commit
+        rows: [[~, locks, commit, version-check, ~]]
+      - label: Log and memory
+        rows: [[recovery, wal, page-cache, page-writer, ~]]
+      - label: Files
+        rows: [[~, dictionary, bucket, index, schema]]
+      - label: On the disk
+        rows: [[folder, backup, page, ~, ~]]
+    lines:
+      - record > transaction
+      - transaction > commit
+      - commit > locks
+      - commit > version-check
+      - commit > wal
+      - commit > page-cache
+      - page-cache > page-writer
+      - wal > recovery
+      - page-writer > dictionary
+      - page-writer > bucket
+      - page-writer > index
+      - recovery > folder
+      - dictionary > page
+      - bucket > page
+      - index > page
+      - backup > folder
+
+  - id: cluster
+    name: Cluster
+    question: What if one server isn’t enough?
+    text: "Several servers hold the same data. One leads and puts the changes in order, and the others copy them."
+    bands:
+      - label: Your side
+        rows: [[~, client, read-levels, ~, ~]]
+      - label: Nodes
+        rows: [[election, leader, follower, catch-up, ~]]
+      - label: Agreement
+        rows: [[cluster, cluster-log, quorum, ~, ~]]
+      - label: On the leader
+        rows: [[~, commit, wal, ~, ~]]
+    lines:
+      - client > leader
+      - client > follower
+      - client > read-levels
+      - read-levels > follower
+      - election > leader
+      - follower > leader
+      - catch-up > follower
+      - cluster > election
+      - leader > cluster-log
+      - cluster-log > follower
+      - cluster-log > quorum
+      - cluster-log > commit
+      - commit > wal
+
+limits:
+  - "Each box is an idea, not always one class in the code. Some boxes stand for many classes."
+  - "The lines show the usual way. Special cases are in the lessons."
+  - "The map shows one server with its default settings, unless a text says otherwise."

@@ -1,0 +1,417 @@
+# How two parts belong together. The sentence names both of them.
+- from: embedded
+  to: engine
+  text: "A program with ArcadeDB inside calls the engine directly."
+  claims: [inside-a-program-or-as-a-server, the-server-is-built-on-the-engine]
+- from: studio
+  to: http-api
+  text: "Studio is a web page. It sends your statements to the HTTP API, as a program does."
+  claims: [studio-comes-with-the-server]
+  sources: [code-studio-asks-the-api]
+- from: client
+  to: http-api
+  text: "Your program sends JSON to the HTTP API and gets JSON back."
+  claims: [two-addresses-two-sides]
+  sources: [docs-http-json]
+- from: client
+  to: wire
+  text: "A program with a driver for PostgreSQL or Neo4j can keep it."
+  claims: [neo4j-drivers-are-tested, postgres-is-only-the-door]
+- from: client
+  to: redis-mongo
+  text: "A program with a client for Redis or MongoDB can keep it, for a part of the commands."
+  sources: [docs-redis-protocol, docs-mongo-protocol]
+- from: client
+  to: grpc
+  text: "A program can use gRPC for very large answers and bulk inserts."
+  claims: [grpc-is-for-streams]
+- from: http-api
+  to: security
+  text: "For every request for data, the HTTP API checks the login first."
+  claims: [every-request-carries-the-login]
+  sources: [code-login-before-work]
+- from: wire
+  to: security
+  text: "Whoever connects over PostgreSQL or Bolt logs in with the same users."
+  sources: [code-one-login-postgres, code-one-login-bolt]
+- from: security
+  to: server
+  text: "The server checks who you are and which databases you may use. The engine checks your rights on each type while it works."
+  claims: [every-request-carries-the-login, rights-come-from-groups]
+  sources: [code-database-access, code-rights-in-the-engine]
+- from: security
+  to: gate
+  text: "After the login, a request gets its place in the waiting line."
+  sources: [code-gate-after-login]
+- from: gate
+  to: server
+  text: "When it is its turn, the server carries the request out."
+  claims: [requests-wait-in-a-line]
+- from: server
+  to: engine
+  text: "The server hands the work to the engine. It has no engine of its own."
+  claims: [the-server-is-built-on-the-engine]
+  sources: [code-server-needs-engine]
+- from: server
+  to: settings
+  text: "The server takes its settings at the start."
+  claims: [a-start-setting-is-not-stored]
+- from: server
+  to: sessions
+  text: "The server keeps the open sessions, each with its transaction."
+  sources: [docs-http-session, code-session-owner]
+- from: server
+  to: health
+  text: "The server answers when it is asked how it is doing."
+  claims: [alive-and-ready, the-server-counts-for-you]
+- from: plugins
+  to: wire
+  text: "PostgreSQL and Bolt are plugins that you switch on."
+  claims: [only-http-is-open-by-default]
+  sources: [docs-server-plugins, docs-bolt-plugin]
+- from: plugins
+  to: redis-mongo
+  text: "Redis and MongoDB are plugins that you switch on."
+  claims: [only-http-is-open-by-default]
+  sources: [docs-server-plugins]
+- from: plugins
+  to: grpc
+  text: "gRPC is a plugin that you switch on."
+  sources: [docs-grpc-enable]
+- from: plugins
+  to: mcp
+  text: "The MCP server is a plugin too. It is loaded by itself, but it refuses every request until you switch it on."
+  claims: [mcp-is-off-at-first]
+  sources: [docs-mcp-by-itself, code-mcp-disabled]
+- from: engine
+  to: database
+  text: "The engine opens the database and keeps it open while it is in use."
+  claims: [the-server-is-built-on-the-engine, one-process-at-a-time]
+- from: engine
+  to: languages
+  text: "The engine passes your text to the query language that was asked for."
+  sources: [code-query-engines]
+- from: languages
+  to: sql
+  text: "SQL is one of the query languages."
+  sources: [docs-models-and-languages]
+- from: languages
+  to: cypher
+  text: "openCypher is one of the query languages."
+  sources: [docs-models-and-languages]
+- from: languages
+  to: other-languages
+  text: "Gremlin, GraphQL and the forms of MongoDB and Redis are query languages too."
+  sources: [docs-models-and-languages, code-query-engines]
+- from: languages
+  to: planner
+  text: "Once a SQL or openCypher text is read, the planner looks for a good way to answer it."
+  claims: [a-query-becomes-a-plan, cypher-plans-by-cost]
+- from: sql
+  to: parser
+  text: "The SQL grammar tells the parser what a statement may look like."
+  sources: [code-sql-grammar]
+- from: cypher
+  to: parser
+  text: "openCypher has a grammar of its own for the parser."
+  sources: [code-cypher-grammar]
+- from: parser
+  to: planner
+  text: "The parser gives the planner a tree of objects in place of the text."
+  sources: [code-sql-ast-builder, code-sql-plan]
+- from: planner
+  to: plan
+  text: "The planner puts the steps together. The result is the plan."
+  claims: [a-query-becomes-a-plan]
+- from: planner
+  to: index
+  text: "The planner checks whether an index fits the conditions."
+  claims: [an-index-spares-reading]
+  sources: [docs-choice-of-an-index]
+- from: plan
+  to: type
+  text: "Without a fitting index, a step of the plan reads all records of the type."
+  claims: [an-index-spares-reading]
+- from: plan
+  to: index
+  text: "A step of the plan asks the index for a value."
+  sources: [code-sql-index-step]
+- from: plan
+  to: record
+  text: "The steps of the plan load records, filter them and pass them on."
+  claims: [steps-ask-the-step-before]
+- from: plan
+  to: edge-lists
+  text: "To follow edges, a step of the plan reads the edge lists."
+  claims: [a-hop-costs-its-neighbors]
+  sources: [code-hop]
+- from: plan
+  to: analytical-view
+  text: "For questions that follow many edges, a plan can use an analytical view, in openCypher and in SQL."
+  claims: [the-planner-can-use-a-view]
+- from: database
+  to: schema
+  text: "Each database has one schema."
+  sources: [docs-schema-files]
+- from: database
+  to: type
+  text: "A database holds types."
+  claims: [a-database-is-a-directory]
+  sources: [code-schema-content]
+- from: schema
+  to: type
+  text: "The schema names every type, with its properties, buckets and indexes."
+  sources: [code-schema-content]
+- from: type
+  to: record
+  text: "Every record belongs to a type."
+  claims: [every-record-is-one-of-three]
+- from: type
+  to: time-series
+  text: "A time series has a kind of type of its own."
+  claims: [a-sample-has-three-parts]
+  sources: [code-schema-content]
+- from: type
+  to: bucket
+  text: "The records of a type lie in its buckets."
+  claims: [a-type-reads-all-its-buckets, a-bucket-belongs-to-one-type]
+- from: type
+  to: index
+  text: "You create an index on a type, for one or more of its properties."
+  sources: [docs-what-an-index-is, code-type-index]
+- from: vertex
+  to: record
+  text: "A vertex is a record too."
+  claims: [every-record-is-one-of-three]
+- from: vertex
+  to: edge
+  text: "Edges begin and end at a vertex."
+  claims: [an-edge-connects-two-records]
+- from: vertex
+  to: edge-lists
+  text: "The vertex points to its two edge lists."
+  claims: [a-vertex-has-two-pointers]
+- from: edge-lists
+  to: edge
+  text: "Each line of an edge list names an edge and the vertex at its other end."
+  sources: [code-hop]
+- from: edge-lists
+  to: record-id
+  text: "Edge lists hold record ids. So the next vertex is found without a search."
+  claims: [the-position-gives-the-page]
+  sources: [code-hop]
+- from: edge-lists
+  to: analytical-view
+  text: "An analytical view holds the same connections once more, packed in memory."
+  claims: [a-view-is-a-second-form]
+- from: record
+  to: record-id
+  text: "Every stored record has a record id."
+  claims: [a-record-id-has-two-parts]
+- from: record-id
+  to: bucket
+  text: "The first number of a record id names the bucket."
+  claims: [a-record-id-has-two-parts]
+- from: record-id
+  to: page
+  text: "The second number of a record id tells which page to read."
+  claims: [the-position-gives-the-page]
+- from: record-id
+  to: record
+  text: "The record id leads straight to the record."
+  claims: [the-position-gives-the-page]
+- from: record
+  to: page-cache
+  text: "To read a record, ArcadeDB takes its page from the page cache, or loads it into the cache first."
+  claims: [pages-stay-in-memory]
+- from: record
+  to: transaction
+  text: "Every change to a record belongs to a transaction."
+  claims: [updates-wait-for-the-commit, a-transaction-lives-in-memory]
+- from: index
+  to: record
+  text: "An index leads from a value to the records that have it. Only the columnar index doesn’t."
+  claims: [a-columnar-index-counts]
+  sources: [docs-what-an-index-is]
+- from: index
+  to: record-id
+  text: "What an index gives back are record ids. Only the columnar index gives numbers."
+  claims: [a-columnar-index-counts]
+  sources: [docs-what-an-index-is, code-sql-index-step]
+- from: index
+  to: lsm-tree
+  text: "An LSM tree is what you get if you don’t choose a kind of index."
+  sources: [docs-lsm-default]
+- from: index
+  to: hash-index
+  text: "A hash index is the kind for looking up single keys."
+  claims: [a-hash-index-goes-straight, no-ranges-in-a-hash-index]
+- from: index
+  to: full-text-index
+  text: "A full-text index is the kind for words."
+  claims: [a-text-index-holds-word-stems]
+- from: index
+  to: geo-index
+  text: "A geospatial index is the kind for places."
+  claims: [a-geo-index-holds-cells]
+- from: index
+  to: vector-index
+  text: "A vector index is the kind for similar things."
+  claims: [a-vector-index-is-approximate]
+- from: index
+  to: columnar-index
+  text: "A columnar index is the kind for counting. It doesn’t help to find records."
+  claims: [a-columnar-index-counts]
+- from: full-text-index
+  to: lsm-tree
+  text: "A full-text index keeps its words in an LSM tree."
+  sources: [code-full-text-index]
+- from: geo-index
+  to: lsm-tree
+  text: "A geospatial index keeps its cells in an LSM tree."
+  sources: [code-geo-on-lsm]
+- from: compaction
+  to: lsm-tree
+  text: "Compaction merges the pages of an LSM tree."
+  sources: [docs-lsm-compaction]
+- from: transaction
+  to: commit
+  text: "A transaction ends with a commit, or with a rollback that throws the changes away."
+  sources: [docs-transactions-atomicity, docs-http-session]
+- from: sessions
+  to: transaction
+  text: "An HTTP session holds one open transaction."
+  sources: [docs-http-session]
+- from: commit
+  to: locks
+  text: "The commit first locks the files that it will write."
+  claims: [locks-come-at-the-commit]
+  sources: [code-commit-lock]
+- from: commit
+  to: version-check
+  text: "With the locks in place, the commit checks whether its pages have changed in the meantime."
+  claims: [a-commit-compares-page-versions]
+- from: commit
+  to: wal
+  text: "With the default settings, the commit writes the log before it shows anybody the new pages."
+  claims: [the-log-comes-first, the-log-is-the-point-of-no-return]
+- from: commit
+  to: page-cache
+  text: "The commit puts the new pages into the page cache. From then on, others see them."
+  sources: [code-second-phase, code-publish-pages]
+- from: page-cache
+  to: page-writer
+  text: "Changed pages wait in memory for the page writer."
+  claims: [one-thread-writes-the-pages]
+- from: page-writer
+  to: folder
+  text: "The page writer brings the changed pages into the files of the database."
+  claims: [one-thread-writes-the-pages]
+- from: page-writer
+  to: bucket
+  text: "The page writer writes changed pages into the bucket files."
+  claims: [the-log-comes-first]
+- from: page-writer
+  to: index
+  text: "The pages of indexes take the same way."
+  sources: [code-lsm-has-pages, code-hash-has-pages]
+- from: page-writer
+  to: dictionary
+  text: "The pages of the dictionary take the same way."
+  sources: [code-dictionary-has-pages]
+- from: page-writer
+  to: wal
+  text: "Once its pages are safe in the files, a log file may go."
+  claims: [a-log-file-goes-when-its-pages-are-safe]
+- from: wal
+  to: recovery
+  text: "After a crash, the recovery reads the log."
+  claims: [after-a-crash-the-log-is-replayed]
+- from: recovery
+  to: folder
+  text: "The recovery writes into the files what they are missing."
+  claims: [the-replay-goes-by-versions, after-a-crash-the-log-is-replayed]
+- from: bucket
+  to: page
+  text: "A bucket is a row of pages."
+  claims: [a-page-is-64-kilobytes]
+  sources: [code-bucket-has-pages]
+- from: dictionary
+  to: page
+  text: "The dictionary is made of pages too."
+  sources: [code-dictionary-has-pages]
+- from: index
+  to: page
+  text: "LSM trees and hash indexes are made of pages too."
+  sources: [code-lsm-has-pages, code-hash-has-pages]
+- from: page
+  to: record
+  text: "A page holds many small records, or a piece of a large one."
+  claims: [a-page-has-2048-places, a-large-record-is-cut-into-pieces]
+- from: folder
+  to: database
+  text: "On the disk, a database is a folder of files."
+  claims: [a-database-is-a-directory]
+- from: folder
+  to: schema
+  text: "The schema is one of the files in the folder."
+  sources: [docs-schema-files]
+- from: backup
+  to: folder
+  text: "A backup is a copy of the database files at one moment."
+  claims: [a-backup-while-it-runs, a-backup-holds-finished-work]
+- from: cluster
+  to: server
+  text: "A cluster is made of servers."
+  claims: [every-node-has-everything]
+- from: cluster
+  to: election
+  text: "The nodes of a cluster elect their leader themselves."
+  claims: [a-new-leader-comes-by-itself]
+- from: election
+  to: leader
+  text: "Whoever wins an election is the new leader."
+  claims: [a-new-leader-comes-by-itself]
+- from: client
+  to: leader
+  text: "A write ends up at the leader, whichever node your program asks."
+  claims: [one-leader-takes-the-writes]
+  sources: [docs-ha-roles]
+- from: client
+  to: follower
+  text: "Your program can send any request to a follower."
+  claims: [one-leader-takes-the-writes]
+- from: client
+  to: read-levels
+  text: "Your program can choose the read level for each read."
+  sources: [docs-ha-read-levels]
+- from: read-levels
+  to: follower
+  text: "The read level decides whether a follower answers at once or waits."
+  claims: [the-bookmark-closes-the-gap]
+  sources: [docs-ha-read-levels]
+- from: follower
+  to: leader
+  text: "A follower passes a write that it gets on to the leader."
+  sources: [docs-ha-roles]
+- from: leader
+  to: cluster-log
+  text: "The leader puts every change into the cluster log."
+  sources: [docs-ha-raft-log]
+- from: cluster-log
+  to: follower
+  text: "The followers get the changes through the cluster log."
+  sources: [docs-ha-raft-log, docs-ha-roles]
+- from: cluster-log
+  to: quorum
+  text: "A change counts once more than half of the nodes have it in their cluster log."
+  claims: [copied-first-stored-second]
+- from: cluster-log
+  to: commit
+  text: "Only after that does each node store the change in its own database."
+  claims: [copied-first-stored-second]
+  sources: [docs-ha-three-phases]
+- from: catch-up
+  to: follower
+  text: "A follower that was away catches up with the others."
+  claims: [a-node-catches-up]

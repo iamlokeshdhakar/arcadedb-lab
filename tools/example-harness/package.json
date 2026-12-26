@@ -1,0 +1,18 @@
+{
+  "name": "@lab/example-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:types": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lab/content-schema": "workspace:*",
+    "@playwright/test": "1.66.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}

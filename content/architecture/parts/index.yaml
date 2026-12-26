@@ -1,0 +1,136 @@
+- id: index
+  name: Index
+  short: "Finds records by a value, without reading them all."
+  what:
+    - text: "An index is a second structure beside the records. For a value, most kinds give you the record ids of the records that have it."
+      sources: [docs-what-an-index-is, code-sql-index-step]
+  why:
+    text: "Without an index, every record of the type is read. With one, ArcadeDB goes straight to those that fit."
+    claims: [an-index-spares-reading]
+  how:
+    - text: "You create it on a type. Underneath, each bucket has its own part of it."
+      claims: [each-bucket-has-its-own-part-of-an-index]
+    - text: "Every index makes writing slower, because it has to be kept up to date."
+      claims: [an-index-costs-at-every-write]
+  lessons:
+    [
+      why-indexes-exist,
+      how-types-buckets-records-and-indexes-fit-together,
+      what-an-index-costs-and-which-one-to-choose,
+    ]
+  labs: [index-visualizer]
+
+- id: lsm-tree
+  name: LSM tree
+  short: "The ordinary index. Good for ranges and for many writes."
+  what:
+    - text: "This is the default. New keys always go into the last page. Each page is sorted, but the pages overlap."
+      claims: [new-keys-go-to-the-last-page]
+      sources: [docs-lsm-default]
+  why:
+    text: "A full page is never changed again. That keeps writing cheap, and the sorting can be done later."
+    sources: [docs-lsm-append, docs-lsm-default]
+  how:
+    - text: "It serves `=`, `IN`, `<` and `>`. If it already has the right order, nothing has to be sorted."
+      claims: [an-index-serves-equality-and-ranges, an-index-can-spare-sorting]
+  lessons: [the-lsm-tree-from-write-to-compaction, equality-and-range-lookups, unique-and-composite-indexes]
+  labs: [index-visualizer]
+
+- id: compaction
+  name: Compaction
+  short: "Tidies up an LSM tree in the background."
+  what:
+    - text: "Compaction merges the full pages of an LSM tree into larger sorted parts."
+      sources: [docs-lsm-compaction, code-lsm-compact]
+  why:
+    text: "Before it, a lookup has to look into each of these pages. Afterwards, a few pages are enough."
+    claims: [many-pages-slow-a-lookup-down]
+  how:
+    - text: "By default, it starts by itself after a commit, once 10 pages are waiting for it."
+      claims: [ten-pages-start-a-compaction]
+      sources: [docs-lsm-ten-pages]
+  lessons: [the-lsm-tree-from-write-to-compaction, rebuild-and-compact]
+  labs: [index-visualizer]
+
+- id: hash-index
+  name: Hash index
+  short: "Goes straight to one key. It has no order."
+  what:
+    - text: "From the key, it computes which page to read."
+      claims: [a-hash-index-goes-straight]
+  why:
+    text: "A lookup doesn’t get slower because the index has grown."
+    claims: [a-hash-index-goes-straight]
+  how:
+    - text: "It serves `=` and `IN` on the whole key. It is no help for `<`, `>` or `ORDER BY`."
+      claims: [no-ranges-in-a-hash-index]
+  lessons: [hash-index]
+  labs: [index-visualizer]
+
+- id: full-text-index
+  name: Full-text index
+  short: "Finds texts by the words in them."
+  what:
+    - text: "An analyzer cuts each text into words. The index holds these words and not the text."
+      claims: [a-text-index-holds-word-stems, an-analyzer-decides-what-a-word-is]
+  why:
+    text: "An ordinary `=` needs the exact value. Here, a search finds a word wherever it stands in the text."
+    claims: [equals-needs-the-exact-text, words-not-letters]
+  how:
+    - text: "The words lie in an LSM tree. Each match gets a score, so that the best ones can come first."
+      claims: [a-score-orders-the-matches]
+      sources: [code-full-text-index]
+  lessons: [full-text-search, full-text-geospatial-and-columnar-indexes]
+  labs: [query-playground]
+
+- id: geo-index
+  name: Geospatial index
+  label: Geo index
+  short: "Finds places on the map."
+  what:
+    - text: "For a point, it holds the name of the cell on the map that the point lies in. An area can take up several cells. Cells whose names begin alike lie in the same area."
+      claims: [a-geo-index-holds-cells]
+  why:
+    text: "A place has two numbers, and an ordinary index sorts by one after the other. The name of a cell stands for both at once."
+    simplified: true
+  how:
+    - text: "It returns everything that may fit, and ArcadeDB then checks each record exactly. The cells lie in an LSM tree."
+      claims: [the-index-returns-candidates]
+      sources: [code-geo-on-lsm]
+  lessons: [geospatial-data, full-text-geospatial-and-columnar-indexes]
+  labs: [query-playground]
+
+- id: vector-index
+  name: Vector index
+  short: "Finds records that are similar."
+  what:
+    - text: "A vector is a list of numbers that stands for the meaning of a text or a picture. Similar things have vectors that are near each other."
+      simplified: true
+    - text: "For ordinary (dense) vectors, the index links each vector to near ones. A search walks along these links."
+      claims: [a-vector-index-is-approximate]
+      sources: [docs-vector-foundations]
+  why:
+    text: "Comparing the question with every vector would take too long. The walk only looks at a part of them."
+    sources: [docs-vector-foundations]
+  how:
+    - text: "The answer is approximate: a close record can be missed. A wider search misses fewer and takes more time."
+      claims: [a-vector-index-is-approximate, a-wider-search-finds-more]
+    - text: "Sparse vectors, which are nearly all zeros, have an index of their own. It works with lists and not with links."
+      sources: [docs-sparse-lists]
+  lessons: [vector-search, vector-indexes-dense-and-sparse]
+  labs: [query-playground]
+
+- id: columnar-index
+  name: Columnar index
+  short: "Counts values quickly. It doesn’t find records."
+  what:
+    - text: "It keeps a copy of one property for counting, with `FACETS` and in some cases with `GROUP BY`."
+      claims: [a-columnar-index-counts]
+      sources: [docs-group-by-columnar]
+  why:
+    text: "A shop wants to show how many hits each brand has. Without the copy, ArcadeDB has to read the matching records to count them."
+    sources: [docs-facets-why, docs-facet-scan]
+  how:
+    - text: "The planner never uses it for `WHERE` or `ORDER BY`."
+      claims: [a-columnar-index-counts]
+  lessons: [full-text-geospatial-and-columnar-indexes]

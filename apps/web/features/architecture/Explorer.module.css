@@ -1,0 +1,211 @@
+/* The width of the explorer decides, and not the window: in full screen it has more room. */
+.explorer {
+  container: explorer / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.explorer:fullscreen {
+  overflow: auto;
+  padding: var(--s-5);
+  background: var(--surface-page);
+}
+
+/* Buttons that do nothing before the scripts have started would mislead a page that has none. */
+@media (scripting: none) {
+  .explorer [data-needs-script] {
+    display: none;
+  }
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-5);
+}
+
+.scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.view,
+.flow {
+  flex: none;
+  min-height: var(--touch);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-pill);
+  background: none;
+  font: 400 var(--size-nav) / 1.2 var(--font-text);
+  text-align: left;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.view:hover,
+.flow:hover {
+  background: var(--surface-soft);
+}
+
+.view[aria-pressed="true"],
+.flow[aria-pressed="true"] {
+  border-color: var(--chosen);
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.scale ol {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--text-meta);
+  font-size: var(--size-label);
+}
+
+.scale li:not(:last-child)::after {
+  content: "›";
+  margin-inline: 6px;
+}
+
+.scale [data-here] {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.flows {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: var(--s-3) var(--s-5);
+  align-items: center;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-card);
+}
+
+/* No grid here: in one, the panel could not stay at the lower edge. */
+.stage {
+  display: flow-root;
+}
+
+.mapCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-5);
+  color: var(--text-meta);
+  font-size: var(--size-nav);
+}
+
+.tools > div {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.tools button {
+  display: grid;
+  place-items: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-strong);
+}
+
+.tools button:hover:enabled {
+  background: var(--surface-soft);
+}
+
+.tools button:disabled {
+  color: var(--text-meta);
+  cursor: default;
+}
+
+.panel {
+  margin-top: var(--s-4);
+  min-width: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+  background: var(--surface-raised);
+}
+
+/* Without room at the side, an open part stays at the lower edge while the map scrolls behind it. */
+.panel[data-open] {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  overflow: auto;
+  max-height: 48vh;
+  overscroll-behavior: contain;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  box-shadow: var(--shadow-object);
+}
+
+@container explorer (min-width: 1150px) {
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--s-4);
+    align-items: start;
+  }
+
+  .panel,
+  .panel[data-open] {
+    position: sticky;
+    top: 92px;
+    bottom: auto;
+    overflow: auto;
+    max-height: min(720px, calc(100vh - 116px));
+    margin-top: 0;
+    border-radius: var(--r-card);
+    box-shadow: none;
+  }
+}
+
+@container explorer (max-width: 759px) {
+  .views > .scroll,
+  .flows .scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* The row runs to the edge of the window, and its focus rings need room. */
+    margin: -6px calc(-1 * var(--gutter));
+    padding: 6px var(--gutter);
+    scrollbar-width: thin;
+  }
+
+  .views {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flows {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--s-4);
+  }
+
+  .flows .scroll {
+    margin-inline: calc(-1 * var(--s-4));
+    padding-inline: var(--s-4);
+  }
+
+  /* The map is a list here. There is nothing to enlarge. */
+  .tools {
+    display: none;
+  }
+
+  .panel {
+    padding: var(--s-4);
+  }
+}

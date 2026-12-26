@@ -1,0 +1,70 @@
+.block {
+  --shiki-foreground: var(--code-text);
+  --shiki-background: transparent;
+  --shiki-token-keyword: var(--code-keyword);
+  --shiki-token-string: var(--code-string);
+  --shiki-token-string-expression: var(--code-string);
+  --shiki-token-constant: var(--code-number);
+  --shiki-token-comment: var(--code-comment);
+  --shiki-token-function: var(--code-text);
+  --shiki-token-parameter: var(--code-text);
+  --shiki-token-punctuation: var(--code-text);
+  --shiki-token-link: var(--code-keyword);
+  overflow: hidden;
+  border-radius: var(--r-tile);
+  background: var(--surface-code);
+  color: var(--code-text);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--s-4);
+  border-bottom: 1px solid var(--code-rule);
+  color: var(--code-comment);
+  font-size: var(--size-ui);
+}
+
+.copy {
+  min-height: var(--touch);
+  padding: 0 var(--s-4);
+  border: 0;
+  background: none;
+  color: var(--code-text);
+  font-size: var(--size-ui);
+}
+
+.copy:hover {
+  text-decoration: underline;
+}
+
+.copy:focus-visible,
+.code:focus-visible {
+  outline-color: var(--code-text);
+  outline-offset: -3px;
+}
+
+.code {
+  overflow-x: auto;
+}
+
+.code pre {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: var(--s-4);
+}
+
+.code code {
+  font-size: var(--size-code);
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+.code[data-wrap] pre {
+  width: auto;
+}
+.code[data-wrap] code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

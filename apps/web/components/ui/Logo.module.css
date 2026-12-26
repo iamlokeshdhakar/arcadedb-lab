@@ -1,0 +1,14 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font: 800 22px/1 var(--font-display);
+  letter-spacing: -0.075em;
+  word-spacing: 0.05em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.large {
+  font-size: 28px;
+}

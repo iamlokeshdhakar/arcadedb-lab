@@ -1,0 +1,74 @@
+- id: transaction
+  name: Transaction
+  short: "Several changes that count together, or not at all."
+  what:
+    - text: "Either all changes of a transaction are kept, or none of them."
+      claims: [a-failed-transaction-leaves-nothing]
+      sources: [docs-transactions-atomicity]
+  why:
+    text: "One new edge changes the lists of two vertices. If only one of them were stored, the graph would be wrong."
+    simplified: true
+  how:
+    - text: "Until the commit, it works in memory on its own copies of the pages. Others see nothing of it."
+      claims:
+        [a-transaction-lives-in-memory, a-change-is-made-on-a-copy, changes-stay-inside-until-the-commit]
+    - text: "The isolation level says what it notices of others: `READ_COMMITTED`, the default, or `REPEATABLE_READ`."
+      claims: [there-are-two-levels, a-second-read-can-differ]
+  lessons:
+    [
+      acid-and-the-life-of-a-transaction,
+      the-two-isolation-levels-and-what-can-still-go-wrong,
+      rollback-and-failed-statements,
+    ]
+  labs: [transaction-simulator]
+
+- id: locks
+  name: File locks
+  short: "Make commits to the same files wait for each other."
+  what:
+    - text: "A commit locks the files that it writes. Before that, ArcadeDB locks nothing for you while you read or change records."
+      claims: [locks-come-at-the-commit]
+      sources: [code-commit-lock]
+  why:
+    text: "Two commits must not write into the same file at once. Files are always locked in the same order, so two commits can’t block each other for good."
+    claims: [locks-come-at-the-commit]
+  how:
+    - text: "With `LOCK TYPE` at the beginning, you make other writers of a type wait. Readers go on."
+      claims: [lock-type-stops-writers-only]
+  lessons: [locks-and-unique-keys-under-concurrency]
+  labs: [transaction-simulator]
+
+- id: version-check
+  name: Version check
+  short: "Notices that somebody else was faster."
+  what:
+    - text: "Every page has a version number that grows with each change. A commit compares the numbers of the pages that it changed."
+      claims: [a-commit-compares-page-versions]
+  why:
+    text: "Writers don’t wait for each other while they work. So the commit has to notice when two of them changed the same record."
+    claims: [locks-come-at-the-commit, two-writers-are-told-apart-by-versions]
+  how:
+    - text: "If two open transactions have changed the same record, the second commit is refused, over HTTP with `503`, and the program can try again. If they changed different records on one page, both are usually kept."
+      claims: [two-writers-are-told-apart-by-versions, changes-on-one-page-are-merged]
+      sources: [docs-merge-setting]
+  lessons: [how-conflicts-are-found-and-when-pages-merge, retry-correctly]
+  labs: [transaction-simulator]
+
+- id: commit
+  name: Commit
+  short: "The moment from which changes count."
+  what:
+    - text: "By default, a commit locks its files, checks unique keys and versions, writes the log and then shows the new pages to everybody."
+      claims: [the-log-is-the-point-of-no-return]
+      sources: [code-first-phase, code-second-phase, code-commit-unique-first]
+  why:
+    text: "There has to be one point from which nothing is taken back. Here, it is the writing of the log."
+    claims: [the-log-is-the-point-of-no-return]
+  how:
+    - text: "By default, it doesn’t wait until the disk has the data. A power failure can then cost the last commits and damage files. With `txWalFlush` 1, it waits. A server in production mode does so by itself."
+      claims:
+        [a-commit-does-not-wait-for-the-disk, a-power-failure-can-damage, production-mode-sets-level-one]
+    - text: "With that setting, commits at the same moment can share one trip to the disk. This is called group commit. Others may then see a change shortly before its log is written."
+      claims: [flushes-per-commit, group-commit-shows-early]
+  lessons: [inside-a-commit-with-group-commit, durability-levels, the-commit-in-transactioncontext]
+  labs: [transaction-simulator]

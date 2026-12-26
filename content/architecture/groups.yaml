@@ -1,0 +1,25 @@
+# The kinds of parts. The order is that of the text version.
+- id: access
+  name: Ways in
+  short: How requests reach ArcadeDB.
+- id: server
+  name: Server
+  short: The program around the engine.
+- id: query
+  name: Queries
+  short: What happens to your question.
+- id: data
+  name: Data model
+  short: What you store, as you see it.
+- id: index
+  name: Indexes
+  short: What spares reading everything.
+- id: transaction
+  name: Transactions
+  short: How changes become real, and stay apart.
+- id: storage
+  name: Memory and files
+  short: Where the data lies.
+- id: cluster
+  name: Cluster
+  short: How several servers work together.

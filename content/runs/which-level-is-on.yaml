@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: which-level-is-on
+writtenBy: example-harness
+example: which-level-is-on
+exampleHash: 28f320fbcbffbd845fea264ac80ae026f516812d69aad10ca00133252e2b5ce2
+scriptHash: 54574363dfe2bd65f240271fdd926d49e186c2023671f99420718d8a0c7b885a
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:03:25.070Z
+endedAt: 2026-12-23T09:03:30.633Z
+result: pass
+output: |-
+  As installed: 0
+  In production mode: 1
+  After ALTER DATABASE: 1
+  After a restart: 1

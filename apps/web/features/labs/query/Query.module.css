@@ -1,0 +1,31 @@
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-5) var(--s-6);
+  align-items: start;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.statement {
+  max-height: 240px;
+  margin: 0;
+  padding: var(--s-3);
+  overflow: auto;
+  border-radius: var(--r-field);
+  background: var(--surface-code);
+  color: var(--code-text);
+  font: 400 var(--size-ui) / 1.6 var(--font-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.statement span {
+  color: var(--code-comment);
+}
+
+@media (max-width: 899px) {
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

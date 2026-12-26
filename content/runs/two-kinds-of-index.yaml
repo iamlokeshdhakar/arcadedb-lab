@@ -1,0 +1,28 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: two-kinds-of-index
+writtenBy: example-harness
+example: two-kinds-of-index
+exampleHash: 28a2bda367f9690bc0926ff398c841de669924f22a57ed4d628ea735c2cbb87b
+scriptHash: 51dba9edc77e8554f83b93bfb44c7082c7c4c9467c3c51ea5fe29af2d52022b1
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T09:35:55.795Z
+endedAt: 2026-12-23T09:36:04.180Z
+result: pass
+output: |-
+  umtidx: pages of 262144 bytes, 1536 KB
+  uhashidx: pages of 4096 bytes, 2092 KB
+  WHERE a = 5: 5 pages read
+  WHERE b = 5: 2 pages read

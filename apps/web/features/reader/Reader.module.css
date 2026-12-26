@@ -1,0 +1,94 @@
+/* The switch between the themes. The side that is on is filled, and never told by color alone. */
+
+.switch,
+.choice {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule-field);
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-body);
+}
+
+.switch {
+  flex: none;
+  align-items: center;
+  height: var(--touch);
+  margin-inline: var(--s-1);
+}
+
+.switch:hover {
+  border-color: var(--text-strong);
+  color: var(--text-strong);
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 100%;
+  padding-inline: var(--s-2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  font-size: var(--size-ui);
+  transition: background var(--t-fast) var(--ease);
+}
+
+:global(html:not([data-theme="dark"])) .side[data-side="light"],
+:global(html[data-theme="dark"]) .side[data-side="dark"] {
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.word {
+  display: none;
+}
+
+.choice .side {
+  flex: 1;
+  min-height: var(--touch);
+  font-size: var(--size-nav);
+}
+
+@media (min-width: 1200px) {
+  .word {
+    display: inline;
+  }
+
+  .switch .side {
+    padding-inline: var(--s-3);
+  }
+}
+
+/* A narrow bar has room for one side. It shows the theme that is on. */
+@media (max-width: 479px) {
+  .switch {
+    width: var(--touch);
+    margin-inline: 0;
+  }
+
+  .switch .side {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+
+  :global(html:not([data-theme="dark"])) .switch .side[data-side="dark"],
+  :global(html[data-theme="dark"]) .switch .side[data-side="light"] {
+    display: none;
+  }
+}
+
+/* A window that forces its own colors drops the fill, so the side that is on gets a frame. */
+@media (forced-colors: active) {
+  :global(html:not([data-theme="dark"])) .side[data-side="light"],
+  :global(html[data-theme="dark"]) .side[data-side="dark"] {
+    outline: 2px solid;
+    outline-offset: -2px;
+  }
+}

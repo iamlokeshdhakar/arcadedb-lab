@@ -1,0 +1,29 @@
+# Written by the example harness. Do not edit: run `pnpm examples` instead.
+id: tune-a-shop
+writtenBy: example-harness
+example: tune-a-shop
+exampleHash: 6f628ce2a94d3a6efe1c64d043f49fadfb50f108886991a57fc4c5ea1501741d
+scriptHash: aa72207f83fba240a68a975eb36f9e08c49473d68b196cc0a4d65205d41ad7f9
+version: 26.12.1
+build:
+  kind: release-archive
+  name: arcadedb-26.12.1.tar.gz
+  sha256: a755f6d0ae52a6566eca9d71c25d5e00ace36d064a2420a02d43515b016842d2
+java: openjdk version "21.0.13.1" 2026-11-17, OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu,
+  mixed mode, sharing)
+settings:
+  arcadedb.server.httpIncomingHost: 127.0.0.1
+  arcadedb.server.httpIncomingPort: 2480
+  arcadedb.server.mode: development
+  arcadedb.command.timeout: 10000
+  heap: -Xms256M -Xmx1G
+machine: linux 6.18.44-fc-v5705, 4 CPUs, 16 GB
+startedAt: 2026-12-23T10:43:44.991Z
+endedAt: 2026-12-23T10:44:40.554Z
+result: pass
+output: |-
+  Change                     Answers/s    Middle   99 of 100   Pages read   Cores busy
+  None                              66     60 ms       92 ms         59.2          3.7
+  1. A larger page cache            76     52 ms       75 ms          0.0          3.7
+  2. An index on customer        7,050   0.40 ms      4.4 ms          0.0          2.2
+  3. The small cache again       5,070   0.48 ms      5.7 ms          0.3          2.7
