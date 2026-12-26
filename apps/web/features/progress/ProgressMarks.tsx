@@ -46,8 +46,8 @@ export function LevelProgress({ lessons, total }: LevelProgressProps) {
           </>
         ) : (
           <>
-            <strong>{done}</strong> of {lessons.length} written {lessons.length === 1 ? "lesson" : "lessons"}{" "}
-            done
+            <strong>{done}</strong> of {lessons.length} {lessons.length < total ? "written " : ""}
+            {lessons.length === 1 ? "lesson" : "lessons"} done
           </>
         )}
       </p>

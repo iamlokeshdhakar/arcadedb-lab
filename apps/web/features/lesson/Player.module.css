@@ -18,7 +18,9 @@
   padding: var(--s-2);
   border-radius: var(--r-pill);
   background: var(--surface-raised);
-  box-shadow: var(--shadow-object);
+  box-shadow:
+    var(--shadow-object),
+    0 0 0 1px var(--edge);
   transform: translateX(-50%);
 }
 
@@ -80,7 +82,9 @@
   border: 0;
   border-radius: var(--r-card);
   background: var(--surface-page);
-  box-shadow: var(--shadow-object);
+  box-shadow:
+    var(--shadow-object),
+    0 0 0 1px var(--edge);
   color: var(--text-strong);
   transform: translateX(-50%);
 }

@@ -50,7 +50,7 @@ function ActionForm({ bench }: { bench: Workbench }) {
       </p>
       <div className={styles.actions}>
         <PrimaryButton type="submit" disabled={busy !== null || state.available === null}>
-          {busy ?? (recorded ? `${verb}, recorded` : verb)}
+          {busy ?? (recorded ? "Show the recorded step" : verb)}
         </PrimaryButton>
       </div>
     </form>

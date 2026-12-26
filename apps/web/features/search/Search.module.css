@@ -24,6 +24,7 @@
   border: 0;
   border-radius: var(--r-panel);
   background: var(--surface-page);
+  box-shadow: 0 0 0 1px var(--edge);
   color: var(--text-strong);
 }
 

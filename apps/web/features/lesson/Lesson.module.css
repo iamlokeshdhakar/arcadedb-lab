@@ -481,13 +481,9 @@
   margin-top: var(--s-3);
   padding: var(--s-3) var(--s-4);
   border-radius: var(--r-tile);
-  background: var(--ok-bg);
+  background: var(--surface-page);
   color: var(--text-strong);
   font-size: var(--size-interface);
-}
-
-.answer[data-correct="false"] {
-  background: var(--error-bg);
 }
 
 .answer svg {

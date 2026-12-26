@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { brand } from "@/lib/brand";
 
 const web = resolve(import.meta.dirname, "..");
 const read = (file: string) => readFileSync(resolve(web, file), "utf8");
@@ -19,7 +20,7 @@ describe("design tokens", () => {
     // color-mix() may only mix named colors.
     const color = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(|color-mix\((?!in srgb, var\(--)/gi;
     const found = files
-      .filter((file) => relative("styles/tokens.css", file) !== "")
+      .filter((file) => relative("styles/tokens.css", file) !== "" && file !== "lib/brand.ts")
       .flatMap((file) => {
         const text = file.endsWith("product.css") ? read(file).replace(allowed, "") : read(file);
         const code = file.endsWith(".css")
@@ -28,6 +29,21 @@ describe("design tokens", () => {
         return [...code.matchAll(color)].map((match) => `${file}: ${match[0]}`);
       });
     expect(found).toEqual([]);
+  });
+
+  it("have the same values in pictures and files that can’t read them", () => {
+    for (const color of Object.values(brand)) expect(read("styles/tokens.css")).toContain(color);
+  });
+
+  it("reach components by the names of their roles, so that both themes have them", () => {
+    const status = /var\(--(?:ok|warn|error)(?:-bg)?\)/;
+    expect(files.filter((file) => !file.startsWith("styles/") && status.test(read(file)))).toEqual([]);
+  });
+
+  it("leave the id of the main part to the main part", () => {
+    expect(files.filter((file) => /\bid="content"/.test(read(file)))).toEqual([
+      "features/shell/AppShell.tsx",
+    ]);
   });
 
   it("hold titles to the sizes of the reference lab, and the name of the lab to half of it", () => {

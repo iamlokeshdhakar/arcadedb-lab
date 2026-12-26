@@ -43,7 +43,14 @@ export function SourceList({ sources }: { sources: Source[] }) {
                 {"path" in source ? (
                   <span className={styles.path}>
                     {breakAtSlashes(source.path)}
-                    {source.lines ? `, ${source.lines.includes("-") ? "lines" : "line"} ${source.lines}` : ""}
+                    {source.lines ? (
+                      <>
+                        ,{" "}
+                        <span className={styles.lines}>
+                          {source.lines.includes("-") ? "lines" : "line"} {source.lines}
+                        </span>
+                      </>
+                    ) : null}
                   </span>
                 ) : null}
               </>

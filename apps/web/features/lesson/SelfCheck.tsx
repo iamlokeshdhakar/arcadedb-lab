@@ -59,7 +59,7 @@ function QuestionForm({ question }: { question: Question }) {
       </OutlineButton>
       <div role="status">
         {checked && answer ? (
-          <p className={styles.answer} data-correct={answer.correct}>
+          <p className={styles.answer} data-tone={answer.correct ? "leaf" : "coral"}>
             <Icon name={answer.correct ? "check" : "close"} size={18} />
             <span>
               <strong>{answer.correct ? "That’s right." : "Not quite."}</strong>{" "}

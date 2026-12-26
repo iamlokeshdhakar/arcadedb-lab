@@ -119,3 +119,7 @@
     padding: var(--s-4);
   }
 }
+
+.lines {
+  white-space: nowrap;
+}

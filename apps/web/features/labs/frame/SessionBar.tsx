@@ -56,7 +56,7 @@ export function SessionBar({ bench, hybrid = false }: { bench: Workbench; hybrid
               ? "Loading the first data…"
               : "Starting ArcadeDB…"
             : recorded
-              ? `This ran on ${day(state.recording?.recordedOn ?? "")}. Nothing runs now.`
+              ? `Each step shows what a real ArcadeDB answered on ${day(state.recording?.recordedOn ?? "")}.`
               : session?.stopped
                 ? "You ended the process. Its files are still there."
                 : session
@@ -95,7 +95,7 @@ export function SessionBar({ bench, hybrid = false }: { bench: Workbench; hybrid
           )}
         </div>
       ) : null}
-      {available === false || state.full ? <NoDatabase bench={bench} /> : null}
+      {(available === false && !recorded) || state.full ? <NoDatabase bench={bench} /> : null}
       {problem && available !== false && !state.full ? (
         <p className={styles.problem} role="alert">
           {problem.message}
@@ -105,7 +105,7 @@ export function SessionBar({ bench, hybrid = false }: { bench: Workbench; hybrid
   );
 }
 
-/** What the learner sees when no live database runs: the recorded answers, or a place that is not free yet. */
+/** What the learner reads when no database is free, or when a scenario has no recorded answers. */
 function NoDatabase({ bench }: { bench: Workbench }) {
   const { state } = bench;
   const [looking, setLooking] = useState(false);
@@ -132,16 +132,7 @@ function NoDatabase({ bench }: { bench: Workbench }) {
   return (
     <div className={styles.notice}>
       <p>
-        {state.recording ? (
-          <>
-            <strong>You can start right away.</strong> Each step shows what a real ArcadeDB answered when we
-            recorded it.
-          </>
-        ) : (
-          <>
-            <strong>No recorded answers here yet.</strong> The lessons of this scenario work without them.
-          </>
-        )}
+        <strong>No recorded answers here yet.</strong> The lessons of this scenario work without them.
       </p>
     </div>
   );

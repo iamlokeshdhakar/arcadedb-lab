@@ -52,5 +52,5 @@ test("a written lesson can be completed", async ({ page }) => {
   await page.getByRole("button", { name: "Mark as completed" }).click();
   await expect(page.getByText("Completed. It is saved in this browser.")).toBeVisible();
   await page.goto("/learn/fundamentals");
-  await expect(page.getByText("1 of 10 written lessons done")).toBeVisible();
+  await expect(page.getByText("1 of 10 lessons done")).toBeVisible();
 });

@@ -63,7 +63,7 @@ const drawings = {
   /** One way down a tree. */
   index: (
     <>
-      <path d="M60 26L28 58M60 26l32 32M28 58L14 94M28 58l14 36M92 58L78 94M92 58l14 36" />
+      <path d="M52 34L36 50M68 34l16 16M25 66l-9 26.4M31 66l9 26.4M89 66l-9 26.4M95 66l9 26.4" />
       <rect x="52" y="18" width="16" height="16" className={styles.full} />
       <rect x="20" y="50" width="16" height="16" />
       <rect x="84" y="50" width="16" height="16" className={styles.full} />
@@ -83,7 +83,7 @@ const drawings = {
   /** Two transactions that meet at one record. */
   transaction: (
     <>
-      <path d="M12 32h30l18 28 18 28h30M12 88h30l18-28 18-28h30M102 26l6 6-6 6M102 82l6 6-6 6" />
+      <path d="M12 32h9M31 32h11l18 28 18 28h30M12 88h9M31 88h11l18-28 18-28h30M102 26l6 6-6 6M102 82l6 6-6 6" />
       <rect x="50" y="50" width="20" height="20" className={styles.full} />
       {dot(26, 32, 5)}
       {dot(26, 88, 5)}
@@ -114,7 +114,7 @@ const drawings = {
   /** Several doors into one server. */
   server: (
     <>
-      <path d="M52 20h56v80H52zM52 46h56M52 74h56M12 33h40M12 60h40M12 87h40" />
+      <path d="M52 20h56v80H52zM52 46h56M52 74h56M16 33h36M16 60h36M16 87h36" />
       {dot(12, 33)}
       {full(12, 60)}
       {dot(12, 87)}

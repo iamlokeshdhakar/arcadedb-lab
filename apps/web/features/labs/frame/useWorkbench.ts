@@ -11,6 +11,7 @@ import {
   type Measured,
   type Mode,
   type Outcome,
+  type Recording,
   type Scenario,
   type ScenarioStep,
 } from "@lab/lab-schema";
@@ -61,6 +62,8 @@ export interface LabProps {
   version: string;
   /** The scenario of the address, if it names one. */
   first?: string | undefined;
+  /** The recorded runs, on a site that has no live database. */
+  recordings?: Recording[];
   /** For a simulation: what real servers answered, and where its rules come from. */
   compared?: Compared[];
   commits?: { code: string; docs: string | null };
@@ -92,10 +95,10 @@ function parametersOf(text: string): Record<string, unknown> | null {
 }
 
 /** What all labs share: a scenario with its steps, a statement to edit, and the last answer. */
-export function useWorkbench({ lab, scenarios, version, first }: LabProps) {
+export function useWorkbench({ lab, scenarios, version, first, recordings }: LabProps) {
   const [chosen, setChosen] = useState(first ?? scenarios[0]?.id ?? "");
   const scenario = (scenarios.find(({ id }) => id === chosen) ?? scenarios[0]) as Scenario;
-  const state = useLab(lab, scenario);
+  const state = useLab(lab, scenario, recordings);
   const [position, setPosition] = useState(0);
   const step = (scenario.steps[position] ?? scenario.steps[0]) as ScenarioStep;
   const [draft, setDraft] = useState<Draft>(() => draftOf(step));

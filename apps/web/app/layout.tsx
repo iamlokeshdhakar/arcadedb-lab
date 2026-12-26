@@ -1,9 +1,10 @@
 import { Analytics } from "@vercel/analytics/next";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { AppShell } from "@/features/shell/AppShell";
 import { ReaderSetup } from "@/features/reader/ReaderSetup";
+import { brand } from "@/lib/brand";
+import { siteName, siteUrl } from "@/lib/site";
 import "@/styles/tokens.css";
 import "@/styles/product.css";
 import "@/styles/base.css";
@@ -27,9 +28,12 @@ const dmMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "ArcadeDB Lab", template: "%s · ArcadeDB Lab" },
-  description: "Learn how ArcadeDB works, from the first query to the storage engine and the source code.",
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: { default: siteName, template: `%s · ${siteName}` },
 };
+
+export const viewport: Viewport = { themeColor: brand.cream };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -42,7 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ReaderSetup />
       </head>
       <body>
-        <AppShell>{children}</AppShell>
+        {children}
         {/* Counts visits on Vercel only. Vercel sets VERCEL during a build, a local build has no such script. */}
         {process.env.VERCEL ? <Analytics /> : null}
       </body>

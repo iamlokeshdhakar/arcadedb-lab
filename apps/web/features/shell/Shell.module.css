@@ -31,7 +31,9 @@
   padding: 5px 5px 5px var(--s-5);
   border-radius: var(--r-pill);
   background: var(--surface-raised);
-  box-shadow: var(--shadow-nav);
+  box-shadow:
+    var(--shadow-nav),
+    0 0 0 1px var(--edge);
 }
 
 .barList {
@@ -180,7 +182,9 @@
   border: 0;
   border-radius: var(--r-card);
   background: var(--surface-page);
-  box-shadow: var(--shadow-object);
+  box-shadow:
+    var(--shadow-object),
+    0 0 0 1px var(--edge);
   color: var(--text-strong);
 }
 

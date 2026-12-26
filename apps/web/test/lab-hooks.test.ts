@@ -79,11 +79,14 @@ async function settle() {
   }
 }
 
-async function open<T>(lab: string, first: string, use: (bench: Workbench) => T) {
+async function open<T>(lab: string, first: string, use: (bench: Workbench) => T, recorded = false) {
   const seen: { bench: Workbench; view: T }[] = [];
   const own = scenarios.filter((scenario) => scenario.lab === lab);
   const Probe = () => {
-    const bench = useWorkbench({ lab, scenarios: own, lessons: {}, version: "", first });
+    const given = recorded && {
+      recordings: recordings.filter((each) => own.some(({ id }) => id === each.scenario)),
+    };
+    const bench = useWorkbench({ lab, scenarios: own, lessons: {}, version: "", first, ...given });
     const view = use(bench);
     seen.push({ bench, view });
     return null;
@@ -160,6 +163,33 @@ describe("the state of a lab", () => {
     expect(lab.now().bench.state.met).toBe(true);
     await lab.do((bench) => bench.reset());
     expect(lab.now().bench.state.met).toBe(false);
+  });
+});
+
+describe("a lab with its recorded runs", () => {
+  it("shows them from the first moment, and asks for no database", async () => {
+    const states: boolean[] = [];
+    const watch = (bench: Workbench) => states.push(bench.recorded);
+    const lab = await open("transaction-simulator", "nobody-on-call", watch, true);
+    await lab.do((bench) => bench.run());
+    expect(new Set(states)).toEqual(new Set([true]));
+    expect(lab.now().bench.answer?.recordedOn).toMatch(/^\d{4}-\d\d-\d\d$/);
+    expect(runner.asked).toEqual([]);
+  });
+
+  it("waits for them without saying that there are none", async () => {
+    const states: (boolean | null)[] = [];
+    vi.stubGlobal("fetch", async (url: string) => {
+      runner.asked.push(url);
+      await new Promise((done) => setTimeout(done, 5));
+      if (url.endsWith("recordings.json")) return Response.json(recordings);
+      return Response.json({ problem: "runner-missing", message: "" }, { status: 503 });
+    });
+    const lab = await open("transaction-simulator", "nobody-on-call", (bench) =>
+      states.push(bench.recorded ? true : bench.state.available),
+    );
+    expect(new Set(states)).toEqual(new Set([null, true]));
+    expect(lab.now().bench.recorded).toBe(true);
   });
 });
 

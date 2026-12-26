@@ -60,7 +60,7 @@ export function GraphLab(props: LabProps) {
           {graph && graph.vertices.length > 0 ? (
             <>
               <Canvas graph={graph} reached={reached} selected={selected} onSelect={setChosen} />
-              <Caption graph={graph} reached={reached.size} recorded={recorded} />
+              <Caption graph={graph} reached={reached.size} ending={recorded && finished >= 0} />
               <List graph={graph} reached={reached} selected={selected} onSelect={setChosen} />
             </>
           ) : (
@@ -86,7 +86,8 @@ export function GraphLab(props: LabProps) {
   );
 }
 
-function Caption({ graph, reached, recorded }: { graph: Graph; reached: number; recorded: boolean }) {
+/** `ending` says that the picture shows how the scenario ends, and not the open step. */
+function Caption({ graph, reached, ending }: { graph: Graph; reached: number; ending: boolean }) {
   const { vertices, edges, total } = graph;
   const sample = vertices.length < total.vertices || edges.length < total.edges;
   const number = (value: number) => value.toLocaleString("en-US");
@@ -100,7 +101,7 @@ function Caption({ graph, reached, recorded }: { graph: Graph; reached: number; 
       {reached > 0
         ? "Numbers say after how many steps a vertex was reached."
         : "Select a vertex to look at it."}
-      {recorded ? " This is the graph after the last step." : ""}
+      {ending ? " This is the graph after the last step." : ""}
     </p>
   );
 }

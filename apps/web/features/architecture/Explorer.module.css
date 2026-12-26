@@ -139,6 +139,7 @@
   border: 1px solid var(--rule);
   border-radius: var(--r-card);
   background: var(--surface-raised);
+  scrollbar-width: thin;
 }
 
 /* Without room at the side, an open part stays at the lower edge while the map scrolls behind it. */
@@ -181,7 +182,7 @@
     overflow-x: auto;
     /* The row runs to the edge of the window, and its focus rings need room. */
     margin: -6px calc(-1 * var(--gutter));
-    padding: 6px var(--gutter);
+    padding: 6px var(--gutter) 10px;
     scrollbar-width: thin;
   }
 

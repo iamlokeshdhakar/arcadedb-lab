@@ -38,7 +38,7 @@ export function Charts({ results, recorded }: { results: Result[]; recorded: boo
       ) : null}
       <p className={frame.hint}>
         {recorded
-          ? `Measured on ${day(last.measuredAt)} on another computer, so yours will give other numbers. `
+          ? `Measured on ${day(last.measuredAt)} on one computer. Another one gives other numbers. `
           : "Measured on your computer. "}
         {computer.system}, {computer.cpus} processors, {computer.memoryGb} GB of memory. ArcadeDB could use{" "}
         {limits.cpus} processors and {limits.heapMb} MB for Java. {rounds} rounds after a warm-up.

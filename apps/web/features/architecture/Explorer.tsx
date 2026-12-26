@@ -61,6 +61,8 @@ const never = () => () => undefined;
 function Frame({ data, state, go }: FrameProps) {
   const { view, part, flow, step } = state;
   const frame = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [zoom, setZoom] = useState(0);
   const canGrow = useSyncExternalStore(
@@ -71,9 +73,14 @@ function Frame({ data, state, go }: FrameProps) {
 
   // Whoever opens a part or a flow is led to its heading, also from a link or the search.
   const opened = part ? `part ${part.id}` : flow ? `flow ${flow.id}` : null;
+  const follows = flow !== null;
   useEffect(() => {
-    if (opened) heading.current?.focus();
-  }, [opened]);
+    if (!opened) return;
+    heading.current?.focus();
+    // The questions stand above the map. Without this, the text of the first step stays under the window.
+    const end = panel.current?.getBoundingClientRect().bottom ?? 0;
+    if (follows && end > window.innerHeight + 1) stage.current?.scrollIntoView();
+  }, [opened, follows]);
 
   const press = go ?? nothing;
   const close = () => {
@@ -152,7 +159,7 @@ function Frame({ data, state, go }: FrameProps) {
         </div>
       </div>
 
-      <div className={styles.stage}>
+      <div ref={stage} className={styles.stage}>
         <div className={styles.mapCard}>
           <MapBoard data={data} state={state} zoom={zooms[zoom] ?? 1} onPart={go ? toPart : null} />
           <div className={styles.tools} data-needs-script>
@@ -192,6 +199,7 @@ function Frame({ data, state, go }: FrameProps) {
           </div>
         </div>
         <section
+          ref={panel}
           className={styles.panel}
           data-open={opened ? "" : undefined}
           aria-label={part ? "The part you chose" : flow ? "The steps" : "About this view"}

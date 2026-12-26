@@ -13,7 +13,7 @@ import styles from "./Labs.module.css";
 import { PerformanceLab } from "./performance/PerformanceLab";
 import { Playground } from "./playground/Playground";
 import { QueryLab } from "./query/QueryLab";
-import { comparedOf, scenariosOf } from "./server/scenarios";
+import { comparedOf, recordingsOf, scenariosOf } from "./server/scenarios";
 import { StorageLab } from "./storage/StorageLab";
 import { TransactionLab } from "./transactions/TransactionLab";
 
@@ -86,6 +86,8 @@ export function LabPage({ lab, first }: { lab: Lab; first?: string }) {
           lessons={links}
           version={version.id}
           {...(first && { first })}
+          // Vercel has no live database, so its pages hold the recorded answers from the start.
+          {...(process.env.VERCEL && lab.mode !== "simulation" && { recordings: recordingsOf(lab.id) })}
           {...(lab.mode === "simulation" && {
             compared: comparedOf(lab.id),
             commits: { code: version.sourceCommit, docs: version.docsCommit },

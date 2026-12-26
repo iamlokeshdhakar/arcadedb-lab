@@ -135,7 +135,7 @@ describe("recorded runs, step by step", () => {
         for (const row of kept.after.stored)
           expect(page.text, place).toContain(`${scenario.board.value} ${String(row[scenario.board.value])}`);
       for (const point of kept?.measured?.points ?? []) {
-        expect(page.text, place).toContain("on another computer, so yours will give other numbers");
+        expect(page.text, place).toContain("on one computer. Another one gives other numbers.");
         expect(page.text, place).toContain(point.answers.toLocaleString("en-US"));
         expect(page.text, place).toContain(point.perSecond.toLocaleString("en-US"));
       }

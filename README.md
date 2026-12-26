@@ -2,6 +2,10 @@
 
 A place to learn how ArcadeDB works, from the first query to the storage engine and the source code.
 
+The site is at <https://arcadedblab.lokeshdhakar.in>. The address is set once, in `apps/web/lib/site.ts`.
+
+Until 5 January 2027, 00:00 in India, the public address shows a countdown and the lab opens by itself after it. The time is in `apps/web/lib/release.ts`. Your own computer and the previews of Vercel always show the lab. Before the release, `/launch` shows the countdown there too.
+
 This repository is private. The steps below are for the team. The site itself never tells visitors to run it.
 
 **State: finished.** It teaches the latest release of ArcadeDB, 26.12.1. All 125 lessons are written, in twelve levels and a source code track. Their examples ran on a real server, except those for Docker and Kubernetes. All eight labs are open. Each lesson was verified twice against the official docs and the code. The page `/reference/evidence` says how, and who did it.

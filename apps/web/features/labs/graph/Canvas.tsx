@@ -44,6 +44,18 @@ export function Canvas({ graph, reached, selected, onSelect }: CanvasProps) {
   for (const { from, to } of graph.edges) {
     for (const id of [from, to]) degree.set(id, (degree.get(id) ?? 0) + 1);
   }
+  /** A name stands under its vertex, or above it when only the way down is taken by a line. */
+  const above = (id: string) => {
+    const place = places.get(id);
+    if (!place || place.y < 48) return false;
+    const steep = graph.edges.flatMap(({ from, to }) => {
+      const other = places.get(from === id ? to : to === id ? from : "");
+      if (!other || other === place) return [];
+      const slope = (other.y - place.y) / (Math.hypot(other.x - place.x, other.y - place.y) || 1);
+      return Math.abs(slope) > 0.6 ? [slope] : [];
+    });
+    return steep.some((slope) => slope > 0) && !steep.some((slope) => slope < 0);
+  };
   const crowded = graph.vertices.length > 24;
   const busiest = Math.max(0, ...degree.values());
   const radius = (id: string) => (crowded && degree.get(id) !== busiest && id !== selected ? 8 : 17);
@@ -113,7 +125,7 @@ export function Canvas({ graph, reached, selected, onSelect }: CanvasProps) {
                 </text>
               ) : null}
               {size > 10 ? (
-                <text x={place.x} y={place.y + size + 16}>
+                <text x={place.x} y={above(vertex.id) ? place.y - size - 9 : place.y + size + 16}>
                   {nameOf(vertex).slice(0, 14)}
                 </text>
               ) : null}

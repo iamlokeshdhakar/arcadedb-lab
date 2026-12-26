@@ -71,7 +71,7 @@ export function LevelView({ level, children }: { level: LevelNode; children?: Re
           label="02 / The labs"
           note={plural(levelLabs.length, "lab")}
           title="Then see it happen"
-          light="In the labs of this level"
+          light={`In the labs of this ${level.kind === "track" ? "track" : "level"}`}
         >
           <LabTiles labs={levelLabs} />
         </Section>

@@ -12,7 +12,7 @@ test("Transactions: two copies, and why a commit is refused", async ({ page }) =
   const board = page.getByRole("region", { name: "What each one sees" });
   await expect(board).toContainText("left 10");
   await step(page, /^10\. A commits/).click();
-  await page.getByRole("button", { name: "Commit, recorded" }).click();
+  await page.getByRole("button", { name: "Show the recorded step" }).click();
   await expect(board).toContainText("left 6");
   await expect(board.getByRole("status")).toContainText("Somebody else had changed the same record");
   await expect(page.getByRole("button", { name: "Begin", exact: true })).toHaveCount(0);

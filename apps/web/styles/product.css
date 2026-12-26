@@ -73,6 +73,8 @@
   --rule: var(--line);
   --rule-strong: var(--ink);
   --rule-field: var(--line-field);
+  /* What floats has a shadow on light, and an outline where a shadow can’t be seen. */
+  --edge: transparent;
   --ring: color-mix(in srgb, var(--ink) 12%, transparent);
   --action: var(--aubergine);
   --action-hover: var(--cobalt);
@@ -103,6 +105,7 @@
   --rule: var(--line-dark);
   --rule-strong: var(--on-dark);
   --rule-field: var(--on-dark-3);
+  --edge: var(--line-dark);
   --ring: color-mix(in srgb, var(--on-dark) 12%, transparent);
   --action: var(--lilac);
   --action-hover: var(--lilac-pale);
@@ -202,6 +205,8 @@
 }
 
 :root[data-theme="dark"] [data-tone="soft"] {
+  --surface-code: var(--night);
+  --surface-pill: color-mix(in srgb, var(--on-dark) 10%, var(--night-2));
   --text-number: var(--on-dark-3);
   --rule-field: var(--on-dark-3);
   --surface-page: var(--night-2);

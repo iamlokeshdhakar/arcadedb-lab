@@ -27,18 +27,18 @@ const asProblem = (error: unknown): Problem =>
 
 /**
  * The learner's database, and the recorded runs for when there is none.
- * Everything a lab shows as live goes through here.
+ * Everything a lab shows as live goes through here. With given recordings, no database is asked for at all.
  */
-export function useLab(lab: string, scenario: Scenario) {
+export function useLab(lab: string, scenario: Scenario, given?: Recording[]) {
   const [session, setSession] = useState<SessionView | undefined>();
   /** Null until the runner has answered for the first time. */
-  const [available, setAvailable] = useState<boolean | null>(null);
+  const [available, setAvailable] = useState<boolean | null>(given ? false : null);
   const [reason, setReason] = useState<string | null>(null);
   /** There was no free place. The recorded run shows until the learner tries again. */
   const [full, setFull] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [busy, setBusy] = useState<"starting" | "running" | null>(null);
-  const [recordings, setRecordings] = useState<Recording[] | null>(null);
+  const [recordings, setRecordings] = useState<Recording[] | null>(given ?? null);
   /** Rounds that ran before this page was opened, so nobody knows here what was done in them. */
   const [met, setMet] = useState<string[]>([]);
   /** Counts every change of data, so that views know when to read again. */
@@ -68,11 +68,13 @@ export function useLab(lab: string, scenario: Scenario) {
     }
   }, [keep]);
 
+  const asks = given === undefined;
   useEffect(() => {
+    if (!asks) return;
     // Reads from the runner, which lives outside of React.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void look();
-  }, [look]);
+  }, [asks, look]);
 
   useEffect(() => {
     if ((available !== false && !full) || recordings) return;
@@ -177,7 +179,8 @@ export function useLab(lab: string, scenario: Scenario) {
     other: session && session.scenario !== scenario.id ? session : undefined,
     /** The session was there before the page. */
     met: session !== undefined && met.includes(session.round),
-    available,
+    /** Still open while the recorded runs are on their way, so that nobody reads that there are none. */
+    available: available === false && !recordings ? null : available,
     reason,
     full,
     problem,

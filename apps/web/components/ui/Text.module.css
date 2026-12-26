@@ -53,4 +53,5 @@
   font: 400 var(--size-intro) / 1.4 var(--font-display);
   letter-spacing: -0.03em;
   word-spacing: 0.08em;
+  text-wrap: pretty;
 }
