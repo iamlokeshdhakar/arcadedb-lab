@@ -2,7 +2,9 @@
 
 A place to learn how ArcadeDB works, from the first query to the storage engine and the source code.
 
-**State: finished.** It teaches the latest release of ArcadeDB, 26.12.1. All 125 lessons are written, in twelve levels and a source code track. Their examples ran on a real server, except those for Docker and Kubernetes. All eight labs are open. Each lesson was checked twice by AI against the official docs and the code, and no person has reviewed them yet.
+This repository is private. The steps below are for the team. The site itself never tells visitors to run it.
+
+**State: finished.** It teaches the latest release of ArcadeDB, 26.12.1. All 125 lessons are written, in twelve levels and a source code track. Their examples ran on a real server, except those for Docker and Kubernetes. All eight labs are open. Each lesson was verified twice against the official docs and the code. The page `/reference/evidence` says how, and who did it.
 
 ## Run it
 
@@ -43,7 +45,7 @@ pnpm labs:setup   # downloads the official image, once
 pnpm labs         # leave this running beside the app
 ```
 
-Without Docker the labs show recorded answers. Ctrl+C ends the labs and removes every database. The labs are for your own computer, so don't open them to the internet.
+Without Docker, and on the online site, the labs show recorded answers. Ctrl+C ends the labs and removes every database. The labs are for your own computer, so don't open them to the internet.
 
 | Command                    | What it does                                            |
 | -------------------------- | ------------------------------------------------------- |

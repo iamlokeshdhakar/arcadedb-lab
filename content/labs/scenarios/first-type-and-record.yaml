@@ -22,7 +22,7 @@ steps:
   - title: Read it
     text: "SELECT reads. WHERE says which records you want: the ones with this name."
     statement: SELECT FROM City WHERE name = 'Goa'
-    note: One row, the record that you stored. In a live lab, you can select its RID to open the record alone.
+    note: One row, the record that you stored.
     expect: { rows: 1, contains: [Goa] }
   - title: Change it
     text: UPDATE changes every record that fits. Goa gets one more beach.

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { TextLink } from "@/components/ui/Actions";
 import { Art } from "@/components/ui/Art";
@@ -143,8 +144,9 @@ export async function WrittenLesson({ lesson, place }: { lesson: LoadedLesson; p
             <p className={styles.review}>
               {lesson.secondReview.by === "ai" ? (
                 <>
-                  <strong>Checked twice by AI.</strong> The second check started again from the official docs,
-                  the code and the recorded runs. No person has reviewed this lesson yet.
+                  <strong>Verified against the docs and the source code.</strong> Every source is linked in{" "}
+                  <a href="#sources">Sources and further reading</a>, and{" "}
+                  <Link href="/reference/evidence#checks">How we check</Link> says more.
                 </>
               ) : (
                 <>

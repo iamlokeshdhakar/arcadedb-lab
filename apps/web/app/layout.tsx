@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
@@ -42,6 +43,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <AppShell>{children}</AppShell>
+        {/* Counts visits on Vercel only. Vercel sets VERCEL during a build, a local build has no such script. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

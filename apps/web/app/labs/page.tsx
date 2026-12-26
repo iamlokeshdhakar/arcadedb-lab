@@ -26,13 +26,13 @@ export default function LabsPage() {
         label="The labs"
         note={open === labs.length ? `${open} open` : `${open} open, ${labs.length - open} planned`}
         title="Predict it"
-        light="Then run it"
-        lead="Each lab gives you a small story in steps. Guess what the database will do, run the step, and compare."
+        light="Then see it"
+        lead="Each lab gives you a small story in steps. Guess what the database will do, take the step, and compare."
       >
         {first ? (
           <Banner link={<TextLink href={`/labs/${first.id}`}>Open the {first.title}</TextLink>}>
-            <strong>Nothing to install.</strong> The labs open with recorded answers of a real ArcadeDB. With
-            Docker, you can also run statements of your own.
+            <strong>Nothing to install.</strong> Every lab opens in your browser. The answers were recorded on
+            a real ArcadeDB, and the cluster lab is a simulation.
           </Banner>
         ) : null}
       </Hero>

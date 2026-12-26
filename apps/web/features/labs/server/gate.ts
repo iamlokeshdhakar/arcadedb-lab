@@ -27,7 +27,7 @@ function runner(): { url: string; token: string } | null {
   }
 }
 
-const missing = () => refuse(503, "runner-missing", "The lab runner isn’t running on this computer.");
+const missing = () => refuse(503, "runner-missing", "No live database is available.");
 
 /**
  * The only way from a page to the lab runner. It checks where a request comes from, its form and its

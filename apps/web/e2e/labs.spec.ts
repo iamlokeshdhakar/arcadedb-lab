@@ -9,8 +9,7 @@ const show = (page: Page) => page.getByRole("button", { name: "Show the recorded
 test("without a runner a lab says so and shows the recorded run", async ({ page }) => {
   await page.goto("/labs/arcadedb-playground");
   await expect(page.getByText("You can start right away.")).toBeVisible();
-  await page.getByText("How to run it live").click();
-  await expect(page.getByText("pnpm labs:setup")).toBeVisible();
+  await expect(page.getByRole("main").getByText(/pnpm|Docker/)).toHaveCount(0);
   await expect(page.getByText(/^Recorded run, ArcadeDB/)).toBeVisible();
   await expect(page.getByRole("textbox", { name: "SQL" })).toHaveAttribute("readonly");
   await show(page).click();

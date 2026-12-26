@@ -73,9 +73,8 @@ export function LabPage({ lab, first }: { lab: Lab; first?: string }) {
           <p>{lab.limits}</p>
           {lab.mode === "simulation" ? null : (
             <p>
-              It runs in a container of its own on your computer, with no network, 768 MB of memory, 192 MB
-              for data and 10 seconds for each statement. It ends after 15 minutes without use, or after an
-              hour.
+              The answers were recorded on a real ArcadeDB in a small container, with no network, 768 MB of
+              memory, 192 MB for data and 10 seconds for each statement.
             </p>
           )}
         </details>

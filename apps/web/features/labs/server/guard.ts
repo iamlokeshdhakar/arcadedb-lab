@@ -42,7 +42,7 @@ export function mayPass(method: string, path: string[], headers: Headers): strin
   if (!known) return "Unknown request.";
   const host = headers.get("host") ?? "";
   const allowed = (process.env.LAB_ALLOWED_HOSTS ?? "").split(",").filter(Boolean);
-  if (!local.test(host) && !allowed.includes(host)) return "The labs answer on this computer only.";
+  if (!local.test(host) && !allowed.includes(host)) return "No live database is available.";
   const site = headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return "The request comes from another site.";
   if (method === "GET") return null;

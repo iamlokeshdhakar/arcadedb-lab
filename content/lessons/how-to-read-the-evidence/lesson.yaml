@@ -15,7 +15,7 @@ examples: [begin-on-its-own]
 question: How do you know that a statement here is true?
 limits:
   - ArcadeDB changes with every release. The foot of each page names the version that the site was checked on.
-  - Each lesson was checked twice, both times by AI. The second check started from the docs and the code, not from the notes of the first. No person has reviewed the lessons yet.
+  - Each lesson was checked twice against the docs and the code, but a check can miss something. The page [Evidence labels](/reference/evidence#checks) says how the checks were made.
 selfCheck:
   - question: A statement is “Documented” but not “Tested”. What do you know?
     options:

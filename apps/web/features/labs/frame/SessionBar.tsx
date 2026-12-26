@@ -64,7 +64,7 @@ export function SessionBar({ bench, hybrid = false }: { bench: Workbench; hybrid
                   : other
                     ? "The database still holds another scenario."
                     : available === null
-                      ? "Looking for the lab runner…"
+                      ? "One moment…"
                       : "No database yet. Your first run starts one."}
         </p>
       </div>
@@ -105,22 +105,10 @@ export function SessionBar({ bench, hybrid = false }: { bench: Workbench; hybrid
   );
 }
 
-/** Why there is no live database, and what the learner can do instead. */
+/** What the learner sees when no live database runs: the recorded answers, or a place that is not free yet. */
 function NoDatabase({ bench }: { bench: Workbench }) {
   const { state } = bench;
   const [looking, setLooking] = useState(false);
-  const again = (
-    <OutlineButton
-      disabled={looking}
-      onClick={async () => {
-        setLooking(true);
-        await state.look();
-        setLooking(false);
-      }}
-    >
-      {state.full ? "Try again" : "Check again"}
-    </OutlineButton>
-  );
   if (state.full) {
     return (
       <div className={styles.notice} role="alert">
@@ -128,7 +116,16 @@ function NoDatabase({ bench }: { bench: Workbench }) {
           <strong>No live database right now.</strong> {state.problem?.message}{" "}
           {state.recording ? "Until then, the steps show recorded answers." : "The lessons work without it."}
         </p>
-        {again}
+        <OutlineButton
+          disabled={looking}
+          onClick={async () => {
+            setLooking(true);
+            await state.look();
+            setLooking(false);
+          }}
+        >
+          Try again
+        </OutlineButton>
       </div>
     );
   }
@@ -138,29 +135,14 @@ function NoDatabase({ bench }: { bench: Workbench }) {
         {state.recording ? (
           <>
             <strong>You can start right away.</strong> Each step shows what a real ArcadeDB answered when we
-            recorded it. To write statements of your own, run the lab live.
+            recorded it.
           </>
         ) : (
           <>
-            <strong>No live database right now.</strong> This scenario has no recorded answers. The lessons
-            work without it.
+            <strong>No recorded answers here yet.</strong> The lessons of this scenario work without them.
           </>
         )}
       </p>
-      <details>
-        <summary>How to run it live</summary>
-        <ol>
-          <li>Install Docker and start it.</li>
-          <li>
-            In the project folder, type <code>pnpm labs:setup</code>. You need this only once.
-          </li>
-          <li>
-            Type <code>pnpm labs</code> in a second terminal and leave it open. Then check again.
-          </li>
-        </ol>
-        <p>What the app sees now: {state.reason ?? "no lab runner."}</p>
-        {again}
-      </details>
     </div>
   );
 }

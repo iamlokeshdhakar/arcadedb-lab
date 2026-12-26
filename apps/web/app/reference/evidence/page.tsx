@@ -72,7 +72,7 @@ export default function EvidencePage() {
             <dt>
               <ModePill mode="real" />
             </dt>
-            <dd>Statements run on a real ArcadeDB. The results are its own.</dd>
+            <dd>The answers come from a real ArcadeDB.</dd>
           </div>
           <div>
             <dt>
@@ -87,6 +87,19 @@ export default function EvidencePage() {
             <dd>A model with written rules. No database runs behind it.</dd>
           </div>
         </dl>
+      </Section>
+      <Section id="checks" label="04 / Checks" title="How we check" light="Sources first">
+        <ul className={styles.rules}>
+          <li>
+            Each lesson was compared with the official ArcadeDB docs and the source code of {version.id}.
+          </li>
+          <li>A second check started again from those sources, not from the notes of the first.</li>
+          <li>Every lesson ends with its sources, so you can open them and compare.</li>
+          <li>
+            The lessons were written and checked with the help of AI. Unless a lesson names a reviewer, no
+            person has reviewed it yet.
+          </li>
+        </ul>
       </Section>
     </>
   );

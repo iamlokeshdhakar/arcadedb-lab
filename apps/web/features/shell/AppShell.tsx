@@ -37,6 +37,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <TextLink href={section.href}>{section.label}</TextLink>
                 </li>
               ))}
+              <li>
+                <TextLink href="/privacy">Privacy</TextLink>
+              </li>
             </ul>
           </nav>
         </div>
